@@ -2307,6 +2307,61 @@ def _sb_rest_all(path: str, page: int = 1000, max_pages: int = 20) -> list[dict]
     return None  # more than max_pages: do not pretend the list is complete
 
 
+def _sb_rest_rows_paged(
+    path: str,
+    *,
+    page_size: int = 1000,
+    max_pages: int = 10,
+) -> tuple[list[dict] | None, dict[str, int | str | bool]]:
+    """Read every REST row within an explicit bound, never silently truncate.
+
+    A failed page discards the partial result. If the configured bound is
+    reached, one extra row is probed: presence means the read fails explicitly
+    as ``MAX_PAGES_EXCEEDED`` instead of presenting partial truth.
+    """
+    rows: list[dict] = []
+    separator = "&" if "?" in path else "?"
+    for page in range(max_pages):
+        batch = _sb_rest_rows(f"{path}{separator}limit={page_size}&offset={page * page_size}")
+        if batch is None:
+            return None, {
+                "status": "READ_FAILED",
+                "pages_read": page,
+                "rows_read": len(rows),
+                "truncated": False,
+            }
+        rows.extend(batch)
+        if len(batch) < page_size:
+            return rows, {
+                "status": "OK",
+                "pages_read": page + 1,
+                "rows_read": len(rows),
+                "truncated": False,
+            }
+
+    probe = _sb_rest_rows(f"{path}{separator}limit=1&offset={max_pages * page_size}")
+    if probe is None:
+        return None, {
+            "status": "READ_FAILED",
+            "pages_read": max_pages,
+            "rows_read": len(rows),
+            "truncated": False,
+        }
+    if probe:
+        return None, {
+            "status": "MAX_PAGES_EXCEEDED",
+            "pages_read": max_pages,
+            "rows_read": len(rows),
+            "truncated": True,
+        }
+    return rows, {
+        "status": "OK",
+        "pages_read": max_pages,
+        "rows_read": len(rows),
+        "truncated": False,
+    }
+
+
 def _race_identities(d: str):
     """#189: verify every stored FormFav race of racing date ``d`` (clock, card, field, scratchings)."""
     from app.world_dashboard import build_identities
@@ -2411,7 +2466,7 @@ async def world_velo_picks(date: str = Query(default=None)):
 
 @app.get("/api/rich-context")
 async def rich_context(date: str = Query(default=None)):
-    """Every model's top pick side by side, plus how much Rich Context evidence each race had.
+    """Every model's top pick plus Rich Context evidence and fitted shadow ranks.
 
     The Rich Context challenger is a fitted, shadow-only model.  Its immutable packet evidence
     and its append-only scores are deliberately separate: this route must read both, otherwise
@@ -2425,6 +2480,7 @@ async def rich_context(date: str = Query(default=None)):
         enriched_suggestions,
         model_scoreboard,
         race_grid,
+        rich_context_challenger_overlay,
         rich_context_family_coverage,
         summarise_rich_context,
         valid_date,
@@ -2449,6 +2505,7 @@ async def rich_context(date: str = Query(default=None)):
         f"&source_date=eq.{d}&order=started_at.asc&limit=20"
         "&select=run_type,status,started_at,finished_at,races_processed,runners_processed,commit_sha"
     )
+    # Legacy simple queries for family-coverage and date-truth panels
     scored = _sb_rest_rows(
         f"rich_context_challenger_scores?race_date=eq.{d}"
         "&select=race_id,horse_id,model_version,challenger_probability,challenger_rank,scored_at"
@@ -2475,9 +2532,6 @@ async def rich_context(date: str = Query(default=None)):
         d,
         ROOT / "data" / "reports" / f"formfav_factual_ablation_{d.replace('-', '_')}.json",
     )
-    # The active artifact declares which factual families its probabilities
-    # actually consume.  If it cannot be read, report that uncertainty rather
-    # than treating captured fields as model inputs.
     artifact_metadata: dict[str, Any] = {}
     try:
         from src.velo.rich_context_challenger_scorer import load_artifact as _load_rich_context_artifact
@@ -2508,7 +2562,6 @@ async def rich_context(date: str = Query(default=None)):
         if row.get("race_id") and row.get("challenger_horse")
     }
     scored_count = len(scored or [])
-    challenger_status = "SHADOW_SCORED" if scored_count else "NO_SCORES_FOR_DATE"
     eligible_for_future_fit = sum(1 for packet in (packets or []) if packet.get("eligible_for_future_fit") is True)
     packet_count = len(packets or [])
     requested_date_state = "PERSISTED_FOR_REQUESTED_DATE" if packet_count else "REQUESTED_DATE_DATA_NOT_AVAILABLE"
@@ -2519,6 +2572,37 @@ async def rich_context(date: str = Query(default=None)):
         for packet in (packets or [])
         if isinstance(packet.get("family_coverage"), dict)
         and all(packet["family_coverage"].get(family) is True for family in _V3_REQUIRED_FAMILIES)
+    )
+    # Paged queries for exact-identity overlay (hash join, pagination audit trail)
+    packets_paged, packet_page = _sb_rest_rows_paged(
+        f"rich_context_shadow_packets?race_date=eq.{d}&select=race_id,horse_id,input_sha256&order=id.asc"
+    )
+    scores_paged, score_page = _sb_rest_rows_paged(
+        f"rich_context_challenger_scores?race_date=eq.{d}&order=id.asc"
+        "&select=race_id,horse_id,packet_input_sha256,model_version,challenger_probability,"
+        "challenger_rank,production_influence,paper_sim_only,scored_at"
+    )
+    race_ids = sorted(
+        {
+            str(row.get("race_id"))
+            for row in (packets_paged or [])
+            if row.get("race_id") and re.fullmatch(r"[A-Za-z0-9_-]+", str(row.get("race_id")))
+        }
+    )
+    runner_rows, runner_page = (
+        _sb_rest_rows_paged(
+            "runners?race_id=in.(" + ",".join(race_ids) + ")&select=race_id,horse_id,horse_name,created_at&order=id.asc"
+        )
+        if race_ids
+        else ([], {"status": "NOT_REQUESTED", "pages_read": 0, "rows_read": 0, "truncated": False})
+    )
+    challenger = rich_context_challenger_overlay(
+        packets_paged,
+        scores_paged,
+        runner_rows,
+        packet_read_status=str(packet_page["status"]),
+        score_read_status=str(score_page["status"]),
+        runner_read_status=str(runner_page["status"]),
     )
     return {
         "date": d,
@@ -2543,9 +2627,15 @@ async def rich_context(date: str = Query(default=None)):
             ),
         },
         "available": bool(picks or coverage or picks_now or scored or challenger_rows or packets),
-        "rich_context_status": challenger_status,
-        "rich_context_ranks_anything": bool(scored_count),
+        "rich_context_status": challenger["status"],
+        "rich_context_ranks_anything": bool(challenger["selections"]),
         "rich_context_scored_runners": scored_count,
+        "rich_context_challenger": challenger,
+        "rich_context_pagination": {
+            "packets": packet_page,
+            "scores": score_page,
+            "runner_labels": runner_page,
+        },
         "eligible_for_future_fit": eligible_for_future_fit,
         "v3_complete_packets": v3_complete_packets,
         "challenger_picks": challenger_picks,
