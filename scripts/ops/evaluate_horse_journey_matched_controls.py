@@ -127,7 +127,7 @@ def main() -> None:
     args = parser.parse_args()
     date_str = args.date
 
-    packet_rows = _fetch_all("rich_context_shadow_packets", date_str, "race_id,horse_id,feature_families")
+    packet_rows = _fetch_all("rich_context_shadow_packets", date_str, "race_id,horse_id,feature_families", date_column="race_date")
     tags, candidates, coverage = build_evaluation_inputs(packet_rows)
     report = evaluate(
         tags,
