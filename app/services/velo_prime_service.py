@@ -560,6 +560,30 @@ def score_race_velo_prime(
             row["tie_gate_signal_count"] = 0
             row["tie_gate_signals"] = []
 
+    # ── Market Manipulation Shadow (wired 2026-11-29) ────────────────────────
+    # Runs the existing app.intelligence.market_manipulation.MarketManipulationDetector against
+    # pre-off formfav_market_snapshots. Writes `market_manipulation_shadow` onto each row and
+    # returns a race-level reading. Never alters velo_prime_prob, decision_tier, assigned_product,
+    # confidence_level, active_components or any other scoring field — the detector exists in the
+    # repo already, and until this commit it only reached the /api/v1/predict route, not Prime.
+    # Fail-soft: if anything throws, every row gets a NO_SNAPSHOTS / ERROR stub and scoring
+    # continues. Hard Law 3 (weights frozen) is not touched by this block.
+    try:
+        from src.velo.market_manipulation_shadow import attach_to_scorecard_rows
+
+        race_reading = attach_to_scorecard_rows(race, results)
+        if results:
+            results[0]["_market_manipulation_shadow_race"] = race_reading
+    except Exception as _mm_exc:  # noqa: BLE001 - shadow lane must never stop scoring
+        log.warning(
+            "Market manipulation shadow block failed for race %s: %s: %s — scoring continues",
+            race_id, type(_mm_exc).__name__, _mm_exc,
+        )
+        for row in results:
+            row.setdefault("market_manipulation_shadow", {
+                "status": "ERROR", "flag": False, "confidence": 0.0, "pattern": None,
+            })
+
     if results:
         results[0]["verdict_explanation"] = generate_decision_explanation(results[0], race)
 

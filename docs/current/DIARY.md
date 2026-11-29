@@ -609,3 +609,22 @@ Next safe action: push `ops/recovery`, merge to `main` (Railway builds from `mai
   - Newbury and Galway missing from VELO's card on three days.
   - Premium market snapshots are the only timestamped pre-off prices VELO holds for UK races. `canonical_model_scorecards.captured_odds_dec` could be filled from them; that is the next piece if you want returns measured at an obtainable price instead of SP.
 
+## 2026-11-29 — MANIP-SHADOW-01: MarketManipulationDetector wired into Prime as a shadow, no scoring field moved
+
+- Branch `feat/wire-market-manipulation-shadow`, PR TBD, **not merged**. Nothing scored by Prime is changed. Hard Law 3 (frozen weights) is not touched.
+- Trigger: the brain scan on 29 Nov. GitNexus indexed 46,641 nodes / 66,972 edges / 519 flows and showed that `app/intelligence/market_manipulation.py` (and its three siblings: `narrative_disruption`, `cognitive_trap_firewall`, `confidence_governor`) existed since the earliest intelligence modules but did not touch `score_race_velo_prime`. Impact on `MarketManipulationDetector` from the live scorer: 0 call paths. Reaching only the `/api/v1/predict` route.
+- Fix: a shadow lane. `src/velo/market_manipulation_shadow.py` reads pre-off `formfav_market_snapshots` for the race, runs the existing detector per runner, and attaches a `market_manipulation_shadow` block to each scored row. Rows are also upserted to a new `market_manipulation_shadow` table for Sigma/learning.
+  - `score_race_velo_prime` calls it once, in a single try/except, right before the final return. Every scoring field is left untouched. A test pins that.
+  - A snapshot at or after the off is never read.
+  - Switchable with `VELO_MANIPULATION_SHADOW_ENABLED=0` (detector), `VELO_MANIPULATION_SHADOW_PERSIST=0` (writer). Default on.
+  - Fail-soft at four layers: fetch, detect, attach, persist. Any error leaves a stub block on the row and continues.
+- Supabase: migration `20261129120000_market_manipulation_shadow.sql` applied to production (one DDL, no data). Table `market_manipulation_shadow` with PK `(run_date, race_id, runner_key)` and a partial index on flagged rows. The old `manipulation_alerts` table had no writer and no race lineage; left untouched.
+- Tests: 14 in `tests/test_market_manipulation_shadow.py`. Full regression on the touched surface: 80 passed. Ruff clean.
+- Brain: re-indexed after the edit. New module has 11 Functions, 3 Variables, 1 File; impact on `score_race_velo_prime` stays at 25 / CRITICAL (the edit adds a call out, not a caller in).
+- Also merged: **PR #197** (FormFav gate judged by worker liveness, not a form age shorter than the refresh cycle), 2 weeks after opening. Tomorrow's 07:00 is no longer refused for being early in the worker cycle.
+- Attempted but unresolved: `gitnexus analyze --repair-fts` — the LadybugDB extension host dropped v0.18.x (what GitNexus 1.6.12 pins) and now serves v0.19.0+ only. FTS stays off. Cypher-based search works. Fix would be `npm i -g gitnexus@latest` and a re-index; deferred.
+- Open:
+  - First shadow row will land on tomorrow's 07:00 run.
+  - Dashboard not wired yet — intentional, the data must land first.
+  - No scoring change: the question is whether a flagged pattern predicts anything. Measure after about 500 flagged picks against Sigma outcomes.
+
