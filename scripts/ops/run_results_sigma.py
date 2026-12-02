@@ -5,7 +5,7 @@ Results workflow: WAIT -> FETCH RESULTS -> RECONCILE -> SIGMA -> LEARN
 
 Chain:
   velo_verdicts (today's predictions)
-  + Racing API results (actual finishers)
+  + RP results cache (actual finishers)
   -> reconcile top_pick vs actual winner
   -> sigma: strike rate, frame rate, miss classes, prob calibration
   -> persist to Supabase (runner_results, learned_patterns)
@@ -16,7 +16,6 @@ Usage:
 """
 
 import argparse
-import base64
 import json
 import os
 import sys
@@ -60,16 +59,6 @@ CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
 NO_NOTIFY = False  # set from --no-notify in main(); suppresses all tg() sends
 TODAY = date.today().strftime("%Y-%m-%d")
 TODAY_DISPLAY = date.today().strftime("%d %b %Y")
-
-RACING_USER = os.getenv("RACING_API_USERNAME", "")
-RACING_PASS = os.getenv("RACING_API_PASSWORD", "")
-RACING_BASE = "https://api.theracingapi.com/v1"
-# User-Agent required — Cloudflare blocks without it
-RACING_HEADERS = {
-    "Authorization": "Basic " + base64.b64encode(f"{RACING_USER}:{RACING_PASS}".encode()).decode(),
-    "User-Agent": "Mozilla/5.0",
-    "Accept": "application/json",
-}
 
 SB_URL = os.getenv("SUPABASE_URL", "")
 SB_KEY = os.getenv("SUPABASE_SERVICE_ROLE_KEY") or os.getenv("SUPABASE_SERVICE_KEY", "")
@@ -252,7 +241,9 @@ def _open_sigma_run(source_date: str) -> str | None:
         {
             "id": run_id,
             "service_name": SIGMA_SERVICE,
-            "run_type": SIGMA_RUN_TYPE,
+            # The full EOD orchestrator sets this to
+            # results_reconciliation_eod; a direct invocation stays "light".
+            "run_type": os.getenv("VELO_SIGMA_RUN_TYPE", SIGMA_RUN_TYPE),
             "source_date": source_date,
             "run_state": "running",
             # The canonical pipeline_runs contract is terminal-only: active
@@ -334,12 +325,6 @@ def tg(text: str) -> bool:
     except Exception as e:
         print(f"[TG FAIL]: {e}")
         return False
-
-
-def racing_get(path: str) -> dict:
-    req = urllib.request.Request(f"{RACING_BASE}{path}", headers=RACING_HEADERS)
-    with urllib.request.urlopen(req, timeout=15) as r:
-        return json.loads(r.read())
 
 
 def sb_get(path: str) -> list:
@@ -641,7 +626,11 @@ def main():
     parser = argparse.ArgumentParser()
     # Racing API is decommissioned for live use (ONE_TRUTH law, 2026-06-10).
     # cache = data/results/rp_results_{date}.json from parse_rp_results_capture.
-    parser.add_argument("--source", default="cache")
+    parser.add_argument(
+        "--source",
+        default="cache",
+        help="Results source. Only the RP results cache is supported; the Racing API is decommissioned.",
+    )
     parser.add_argument("--date", default=None)
     parser.add_argument("--min-coverage", type=float, default=None,
                         help="Override completeness gate threshold (0-1). Use when Irish/blocked venues are known to be inaccessible.")
@@ -656,6 +645,11 @@ def main():
     _display_date = datetime.strptime(race_date, "%Y-%m-%d").strftime("%d %b %Y")
     run_id = _open_sigma_run(race_date)
     os.environ["_ACTIVE_SIGMA_RUN_ID"] = run_id or ""
+
+    if args.source != "cache":
+        print("  FAILED: only the RP results cache is supported; the Racing API is decommissioned.")
+        _close_sigma_run(run_id, status="FAIL", error="RETIRED_RESULTS_SOURCE")
+        sys.exit(2)
 
     print(f"\nVELO RESULTS + SIGMA — {race_date}")
     print("=" * 60)
@@ -825,12 +819,8 @@ def main():
                 horse_names[rid] = {"horse": "?", "course": "?", "off_time": "?", "from_db": False}
     # ── STEP 2: Load results ─────────────────────────────────
     print("\nSTEP 2: Load results")
-    source = "cache"  # Racing API not live — api only when explicitly requested
-    for i, arg in enumerate(sys.argv):
-        if arg == "--source" and i+1 < len(sys.argv): source = sys.argv[i+1]
-    if source == "api":
-        print("  WARNING: --source api uses the DECOMMISSIONED Racing API (ONE_TRUTH law 2026-06-10).")
-    
+    source = args.source
+
     if source == "cache":
         results_path = ROOT / "data" / "results" / f"rp_results_{race_date.replace('-', '_')}.json"
         print(f"  Loading from cache: {results_path}")
@@ -871,17 +861,6 @@ def main():
                 except Exception:
                     _r["off_time"] = _off
         print(f"  Results loaded: {len(results_list)}")
-    else:
-        print("  Fetching from API...")
-        results_list = []
-        skip = 0
-        page_size = 50
-        while True:
-            d = racing_get(f"/results?start_date={race_date}&end_date={race_date}&limit={page_size}&skip={skip}")
-            page = d if isinstance(d, list) else d.get("results", [])
-            results_list.extend(page)
-            if len(page) < page_size: break
-            skip += page_size
     # ── STEP 3: Reconcile ─────────────────────────────────────────────────────
     print("\nSTEP 3: Reconcile predictions vs actuals")
     results_by_id = {str(r.get("race_id")): r for r in results_list if r.get("race_id")}

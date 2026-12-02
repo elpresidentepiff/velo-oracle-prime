@@ -6,6 +6,8 @@ import subprocess
 from pathlib import Path
 
 import pytest
+import sys
+REPO_ROOT = Path(__file__).resolve().parents[1]
 
 REPORTS = Path("data/reports")
 SCRIPT = Path("scripts/ops/vfu_place_data_enrichment.py")
@@ -28,8 +30,8 @@ def run_outputs():
     """Run script once and make all output files available."""
     result = subprocess.run(
         ["bash", "-c",
-         "cd /mnt/c/Users/puror/velo-oracle-prime && "
-         "PYTHONPATH=. venv/bin/python scripts/ops/vfu_place_data_enrichment.py"],
+         f"cd {REPO_ROOT} && "
+         f"PYTHONPATH=. {sys.executable} scripts/ops/vfu_place_data_enrichment.py"],
         capture_output=True, text=True, timeout=90,
     )
     assert result.returncode == 0, f"Script failed:\n{result.stdout}\n{result.stderr}"

@@ -6,6 +6,33 @@ on:
     branches: ["feature/v10-launch", "main"]
 
 jobs:
+  secret-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Scan working tree for secrets
+        run: |
+          chmod +x scripts/security/scan_secrets.sh
+          scripts/security/scan_secrets.sh
+
+      - name: Block production imports of the retired Racing API
+        run: |
+          chmod +x scripts/security/check_retired_dependencies.sh
+          scripts/security/check_retired_dependencies.sh
+
+      - name: Test the secret scanner against a synthetic token
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest
+          GITLEAKS_BIN="$PWD/.cache/security/gitleaks" \
+            pytest tests/security/test_secret_scan_regression.py -q
+
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -31,6 +58,28 @@ jobs:
       - name: Run tests
         run: |
           pytest workers/ingestion_spine/ -v --cov=workers/ingestion_spine --cov-report=term-missing
+
+  trust-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: 'pip'
+          cache-dependency-path: requirements.lock
+
+      - name: Install the locked production environment
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.lock
+
+      - name: Run the trust gate
+        run: |
+          chmod +x scripts/quality/run_gate.sh
+          PYTHON=python scripts/quality/run_gate.sh
 
   lint:
     runs-on: ubuntu-latest

@@ -55,11 +55,17 @@ def discover_sources(*, execute: bool = False) -> dict[str, Any]:
         match = RACECARD_RE.match(path.name)
         if match:
             payload = load_json(path, {})
+            # Some cached cards are a bare list, not {"racecards": [...]}.
+            # Treat both shapes as the race list instead of calling .get() on
+            # a list (AttributeError: 'list' object has no attribute 'get').
+            race_rows = payload.get("racecards") if isinstance(payload, dict) else payload
+            if not isinstance(race_rows, list):
+                race_rows = []
             racecards.append(
                 {
                     "date": _date_from_match(match),
                     "path": str(path),
-                    "races": len(payload.get("racecards") or []),
+                    "races": len(race_rows),
                     "bytes": path.stat().st_size,
                 }
             )
@@ -142,7 +148,8 @@ def ingest_racing_api_card(source_date: str, *, execute: bool = False) -> dict[s
     path = ROOT / "data" / f"racecards_{source_date.replace('-', '_')}_standard.json"
     payload = load_json(path, {})
     records: list[dict[str, Any]] = []
-    for race in payload.get("racecards") or []:
+    race_rows = payload.get("racecards") if isinstance(payload, dict) else payload
+    for race in race_rows or []:
         for runner in race.get("runners") or []:
             records.append(
                 {

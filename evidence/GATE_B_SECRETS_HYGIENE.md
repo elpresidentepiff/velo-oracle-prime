@@ -71,9 +71,9 @@ Already contains:
 - **API keys in history**: 2 occurrences (access token)
 
 **Exposed Secrets**:
-1. Supabase anon key: `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx0YnN4YnZmc3h0bmhhcmp2cWNtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM0ODgzNjksImV4cCI6MjA3OTA2NDM2OX0.iS1Sixo77BhZ2UQVwqVQcGOyBocSIy9ApABvsgLGmhY`
-2. Supabase service_role key: `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx0YnN4YnZmc3h0bmhhcmp2cWNtIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc2MzQ4ODM2OSwiZXhwIjoyMDc5MDY0MzY5fQ.MmQiC3kt6UJ0e2BQ6k32oWbSNbWmv2U0G9E6l6k2C18`
-3. Supabase access token: `sbp_2a77cd6bad2a059ee13d43a8b497bfc3e0dd5ded`
+1. Supabase anon key: `<SUPABASE_ANON_KEY>`
+2. Supabase service_role key: `<REDACTED-SUPABASE-SERVICE-ROLE-JWT>`
+3. Supabase access token: `<REDACTED-SUPABASE-PAT>`
 
 ---
 
@@ -88,7 +88,7 @@ Already contains:
 
 2. Revoke access token:
    - Navigate to: https://supabase.com/dashboard/account/tokens
-   - Revoke token: `sbp_2a77cd6bad2a059ee13d43a8b497bfc3e0dd5ded`
+   - Revoke token: `<REDACTED-SUPABASE-PAT>`
    - Generate new token
 
 3. Update environment variables with new keys

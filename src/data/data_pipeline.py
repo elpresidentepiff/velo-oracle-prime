@@ -128,19 +128,21 @@ class DataPipeline:
     
     def extract_racing_api_data(self, date: str, country: str = 'GB') -> List[Dict]:
         """
-        Extract historical data from The Racing API.
+        Retired extraction path.
+
+        The Racing API is permanently decommissioned for live use. This method
+        fails closed instead of importing the retired client or making a
+        network call. Use the Racing Post pipeline (RP_MERGED_CLEAN).
         
         Args:
             date: Date in YYYY-MM-DD format
             country: Country code
-            
-        Returns:
-            List of race results
         """
-        from ..integrations.racing_api import RacingAPIClient
-        
-        client = RacingAPIClient()
-        return client.get_race_results(date, country)
+        raise RuntimeError(
+            "The Racing API is decommissioned for live use. "
+            "Use the Racing Post pipeline (RP_MERGED_CLEAN). "
+            "See docs/current/ONE_TRUTH.md."
+        )
     
     # ========================================================================
     # TRANSFORM - Feature engineering and data preparation
@@ -556,4 +558,3 @@ if __name__ == "__main__":
     
     print("\n" + "="*60)
     print("✅ Data pipeline ready!\n")
-

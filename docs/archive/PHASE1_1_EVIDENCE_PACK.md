@@ -86,8 +86,8 @@ $ git log --all -p -S "RACING_API_" --since="2025-12-20"
 
 **CRITICAL VIOLATIONS**:
 ```
-+RACING_API_USERNAME=VkP2i6RRIDp2GGrxR6XAaViB
-+RACING_API_PASSWORD=fqvqgIMujliFV94D38uPvwUA
++RACING_API_USERNAME=<set-in-railway>
++RACING_API_PASSWORD=<set-in-railway>
 ```
 
 **Status**: 🔴 BLOCKED

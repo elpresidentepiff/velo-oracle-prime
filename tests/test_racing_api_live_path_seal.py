@@ -45,6 +45,15 @@ def test_retired_cloud_runner_is_a_fail_closed_tombstone() -> None:
     assert "api.theracingapi.com" not in source
 
 
+def test_results_sigma_has_no_live_racing_api_path() -> None:
+    source = (ROOT / "scripts" / "ops" / "run_results_sigma.py").read_text(encoding="utf-8")
+
+    assert "api.theracingapi.com" not in source
+    assert "RACING_API_USERNAME" not in source
+    assert "RACING_API_PASSWORD" not in source
+    assert "racing_get" not in source
+
+
 @pytest.mark.parametrize(
     "alias",
     ["api", "api_clean", "racing_api", "racing_api_standard", "racing api", "theracingapi"],

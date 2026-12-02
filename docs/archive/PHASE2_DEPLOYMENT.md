@@ -27,7 +27,7 @@ Supabase (PostgreSQL Database)
 
 **URL:** `https://ltbsxbvfsxtnharjvqcm.supabase.co`
 
-**Anon Key:** `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx0YnN4YnZmc3h0bmhhcmp2cWNtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM0ODgzNjksImV4cCI6MjA3OTA2NDM2OX0.iS1Sixo77BhZ2UQVwqVQcGOyBocSIy9ApABvsgLGmhY`
+**Anon Key:** `<SUPABASE_ANON_KEY>`
 
 ### Tables
 
@@ -64,7 +64,7 @@ Set these in Railway dashboard:
 
 ```bash
 SUPABASE_URL=https://ltbsxbvfsxtnharjvqcm.supabase.co
-SUPABASE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+SUPABASE_KEY=<SUPABASE_ANON_KEY>
 API_HOST=0.0.0.0
 API_PORT=8000
 LOG_LEVEL=INFO
@@ -227,7 +227,7 @@ Or get from Railway dashboard:
 **Option 3: Railway CLI**
 ```bash
 railway variables set SUPABASE_URL="https://ltbsxbvfsxtnharjvqcm.supabase.co"
-railway variables set SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+railway variables set SUPABASE_KEY="<SUPABASE_ANON_KEY>"
 ```
 
 ### Cloudflare

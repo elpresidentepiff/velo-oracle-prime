@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 
 import pytest
+import sys
+REPO_ROOT = Path(__file__).resolve().parents[1]
 
 REPORTS = Path("data/reports")
 SCRIPT = Path("scripts/ops/vfu_win_place_conversion_tribunal.py")
@@ -235,8 +237,8 @@ def test_summary_report_generated():
 
     result = subprocess.run(
         ["bash", "-c",
-         "cd /mnt/c/Users/puror/velo-oracle-prime && "
-         "PYTHONPATH=. venv/bin/python scripts/ops/vfu_win_place_conversion_tribunal.py"],
+         f"cd {REPO_ROOT} && "
+         f"PYTHONPATH=. {sys.executable} scripts/ops/vfu_win_place_conversion_tribunal.py"],
         capture_output=True,
         text=True,
         timeout=60,

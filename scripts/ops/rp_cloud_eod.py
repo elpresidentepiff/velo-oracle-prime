@@ -346,7 +346,7 @@ def _verify_pipeline_run(date_str: str) -> dict[str, Any]:
     rows = _get(
         "pipeline_runs",
         {
-            "select": "id,status,run_state,source_date,started_at,finished_at,commit_sha,environment",
+            "select": "id,status,run_state,source_date,started_at,finished_at,commit_sha,environment,races_processed,results_processed",
             "service_name": "eq.velo-results-sigma",
             "source_date": f"eq.{date_str}",
             "order": "started_at.desc",
@@ -355,7 +355,18 @@ def _verify_pipeline_run(date_str: str) -> dict[str, Any]:
     )
     if not rows or rows[0].get("status") != "PASS" or rows[0].get("run_state") != "completed":
         raise RuntimeError(f"Durable Sigma pipeline run not PASS/completed for {date_str}: {rows}")
-    return rows[0]
+    run = rows[0]
+    races_processed = int(run.get("races_processed") or 0)
+    results_processed = int(run.get("results_processed") or 0)
+    if races_processed <= 0 or results_processed <= 0:
+        # A row that says PASS but settled nothing is the 2026-11 EOD failure mode:
+        # the container exited 0, the dashboard showed a green night, and no runner
+        # truth reached Sigma. Never let that count as a completed EOD.
+        raise RuntimeError(
+            f"Durable Sigma pipeline run is an empty run for {date_str}: "
+            f"races_processed={races_processed} results_processed={results_processed}"
+        )
+    return run
 
 
 def select_catch_up_days(rows: list[dict], today: str, lookback_days: int) -> list[str]:

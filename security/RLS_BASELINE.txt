@@ -1,0 +1,37 @@
+# Known public tables without RLS as of 2026-12-01.
+# This is a debt register, not an approval. Remove a line when RLS is enabled.
+# A new public table without RLS fails tests/security/test_rls_static.py.
+canonical_learning_events
+canonical_model_scorecards
+course_distance_stats_window
+horse_mark_profile
+jockey_stats_window
+jt_combo_stats_window
+market_manipulation_shadow
+new_build_horse_passports
+race_truth_audits
+racing_courses
+racing_horse_runs
+racing_horses
+racing_jockeys
+racing_owners
+racing_today_cards
+racing_today_runners
+racing_trainers
+rp_entity_aliases
+rp_ingestion_runs
+rp_jockey_stats
+rp_trainer_stats
+runner_release_candidates
+runtime_overrides
+today_rpdc_tags
+trainer_campaign_profile
+trainer_owner_patterns
+trainer_stats_window
+velo_council_runs
+velo_doctrine_registry
+velo_job_runs
+velo_learning_events
+velo_mission_control
+velo_model_comparison_ledger
+velo_report_artifacts

@@ -15,9 +15,6 @@ import sys
 
 from .core.settings import settings
 from .core import log
-from .integrations import RacingClient, BetfairClient
-from .models import BenterModel, OverlaySelector
-from .modules.contracts import Overlay
 
 app = typer.Typer(
     name="velo",
@@ -45,104 +42,13 @@ def analyze(
     """
     # Initialize logging
     log.setup_logging("config/logging.json")
-    
-    with log.EventLogger("analyze_race", date=date, course=course, time=time):
-        typer.echo(f"🏇 Analyzing {course} {time} on {date}...")
-        
-        try:
-            # Initialize clients
-            racing = RacingClient()
-            betfair = BetfairClient()
-            
-            # Get racecard
-            typer.echo(f"📋 Fetching racecard...")
-            racecard = racing.get_racecard(date, course, time)
-            
-            if not racecard:
-                typer.echo(f"❌ Could not fetch racecard for {course} {time}", err=True)
-                raise typer.Exit(1)
-            
-            typer.echo(f"✅ Racecard loaded: {racecard.num_runners} runners")
-            
-            # Get odds
-            typer.echo(f"💰 Fetching odds...")
-            # Note: In production, we'd get market_id from racecard
-            # For now, using placeholder
-            odds_book = {}  # betfair.get_market_odds(market_id)
-            
-            if not odds_book:
-                typer.echo(f"⚠️  No odds available, using placeholder", err=True)
-                # Create placeholder odds for demonstration
-                for runner in racecard.runners:
-                    from .modules.contracts import Odds
-                    odds_book[runner.name] = Odds(win=5.0)  # Placeholder
-            
-            # Initialize models
-            benter = BenterModel(alpha=alpha, beta=beta)
-            selector = OverlaySelector(min_edge=min_edge)
-            
-            # Estimate probabilities
-            typer.echo(f"🧮 Running Benter model...")
-            probabilities = benter.estimate_race(racecard, odds_book)
-            
-            # Find overlays
-            typer.echo(f"🔍 Searching for overlays...")
-            overlays = selector.find_overlays(probabilities, odds_book, racecard)
-            
-            if not overlays:
-                typer.echo(f"❌ No overlays found")
-                return
-            
-            # Select best
-            best_overlays = selector.select_best(overlays, max_bets=max_bets)
-            
-            # Display results
-            typer.echo(f"\n{'='*60}")
-            typer.echo(f"🎯 OVERLAYS FOUND: {len(best_overlays)}")
-            typer.echo(f"{'='*60}\n")
-            
-            for i, overlay in enumerate(best_overlays, 1):
-                typer.echo(f"{i}. {overlay.runner}")
-                typer.echo(f"   Odds: {overlay.odds:.2f}")
-                typer.echo(f"   Model Prob: {overlay.p_model:.3f} ({overlay.p_model*100:.1f}%)")
-                typer.echo(f"   Market Prob: {overlay.p_market:.3f} ({overlay.p_market*100:.1f}%)")
-                typer.echo(f"   Edge: {overlay.edge:.3f} ({overlay.edge*100:.1f}%)")
-                typer.echo(f"   ROI: {overlay.roi():.1f}%")
-                typer.echo(f"   Stake: {overlay.stake_fraction:.3f} (Kelly fraction)")
-                typer.echo()
-            
-            # Save to file if requested
-            if output:
-                import json
-                output_data = {
-                    "race": {
-                        "date": date,
-                        "course": course,
-                        "time": time,
-                        "runners": racecard.num_runners
-                    },
-                    "overlays": [
-                        {
-                            "runner": o.runner,
-                            "odds": o.odds,
-                            "p_model": o.p_model,
-                            "p_market": o.p_market,
-                            "edge": o.edge,
-                            "roi": o.roi(),
-                            "stake_fraction": o.stake_fraction
-                        }
-                        for o in best_overlays
-                    ]
-                }
-                
-                with open(output, 'w') as f:
-                    json.dump(output_data, f, indent=2)
-                
-                typer.echo(f"💾 Results saved to {output}")
-            
-        except Exception as e:
-            typer.echo(f"❌ Error: {e}", err=True)
-            raise typer.Exit(1)
+    typer.echo(
+        "The Racing API is decommissioned for live use. "
+        "The legacy analyze command cannot fetch a racecard. "
+        "Use the Racing Post pipeline (RP_MERGED_CLEAN).",
+        err=True,
+    )
+    raise typer.Exit(2)
 
 
 @app.command()
@@ -204,4 +110,3 @@ def version():
 
 if __name__ == "__main__":
     app()
-

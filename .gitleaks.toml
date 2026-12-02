@@ -1,0 +1,53 @@
+# VÉLØ Oracle Prime — secret scan policy
+# Used by: scripts/security/scan_secrets.sh and the secret-scan job in CI.
+# Default gitleaks rules stay enabled; the custom rules cover the credential
+# families this repository has actually leaked (Supabase PATs, service-role
+# JWTs, and Racing API Basic Auth pairs).
+
+title = "VELO Oracle Prime secret scan policy"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "supabase-personal-access-token"
+description = "Supabase personal access token (sbp_ + 40 hex)"
+regex = '''\bsbp_[a-f0-9]{40}\b'''
+keywords = ["sbp_"]
+
+[[rules]]
+id = "supabase-service-role-jwt"
+description = "Supabase service_role JWT (base64url payload contains service_role)"
+regex = '''eyJ[A-Za-z0-9_-]*c2VydmljZV9yb2xl[A-Za-z0-9_-]*\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+'''
+keywords = ["service_role"]
+
+[[rules]]
+id = "racing-api-basic-auth"
+description = "Racing API Basic Auth credentials assigned in code or docs"
+regex = '''(?i)(RACING_API_(USERNAME|PASSWORD)|API_(USER|PASS)|AUTH)\s*[:=]\s*(\(|\[)?\s*["'][A-Za-z0-9]{16,}["']'''
+keywords = ["RACING_API", "API_USER", "API_PASS"]
+
+[allowlist]
+description = "Known false positives in scraped data and documentation placeholders"
+paths = [
+  '''data/racing_post_racecards_raw/''',
+  '''data/reports/vfu_20_field_size_repaired_ledger\.jsonl''',
+  '''data/reports/vfu_21_pick_sp_backfill_ledger\.jsonl''',
+  '''data/reports/learning_events_v2_2_2026_07_12\.jsonl''',
+  '''data/new_build/bridges/final_card_identity_bridge_latest\.jsonl''',
+  '''data/reports/training_corpus_v2_sample\.jsonl''',
+]
+regexes = [
+  '''jockey_sr_[0-9]+d''',
+  '''jockey_roi_[0-9]+d''',
+  '''trainer_sr_[0-9]+d''',
+  '''YOUR_API_KEY''',
+  '''your_api_key''',
+  '''your-api-key''',
+  '''your_supabase''',
+  '''your_racing_api''',
+  '''<REDACTED-[A-Z-]+>''',
+  '''<SUPABASE_ANON_KEY>''',
+  '''<set-in-railway>''',
+  '''\$\{?RACING_API_(USERNAME|PASSWORD)\}?''',
+]

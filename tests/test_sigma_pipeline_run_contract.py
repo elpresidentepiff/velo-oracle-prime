@@ -104,3 +104,23 @@ def test_the_final_pass_passes_its_counts() -> None:
     src = (Path(__file__).parents[1] / "scripts" / "ops" / "run_results_sigma.py").read_text(encoding="utf-8")
     assert '_close_sigma_run(run_id, status="PASS", races_processed=total_matched, results_processed=sigma_ok)' in src
     assert '_close_sigma_run(run_id, status="PASS")' not in src
+
+
+def test_a_direct_sigma_run_is_labelled_light(monkeypatch: pytest.MonkeyPatch) -> None:
+    patches = _capture_patches(monkeypatch)
+    monkeypatch.delenv("PIPELINE_RUN_ID", raising=False)
+    monkeypatch.delenv("VELO_SIGMA_RUN_TYPE", raising=False)
+
+    sigma._open_sigma_run("2026-12-01")
+
+    assert patches[0]["data"]["run_type"] == "results_reconciliation_light"
+
+
+def test_the_eod_caller_can_label_the_run_as_eod(monkeypatch: pytest.MonkeyPatch) -> None:
+    patches = _capture_patches(monkeypatch)
+    monkeypatch.delenv("PIPELINE_RUN_ID", raising=False)
+    monkeypatch.setenv("VELO_SIGMA_RUN_TYPE", "results_reconciliation_eod")
+
+    sigma._open_sigma_run("2026-12-01")
+
+    assert patches[0]["data"]["run_type"] == "results_reconciliation_eod"

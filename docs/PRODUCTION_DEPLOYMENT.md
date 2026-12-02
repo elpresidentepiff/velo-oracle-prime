@@ -67,8 +67,8 @@ The `.env` file is already configured with production credentials:
 
 ```bash
 # TheRacingAPI
-RACING_API_USERNAME=VkP2i6RRIDp2GGrxR6XAaViB
-RACING_API_PASSWORD=fqvqgIMujliFV94D38uPvwUA
+RACING_API_USERNAME=<set-in-railway>
+RACING_API_PASSWORD=<set-in-railway>
 RACING_API_BASE_URL=https://api.theracingapi.com/v1
 
 # Supabase

@@ -39,9 +39,13 @@ sys.path.insert(0, str(ROOT))
 
 try:
     import pdfplumber
-except ImportError:
-    print("ERROR: pdfplumber required. pip install pdfplumber")
-    sys.exit(1)
+except ImportError as exc:
+    # Do not call sys.exit() at import time: tests and tooling import this
+    # module, and a missing dependency must surface as an error they can
+    # report or skip, not as a process exit during collection.
+    raise ImportError(
+        "pdfplumber is required for PDF ingestion; install it with `pip install pdfplumber`"
+    ) from exc
 
 
 # ─── Filename Patterns ───────────────────────────────────────────────────────

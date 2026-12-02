@@ -1,0 +1,14 @@
+# VÉLØ Oracle Prime — pre-commit policy.
+# Install once per clone: pre-commit install
+# The hook uses the same gitleaks policy as CI. It scans the staged diff only.
+minimum_pre_commit_version: "3.0.0"
+repos:
+  - repo: local
+    hooks:
+      - id: velo-secret-scan
+        name: VELO secret scan (staged)
+        description: Block commits that contain a credential matching .gitleaks.toml.
+        entry: scripts/security/scan_secrets.sh --staged
+        language: script
+        pass_filenames: false
+        stages: [pre-commit]

@@ -8,35 +8,37 @@ on:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    continue-on-error: true
-    
+    timeout-minutes: 20
+    # Issue #76: this job used to be continue-on-error and treated pytest exit 5
+    # ("no tests collected") as a pass. A missing GX install therefore produced a
+    # green check with zero validation. Both loopholes are removed: GX is pinned
+    # below, and any non-zero pytest exit fails the job.
     steps:
       - uses: actions/checkout@v4
-      
+
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.12"
           cache: 'pip'
-      
+
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r workers/ingestion_spine/requirements.txt
           pip install -r workers/ingestion_spine/requirements-dev.txt
-      
+          pip install 'great_expectations==1.25.0'
+
       - name: Run GX on fixtures
         run: |
-          set +e
-          python -m pytest tests/test_gx_validation.py -v --tb=short
-          exit_code=$?
-          set -e
-          # Exit 5 = no tests collected (great_expectations not installed) — treat as pass
-          [ $exit_code -eq 0 ] || [ $exit_code -eq 5 ]
-      
+          python -m pytest tests/test_gx_validation.py -v --tb=short \
+            --junitxml=gx-validation.xml
+
       - name: Upload GX artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: gx-validation-results
-          path: data_quality/great_expectations/uncommitted/
+          path: |
+            gx-validation.xml
+            data_quality/great_expectations/uncommitted/
+          if-no-files-found: warn

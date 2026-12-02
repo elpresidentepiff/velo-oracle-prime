@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Fetch today's results and check where plot candidates finished."""
+import os
 import json, requests
 from pathlib import Path
 
-API_USER = "cHHxKCt4ePK3TpFrWNq3sax6"
-API_PASS = "D2Zlg9VcD4Sjbjcb7pMzpwwy"
+API_USER = os.getenv("RACING_API_USERNAME")
+API_PASS = os.getenv("RACING_API_PASSWORD")
 DATE = "2026-04-21"
 MERGED_DIR = Path(__file__).parent.parent.parent / "data" / "racecard_merged"
 

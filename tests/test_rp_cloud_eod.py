@@ -178,6 +178,40 @@ def test_verify_eod_report_requires_every_mandatory_step(tmp_path, monkeypatch):
         eod._verify_eod_report("2026-11-02")
 
 
+def _pipeline_row(**overrides):
+    row = {
+        "status": "PASS",
+        "run_state": "completed",
+        "races_processed": 39,
+        "results_processed": 39,
+    }
+    row.update(overrides)
+    return row
+
+
+def test_verify_pipeline_run_accepts_a_pass_that_settled_races(monkeypatch):
+    monkeypatch.setattr(eod, "_get", lambda *_a, **_k: [_pipeline_row()])
+
+    assert eod._verify_pipeline_run("2026-12-01")["results_processed"] == 39
+
+
+@pytest.mark.parametrize(
+    "row",
+    [
+        _pipeline_row(races_processed=0, results_processed=0),
+        _pipeline_row(races_processed=39, results_processed=0),
+        _pipeline_row(races_processed=0, results_processed=39),
+        _pipeline_row(races_processed=None, results_processed=None),
+    ],
+)
+def test_verify_pipeline_run_rejects_a_pass_that_settled_nothing(monkeypatch, row):
+    """Zero runners/results is not a successful full EOD, even when the row says PASS."""
+    monkeypatch.setattr(eod, "_get", lambda *_a, **_k: [row])
+
+    with pytest.raises(RuntimeError, match="empty run"):
+        eod._verify_pipeline_run("2026-12-01")
+
+
 def test_cloud_persistence_command_excludes_unrefreshed_passports():
     command = full_eod._daily_artifact_persist_command(
         "2026-11-02", include_passports=False

@@ -1,0 +1,25 @@
+# VÉLØ trust gate — deterministic, data-light tests that must stay green.
+# One path per line. Run with: scripts/quality/run_gate.sh
+# These cover capture -> score -> verdict -> Sigma plus identity, source truth,
+# pricing guards and the live-order safety perimeter.
+tests/test_world_sigma.py
+tests/test_sigma_reconciliation.py
+tests/test_sigma_eod_identity_truth.py
+tests/test_sigma_pipeline_run_contract.py
+tests/test_sigma_vp_preservation.py
+tests/test_verdict_loader.py
+tests/test_rp_cloud_eod.py
+tests/test_eod_gate_inputs.py
+tests/test_world_price_gate.py
+tests/test_no_live_order_path.py
+tests/test_execution_risk.py
+tests/test_model_lane_artifacts.py
+tests/test_racecard_loader.py
+tests/test_identity_resolver.py
+tests/test_mission_control_source_truth.py
+tests/test_race_identity.py
+tests/security/test_retired_racing_api.py
+tests/security/test_rls_static.py
+tests/test_racing_api_live_path_seal.py
+tests/test_gx_workflow_contract.py
+tests/test_pipeline_status.py

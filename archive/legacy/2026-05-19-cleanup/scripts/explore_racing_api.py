@@ -1,9 +1,10 @@
 """Explore Racing API Standard plan to identify all available fields for Plot Engine."""
+import os
 import json
 import requests
 
 BASE = "https://api.theracingapi.com/v1"
-AUTH = ("cHHxKCt4ePK3TpFrWNq3sax6", "D2Zlg9VcD4Sjbjcb7pMzpwwy")
+AUTH = (os.getenv("RACING_API_USERNAME"), os.getenv("RACING_API_PASSWORD"))
 
 def fetch(endpoint):
     resp = requests.get(f"{BASE}/{endpoint}", auth=AUTH, timeout=15)

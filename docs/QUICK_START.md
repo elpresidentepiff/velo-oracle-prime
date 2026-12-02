@@ -38,7 +38,7 @@ tail -50 logs/live_analysis.log
 ### Check API Connection
 
 ```bash
-curl -u "VkP2i6RRIDp2GGrxR6XAaViB:fqvqgIMujliFV94D38uPvwUA" \
+curl -u "$RACING_API_USERNAME:$RACING_API_PASSWORD" \
   "https://api.theracingapi.com/v1/courses/regions"
 ```
 

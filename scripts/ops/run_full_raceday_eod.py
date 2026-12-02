@@ -82,10 +82,20 @@ def _daily_artifact_persist_command(date: str, *, include_passports: bool) -> li
     return command
 
 
-def run(label: str, cmd: list[str], *, critical: bool, results: list[dict]) -> bool:
+def run(
+    label: str,
+    cmd: list[str],
+    *,
+    critical: bool,
+    results: list[dict],
+    env_extra: dict[str, str] | None = None,
+) -> bool:
     print(f"\n{'='*70}\n{label}\n{'='*70}")
     print("  $ " + " ".join(cmd))
-    proc = subprocess.run(cmd, cwd=str(ROOT), env={"PYTHONPATH": "."} | os.environ.copy())
+    env = {"PYTHONPATH": "."} | os.environ.copy()
+    if env_extra:
+        env.update(env_extra)
+    proc = subprocess.run(cmd, cwd=str(ROOT), env=env)
     ok = proc.returncode == 0
     results.append({"step": label, "cmd": cmd, "returncode": proc.returncode, "ok": ok, "critical": critical})
     if not ok:
@@ -246,6 +256,10 @@ def main() -> int:
         "Step 12: Results + sigma reconciliation",
         sigma_command,
         critical=True, results=results,
+        # The durable row must say EOD, not "light": this step is part of the
+        # full evening sequence and a dashboard reader cannot otherwise tell
+        # the two paths apart.
+        env_extra={"VELO_SIGMA_RUN_TYPE": "results_reconciliation_eod"},
     ):
         return 1
 

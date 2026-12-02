@@ -44,8 +44,8 @@ modules:
 data_ingestion:
   source: "TheRacingAPI"
   credentials:
-    username: "2cYS43oV1US3OelcXJY4Oxbv"
-    password: "6lSMkoJtwuEna7RRb3Q5GhnN"
+    username: "${RACING_API_USERNAME}"
+    password: "${RACING_API_PASSWORD}"
   input_format: "Raw long-form text (never CSV)."
   required_fields:
     - number_and_name
@@ -171,7 +171,7 @@ from velo_core import VeloPrime
 oracle = VeloPrime(
     version="v9.0++",
     modules=["SQPE","V9PM","TIE","SSM","BOP","NDS","DLV","TRA","PRSCL"],
-    api_credentials={"user":"2cYS43oV1US3OelcXJY4Oxbv","pass":"6lSMkoJtwuEna7RRb3Q5GhnN"}
+    api_credentials={"user":"${RACING_API_USERNAME}","pass":"${RACING_API_PASSWORD}"}
 )
 
 oracle.boot()  # → prints "VÉLØ CHAREX operational."

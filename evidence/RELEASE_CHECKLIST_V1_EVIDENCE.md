@@ -110,7 +110,7 @@ Already contains:
 
 2. Revoke access token:
    - URL: https://supabase.com/dashboard/account/tokens
-   - Revoke: `sbp_2a77cd6bad2a059ee13d43a8b497bfc3e0dd5ded`
+   - Revoke: `<REDACTED-SUPABASE-PAT>`
    - Generate new token
 
 3. Update environment variables with new keys
@@ -318,7 +318,7 @@ Demonstrates:
 1. Go to: https://supabase.com/dashboard/project/ltbsxbvfsxtnharjvqcm/settings/jwt-keys
 2. Click "Generate new JWT secret"
 3. Go to: https://supabase.com/dashboard/account/tokens
-4. Revoke token: `sbp_2a77cd6bad2a059ee13d43a8b497bfc3e0dd5ded`
+4. Revoke token: `<REDACTED-SUPABASE-PAT>`
 5. Generate new access token
 6. Update `.env` file with new keys
 

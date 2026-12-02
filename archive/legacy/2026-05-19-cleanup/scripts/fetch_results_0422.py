@@ -1,12 +1,13 @@
 """
 Fetch all 22 April 2026 results and cross-reference against plot candidates.
 """
+import os
 import requests
 import re
 import json
 
-API_USER = "cHHxKCt4ePK3TpFrWNq3sax6"
-API_PASS = "D2Zlg9VcD4Sjbjcb7pMzpwwy"
+API_USER = os.getenv("RACING_API_USERNAME")
+API_PASS = os.getenv("RACING_API_PASSWORD")
 BASE = "https://api.theracingapi.com/v1"
 DATE = "2026-04-22"
 
