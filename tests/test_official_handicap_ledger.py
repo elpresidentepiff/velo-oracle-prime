@@ -1,9 +1,12 @@
 import json
 
 from src.velo.official_handicap_ledger import (
+    COVERAGE_FIELDS,
+    REPORT_REQUIRED_FIELDS,
     build_rows,
     build_runner_row,
     coverage_report,
+    persist_canonical_then_write_diagnostics,
     persist_supabase_report,
     persist_supabase_rows,
     write_local_artifacts,
@@ -46,6 +49,23 @@ def test_missing_source_facts_remain_partial_and_not_preoff():
     assert {"source_captured_at", "race_off_time_utc"}.issubset(row["missing_fields"])
 
 
+def test_post_off_capture_is_explicitly_not_preoff_safe():
+    race = _race(fetch_timestamp="2026-12-01T15:00:00+00:00")
+    row = build_runner_row(race=race, runner=race["runners"][0], race_date="2026-12-01", code_sha="abc")
+    assert row["captured_pre_off"] is False
+    assert "captured_pre_off" in row["missing_fields"]
+    assert row["coverage_status"] == "PARTIAL"
+
+
+def test_non_handicap_preserves_not_applicable_band_semantics():
+    race = _race(race_name="Example Novice Stakes", rating_band=None, is_handicap=False)
+    row = build_runner_row(race=race, runner=race["runners"][0], race_date="2026-12-01", code_sha="abc")
+    assert row["is_handicap"] is False
+    assert row["out_of_handicap"] is None and row["above_rating_band"] is None
+    assert row["field_coverage"]["out_of_handicap"] is True
+    assert row["field_coverage"]["above_rating_band"] is True
+
+
 def test_ledger_identity_is_stable_but_changes_with_facts():
     race = _race()
     first = build_runner_row(race=race, runner=race["runners"][0], race_date="2026-12-01", code_sha="a")
@@ -63,6 +83,19 @@ def test_report_and_local_artifacts_count_facts(tmp_path):
     assert report["runner_count"] == 2 and report["field_coverage"]["official_rating"]["captured"] == 2
     assert len(rows_path.read_text().splitlines()) == 2
     assert json.loads(report_path.read_text())["report_sha256"] == report["report_sha256"]
+
+
+def test_coverage_report_declares_every_field_including_zero_coverage():
+    race = _race()
+    for key in ("wfa_allowance_lbs", "jockey_claim_lbs", "penalty_lbs"):
+        race["runners"][0].pop(key, None)
+        race["runners"][1].pop(key, None)
+    report = coverage_report(build_rows([race], race_date="2026-12-01", code_sha="abc"), race_date="2026-12-01", code_sha="abc")
+    assert REPORT_REQUIRED_FIELDS <= report.keys()
+    assert report["declared_coverage_fields"] == list(COVERAGE_FIELDS)
+    assert set(report["field_coverage"]) == set(COVERAGE_FIELDS)
+    assert report["field_coverage"]["wfa_allowance_lbs"] == {"captured": 0, "total": 2, "pct": 0.0}
+    assert report["pre_off_safe_count"] == 2
 
 
 class _Response:
@@ -103,3 +136,25 @@ def test_daily_report_persistence_is_insert_only_by_date_and_content_hash():
     assert persist_supabase_report(report, client=client) == {"attempted": 1, "inserted": 0, "existing": 1}
     assert client.table_name == "official_handicap_ledger_reports"
     assert client.query.kwargs == {"on_conflict": "race_date,report_sha256", "ignore_duplicates": True}
+
+
+def test_local_diagnostic_write_failure_cannot_block_durable_insert(tmp_path):
+    client = _Client()
+    rows = build_rows([_race()], race_date="2026-12-01", code_sha="abc")
+    report = coverage_report(rows, race_date="2026-12-01", code_sha="abc")
+
+    def fail_local_writer(*_args, **_kwargs):
+        raise OSError("diagnostics volume unavailable")
+
+    result = persist_canonical_then_write_diagnostics(
+        rows,
+        report=report,
+        client=client,
+        output_dir=tmp_path,
+        local_writer=fail_local_writer,
+    )
+    assert result["durable_status"] == "PERSISTED"
+    assert result["rows"] == {"attempted": 2, "inserted": 0, "existing": 2}
+    assert result["report"] == {"attempted": 1, "inserted": 0, "existing": 1}
+    assert result["diagnostics_status"] == "FAILED"
+    assert result["diagnostics_error_type"] == "OSError"

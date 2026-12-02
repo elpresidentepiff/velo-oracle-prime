@@ -2640,13 +2640,12 @@ def main():
     # execution decision above.
     _handicap_ledger_result = {"attempted": 0, "inserted": 0, "existing": 0}
     _handicap_ledger_report_result = {"attempted": 0, "inserted": 0, "existing": 0}
+    _handicap_ledger_diagnostics_status = "SKIPPED_NO_DURABLE_PERSISTENCE"
     try:
         from src.velo.official_handicap_ledger import (
             build_rows as _build_handicap_ledger_rows,
             coverage_report as _handicap_ledger_coverage_report,
-            persist_supabase_report as _persist_handicap_ledger_report,
-            persist_supabase_rows as _persist_handicap_ledger_rows,
-            write_local_artifacts as _write_handicap_ledger_artifacts,
+            persist_canonical_then_write_diagnostics as _persist_handicap_ledger_bundle,
         )
 
         _handicap_ledger_rows = _build_handicap_ledger_rows(
@@ -2660,21 +2659,23 @@ def main():
             race_date=date_str,
             code_sha=commit_sha,
         )
-        _ledger_rows_path, _ledger_report_path = _write_handicap_ledger_artifacts(
-            _handicap_ledger_rows,
-            report=_handicap_ledger_report,
-            output_dir=ROOT / "data" / "official_handicap_ledger",
-        )
         if persistence_enabled and db:
-            _handicap_ledger_result = _persist_handicap_ledger_rows(_handicap_ledger_rows, client=db)
-            _handicap_ledger_report_result = _persist_handicap_ledger_report(_handicap_ledger_report, client=db)
+            _handicap_ledger_bundle = _persist_handicap_ledger_bundle(
+                _handicap_ledger_rows,
+                report=_handicap_ledger_report,
+                client=db,
+                output_dir=ROOT / "data" / "official_handicap_ledger",
+            )
+            _handicap_ledger_result = _handicap_ledger_bundle["rows"]
+            _handicap_ledger_report_result = _handicap_ledger_bundle["report"]
+            _handicap_ledger_diagnostics_status = _handicap_ledger_bundle["diagnostics_status"]
         else:
             _handicap_ledger_result["attempted"] = len(_handicap_ledger_rows)
             _handicap_ledger_report_result["attempted"] = 1
         print(
             "  Official Handicap Ledger: "
-            f"local={_ledger_rows_path.name},{_ledger_report_path.name} "
-            f"rows={_handicap_ledger_result} report={_handicap_ledger_report_result} "
+            f"durable_rows={_handicap_ledger_result} durable_report={_handicap_ledger_report_result} "
+            f"diagnostics={_handicap_ledger_diagnostics_status} "
             f"status={_handicap_ledger_report['coverage_status_counts']} "
             "shadow-only"
         )

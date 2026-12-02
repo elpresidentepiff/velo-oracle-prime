@@ -18,9 +18,56 @@ from typing import Any
 from src.velo.rich_context_comment_intelligence import resolve_race_off_time_utc
 
 SCHEMA_VERSION = "official_handicap_ledger_v1"
+REPORT_SCHEMA_VERSION = "official_handicap_ledger_report_v1"
 SOURCE_CONTRACT = "canonical_racecard_facts_before_off"
 _RATING_BAND_RE = re.compile(r"(?<!\d)(\d{1,3})\s*(?:-|to)\s*(\d{1,3})(?!\d)", re.IGNORECASE)
 _ST_LB_RE = re.compile(r"^(\d{1,2})\s*[- ]\s*(\d{1,2})$")
+
+# Keep this fixed, including fields with zero observed coverage.  A report that
+# omits a zero simply hides an acquisition gap from its reader.
+COVERAGE_FIELDS = (
+    "canonical_identity",
+    "source_captured_at",
+    "race_off_time_utc",
+    "captured_pre_off",
+    "official_rating",
+    "rating_band",
+    "is_handicap",
+    "carried_weight_lbs",
+    "top_weight_lbs",
+    "pounds_from_top",
+    "out_of_handicap",
+    "above_rating_band",
+    "wfa_allowance_lbs",
+    "jockey_claim_lbs",
+    "penalty_lbs",
+    "race_class",
+    "race_type",
+    "course",
+    "course_id",
+    "distance_f",
+    "going",
+    "surface",
+    "field_size",
+)
+
+REPORT_REQUIRED_FIELDS = frozenset(
+    {
+        "schema_version",
+        "report_schema_version",
+        "race_date",
+        "runner_count",
+        "race_count",
+        "pre_off_safe_count",
+        "coverage_status_counts",
+        "declared_coverage_fields",
+        "field_coverage",
+        "code_sha",
+        "production_influence",
+        "paper_sim_only",
+        "report_sha256",
+    }
+)
 
 
 def _utc(value: Any) -> datetime | None:
@@ -113,13 +160,33 @@ def build_runner_row(*, race: Mapping[str, Any], runner: Mapping[str, Any], race
     jockey_claim_lbs = _allowance(runner, "jockey_claim_lbs", "jockey_claim", "claim")
     penalty_lbs = _allowance(runner, "penalty_lbs", "penalty")
     coverage = {
-        "canonical_identity": bool(race_id and horse_id), "source_captured_at": captured_at is not None,
-        "race_off_time_utc": off_time is not None, "captured_pre_off": captured_pre_off,
-        "official_rating": official_rating is not None, "rating_band": rating_band_lower is not None and rating_band_upper is not None,
-        "carried_weight_lbs": carried_weight_lbs is not None, "top_weight_lbs": top_weight_lbs is not None,
-        "race_conditions": bool(race.get("race_name") or race.get("race_title")),
-        "wfa_allowance_lbs": wfa_allowance_lbs is not None, "jockey_claim_lbs": jockey_claim_lbs is not None,
+        "canonical_identity": bool(race_id and horse_id),
+        "source_captured_at": captured_at is not None,
+        "race_off_time_utc": off_time is not None,
+        "captured_pre_off": captured_pre_off,
+        "official_rating": official_rating is not None,
+        "rating_band": rating_band_lower is not None and rating_band_upper is not None,
+        # Handicap classification is always declared by this deterministic,
+        # provenance-preserving adapter.  Band comparisons are N/A rather than
+        # absent for non-handicaps, so they should not make a non-handicap
+        # record falsely partial.
+        "is_handicap": True,
+        "carried_weight_lbs": carried_weight_lbs is not None,
+        "top_weight_lbs": top_weight_lbs is not None,
+        "pounds_from_top": pounds_from_top is not None,
+        "out_of_handicap": not is_handicap or out_of_handicap is not None,
+        "above_rating_band": not is_handicap or above_rating_band is not None,
+        "wfa_allowance_lbs": wfa_allowance_lbs is not None,
+        "jockey_claim_lbs": jockey_claim_lbs is not None,
         "penalty_lbs": penalty_lbs is not None,
+        "race_class": bool(race.get("race_class") or race.get("class")),
+        "race_type": bool(race.get("type") or race.get("race_type")),
+        "course": bool(race.get("course")),
+        "course_id": bool(race.get("course_id")),
+        "distance_f": bool(race.get("distance_f")),
+        "going": bool(race.get("going")),
+        "surface": bool(race.get("surface")),
+        "field_size": _int(race.get("field_size")) is not None or bool(race.get("runners")),
     }
     missing = [key for key, present in coverage.items() if not present]
     source = str(race.get("source") or race.get("racecard_source") or source_fallback or "unknown")
@@ -159,11 +226,36 @@ def build_rows(races: Iterable[Mapping[str, Any]], *, race_date: str, code_sha: 
 
 def coverage_report(rows: Iterable[Mapping[str, Any]], *, race_date: str, code_sha: str) -> dict[str, Any]:
     materialized = list(rows)
-    field_counts: Counter[str] = Counter()
-    for row in materialized:
-        field_counts.update(key for key, present in (row.get("field_coverage") or {}).items() if present)
     total = len(materialized)
-    report = {"schema_version": SCHEMA_VERSION, "race_date": race_date, "runner_count": total, "race_count": len({str(row.get("race_id") or "") for row in materialized if row.get("race_id")}), "coverage_status_counts": dict(sorted(Counter(str(row.get("coverage_status") or "UNKNOWN") for row in materialized).items())), "field_coverage": {key: {"captured": count, "total": total, "pct": round(count / total, 6) if total else None} for key, count in sorted(field_counts.items())}, "code_sha": code_sha or "unknown", "production_influence": False, "paper_sim_only": True}
+    field_coverage = {
+        field: {
+            "captured": sum(bool((row.get("field_coverage") or {}).get(field, False)) for row in materialized),
+            "total": total,
+            "pct": round(
+                sum(bool((row.get("field_coverage") or {}).get(field, False)) for row in materialized) / total,
+                6,
+            )
+            if total
+            else None,
+        }
+        for field in COVERAGE_FIELDS
+    }
+    report = {
+        "schema_version": SCHEMA_VERSION,
+        "report_schema_version": REPORT_SCHEMA_VERSION,
+        "race_date": race_date,
+        "runner_count": total,
+        "race_count": len({str(row.get("race_id") or "") for row in materialized if row.get("race_id")}),
+        "pre_off_safe_count": sum(bool(row.get("captured_pre_off")) for row in materialized),
+        "coverage_status_counts": dict(
+            sorted(Counter(str(row.get("coverage_status") or "UNKNOWN") for row in materialized).items())
+        ),
+        "declared_coverage_fields": list(COVERAGE_FIELDS),
+        "field_coverage": field_coverage,
+        "code_sha": code_sha or "unknown",
+        "production_influence": False,
+        "paper_sim_only": True,
+    }
     report["report_sha256"] = _sha256(report)
     return report
 
@@ -195,3 +287,40 @@ def persist_supabase_report(report: Mapping[str, Any], *, client: Any) -> dict[s
     response = client.table("official_handicap_ledger_reports").upsert([dict(report)], on_conflict="race_date,report_sha256", ignore_duplicates=True).execute()
     inserted = len(getattr(response, "data", None) or [])
     return {"attempted": 1, "inserted": inserted, "existing": 1 - inserted}
+
+
+def persist_canonical_then_write_diagnostics(
+    rows: Iterable[Mapping[str, Any]],
+    *,
+    report: Mapping[str, Any],
+    client: Any,
+    output_dir: Path,
+    local_writer: Any = write_local_artifacts,
+) -> dict[str, Any]:
+    """Persist the canonical evidence before optional local diagnostics.
+
+    The durable inserts intentionally happen outside the diagnostics ``try``.
+    A filesystem problem can be reported, but must never prevent the canonical
+    Supabase insert that already succeeded from being retained.
+    """
+    materialized = list(rows)
+    durable_rows = persist_supabase_rows(materialized, client=client)
+    durable_report = persist_supabase_report(report, client=client)
+    result: dict[str, Any] = {
+        "durable_status": "PERSISTED",
+        "rows": durable_rows,
+        "report": durable_report,
+        "diagnostics_status": "SKIPPED",
+        "diagnostic_rows_path": None,
+        "diagnostic_report_path": None,
+    }
+    try:
+        rows_path, report_path = local_writer(materialized, report=report, output_dir=output_dir)
+    except Exception as error:  # Diagnostic copies are intentionally best-effort.
+        result["diagnostics_status"] = "FAILED"
+        result["diagnostics_error_type"] = type(error).__name__
+    else:
+        result["diagnostics_status"] = "WRITTEN"
+        result["diagnostic_rows_path"] = str(rows_path)
+        result["diagnostic_report_path"] = str(report_path)
+    return result

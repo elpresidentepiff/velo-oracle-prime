@@ -26,7 +26,7 @@ time.
 The contract does not infer missing facts. In particular, weight-for-age,
 jockey allowance and penalties are persisted only when the upstream canonical
 racecard provides an explicit factual value. Absent values remain `NULL`, the
-row is `PARTIAL`, and the missing fields are listed in `missing_facts`.
+row is `PARTIAL`, and the missing fields are listed in `missing_fields`.
 
 No FormFav probability, provider ranking, provider selection, provider
 confidence, market price, result, or post-race data is stored by this ledger.
@@ -46,8 +46,11 @@ Each append-only runner row contains:
 - field coverage flags, a complete/partial status, missing-fact names and a
   deterministic input hash.
 
-Daily coverage reports record the number of rows, complete/partial counts,
-pre-off-safe count, factual coverage counts, and the source input hash.
+Daily coverage reports have the declared contract
+`official_handicap_ledger_report_v1`. They record the number of rows,
+complete/partial counts, `pre_off_safe_count`, factual coverage counts for
+**every** declared field (including `0 / N`), and the deterministic report
+content hash.
 
 ## Persistence and security
 
@@ -57,13 +60,19 @@ Migration `20261201203915_create_official_handicap_ledger.sql` creates
 - Both tables enable RLS.
 - `anon` and `authenticated` receive no privileges.
 - The backend `service_role` may only `SELECT` and `INSERT`.
-- An append-only trigger rejects `UPDATE`, `DELETE`, and `TRUNCATE`.
+- An append-only trigger rejects `UPDATE` and `DELETE`; table privileges also
+  explicitly revoke `TRUNCATE` from `service_role`, `PUBLIC`, `anon`, and
+  `authenticated`.
 - The database enforces `production_influence = false` and
   `paper_sim_only = true`.
 
-The daily runner writes the ledger in an independent, non-fatal evidence block
-after packet persistence. A ledger persistence failure is reported as
-`FAIL_CLOSED` and cannot mutate the existing packet or affect Prime scoring.
+The daily runner writes canonical Supabase rows and the dated report first in
+an independent, non-fatal evidence block after packet persistence. Local JSON
+diagnostics are attempted only after those durable writes and have their own
+`WRITTEN` / `FAILED` status. A diagnostics failure therefore cannot prevent a
+durable ledger insert. A durable ledger persistence failure is reported as
+`FAIL_CLOSED` for this evidence lane and cannot mutate the existing packet or
+affect Prime scoring.
 
 ## Consumption boundary
 

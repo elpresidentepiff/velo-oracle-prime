@@ -84,9 +84,11 @@ comment on table public.official_handicap_ledger_reports is
 
 alter table public.official_handicap_ledger enable row level security;
 alter table public.official_handicap_ledger_reports enable row level security;
+revoke all on table public.official_handicap_ledger, public.official_handicap_ledger_reports from public;
 revoke all on public.official_handicap_ledger, public.official_handicap_ledger_reports from anon, authenticated;
 grant select, insert on public.official_handicap_ledger, public.official_handicap_ledger_reports to service_role;
 revoke update, delete, truncate, references, trigger on public.official_handicap_ledger, public.official_handicap_ledger_reports from service_role;
+revoke all on sequence public.official_handicap_ledger_id_seq, public.official_handicap_ledger_reports_id_seq from public;
 revoke all on sequence public.official_handicap_ledger_id_seq, public.official_handicap_ledger_reports_id_seq from anon, authenticated;
 grant usage, select on sequence public.official_handicap_ledger_id_seq, public.official_handicap_ledger_reports_id_seq to service_role;
 
