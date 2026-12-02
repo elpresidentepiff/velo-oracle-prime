@@ -577,12 +577,20 @@ def score_race_velo_prime(
     except Exception as _mm_exc:  # noqa: BLE001 - shadow lane must never stop scoring
         log.warning(
             "Market manipulation shadow block failed for race %s: %s: %s — scoring continues",
-            race_id, type(_mm_exc).__name__, _mm_exc,
+            race_id,
+            type(_mm_exc).__name__,
+            _mm_exc,
         )
         for row in results:
-            row.setdefault("market_manipulation_shadow", {
-                "status": "ERROR", "flag": False, "confidence": 0.0, "pattern": None,
-            })
+            row.setdefault(
+                "market_manipulation_shadow",
+                {
+                    "status": "ERROR",
+                    "flag": False,
+                    "confidence": 0.0,
+                    "pattern": None,
+                },
+            )
 
     if results:
         results[0]["verdict_explanation"] = generate_decision_explanation(results[0], race)
