@@ -72,7 +72,9 @@ diagnostics are attempted only after those durable writes and have their own
 `WRITTEN` / `FAILED` status. A diagnostics failure therefore cannot prevent a
 durable ledger insert. A durable ledger persistence failure is reported as
 `FAIL_CLOSED` for this evidence lane and cannot mutate the existing packet or
-affect Prime scoring.
+affect Prime scoring. If runner rows insert but the dated report fails, the
+runner records are retained and status is explicitly
+`ROWS_PERSISTED_REPORT_FAILED`; diagnostics are not attempted in that state.
 
 ## Consumption boundary
 

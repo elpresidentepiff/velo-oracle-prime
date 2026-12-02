@@ -68,14 +68,18 @@ create table if not exists public.official_handicap_ledger_reports (
   race_date date not null,
   report_sha256 text not null check (report_sha256 ~ '^[0-9a-f]{64}$'),
   schema_version text not null,
+  report_schema_version text not null,
   runner_count integer not null check (runner_count >= 0),
   race_count integer not null check (race_count >= 0),
+  pre_off_safe_count integer not null check (pre_off_safe_count >= 0),
   coverage_status_counts jsonb not null,
+  declared_coverage_fields jsonb not null,
   field_coverage jsonb not null,
   code_sha text not null,
   production_influence boolean not null default false check (production_influence = false),
   paper_sim_only boolean not null default true check (paper_sim_only = true),
   created_at timestamptz not null default now(),
+  check (pre_off_safe_count <= runner_count),
   unique (race_date, report_sha256)
 );
 

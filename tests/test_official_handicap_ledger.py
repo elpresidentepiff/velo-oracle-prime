@@ -1,7 +1,10 @@
 import json
+import re
+from pathlib import Path
 
 from src.velo.official_handicap_ledger import (
     COVERAGE_FIELDS,
+    REPORT_PERSISTED_FIELDS,
     REPORT_REQUIRED_FIELDS,
     build_rows,
     build_runner_row,
@@ -91,11 +94,22 @@ def test_coverage_report_declares_every_field_including_zero_coverage():
         race["runners"][0].pop(key, None)
         race["runners"][1].pop(key, None)
     report = coverage_report(build_rows([race], race_date="2026-12-01", code_sha="abc"), race_date="2026-12-01", code_sha="abc")
-    assert REPORT_REQUIRED_FIELDS <= report.keys()
+    assert set(report) == REPORT_REQUIRED_FIELDS == REPORT_PERSISTED_FIELDS
     assert report["declared_coverage_fields"] == list(COVERAGE_FIELDS)
     assert set(report["field_coverage"]) == set(COVERAGE_FIELDS)
     assert report["field_coverage"]["wfa_allowance_lbs"] == {"captured": 0, "total": 2, "pct": 0.0}
     assert report["pre_off_safe_count"] == 2
+
+
+def test_persisted_report_contract_matches_the_unapplied_migration_columns():
+    rows = build_rows([_race()], race_date="2026-12-01", code_sha="abc")
+    report = coverage_report(rows, race_date="2026-12-01", code_sha="abc")
+    ddl_path = Path(__file__).parents[1] / "supabase" / "migrations" / "20261201203915_create_official_handicap_ledger.sql"
+    ddl = ddl_path.read_text(encoding="utf-8")
+    report_table = ddl.split("create table if not exists public.official_handicap_ledger_reports", 1)[1].split("\n);", 1)[0]
+    assert set(report) == REPORT_PERSISTED_FIELDS
+    for field in REPORT_PERSISTED_FIELDS:
+        assert re.search(rf"^\s*{re.escape(field)}\s+", report_table, re.MULTILINE), field
 
 
 class _Response:
@@ -119,6 +133,24 @@ class _Client:
         assert table in {"official_handicap_ledger", "official_handicap_ledger_reports"}
         self.table_name = table
         return self.query
+
+
+class _ReportFailureQuery(_Query):
+    def execute(self):
+        raise RuntimeError("report table unavailable")
+
+
+class _ReportFailureClient(_Client):
+    def __init__(self):
+        super().__init__()
+        self.report_query = _ReportFailureQuery()
+        self.tables = []
+
+    def table(self, table):
+        self.tables.append(table)
+        if table == "official_handicap_ledger_reports":
+            return self.report_query
+        return super().table(table)
 
 
 def test_supabase_persistence_is_insert_only_by_identity_and_hash():
@@ -158,3 +190,30 @@ def test_local_diagnostic_write_failure_cannot_block_durable_insert(tmp_path):
     assert result["report"] == {"attempted": 1, "inserted": 0, "existing": 1}
     assert result["diagnostics_status"] == "FAILED"
     assert result["diagnostics_error_type"] == "OSError"
+
+
+def test_report_failure_preserves_durable_rows_and_skips_diagnostics(tmp_path):
+    client = _ReportFailureClient()
+    rows = build_rows([_race()], race_date="2026-12-01", code_sha="abc")
+    report = coverage_report(rows, race_date="2026-12-01", code_sha="abc")
+    local_writer_called = False
+
+    def unexpected_local_writer(*_args, **_kwargs):
+        nonlocal local_writer_called
+        local_writer_called = True
+        raise AssertionError("diagnostics must not run after report failure")
+
+    result = persist_canonical_then_write_diagnostics(
+        rows,
+        report=report,
+        client=client,
+        output_dir=tmp_path,
+        local_writer=unexpected_local_writer,
+    )
+    assert client.tables == ["official_handicap_ledger", "official_handicap_ledger_reports"]
+    assert result["durable_status"] == "ROWS_PERSISTED_REPORT_FAILED"
+    assert result["rows"] == {"attempted": 2, "inserted": 0, "existing": 2}
+    assert result["report_status"] == "FAILED"
+    assert result["report_error_type"] == "RuntimeError"
+    assert result["diagnostics_status"] == "SKIPPED_REPORT_PERSISTENCE_FAILED"
+    assert local_writer_called is False

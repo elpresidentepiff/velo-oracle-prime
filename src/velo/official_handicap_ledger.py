@@ -68,6 +68,9 @@ REPORT_REQUIRED_FIELDS = frozenset(
         "report_sha256",
     }
 )
+# Every emitted report key is persisted in ``official_handicap_ledger_reports``.
+# Keep this explicit so a future report change cannot silently become JSON-only.
+REPORT_PERSISTED_FIELDS = REPORT_REQUIRED_FIELDS
 
 
 def _utc(value: Any) -> datetime | None:
@@ -305,15 +308,29 @@ def persist_canonical_then_write_diagnostics(
     """
     materialized = list(rows)
     durable_rows = persist_supabase_rows(materialized, client=client)
-    durable_report = persist_supabase_report(report, client=client)
     result: dict[str, Any] = {
-        "durable_status": "PERSISTED",
+        "durable_status": "ROWS_PERSISTED_REPORT_PENDING",
         "rows": durable_rows,
-        "report": durable_report,
+        "report": {"attempted": 1, "inserted": 0, "existing": 0},
+        "report_status": "PENDING",
         "diagnostics_status": "SKIPPED",
         "diagnostic_rows_path": None,
         "diagnostic_report_path": None,
     }
+    try:
+        durable_report = persist_supabase_report(report, client=client)
+    except Exception as error:
+        # Do not discard the fact that the runner rows are durable.  The
+        # report is a separate canonical record and local diagnostics must not
+        # create a misleading fallback when it has failed.
+        result["durable_status"] = "ROWS_PERSISTED_REPORT_FAILED"
+        result["report_status"] = "FAILED"
+        result["report_error_type"] = type(error).__name__
+        result["diagnostics_status"] = "SKIPPED_REPORT_PERSISTENCE_FAILED"
+        return result
+    result["durable_status"] = "PERSISTED"
+    result["report"] = durable_report
+    result["report_status"] = "PERSISTED"
     try:
         rows_path, report_path = local_writer(materialized, report=report, output_dir=output_dir)
     except Exception as error:  # Diagnostic copies are intentionally best-effort.

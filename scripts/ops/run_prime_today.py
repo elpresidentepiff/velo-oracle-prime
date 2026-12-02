@@ -2640,6 +2640,8 @@ def main():
     # execution decision above.
     _handicap_ledger_result = {"attempted": 0, "inserted": 0, "existing": 0}
     _handicap_ledger_report_result = {"attempted": 0, "inserted": 0, "existing": 0}
+    _handicap_ledger_durable_status = "SKIPPED_NO_DURABLE_PERSISTENCE"
+    _handicap_ledger_report_status = "SKIPPED_NO_DURABLE_PERSISTENCE"
     _handicap_ledger_diagnostics_status = "SKIPPED_NO_DURABLE_PERSISTENCE"
     try:
         from src.velo.official_handicap_ledger import (
@@ -2668,6 +2670,8 @@ def main():
             )
             _handicap_ledger_result = _handicap_ledger_bundle["rows"]
             _handicap_ledger_report_result = _handicap_ledger_bundle["report"]
+            _handicap_ledger_durable_status = _handicap_ledger_bundle["durable_status"]
+            _handicap_ledger_report_status = _handicap_ledger_bundle["report_status"]
             _handicap_ledger_diagnostics_status = _handicap_ledger_bundle["diagnostics_status"]
         else:
             _handicap_ledger_result["attempted"] = len(_handicap_ledger_rows)
@@ -2675,6 +2679,7 @@ def main():
         print(
             "  Official Handicap Ledger: "
             f"durable_rows={_handicap_ledger_result} durable_report={_handicap_ledger_report_result} "
+            f"durable_status={_handicap_ledger_durable_status} report_status={_handicap_ledger_report_status} "
             f"diagnostics={_handicap_ledger_diagnostics_status} "
             f"status={_handicap_ledger_report['coverage_status_counts']} "
             "shadow-only"
