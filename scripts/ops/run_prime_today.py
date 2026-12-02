@@ -2631,6 +2631,63 @@ def main():
         log.warning("Rich Context shadow persistence failed without affecting Prime: %s", _rich_context_store_err)
         print(f"  Rich Context shadow persistence: FAIL_CLOSED ({_rich_context_store_err})")
 
+    # ── Official Handicap Ledger (shadow evidence; never feeds Prime) ────────
+    # Capture the published rules facts from the same canonical racecard that
+    # Prime read.  Rows are written to a separate append-only table and the
+    # coverage report deliberately exposes absent allowances/penalties rather
+    # than manufacturing zeros.  This block runs after Prime has completed;
+    # any failure is non-fatal and cannot change a prediction, rank, tier or
+    # execution decision above.
+    _handicap_ledger_result = {"attempted": 0, "inserted": 0, "existing": 0}
+    _handicap_ledger_report_result = {"attempted": 0, "inserted": 0, "existing": 0}
+    _handicap_ledger_durable_status = "SKIPPED_NO_DURABLE_PERSISTENCE"
+    _handicap_ledger_report_status = "SKIPPED_NO_DURABLE_PERSISTENCE"
+    _handicap_ledger_diagnostics_status = "SKIPPED_NO_DURABLE_PERSISTENCE"
+    try:
+        from src.velo.official_handicap_ledger import (
+            build_rows as _build_handicap_ledger_rows,
+            coverage_report as _handicap_ledger_coverage_report,
+            persist_canonical_then_write_diagnostics as _persist_handicap_ledger_bundle,
+        )
+
+        _handicap_ledger_rows = _build_handicap_ledger_rows(
+            normalized,
+            race_date=date_str,
+            code_sha=commit_sha,
+            source_fallback=racecard_source,
+        )
+        _handicap_ledger_report = _handicap_ledger_coverage_report(
+            _handicap_ledger_rows,
+            race_date=date_str,
+            code_sha=commit_sha,
+        )
+        if persistence_enabled and db:
+            _handicap_ledger_bundle = _persist_handicap_ledger_bundle(
+                _handicap_ledger_rows,
+                report=_handicap_ledger_report,
+                client=db,
+                output_dir=ROOT / "data" / "official_handicap_ledger",
+            )
+            _handicap_ledger_result = _handicap_ledger_bundle["rows"]
+            _handicap_ledger_report_result = _handicap_ledger_bundle["report"]
+            _handicap_ledger_durable_status = _handicap_ledger_bundle["durable_status"]
+            _handicap_ledger_report_status = _handicap_ledger_bundle["report_status"]
+            _handicap_ledger_diagnostics_status = _handicap_ledger_bundle["diagnostics_status"]
+        else:
+            _handicap_ledger_result["attempted"] = len(_handicap_ledger_rows)
+            _handicap_ledger_report_result["attempted"] = 1
+        print(
+            "  Official Handicap Ledger: "
+            f"durable_rows={_handicap_ledger_result} durable_report={_handicap_ledger_report_result} "
+            f"durable_status={_handicap_ledger_durable_status} report_status={_handicap_ledger_report_status} "
+            f"diagnostics={_handicap_ledger_diagnostics_status} "
+            f"status={_handicap_ledger_report['coverage_status_counts']} "
+            "shadow-only"
+        )
+    except Exception as _handicap_ledger_err:
+        log.warning("Official Handicap Ledger persistence failed without affecting Prime: %s", _handicap_ledger_err)
+        print(f"  Official Handicap Ledger: FAIL_CLOSED ({_handicap_ledger_err})")
+
     # ── Rich Context challenger scores (separate append-only overlay; own try/except) ─────────────
     if _rich_context_scores:
         try:
