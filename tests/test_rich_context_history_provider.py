@@ -143,6 +143,14 @@ def test_as_of_cutoff_excludes_same_day_and_future_rows():
     assert repo.calls[0][1] == date(2026, 11, 7)
 
 
+def test_journey_history_includes_only_pre_cutoff_rpr_and_speed():
+    repo = MemoryRepository([_row(1, "2026-11-05", rpr=101, tsr=84), _row(2, "2026-11-07", rpr=120, tsr=110)])
+    packet = CanonicalHistoryProvider(repo).build(horse_id="12345", as_of_cutoff=datetime(2026, 11, 7, 14, 0, tzinfo=UTC))
+    assert len(packet["journey_history_rows"]) == 1
+    assert packet["journey_history_rows"][0]["rpr"] == 101
+    assert packet["journey_history_rows"][0]["tsr"] == 84
+
+
 def test_provider_rejects_temporal_leak_even_if_repository_violates_contract():
     repo = MemoryRepository([_row(1, "2026-11-07")], leak_rows=True)
     packet = CanonicalHistoryProvider(repo).build(

@@ -54,3 +54,8 @@ def test_eod_and_artifact_persistence_are_wired_for_journey_report():
     persistence_source = (ROOT / "scripts" / "ops" / "persist_daily_artifacts.py").read_text(encoding="utf-8")
     assert "evaluate_horse_journey_matched_controls.py" in eod_source
     assert '"horse_journey_matched_control"' in persistence_source
+
+
+def test_journey_packet_fetch_uses_race_date_not_run_date():
+    source = (ROOT / "scripts" / "ops" / "evaluate_horse_journey_matched_controls.py").read_text(encoding="utf-8")
+    assert 'date_column="race_date"' in source

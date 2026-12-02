@@ -187,13 +187,13 @@ def _env() -> tuple[str, str]:
     return url.rstrip("/"), key
 
 
-def _fetch_all(table: str, date_str: str, select: str) -> list[dict[str, Any]]:
+def _fetch_all(table: str, date_str: str, select: str, *, date_column: str = "run_date") -> list[dict[str, Any]]:
     url, key = _env()
     out: list[dict[str, Any]] = []
     offset = 0
     while True:
         query = urllib.parse.urlencode(
-            {"run_date": f"eq.{date_str}", "select": select, "offset": offset, "limit": 1000},
+            {date_column: f"eq.{date_str}", "select": select, "offset": offset, "limit": 1000},
             safe=",*",
         )
         req = urllib.request.Request(

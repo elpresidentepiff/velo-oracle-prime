@@ -61,7 +61,7 @@ class PostgresHistoricalRunRepository:
     _COLUMNS = (
         "id,horse_id,race_id,run_date,course,course_id,region,race_type,"
         "distance_f,going,race_class,position,position_int,is_win,is_place,"
-        "official_rating,sp_dec,btn,weight_lbs,jockey_id,jockey,trainer_id,trainer"
+        "official_rating,rpr,tsr,sp_dec,btn,weight_lbs,jockey_id,jockey,trainer_id,trainer"
     )
 
     def __init__(self, connection: Any):
@@ -107,7 +107,7 @@ class SupabaseHistoricalRunRepository:
     _COLUMNS = (
         "id,horse_id,race_id,run_date,course,course_id,region,race_type,"
         "distance_f,going,race_class,position,position_int,is_win,is_place,"
-        "official_rating,sp_dec,btn,weight_lbs,jockey_id,jockey,trainer_id,trainer"
+        "official_rating,rpr,tsr,sp_dec,btn,weight_lbs,jockey_id,jockey,trainer_id,trainer"
     )
 
     def __init__(self, client: Any):
@@ -358,6 +358,8 @@ class CanonicalHistoryProvider:
                 "distance_f": row.get("distance_f"),
                 "position_int": row.get("position_int"),
                 "official_rating": row.get("official_rating"),
+                "rpr": row.get("rpr"),
+                "tsr": row.get("tsr"),
                 "jockey_id": row.get("jockey_id"),
             }
             for row in valid_rows
