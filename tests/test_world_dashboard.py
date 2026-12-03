@@ -673,7 +673,7 @@ def test_rich_context_route_reads_the_separate_append_only_score_table() -> None
     main = (root / "app" / "main.py").read_text(encoding="utf-8")
     route = main[main.index('@app.get("/api/rich-context")') : main.index('@app.get("/api/horse-history-shadow")')]
     assert "rich_context_challenger_scores?race_date=eq." in route
-    assert 'challenger_status = "SHADOW_SCORED" if scored_count else "NO_SCORES_FOR_DATE"' in route
+    assert '"rich_context_status": challenger["status"]' in route
     assert '"challenger_picks": challenger_picks' in route
     assert "eligible_for_future_fit,ineligibility_reasons" in route
     assert '"date_truth"' in route

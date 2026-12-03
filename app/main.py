@@ -2565,7 +2565,10 @@ async def rich_context(date: str = Query(default=None)):
     eligible_for_future_fit = sum(1 for packet in (packets or []) if packet.get("eligible_for_future_fit") is True)
     packet_count = len(packets or [])
     requested_date_state = "PERSISTED_FOR_REQUESTED_DATE" if packet_count else "REQUESTED_DATE_DATA_NOT_AVAILABLE"
-    from src.velo.rich_context_challenger_features_v3 import REQUIRED_FAMILIES as _V3_REQUIRED_FAMILIES
+    try:
+        from src.velo.rich_context_challenger_features_v3 import REQUIRED_FAMILIES as _V3_REQUIRED_FAMILIES
+    except ImportError:
+        _V3_REQUIRED_FAMILIES = ()  # v3 module not yet built; v3_complete_packets = 0
 
     v3_complete_packets = sum(
         1
