@@ -4,41 +4,41 @@ Shadow-only standardised memory for future KNN/Bayesian evidence retrieval.
 
 ## Summary
 
-- Total records: 3775
-- Retrieval eligible records: 3688
-- Date range: 2026-01-09 to 2026-07-27
+- Total records: 6256
+- Retrieval eligible records: 6169
+- Date range: 2026-01-09 to 2026-12-03
 - Regime count: 40
 - RPR violations: 0
 - Live VÉLØ impact: False
 
 ## Outcome Counts
 
-- FRAME: 1078
-- MISS: 1805
-- WIN: 892
+- FRAME: 1843
+- MISS: 2927
+- WIN: 1486
 
 ## Regime Confidence
 
-- HIGH: 1505
-- LOW_REGIME_INFERRED: 2270
+- HIGH: 1100
+- LOW_REGIME_INFERRED: 5156
 
 ## Retrieval Blockers
 
-- NONE: 3688
+- NONE: 6169
 - OUTCOME_OR_DATE_MISSING: 87
 
 ## Top Regimes
 
-- e895f31903a5: 976
-- cfea4e2dd1c9: 554
+- cfea4e2dd1c9: 2208
+- e895f31903a5: 1908
 - 87024d85a8e7: 522
-- 01b69fb1ac6d: 189
-- e5623e386fd8: 132
+- 399339c19f59: 132
+- e5623e386fd8: 111
 - 99eaf1ff8596: 109
 - 4112ba030758: 82
+- 8a0891b26b9f: 71
 - 780e9f708338: 65
 - a56148362a70: 59
-- eb59aea1ef60: 56
 
 ## Guardrails
 

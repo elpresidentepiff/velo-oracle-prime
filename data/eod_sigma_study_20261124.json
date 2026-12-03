@@ -1,0 +1,59 @@
+{
+  "races_studied": 33,
+  "predictions_matched": 33,
+  "results_matched": 33,
+  "winners_found": 8,
+  "strike_rate": 0.24242424242424243,
+  "top_1_accuracy": 0.24242424242424243,
+  "top_3_accuracy": null,
+  "top_3_accuracy_status": "UNAVAILABLE_MISSING_RANKING_DATA",
+  "brier_score": 0.19406531,
+  "calibration_error": 0.14306363636363637,
+  "calibration_error_status": "CALCULATED",
+  "wrong_horse_count": 22,
+  "calibration_error_count": 3,
+  "market_lied_count": 0,
+  "chaos_race_count": 0,
+  "data_error_count": 0,
+  "biggest_confidence_misses": [
+    {
+      "race_id": "931839",
+      "horse": "High Calibre",
+      "prob": 0.7072,
+      "result": "LOSS"
+    },
+    {
+      "race_id": "931843",
+      "horse": "Green Spain",
+      "prob": 0.6287,
+      "result": "LOSS"
+    },
+    {
+      "race_id": "931848",
+      "horse": "Alpha Legend",
+      "prob": 0.6084,
+      "result": "LOSS"
+    }
+  ],
+  "strongest_correct_predictions": [
+    {
+      "race_id": "931836",
+      "horse": "Baandee",
+      "prob": 0.6834,
+      "result": "WIN"
+    },
+    {
+      "race_id": "934165",
+      "horse": "Haldon Fire",
+      "prob": 0.6655,
+      "result": "WIN"
+    },
+    {
+      "race_id": "934033",
+      "horse": "Forty Fifty",
+      "prob": 0.5186,
+      "result": "WIN"
+    }
+  ],
+  "sigma_verdict": "ACCEPTABLE_DAY"
+}

@@ -1,300 +1,327 @@
 # New Build Paper Predictions
-Generated: 2026-07-26T21:46:47.112087Z
+Generated: 2026-12-03T19:03:25.893809Z
 
 ## Summary
 - **Classification**: `NEW_BUILD_PAPER_READY_NO_INTENT`
 - **Champion**: `SoftLabel_V1`
 - **Paper predictions created**: `True`
-- **Races**: 35
-- **Runner predictions**: 362
-- **Passport coverage**: 223 / 362 (61.6%)
-- **Missing/unraced horses**: 139
-- **Intent current-card coverage**: 0 / 362 (0.0%) - `UNAVAILABLE_TODAY`
+- **Races**: 39
+- **Runner predictions**: 343
+- **Passport coverage**: 224 / 343 (65.31%)
+- **Missing/unraced horses**: 119
+- **Intent current-card coverage**: 0 / 343 (0.0%) - `UNAVAILABLE_TODAY`
 - **RPR violations**: 0
 - **Official race-id match**: `None`
 
 ## Median-Filled Champion Features
 | Feature | Runner rows filled |
 |---|---:|
-| `cash_run_flag` | 362 |
-| `curr_or_minus_best_or` | 362 |
-| `curr_or_minus_last_win_or` | 362 |
-| `distance_fit_score` | 362 |
-| `draw_num` | 47 |
-| `draw_pct` | 47 |
-| `going_fit_score` | 362 |
-| `intent_class_drop_vs_best` | 362 |
-| `intent_course_win_history` | 362 |
-| `intent_going_match` | 362 |
-| `intent_run_after_break` | 362 |
-| `intent_sp_shortening` | 362 |
-| `intent_top3_last6` | 362 |
-| `intent_trip_match` | 362 |
-| `intent_wins_last10` | 362 |
-| `jockey_switch_intent` | 362 |
-| `mark_compression_score` | 362 |
-| `odds_resilience_score` | 362 |
-| `official_rating` | 71 |
-| `pp_avg_sp_last5` | 170 |
-| `pp_career_runs` | 139 |
-| `pp_days_since_last` | 170 |
-| `pp_layoff` | 170 |
-| `pp_or_change_3` | 189 |
-| `pp_place_rate` | 139 |
-| `pp_win_rate` | 139 |
-| `quiet_run_score` | 362 |
-| `release_window_score` | 362 |
-| `runs_since_mkt_support` | 362 |
-| `runs_since_place` | 362 |
-| `runs_since_win` | 362 |
-| `setup_run_flag` | 362 |
-| `trainer_timing_score` | 362 |
+| `cash_run_flag` | 343 |
+| `curr_or_minus_best_or` | 343 |
+| `curr_or_minus_last_win_or` | 343 |
+| `distance_fit_score` | 343 |
+| `draw_num` | 196 |
+| `draw_pct` | 196 |
+| `going_fit_score` | 343 |
+| `intent_class_drop_vs_best` | 343 |
+| `intent_course_win_history` | 343 |
+| `intent_going_match` | 343 |
+| `intent_run_after_break` | 343 |
+| `intent_sp_shortening` | 343 |
+| `intent_top3_last6` | 343 |
+| `intent_trip_match` | 343 |
+| `intent_wins_last10` | 343 |
+| `jockey_switch_intent` | 343 |
+| `mark_compression_score` | 343 |
+| `odds_resilience_score` | 343 |
+| `official_rating` | 94 |
+| `pp_avg_sp_last5` | 182 |
+| `pp_career_runs` | 119 |
+| `pp_days_since_last` | 181 |
+| `pp_layoff` | 181 |
+| `pp_or_change_3` | 206 |
+| `pp_place_rate` | 119 |
+| `pp_win_rate` | 119 |
+| `quiet_run_score` | 343 |
+| `release_window_score` | 343 |
+| `runs_since_mkt_support` | 343 |
+| `runs_since_place` | 343 |
+| `runs_since_win` | 343 |
+| `setup_run_flag` | 343 |
+| `trainer_timing_score` | 343 |
 
 ## Race Analyst Packet
 
-### 2026-07-27 Ayr 2026-07-27T14:15:00
-- **Race**: Ladbrokes 'Bet £5 Get £30 New Customer Offer' EBF Maiden Fillies' Stakes (GBB Race)
-- **Top 3 paper**: March Lilly (0.332), Tegernsee (0.328), Kanzi (0.325)
-- **Strongest passport horse**: Bymiddaytomorrow
-- **Strongest intent candidate**: unavailable today
-- **Warnings**: 3 missing/unraced passport rows; Intent unavailable for current-card rows
-
-### 2026-07-27 Southwell (AW) 2026-07-27T14:30:00
-- **Race**: Prestige Safety Your Trusted Safety Partner Handicap
-- **Top 3 paper**: Desert Belle (0.190), Glenna (0.189), Tenison (0.186)
-- **Strongest passport horse**: Desert Belle
-- **Strongest intent candidate**: unavailable today
-- **Warnings**: 4 missing/unraced passport rows; Intent unavailable for current-card rows
-
-### 2026-07-27 Ayr 2026-07-27T14:45:00
-- **Race**: 'Ladbrokes Get More With Racing Bet Builder' Handicap
-- **Top 3 paper**: Cotai Starlight (0.193), Great Profit (0.191), Tap Dancer (0.177)
-- **Strongest passport horse**: Water Of Leith
-- **Strongest intent candidate**: unavailable today
-- **Warnings**: 1 missing/unraced passport rows; Intent unavailable for current-card rows
-
-### 2026-07-27 Southwell (AW) 2026-07-27T15:00:00
-- **Race**: Prestige Safety First Aid Training Novice Stakes (GBB/GBBPlus Race)
-- **Top 3 paper**: Alfred Wincham (0.193), Bankatary (0.167), Humphrey (0.135)
-- **Strongest passport horse**: Alfred Wincham
-- **Strongest intent candidate**: unavailable today
-- **Warnings**: 8 missing/unraced passport rows; Intent unavailable for current-card rows
-
-### 2026-07-27 Ayr 2026-07-27T15:15:00
-- **Race**: Ladbrokes 'Big Daily Boosts On Racing' Handicap
-- **Top 3 paper**: Imperial Guard (0.315), Forbidden Colours (0.261), Roaring Ralph (0.249)
-- **Strongest passport horse**: Roaring Ralph
-- **Strongest intent candidate**: unavailable today
-- **Warnings**: Intent unavailable for current-card rows
-
-### 2026-07-27 Southwell (AW) 2026-07-27T15:30:00
-- **Race**: Prestige Safety E-Learning @ prestigesafetyservices.com Handicap
-- **Top 3 paper**: James Choice (0.138), Tinsel (0.135), Prince Of Calypso (0.130)
-- **Strongest passport horse**: Ziggy's Avenger
-- **Strongest intent candidate**: unavailable today
-- **Warnings**: 8 missing/unraced passport rows; Intent unavailable for current-card rows
-
-### 2026-07-27 Ayr 2026-07-27T15:45:00
-- **Race**: Ladbrokes 'Get More With Ladbucks' Handicap
-- **Top 3 paper**: Keats House (0.187), Spirit Of Nature (0.183), Runninsonofagun (0.176)
-- **Strongest passport horse**: Union Island
-- **Strongest intent candidate**: unavailable today
-- **Warnings**: 2 missing/unraced passport rows; Intent unavailable for current-card rows
-
-### 2026-07-27 Southwell (AW) 2026-07-27T16:00:00
-- **Race**: Prestige Safety Fire Risk Assessments Handicap
-- **Top 3 paper**: Mehmas Engine (0.139), Thisonesforyou (0.131), Telfy Boy (0.128)
-- **Strongest passport horse**: Filly Eilish
-- **Strongest intent candidate**: unavailable today
-- **Warnings**: 6 missing/unraced passport rows; Intent unavailable for current-card rows
-
-### 2026-07-27 Ayr 2026-07-27T16:15:00
-- **Race**: Ladbrokes 'Insure Your Acca On Football' Handicap (GBBPlus Race)
-- **Top 3 paper**: Obito (0.292), Colourband (0.269), Empirical (0.260)
-- **Strongest passport horse**: Alpine Sierra
-- **Strongest intent candidate**: unavailable today
-- **Warnings**: Intent unavailable for current-card rows
-
-### 2026-07-27 Southwell (AW) 2026-07-27T16:30:00
-- **Race**: Prestige Safety Your Competent H&S Service EBF Restricted Novice Stakes (Bands B/C/D) (Qual') (GBB)
-- **Top 3 paper**: Rising Tiger (0.159), Zambezi Shark (0.148), Peaberry (0.148)
-- **Strongest passport horse**: Rising Tiger
-- **Strongest intent candidate**: unavailable today
-- **Warnings**: 6 missing/unraced passport rows; Intent unavailable for current-card rows
-
-### 2026-07-27 Ayr 2026-07-27T16:45:00
-- **Race**: Ladbrokes 'Get Extra Places On Selected Races' Handicap
-- **Top 3 paper**: Supremissy (0.191), Wee Mary (0.182), Henery Hawk (0.163)
-- **Strongest passport horse**: Startling
-- **Strongest intent candidate**: unavailable today
-- **Warnings**: 1 missing/unraced passport rows; Intent unavailable for current-card rows
-
-### 2026-07-27 Southwell (AW) 2026-07-27T17:00:00
-- **Race**: Prestige Safety Construction Safety Specialists Handicap (Div I)
-- **Top 3 paper**: Storm Free (0.154), Ash Wednesday (0.147), Peter The Wolf (0.147)
-- **Strongest passport horse**: Chalk Mountain
+### 2026-12-03 Thurles 2026-12-03T11:30:00
+- **Race**: Thurles Racecourse Beginners Chase
+- **Top 3 paper**: Poniros (0.196), Le Divin Enfant (0.196), Le Labo (0.193)
+- **Strongest passport horse**: Time Is A Thief
 - **Strongest intent candidate**: unavailable today
 - **Warnings**: 5 missing/unraced passport rows; Intent unavailable for current-card rows
 
-### 2026-07-27 Galway 2026-07-27T17:10:00
-- **Race**: Galmont Hotel & The Galway Bay Hotel Novice Hurdle
-- **Top 3 paper**: Arouet (0.220), Witches Familiar (0.195), Like An Ocean (0.174)
-- **Strongest passport horse**: Witches Familiar
+### 2026-12-03 Thurles 2026-12-03T12:05:00
+- **Race**: Racing Again December 19th Handicap Chase
+- **Top 3 paper**: Depalma (0.140), Mister Loolah (0.130), Laska Du Breuil (0.124)
+- **Strongest passport horse**: Depalma
 - **Strongest intent candidate**: unavailable today
-- **Warnings**: 2 missing/unraced passport rows; Intent unavailable for current-card rows
+- **Warnings**: 3 missing/unraced passport rows; Intent unavailable for current-card rows
 
-### 2026-07-27 Windsor 2026-07-27T17:15:00
-- **Race**: Download The At The Races App Apprentice Handicap
-- **Top 3 paper**: Magna (0.183), In The City (0.169), Kiss And Run (0.154)
-- **Strongest passport horse**: Magna
-- **Strongest intent candidate**: unavailable today
-- **Warnings**: 5 missing/unraced passport rows; Intent unavailable for current-card rows
-
-### 2026-07-27 Ayr 2026-07-27T17:20:00
-- **Race**: Ladbrokes 'Free Rewards With Instant Spins' Handicap
-- **Top 3 paper**: Penelope's Sister (0.151), Lightning Galaxy (0.143), One More Bottle (0.139)
-- **Strongest passport horse**: Daring Leader
-- **Strongest intent candidate**: unavailable today
-- **Warnings**: 2 missing/unraced passport rows; Intent unavailable for current-card rows
-
-### 2026-07-27 Southwell (AW) 2026-07-27T17:30:00
-- **Race**: Prestige Safety Construction Safety Specialists Handicap (Div II)
-- **Top 3 paper**: Shaman Champion (0.172), Feel The Need (0.159), Star Of Mali (0.158)
-- **Strongest passport horse**: Comic Hero
+### 2026-12-03 Thurles 2026-12-03T12:40:00
+- **Race**: Irish Stallion Farms EBF Academy Hurdle
+- **Top 3 paper**: Lakeshore (0.342), Quatre Saison (0.342), Red Acres (0.342)
+- **Strongest passport horse**: Green Heritage
 - **Strongest intent candidate**: unavailable today
 - **Warnings**: 4 missing/unraced passport rows; Intent unavailable for current-card rows
 
-### 2026-07-27 Galway 2026-07-27T17:40:00
-- **Race**: EASYFIX Iggy Daly Handicap Hurdle
-- **Top 3 paper**: Hopeful Hero (0.083), Let's Go La Fichad (0.072), Mart Lane (0.072)
-- **Strongest passport horse**: Hopeful Hero
+### 2026-12-03 Market Rasen 2026-12-03T12:58:00
+- **Race**: ITM Mares' Handicap Hurdle
+- **Top 3 paper**: Diamond Grace (0.267), Fireball Frenzy (0.178), Stylia (0.175)
+- **Strongest passport horse**: Innisfree Lass
 - **Strongest intent candidate**: unavailable today
-- **Warnings**: 10 missing/unraced passport rows; Intent unavailable for current-card rows
+- **Warnings**: 9 missing/unraced passport rows; Intent unavailable for current-card rows
 
-### 2026-07-27 Windsor 2026-07-27T17:50:00
-- **Race**: Follow @attheraces On X Restricted Maiden Fillies' Stakes (Bands B, C and D) (GBB Race)
-- **Top 3 paper**: Star Suepreme (0.332), Sweet Horizon (0.331), Ziata (0.328)
-- **Strongest passport horse**: Lucy The Wire
+### 2026-12-03 Wincanton 2026-12-03T13:07:00
+- **Race**: McCreery Military Forces Amateur Jockeys' Handicap Hurdle
+- **Top 3 paper**: Snatch A Glance (0.413), Western Soldier (0.409), Thankyouandplease (0.392)
+- **Strongest passport horse**: Ellerton
 - **Strongest intent candidate**: unavailable today
-- **Warnings**: 4 missing/unraced passport rows; Intent unavailable for current-card rows
+- **Warnings**: Intent unavailable for current-card rows
 
-### 2026-07-27 Ripon 2026-07-27T18:00:00
-- **Race**: Discover Valentina Luxury Photobooth Experience Apprentice Handicap
-- **Top 3 paper**: Sports Day (0.229), Harswell River (0.226), Diamond Aura (0.222)
-- **Strongest passport horse**: Baldosa
+### 2026-12-03 Thurles 2026-12-03T13:15:00
+- **Race**: Thurles Maiden Hurdle
+- **Top 3 paper**: Oyster Cottage (0.140), Attack Or Defend (0.140), Cerulean Summer (0.139)
+- **Strongest passport horse**: Khormor Syd
 - **Strongest intent candidate**: unavailable today
-- **Warnings**: 2 missing/unraced passport rows; Intent unavailable for current-card rows
+- **Warnings**: 8 missing/unraced passport rows; Intent unavailable for current-card rows
 
-### 2026-07-27 Southwell (AW) 2026-07-27T18:05:00
-- **Race**: Prestige Safety Services PPE And Workwear Handicap
-- **Top 3 paper**: Monsieur Kodi (0.152), Fifty Nifty (0.150), Secret Guest (0.147)
-- **Strongest passport horse**: Monsieur Kodi
+### 2026-12-03 Leicester 2026-12-03T13:24:00
+- **Race**: Join Racing TV Today Mares' Novices' Hurdle (Herring Queen Mares' Novices' Hurdle Qualifier) (GBB)
+- **Top 3 paper**: Assured (0.533), Thatsnotmyname (0.482), Mythical Bird (0.455)
+- **Strongest passport horse**: Mythical Bird
 - **Strongest intent candidate**: unavailable today
-- **Warnings**: 2 missing/unraced passport rows; Intent unavailable for current-card rows
+- **Warnings**: Intent unavailable for current-card rows
 
-### 2026-07-27 Galway 2026-07-27T18:10:00
-- **Race**: Eventus Irish EBF (C & G) Maiden
-- **Top 3 paper**: Trean (0.213), Hmas Perth (0.212), City Of Gold (0.209)
-- **Strongest passport horse**: City Of Gold
+### 2026-12-03 Market Rasen 2026-12-03T13:33:00
+- **Race**: Laver Leisure Sunshine All Round Handicap Hurdle
+- **Top 3 paper**: Stung By Tariffs (0.250), Mr Maximillian (0.245), Dartmouth Rose (0.243)
+- **Strongest passport horse**: Lone Star
+- **Strongest intent candidate**: unavailable today
+- **Warnings**: 3 missing/unraced passport rows; Intent unavailable for current-card rows
+
+### 2026-12-03 Wincanton 2026-12-03T13:42:00
+- **Race**: Team Forces EBF Junior "National Hunt" Hurdle (GBB Race)
+- **Top 3 paper**: Our Wee Horse (0.277), Mystery Guest (0.277), Ready Steady Go (0.277)
 - **Strongest intent candidate**: unavailable today
 - **Warnings**: 6 missing/unraced passport rows; Intent unavailable for current-card rows
 
-### 2026-07-27 Windsor 2026-07-27T18:20:00
-- **Race**: British EBF Novice Stakes (GBB Race)
-- **Top 3 paper**: Angel Ang (0.242), Boysofwallstreet (0.229), Q T Boy (0.228)
-- **Strongest passport horse**: Down To You Kid
-- **Strongest intent candidate**: unavailable today
-- **Warnings**: 4 missing/unraced passport rows; Intent unavailable for current-card rows
-
-### 2026-07-27 Ripon 2026-07-27T18:30:00
-- **Race**: British Stallion Studs EBF Novice Stakes (GBB/IRE Incentive Race)
-- **Top 3 paper**: Green Bay Dream (0.228), Peacock's Way (0.227), Reflect On Glory (0.226)
-- **Strongest passport horse**: Towelontheterrace
-- **Strongest intent candidate**: unavailable today
-- **Warnings**: 4 missing/unraced passport rows; Intent unavailable for current-card rows
-
-### 2026-07-27 Galway 2026-07-27T18:40:00
-- **Race**: Connacht Hotel (Q.R.) Handicap
-- **Top 3 paper**: Yashin (0.075), Granite Bay (0.074), Galileo Dame (0.070)
-- **Strongest passport horse**: Smooth Tom
-- **Strongest intent candidate**: unavailable today
-- **Warnings**: 14 missing/unraced passport rows; Intent unavailable for current-card rows
-
-### 2026-07-27 Windsor 2026-07-27T18:53:00
-- **Race**: Turbo Hoofing Handicap
-- **Top 3 paper**: Madman (0.299), Pull The Rug (0.287), Solar Invincible (0.263)
-- **Strongest passport horse**: Forever Glamorous
-- **Strongest intent candidate**: unavailable today
-- **Warnings**: 2 missing/unraced passport rows; Intent unavailable for current-card rows
-
-### 2026-07-27 Ripon 2026-07-27T19:05:00
-- **Race**: Queen Ethelburga's Collegiate Fillies' Novice Stakes (GBB Race)
-- **Top 3 paper**: Princess Honey Bee (0.332), Fractional (0.330), Prosperity (0.330)
-- **Strongest passport horse**: Flawless Fusion
-- **Strongest intent candidate**: unavailable today
-- **Warnings**: 4 missing/unraced passport rows; Intent unavailable for current-card rows
-
-### 2026-07-27 Galway 2026-07-27T19:15:00
-- **Race**: Clayton Hotel Galway Handicap
-- **Top 3 paper**: Slight Of Foot (0.128), Templenoe (0.120), Caitouna (0.119)
-- **Strongest passport horse**: Expert Dancer
+### 2026-12-03 Thurles 2026-12-03T13:50:00
+- **Race**: Book Your Christmas Party Here On December 19th Rated Novice Hurdle
+- **Top 3 paper**: Le Roi Du Livet (0.193), Tonightsagoodnight (0.188), Johnny Blue (0.184)
+- **Strongest passport horse**: Louiescall
 - **Strongest intent candidate**: unavailable today
 - **Warnings**: 3 missing/unraced passport rows; Intent unavailable for current-card rows
 
-### 2026-07-27 Windsor 2026-07-27T19:28:00
-- **Race**: Fitzdares Sprint Series Handicap (Windsor Sprint Series Qualifier)
-- **Top 3 paper**: Another Abbot (0.153), Dandana (0.135), Hucklesbrook (0.133)
-- **Strongest passport horse**: Ancient State
+### 2026-12-03 Leicester 2026-12-03T13:59:00
+- **Race**: Hi-Chrome Lift Services Handicap Hurdle
+- **Top 3 paper**: Welsh Charger (0.339), Snapius (0.335), King Jon Oliver (0.325)
+- **Strongest passport horse**: Aimeric
 - **Strongest intent candidate**: unavailable today
-- **Warnings**: 4 missing/unraced passport rows; Intent unavailable for current-card rows
+- **Warnings**: 3 missing/unraced passport rows; Intent unavailable for current-card rows
 
-### 2026-07-27 Ripon 2026-07-27T19:40:00
-- **Race**: Napoleons Casino And Restaurant Leeds Nursery Handicap
-- **Top 3 paper**: Paper View (0.267), Moriarty Moon (0.240), Eleven Eighty Two (0.238)
-- **Strongest passport horse**: Empire Rising
+### 2026-12-03 Market Rasen 2026-12-03T14:08:00
+- **Race**: Irish Thoroughbred Marketing Handicap Chase
+- **Top 3 paper**: Colonel Jack (0.204), Washington Parks (0.198), La Higuera (0.197)
+- **Strongest passport horse**: Pawpaw
+- **Strongest intent candidate**: unavailable today
+- **Warnings**: 7 missing/unraced passport rows; Intent unavailable for current-card rows
+
+### 2026-12-03 Wincanton 2026-12-03T14:17:00
+- **Race**: Weatherbys Stallion Book Handicap Hurdle (Challenger Two Mile Hurdle Series Qualifier)
+- **Top 3 paper**: Secret Sniper (0.417), Religous Cross (0.396), Maasai Mara (0.395)
+- **Strongest passport horse**: Woodstock City
 - **Strongest intent candidate**: unavailable today
 - **Warnings**: 1 missing/unraced passport rows; Intent unavailable for current-card rows
 
-### 2026-07-27 Galway 2026-07-27T19:50:00
-- **Race**: Gra Chocolates Handicap
-- **Top 3 paper**: Madbadanddangerous (0.128), Sir Benji (0.115), Fits Perfect (0.112)
-- **Strongest passport horse**: Darius Dark
+### 2026-12-03 Thurles 2026-12-03T14:25:00
+- **Race**: Thurles Novice Handicap Hurdle
+- **Top 3 paper**: Ddakji (0.140), Marian Place (0.135), Footstepstoglory (0.126)
+- **Strongest passport horse**: Esticky End
 - **Strongest intent candidate**: unavailable today
 - **Warnings**: 2 missing/unraced passport rows; Intent unavailable for current-card rows
 
-### 2026-07-27 Windsor 2026-07-27T20:00:00
-- **Race**: Debbie And Kieron Silver Wedding Celebration Fillies' Handicap
-- **Top 3 paper**: Box Clever (0.224), Berlinetta (0.209), Khuskhas (0.187)
-- **Strongest passport horse**: Box Clever
+### 2026-12-03 Leicester 2026-12-03T14:34:00
+- **Race**: Leicester Christmas Meeting 28th December - Book Now Novices' Limited Handicap Hurdle
+- **Top 3 paper**: Charles Morin (0.276), Viva Vincente (0.256), Burning Embers (0.247)
+- **Strongest passport horse**: Zaraquelle
 - **Strongest intent candidate**: unavailable today
 - **Warnings**: 1 missing/unraced passport rows; Intent unavailable for current-card rows
 
-### 2026-07-27 Ripon 2026-07-27T20:10:00
-- **Race**: City Of Ripon Handicap
-- **Top 3 paper**: Enchant (0.290), Beyond The Bar (0.283), Masked Warrior (0.262)
-- **Strongest passport horse**: Enchant
+### 2026-12-03 Market Rasen 2026-12-03T14:43:00
+- **Race**: It Pays To Buy Irish Handicap Chase
+- **Top 3 paper**: A Great Excuse (0.186), Woodview Lad (0.183), Manowest (0.183)
+- **Strongest passport horse**: Noble Recall
 - **Strongest intent candidate**: unavailable today
-- **Warnings**: 3 missing/unraced passport rows; Intent unavailable for current-card rows
+- **Warnings**: 8 missing/unraced passport rows; Intent unavailable for current-card rows
 
-### 2026-07-27 Galway 2026-07-27T20:20:00
-- **Race**: Ray Dooley Monami Construction INH Flat Race
-- **Top 3 paper**: Witness D'Fitness (0.154), Sunkist Orange (0.154), Power Of Knowledge (0.145)
+### 2026-12-03 Wincanton 2026-12-03T14:52:00
+- **Race**: Nigel Phillips Memorial Novices' Handicap Hurdle
+- **Top 3 paper**: Bouquet De Paris (0.276), Crest Of Arms (0.269), Mach Ten (0.267)
+- **Strongest passport horse**: Giddyupadingdong
 - **Strongest intent candidate**: unavailable today
-- **Warnings**: 13 missing/unraced passport rows; Intent unavailable for current-card rows
+- **Warnings**: 4 missing/unraced passport rows; Intent unavailable for current-card rows
 
-### 2026-07-27 Windsor 2026-07-27T20:30:00
-- **Race**: Join Fitzdares For A Personal Service Handicap
-- **Top 3 paper**: Rugby Union (0.213), Sweep In Time (0.208), Give Me Sun (0.207)
-- **Strongest passport horse**: Takeitorleaveit
+### 2026-12-03 Thurles 2026-12-03T15:00:00
+- **Race**: www.thurlesraces.ie Maiden Hurdle
+- **Top 3 paper**: Pinndar (0.135), Pearl Of Shirocco (0.135), George's Order (0.135)
+- **Strongest passport horse**: Sacramental
 - **Strongest intent candidate**: unavailable today
-- **Warnings**: 3 missing/unraced passport rows; Intent unavailable for current-card rows
+- **Warnings**: 7 missing/unraced passport rows; Intent unavailable for current-card rows
 
-### 2026-07-27 Ripon 2026-07-27T20:40:00
-- **Race**: Sky Sports Racing Sky 415 Handicap
-- **Top 3 paper**: Brain Freeze (0.256), Doralee (0.236), Dunnington Lad (0.213)
-- **Strongest passport horse**: Cheerleader
+### 2026-12-03 Leicester 2026-12-03T15:08:00
+- **Race**: Next Meeting @leicesterraces Wednesday 9th December Handicap Hurdle
+- **Top 3 paper**: Nobody Told Me (0.429), Model Approach (0.420), Mc'flo (0.383)
+- **Strongest passport horse**: Nobody Told Me
+- **Strongest intent candidate**: unavailable today
+- **Warnings**: 1 missing/unraced passport rows; Intent unavailable for current-card rows
+
+### 2026-12-03 Market Rasen 2026-12-03T15:16:00
+- **Race**: Experience Irish Racing With ITM Open Maiden National Hunt Flat Race (Category 3 Elimination) (GBB)
+- **Top 3 paper**: Lou Prince (0.288), L'Alpagueur (0.288), Cask Of Pimlico (0.288)
+- **Strongest intent candidate**: unavailable today
+- **Warnings**: 6 missing/unraced passport rows; Intent unavailable for current-card rows
+
+### 2026-12-03 Wincanton 2026-12-03T15:23:00
+- **Race**: Servicenow "National Hunt" Novices' Handicap Hurdle
+- **Top 3 paper**: Daring To Dream (0.366), Saint Invictus (0.303), Black Dakota (0.271)
+- **Strongest passport horse**: Daring To Dream
+- **Strongest intent candidate**: unavailable today
+- **Warnings**: 1 missing/unraced passport rows; Intent unavailable for current-card rows
+
+### 2026-12-03 Thurles 2026-12-03T15:33:00
+- **Race**: Premier County Mares Handicap Hurdle
+- **Top 3 paper**: Ersudaly (0.171), Kayla's Friend (0.131), Star Cave (0.123)
+- **Strongest passport horse**: Its Not Over Yet
+- **Strongest intent candidate**: unavailable today
+- **Warnings**: 1 missing/unraced passport rows; Intent unavailable for current-card rows
+
+### 2026-12-03 Southwell (AW) 2026-12-03T16:30:00
+- **Race**: Midnite Built Different Handicap
+- **Top 3 paper**: Got The Booty (0.146), Sam's Hope (0.145), Mattice (0.138)
+- **Strongest passport horse**: Castan
+- **Strongest intent candidate**: unavailable today
+- **Warnings**: 2 missing/unraced passport rows; Intent unavailable for current-card rows
+
+### 2026-12-03 Chelmsford (AW) 2026-12-03T16:45:00
+- **Race**: Midnite A Next Generation Betting App Apprentice Handicap
+- **Top 3 paper**: Come On Over (0.274), Dawn Romance (0.247), Merrimack (0.245)
+- **Strongest passport horse**: Dawn Romance
 - **Strongest intent candidate**: unavailable today
 - **Warnings**: Intent unavailable for current-card rows
+
+### 2026-12-03 Southwell (AW) 2026-12-03T17:00:00
+- **Race**: All-Weather Championship Is Back Maiden Stakes (GBB Race)
+- **Top 3 paper**: Dubai Jimmy (0.233), Go For It (0.230), Better Yet (0.229)
+- **Strongest passport horse**: Iris Olivia
+- **Strongest intent candidate**: unavailable today
+- **Warnings**: 4 missing/unraced passport rows; Intent unavailable for current-card rows
+
+### 2026-12-03 Chelmsford (AW) 2026-12-03T17:15:00
+- **Race**: AW Championship Is Back EBF 'Confined' Fillies' Restricted Novice Stakes (No More Than 3 Runs) (GBB)
+- **Top 3 paper**: Celestial Fire (0.196), Moulton Queen (0.186), Candy Is Dandy (0.184)
+- **Strongest passport horse**: Langdale Lass
+- **Strongest intent candidate**: unavailable today
+- **Warnings**: 8 missing/unraced passport rows; Intent unavailable for current-card rows
+
+### 2026-12-03 Southwell (AW) 2026-12-03T17:30:00
+- **Race**: Midnite Ain't Your Grandad's Bookie Handicap
+- **Top 3 paper**: Golspie (0.181), Letmeseethecolts (0.175), Ganodin (0.171)
+- **Strongest passport horse**: Golspie
+- **Strongest intent candidate**: unavailable today
+- **Warnings**: 2 missing/unraced passport rows; Intent unavailable for current-card rows
+
+### 2026-12-03 Chelmsford (AW) 2026-12-03T17:45:00
+- **Race**: AW Trials Day - Lingfield 2nd Jan 2027 Nursery Handicap
+- **Top 3 paper**: Angel Ang (0.140), One In A Millz (0.139), Blue Vixen (0.124)
+- **Strongest passport horse**: Angel Ang
+- **Strongest intent candidate**: unavailable today
+- **Warnings**: Intent unavailable for current-card rows
+
+### 2026-12-03 Southwell (AW) 2026-12-03T18:00:00
+- **Race**: AWC Finals Day At Newcastle 26th March EBF Novice Stakes (GBB/GBBPlus Race)
+- **Top 3 paper**: Simply George (0.165), Noble Mariner (0.165), Steel Nation (0.165)
+- **Strongest passport horse**: Saxon Law
+- **Strongest intent candidate**: unavailable today
+- **Warnings**: 8 missing/unraced passport rows; Intent unavailable for current-card rows
+
+### 2026-12-03 Chelmsford (AW) 2026-12-03T18:15:00
+- **Race**: British Stallion Studs EBF Fillies' Novice Stakes (GBB Race)
+- **Top 3 paper**: Sea Of Harmony (0.187), Noble Light (0.186), Lydia Touchett (0.186)
+- **Strongest passport horse**: Selvage
+- **Strongest intent candidate**: unavailable today
+- **Warnings**: 7 missing/unraced passport rows; Intent unavailable for current-card rows
+
+### 2026-12-03 Southwell (AW) 2026-12-03T18:30:00
+- **Race**: AWC Season 14 Has Begun Handicap (Div I)
+- **Top 3 paper**: Mythical Isle (0.177), Burford Beauty (0.169), Imola (0.164)
+- **Strongest passport horse**: King Of Charm
+- **Strongest intent candidate**: unavailable today
+- **Warnings**: Intent unavailable for current-card rows
+
+### 2026-12-03 Chelmsford (AW) 2026-12-03T18:45:00
+- **Race**: Midnite Built Different Handicap
+- **Top 3 paper**: Michaela's Boy (0.355), Tan Rapido (0.306), Startling (0.303)
+- **Strongest passport horse**: Elara May
+- **Strongest intent candidate**: unavailable today
+- **Warnings**: Intent unavailable for current-card rows
+
+### 2026-12-03 Southwell (AW) 2026-12-03T19:00:00
+- **Race**: AWC Season 14 Has Begun Handicap (Div II)
+- **Top 3 paper**: Oilisa (0.187), Under The Sun (0.186), Typeface (0.186)
+- **Strongest passport horse**: Oilisa
+- **Strongest intent candidate**: unavailable today
+- **Warnings**: 1 missing/unraced passport rows; Intent unavailable for current-card rows
+
+### 2026-12-03 Chelmsford (AW) 2026-12-03T19:15:00
+- **Race**: AWC Season 14 Has Begun Handicap
+- **Top 3 paper**: Tina's Indian (0.167), Rock Iguana (0.151), Port Road (0.146)
+- **Strongest passport horse**: Lexington Jet
+- **Strongest intent candidate**: unavailable today
+- **Warnings**: Intent unavailable for current-card rows
+
+### 2026-12-03 Southwell (AW) 2026-12-03T19:30:00
+- **Race**: AW Trials Day - Lingfield 2nd Jan 2027 Novice Stakes (GBB Race)
+- **Top 3 paper**: Ardangel (0.263), El Presidente (0.245), Savernake (0.244)
+- **Strongest passport horse**: El Presidente
+- **Strongest intent candidate**: unavailable today
+- **Warnings**: 1 missing/unraced passport rows; Intent unavailable for current-card rows
+
+### 2026-12-03 Chelmsford (AW) 2026-12-03T19:45:00
+- **Race**: AWC Finals Day At Newcastle 26th March Fillies' Handicap
+- **Top 3 paper**: Raider (0.264), Blue Samuna (0.255), Malika (0.245)
+- **Strongest passport horse**: Liberate
+- **Strongest intent candidate**: unavailable today
+- **Warnings**: 1 missing/unraced passport rows; Intent unavailable for current-card rows
+
+### 2026-12-03 Southwell (AW) 2026-12-03T20:00:00
+- **Race**: Midnite:Built For 2026 Not 2006 Handicap
+- **Top 3 paper**: Cool Doc Boy (0.157), Cosmic Clarets (0.146), Orange Emperor (0.143)
+- **Strongest passport horse**: Head For Freedom
+- **Strongest intent candidate**: unavailable today
+- **Warnings**: Intent unavailable for current-card rows
+
+### 2026-12-03 Chelmsford (AW) 2026-12-03T20:15:00
+- **Race**: Make The Move To Midnite Handicap (GBBPlus Race)
+- **Top 3 paper**: Wyld Bill (0.323), Royal Bodyguard (0.310), Oppenheimer (0.305)
+- **Strongest passport horse**: Royal Bodyguard
+- **Strongest intent candidate**: unavailable today
+- **Warnings**: 1 missing/unraced passport rows; Intent unavailable for current-card rows
+
+### 2026-12-03 Southwell (AW) 2026-12-03T20:30:00
+- **Race**: Midnite Its Actually Pretty Good Handicap
+- **Top 3 paper**: Fantasy Obsessor (0.213), Harry Whodeanie (0.205), Willolarupi (0.190)
+- **Strongest passport horse**: Fantasy Obsessor
+- **Strongest intent candidate**: unavailable today
+- **Warnings**: 1 missing/unraced passport rows; Intent unavailable for current-card rows
 
 ## Boundaries
 - Paper-only intelligence. No betting instruction.

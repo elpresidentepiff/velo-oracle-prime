@@ -1,58 +1,67 @@
-# Radical Velo Shadow - 2026-07-29
-Generated: 2026-07-29T12:32:02.753754+00:00
+# Radical Velo Shadow - 2026-12-03
+Generated: 2026-12-03T19:02:26.172493+00:00
 
 - Status: SHADOW_ONLY_NOT_LIVE
 - Live writes: False
-- Source: `/mnt/c/Users/puror/velo-oracle-prime/data/velo_prime_verdicts_2026_07_29.json`
+- Source: `/mnt/c/Users/puror/velo-oracle-prime/data/velo_prime_verdicts_2026_12_03.json`
 
 ## Decision Counts
-- CASH_RUN: 3
-- NO_BET_SHADOW: 6
-- PASS: 15
-- PASS_OR_WATCH: 5
-- WATCHLIST_SHADOW: 1
-- WIN_CANDIDATE_SHADOW: 2
+- NO_BET_SHADOW: 4
+- PASS: 18
+- PASS_OR_WATCH: 2
+- WATCHLIST_SHADOW: 15
+
+## Obstacles
+- WIN_GATE_NOT_LOADED:[Errno 2] No such file or directory: '/mnt/c/Users/puror/velo-oracle-prime/models/radical_sigma_gate_staging/sigma_win_gate.pkl'
+- FRAME_GATE_NOT_LOADED:[Errno 2] No such file or directory: '/mnt/c/Users/puror/velo-oracle-prime/models/radical_sigma_gate_staging/sigma_frame_gate.pkl'
 
 ## Gate Status
-- win_gate_loaded: True
-- win_gate_error: None
-- frame_gate_loaded: True
-- frame_gate_error: None
+- win_gate_loaded: False
+- win_gate_error: [Errno 2] No such file or directory: '/mnt/c/Users/puror/velo-oracle-prime/models/radical_sigma_gate_staging/sigma_win_gate.pkl'
+- frame_gate_loaded: False
+- frame_gate_error: [Errno 2] No such file or directory: '/mnt/c/Users/puror/velo-oracle-prime/models/radical_sigma_gate_staging/sigma_frame_gate.pkl'
 - shadow_only: True
-- passport_feed: {'requested_date': '2026-07-29', 'dated_path': '/mnt/c/Users/puror/velo-oracle-prime/data/new_build/current_cards/current_card_passport_feed_2026_07_29.jsonl', 'latest_path': '/mnt/c/Users/puror/velo-oracle-prime/data/new_build/current_cards/current_card_passport_feed_latest.jsonl', 'selected_path': '/mnt/c/Users/puror/velo-oracle-prime/data/new_build/current_cards/current_card_passport_feed_2026_07_29.jsonl', 'selected_kind': 'dated', 'rows': 341, 'available_rows': 194, 'loaded': True, 'error': None}
-- passport_matches: 32
-- passport_available_on_top_picks: 19
+- passport_feed: {'requested_date': '2026-12-03', 'dated_path': '/mnt/c/Users/puror/velo-oracle-prime/data/new_build/current_cards/current_card_passport_feed_2026_12_03.jsonl', 'latest_path': '/mnt/c/Users/puror/velo-oracle-prime/data/new_build/current_cards/current_card_passport_feed_latest.jsonl', 'selected_path': '/mnt/c/Users/puror/velo-oracle-prime/data/new_build/current_cards/current_card_passport_feed_2026_12_03.jsonl', 'selected_kind': 'dated', 'rows': 343, 'available_rows': 224, 'loaded': True, 'error': None}
+- passport_matches: 39
+- passport_available_on_top_picks: 29
 
 ## Top Decisions
-- 20:30 Sandown | Kakirra | WIN_CANDIDATE_SHADOW | win_gate=0.802 frame_gate=0.8612 | EDGE_REGIME:CLASS_4_FS_2_5, WIN_GATE_HIGH_EDGE_REGIME
-- 14:05 Redcar | Kats Bob | WIN_CANDIDATE_SHADOW | win_gate=0.5998 frame_gate=0.6892 | EDGE_REGIME:field_size_6_8, EDGE_REGIME:CLASS_4_FS_6_8, WIN_GATE_HIGH_EDGE_REGIME
-- 19:02 Leicester | Siwa Oasis | CASH_RUN | win_gate=0.8275 frame_gate=0.8786 | EDGE_REGIME:CLASS_4_FS_2_5, WIN_GATE_HIGH_BUT_PASSPORT_NOT_SUPPORTIVE, FRAME_GATE_HIGH_WIN_GATE_NOT_HIGH
-- 17:05 Galway | Mr Hollywood | CASH_RUN | win_gate=0.667 frame_gate=0.641 | WIN_GATE_HIGH_BUT_PASSPORT_NOT_SUPPORTIVE, FRAME_GATE_HIGH_WIN_GATE_NOT_HIGH
-- 15:50 Redcar | Homestrait | CASH_RUN | win_gate=0.6002 frame_gate=0.6835 | EDGE_REGIME:field_size_6_8, WIN_GATE_HIGH_BUT_PASSPORT_NOT_SUPPORTIVE, FRAME_GATE_HIGH_WIN_GATE_NOT_HIGH
-- 16:50 Redcar | Elettaria | WATCHLIST_SHADOW | win_gate=0.2297 frame_gate=0.323 | EDGE_REGIME:field_size_6_8, DISCOVERY_LONGSHOT:8_to_14_field_6_8_shadow_only
-- 16:20 Redcar | Valsharah | PASS_OR_WATCH | win_gate=0.5145 frame_gate=0.5944 | TOXIC_REGIME:field_size_9_12
-- 14:25 Goodwood | Hidden Gift | PASS_OR_WATCH | win_gate=0.4882 frame_gate=0.5918 | TOXIC_REGIME:field_size_9_12
-- 19:50 Galway | Golddream | PASS_OR_WATCH | win_gate=0.2023 frame_gate=0.2798 | TOXIC_REGIME:field_size_9_12
-- 18:40 Galway | Conyers Hill | PASS_OR_WATCH | win_gate=0.1012 frame_gate=0.0969 | TOXIC_REGIME:longshot_15_plus
-- 17:00 Goodwood | Ziggy's Condor | PASS_OR_WATCH | win_gate=0.0046 frame_gate=0.0032 | TOXIC_REGIME:longshot_15_plus
-- 17:35 Galway | Lucy Wang | NO_BET_SHADOW | win_gate=0.3836 frame_gate=0.3899 | 
-- 19:15 Galway | Abbotsford | NO_BET_SHADOW | win_gate=0.3657 frame_gate=0.3944 | 
-- 15:00 Goodwood | Planet Seeker | NO_BET_SHADOW | win_gate=0.3364 frame_gate=0.3896 | 
-- 17:40 Goodwood | Crimson Spirit | NO_BET_SHADOW | win_gate=0.2733 frame_gate=0.2758 | 
-- 20:20 Galway | Ben Hur | NO_BET_SHADOW | win_gate=0.2298 frame_gate=0.2527 | 
-- 18:05 Galway | Emesteraye | NO_BET_SHADOW | win_gate=0.2269 frame_gate=0.2418 | 
-- 16:10 Goodwood | Bow Echo | PASS | win_gate=0.9363 frame_gate=0.934 | TOXIC_REGIME:field_size_9_12, HARD_PASS:midprice_suppress_top
-- 14:40 Redcar | Areti | PASS | win_gate=0.8796 frame_gate=0.9001 | EDGE_REGIME:field_size_6_8, EDGE_REGIME:CLASS_4_FS_6_8
-- 17:45 Sandown | Best Rate | PASS | win_gate=0.8695 frame_gate=0.8973 | EDGE_REGIME:CLASS_4_FS_2_5
-- 20:40 Leicester | Spiritoftheblues | PASS | win_gate=0.8572 frame_gate=0.8897 | TOXIC_REGIME:class_5, HARD_PASS:midprice_suppress_top
-- 18:27 Leicester | Amber Ocean | PASS | win_gate=0.8147 frame_gate=0.8504 | EDGE_REGIME:field_size_6_8
-- 17:55 Leicester | Coat Of Red | PASS | win_gate=0.8046 frame_gate=0.8622 | EDGE_REGIME:CLASS_4_FS_2_5
-- 19:37 Leicester | Melissa Honey | PASS | win_gate=0.7969 frame_gate=0.8525 | HARD_PASS:midprice_suppress_top
-- 19:25 Sandown | Galba | PASS | win_gate=0.7612 frame_gate=0.8047 | EDGE_REGIME:field_size_6_8
-- 18:15 Sandown | Rage Of Thunder | PASS | win_gate=0.6395 frame_gate=0.7711 | EDGE_REGIME:field_size_6_8, EDGE_REGIME:CLASS_4_FS_6_8
-- 13:50 Goodwood | Hatteen | PASS | win_gate=0.5995 frame_gate=0.8427 | EDGE_REGIME:field_size_6_8
-- 18:50 Sandown | Lancaster Tower | PASS | win_gate=0.5321 frame_gate=0.8238 | EDGE_REGIME:field_size_6_8
-- 20:00 Sandown | Spirit Of Athene | PASS | win_gate=0.527 frame_gate=0.5949 | TOXIC_REGIME:field_size_9_12, TOXIC_REGIME:class_5, HARD_PASS:class_5_field_9_12
-- 20:10 Leicester | Captain Cairney | PASS | win_gate=0.4319 frame_gate=0.7617 | HARD_PASS:midprice_suppress_top
-- 15:15 Redcar | Kitsune Power | PASS | win_gate=0.2756 frame_gate=0.6044 | EDGE_REGIME:field_size_6_8
-- 15:35 Goodwood | Hell Of A Spin | PASS | win_gate=0.0587 frame_gate=0.0783 | TOXIC_REGIME:field_size_9_12, TOXIC_REGIME:longshot_15_plus, HARD_PASS:longshot_15_plus_field_9_12
+- 4.45 Chelmsford (AW) | Intervention | WATCHLIST_SHADOW | win_gate=None frame_gate=None | EDGE_REGIME:field_size_6_8
+- 6.45 Chelmsford (AW) | Baldomero | WATCHLIST_SHADOW | win_gate=None frame_gate=None | EDGE_REGIME:CLASS_4_FS_2_5
+- 7.15 Chelmsford (AW) | Port Road | WATCHLIST_SHADOW | win_gate=None frame_gate=None | TOXIC_REGIME:field_size_9_12, MIDPRICE_SPLIT_RACE:frame_possible_win_uncertain
+- 7.45 Chelmsford (AW) | Blue Samuna | WATCHLIST_SHADOW | win_gate=None frame_gate=None | EDGE_REGIME:field_size_6_8
+- 8.15 Chelmsford (AW) | Oppenheimer | WATCHLIST_SHADOW | win_gate=None frame_gate=None | EDGE_REGIME:CLASS_4_FS_2_5
+- 1.59 Leicester | Snapius | WATCHLIST_SHADOW | win_gate=None frame_gate=None | EDGE_REGIME:CLASS_4_FS_2_5
+- 2.34 Leicester | Charles Morin | WATCHLIST_SHADOW | win_gate=None frame_gate=None | EDGE_REGIME:field_size_6_8
+- 1.33 Market Rasen | Lone Star | WATCHLIST_SHADOW | win_gate=None frame_gate=None | EDGE_REGIME:field_size_6_8
+- 5.00 Southwell (AW) | Iris Olivia | WATCHLIST_SHADOW | win_gate=None frame_gate=None | EDGE_REGIME:field_size_6_8, EDGE_REGIME:CLASS_4_FS_6_8
+- 7.00 Southwell (AW) | Have You A Minute | WATCHLIST_SHADOW | win_gate=None frame_gate=None | TOXIC_REGIME:field_size_9_12, MIDPRICE_SPLIT_RACE:frame_possible_win_uncertain
+- 7.30 Southwell (AW) | Noozhaa | WATCHLIST_SHADOW | win_gate=None frame_gate=None | EDGE_REGIME:field_size_6_8, EDGE_REGIME:CLASS_4_FS_6_8
+- 8.30 Southwell (AW) | Our Planet | WATCHLIST_SHADOW | win_gate=None frame_gate=None | EDGE_REGIME:field_size_6_8
+- 1.42 Wincanton | Our Wee Horse | WATCHLIST_SHADOW | win_gate=None frame_gate=None | EDGE_REGIME:field_size_6_8, EDGE_REGIME:CLASS_4_FS_6_8
+- 2.17 Wincanton | Woodstock City | WATCHLIST_SHADOW | win_gate=None frame_gate=None | EDGE_REGIME:CLASS_4_FS_2_5
+- 2.52 Wincanton | Giddyupadingdong | WATCHLIST_SHADOW | win_gate=None frame_gate=None | EDGE_REGIME:field_size_6_8
+- 12.05 Thurles | Futurum Regem | PASS_OR_WATCH | win_gate=None frame_gate=None | TOXIC_REGIME:longshot_15_plus
+- 3.33 Thurles | Free A Minute | PASS_OR_WATCH | win_gate=None frame_gate=None | TOXIC_REGIME:longshot_15_plus
+- 1.24 Leicester | Mythical Bird | NO_BET_SHADOW | win_gate=None frame_gate=None | 
+- 12.40 Thurles | Lakeshore | NO_BET_SHADOW | win_gate=None frame_gate=None | 
+- 2.25 Thurles | Atlantic Wonder | NO_BET_SHADOW | win_gate=None frame_gate=None | 
+- 3.00 Thurles | Caprison | NO_BET_SHADOW | win_gate=None frame_gate=None | 
+- 5.15 Chelmsford (AW) | Langdale Lass | PASS | win_gate=None frame_gate=None | TOXIC_REGIME:field_size_9_12, HARD_PASS:midprice_suppress_top
+- 5.45 Chelmsford (AW) | Casablanca Dream | PASS | win_gate=None frame_gate=None | TOXIC_REGIME:field_size_9_12, HARD_PASS:midprice_suppress_top
+- 6.15 Chelmsford (AW) | Noble Light | PASS | win_gate=None frame_gate=None | TOXIC_REGIME:field_size_9_12, HARD_PASS:midprice_suppress_top
+- 3.08 Leicester | Nobody Told Me | PASS | win_gate=None frame_gate=None | TOXIC_REGIME:class_5, HARD_PASS:midprice_suppress_top
+- 12.58 Market Rasen | Mild Magic | PASS | win_gate=None frame_gate=None | TOXIC_REGIME:field_size_9_12, TOXIC_REGIME:class_5, HARD_PASS:class_5_field_9_12
+- 2.08 Market Rasen | Boys Of Wexford | PASS | win_gate=None frame_gate=None | TOXIC_REGIME:field_size_9_12, TOXIC_REGIME:class_5, HARD_PASS:class_5_field_9_12, HARD_PASS:midprice_suppress_top
+- 2.43 Market Rasen | Not Now Tayto | PASS | win_gate=None frame_gate=None | TOXIC_REGIME:field_size_9_12, TOXIC_REGIME:longshot_15_plus, TOXIC_REGIME:class_5, HARD_PASS:class_5_field_9_12, HARD_PASS:longshot_15_plus_field_9_12
+- 3.16 Market Rasen | Lou Prince | PASS | win_gate=None frame_gate=None | EDGE_REGIME:field_size_6_8, EDGE_REGIME:CLASS_4_FS_6_8
+- 4.30 Southwell (AW) | Popular Dream | PASS | win_gate=None frame_gate=None | TOXIC_REGIME:field_size_9_12, TOXIC_REGIME:class_5, HARD_PASS:class_5_field_9_12, MIDPRICE_SPLIT_RACE:frame_possible_win_uncertain
+- 5.30 Southwell (AW) | Chesneys Charm | PASS | win_gate=None frame_gate=None | TOXIC_REGIME:field_size_9_12, TOXIC_REGIME:class_5, HARD_PASS:class_5_field_9_12, MIDPRICE_NO_EDGE:top_pick_lacks_win_edge
+- 6.00 Southwell (AW) | Seddeeg | PASS | win_gate=None frame_gate=None | TOXIC_REGIME:field_size_9_12, HARD_PASS:midprice_suppress_top
+- 6.30 Southwell (AW) | Al Suil Eile | PASS | win_gate=None frame_gate=None | TOXIC_REGIME:field_size_9_12, HARD_PASS:midprice_suppress_top
+- 8.00 Southwell (AW) | My Mate Mackley | PASS | win_gate=None frame_gate=None | HARD_PASS:midprice_suppress_top
+- 11.30 Thurles | Mode Avion | PASS | win_gate=None frame_gate=None | TOXIC_REGIME:field_size_9_12, HARD_PASS:midprice_suppress_top
+- 1.15 Thurles | Whisky Lads | PASS | win_gate=None frame_gate=None | HARD_PASS:midprice_suppress_top
+- 1.50 Thurles | Rokanako | PASS | win_gate=None frame_gate=None | TOXIC_REGIME:field_size_9_12, HARD_PASS:midprice_suppress_top
+- 1.07 Wincanton | Western Soldier | PASS | win_gate=None frame_gate=None | EDGE_REGIME:CLASS_4_FS_2_5
+- 3.23 Wincanton | Daring To Dream | PASS | win_gate=None frame_gate=None | EDGE_REGIME:field_size_6_8, DISCOVERY_LONGSHOT:8_to_14_field_6_8_shadow_only

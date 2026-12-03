@@ -1,40 +1,40 @@
 {
-  "total_records": 3775,
-  "retrieval_eligible_records": 3688,
+  "total_records": 6256,
+  "retrieval_eligible_records": 6169,
   "outcome_counts": {
-    "FRAME": 1078,
-    "MISS": 1805,
-    "WIN": 892
+    "FRAME": 1843,
+    "MISS": 2927,
+    "WIN": 1486
   },
   "regime_confidence_counts": {
-    "HIGH": 1505,
-    "LOW_REGIME_INFERRED": 2270
+    "HIGH": 1100,
+    "LOW_REGIME_INFERRED": 5156
   },
   "retrieval_blocker_counts": {
-    "NONE": 3688,
+    "NONE": 6169,
     "OUTCOME_OR_DATE_MISSING": 87
   },
   "regime_count": 40,
   "top_regimes": [
     [
-      "e895f31903a5",
-      976
+      "cfea4e2dd1c9",
+      2208
     ],
     [
-      "cfea4e2dd1c9",
-      554
+      "e895f31903a5",
+      1908
     ],
     [
       "87024d85a8e7",
       522
     ],
     [
-      "01b69fb1ac6d",
-      189
+      "399339c19f59",
+      132
     ],
     [
       "e5623e386fd8",
-      132
+      111
     ],
     [
       "99eaf1ff8596",
@@ -45,32 +45,32 @@
       82
     ],
     [
+      "8a0891b26b9f",
+      71
+    ],
+    [
       "780e9f708338",
       65
     ],
     [
       "a56148362a70",
       59
-    ],
-    [
-      "eb59aea1ef60",
-      56
     ]
   ],
   "date_min": "2026-01-09",
-  "date_max": "2026-07-27",
-  "date_count": 120,
+  "date_max": "2026-12-03",
+  "date_count": 191,
   "rpr_violations": 0,
   "forbidden_model_field_violations": 0,
   "classification": "SIGMA_RETRIEVAL_CORPUS_READY_SHADOW_ONLY",
-  "generated_at": "2026-07-27T21:45:52.589012+00:00",
+  "generated_at": "2026-12-03T21:35:47.286643+00:00",
   "schema_version": "sigma_retrieval_corpus_v1",
   "input_sigma_dump": "data/sigma_audits_dump.json",
   "output_jsonl": "data/sigma_memory/sigma_retrieval_corpus_v1.jsonl",
   "shadow_only": true,
   "live_velo_impact": false,
-  "sp_enrichment_applied": 2039,
+  "sp_enrichment_applied": 3510,
   "sp_enrichment_source": "data/velo_innovation_protocol_1k_deduped.csv",
-  "required_through_date": "2026-07-26",
+  "required_through_date": "2026-12-03",
   "freshness_gate_passed": true
 }

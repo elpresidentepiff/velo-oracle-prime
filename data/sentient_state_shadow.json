@@ -1,11 +1,11 @@
 {
   "version": "1.1",
-  "last_updated": "2026-07-27T22:45:25.790749",
-  "total_races_observed": 1027,
+  "last_updated": "2026-12-03T21:36:18.187617",
+  "total_races_observed": 1134,
   "house_behaviour_map": {
     "favourites_protected": 2,
-    "favourites_abandoned": 1025,
-    "market_lies_detected": 44,
+    "favourites_abandoned": 1132,
+    "market_lies_detected": 53,
     "safe_bets_imploded": 41,
     "recurring_setups": {}
   },
@@ -187,191 +187,51 @@
         "pattern": "high_mpi_narrative_trap",
         "strength": 1.0,
         "timestamp": "2026-07-27T22:45:25.661253"
+      },
+      {
+        "rule": "Avoid non-favourite when MPI > 70",
+        "key": "mpi",
+        "pattern": "high_mpi_narrative_trap",
+        "strength": 1.0,
+        "timestamp": "2026-11-25T08:57:03.118787"
+      },
+      {
+        "rule": "Avoid non-favourite when MPI > 70",
+        "key": "mpi",
+        "pattern": "high_mpi_narrative_trap",
+        "strength": 1.0,
+        "timestamp": "2026-11-26T20:53:40.462649"
+      },
+      {
+        "rule": "Avoid non-favourite when MPI > 70",
+        "key": "mpi",
+        "pattern": "high_mpi_narrative_trap",
+        "strength": 1.0,
+        "timestamp": "2026-11-26T20:53:40.568793"
+      },
+      {
+        "rule": "Avoid non-favourite when MPI > 70",
+        "key": "mpi",
+        "pattern": "high_mpi_narrative_trap",
+        "strength": 1.0,
+        "timestamp": "2026-12-03T21:36:17.984030"
+      },
+      {
+        "rule": "Avoid non-favourite when MPI > 70",
+        "key": "mpi",
+        "pattern": "high_mpi_narrative_trap",
+        "strength": 1.0,
+        "timestamp": "2026-12-03T21:36:17.995046"
+      },
+      {
+        "rule": "Avoid non-favourite when MPI > 70",
+        "key": "mpi",
+        "pattern": "high_mpi_narrative_trap",
+        "strength": 1.0,
+        "timestamp": "2026-12-03T21:36:18.160514"
       }
     ],
     "triumph_rules": [
-      {
-        "rule": "Trust 9499170 engine supremacy",
-        "key": "engine_superiority",
-        "pattern": "engine_dominance_confirmed",
-        "strength": 1.0,
-        "timestamp": "2026-07-16T13:11:14.860163"
-      },
-      {
-        "rule": "Trust 7887314 engine supremacy",
-        "key": "engine_superiority",
-        "pattern": "engine_dominance_confirmed",
-        "strength": 1.0,
-        "timestamp": "2026-07-16T13:11:14.895002"
-      },
-      {
-        "rule": "Trust 7280717 engine supremacy",
-        "key": "engine_superiority",
-        "pattern": "engine_dominance_confirmed",
-        "strength": 1.0,
-        "timestamp": "2026-07-16T13:11:14.899541"
-      },
-      {
-        "rule": "Trust 8124818 engine supremacy",
-        "key": "engine_superiority",
-        "pattern": "engine_dominance_confirmed",
-        "strength": 1.0,
-        "timestamp": "2026-07-16T13:11:14.904826"
-      },
-      {
-        "rule": "Trust 7020583 engine supremacy",
-        "key": "engine_superiority",
-        "pattern": "engine_dominance_confirmed",
-        "strength": 1.0,
-        "timestamp": "2026-07-16T13:11:14.912146"
-      },
-      {
-        "rule": "Trust 3448754 engine supremacy",
-        "key": "engine_superiority",
-        "pattern": "engine_dominance_confirmed",
-        "strength": 1.0,
-        "timestamp": "2026-07-16T13:11:14.951222"
-      },
-      {
-        "rule": "Trust 7272317 engine supremacy",
-        "key": "engine_superiority",
-        "pattern": "engine_dominance_confirmed",
-        "strength": 1.0,
-        "timestamp": "2026-07-18T14:37:29.742352"
-      },
-      {
-        "rule": "Trust 9254435 engine supremacy",
-        "key": "engine_superiority",
-        "pattern": "engine_dominance_confirmed",
-        "strength": 1.0,
-        "timestamp": "2026-07-18T14:37:29.785185"
-      },
-      {
-        "rule": "Trust 9424935 engine supremacy",
-        "key": "engine_superiority",
-        "pattern": "engine_dominance_confirmed",
-        "strength": 1.0,
-        "timestamp": "2026-07-18T14:37:29.828796"
-      },
-      {
-        "rule": "Trust 9409952 engine supremacy",
-        "key": "engine_superiority",
-        "pattern": "engine_dominance_confirmed",
-        "strength": 1.0,
-        "timestamp": "2026-07-18T14:37:29.896955"
-      },
-      {
-        "rule": "Trust 5002205 engine supremacy",
-        "key": "engine_superiority",
-        "pattern": "engine_dominance_confirmed",
-        "strength": 1.0,
-        "timestamp": "2026-07-18T14:37:29.907286"
-      },
-      {
-        "rule": "Trust 6102271 engine supremacy",
-        "key": "engine_superiority",
-        "pattern": "engine_dominance_confirmed",
-        "strength": 1.0,
-        "timestamp": "2026-07-18T14:37:29.922153"
-      },
-      {
-        "rule": "Trust 4839367 engine supremacy",
-        "key": "engine_superiority",
-        "pattern": "engine_dominance_confirmed",
-        "strength": 1.0,
-        "timestamp": "2026-07-18T14:37:29.927092"
-      },
-      {
-        "rule": "Trust 5708637 engine supremacy",
-        "key": "engine_superiority",
-        "pattern": "engine_dominance_confirmed",
-        "strength": 1.0,
-        "timestamp": "2026-07-18T14:37:29.937138"
-      },
-      {
-        "rule": "Trust 8144053 engine supremacy",
-        "key": "engine_superiority",
-        "pattern": "engine_dominance_confirmed",
-        "strength": 1.0,
-        "timestamp": "2026-07-18T14:37:29.948392"
-      },
-      {
-        "rule": "Trust 9115842 engine supremacy",
-        "key": "engine_superiority",
-        "pattern": "engine_dominance_confirmed",
-        "strength": 1.0,
-        "timestamp": "2026-07-18T14:37:29.953220"
-      },
-      {
-        "rule": "Trust 8214901 engine supremacy",
-        "key": "engine_superiority",
-        "pattern": "engine_dominance_confirmed",
-        "strength": 1.0,
-        "timestamp": "2026-07-18T14:37:29.983203"
-      },
-      {
-        "rule": "Trust 8188070 engine supremacy",
-        "key": "engine_superiority",
-        "pattern": "engine_dominance_confirmed",
-        "strength": 1.0,
-        "timestamp": "2026-07-18T14:37:29.989227"
-      },
-      {
-        "rule": "Trust 8688824 engine supremacy",
-        "key": "engine_superiority",
-        "pattern": "engine_dominance_confirmed",
-        "strength": 1.0,
-        "timestamp": "2026-07-18T14:37:30.008586"
-      },
-      {
-        "rule": "Trust 9512289 engine supremacy",
-        "key": "engine_superiority",
-        "pattern": "engine_dominance_confirmed",
-        "strength": 1.0,
-        "timestamp": "2026-07-25T05:22:34.522209"
-      },
-      {
-        "rule": "Trust 6504994 engine supremacy",
-        "key": "engine_superiority",
-        "pattern": "engine_dominance_confirmed",
-        "strength": 1.0,
-        "timestamp": "2026-07-25T05:22:34.533777"
-      },
-      {
-        "rule": "Trust 6120961 engine supremacy",
-        "key": "engine_superiority",
-        "pattern": "engine_dominance_confirmed",
-        "strength": 1.0,
-        "timestamp": "2026-07-25T05:22:34.581322"
-      },
-      {
-        "rule": "Trust 9184968 engine supremacy",
-        "key": "engine_superiority",
-        "pattern": "engine_dominance_confirmed",
-        "strength": 1.0,
-        "timestamp": "2026-07-25T05:22:34.595894"
-      },
-      {
-        "rule": "Trust 9125044 engine supremacy",
-        "key": "engine_superiority",
-        "pattern": "engine_dominance_confirmed",
-        "strength": 1.0,
-        "timestamp": "2026-07-25T05:22:34.620078"
-      },
-      {
-        "rule": "Trust 6604812 engine supremacy",
-        "key": "engine_superiority",
-        "pattern": "engine_dominance_confirmed",
-        "strength": 1.0,
-        "timestamp": "2026-07-25T05:22:34.631033"
-      },
-      {
-        "rule": "Trust 7806370 engine supremacy",
-        "key": "engine_superiority",
-        "pattern": "engine_dominance_confirmed",
-        "strength": 1.0,
-        "timestamp": "2026-07-25T05:22:34.637110"
-      },
       {
         "rule": "Trust 5003636 engine supremacy",
         "key": "engine_superiority",
@@ -539,6 +399,188 @@
         "pattern": "engine_dominance_confirmed",
         "strength": 1.0,
         "timestamp": "2026-07-27T22:45:25.699568"
+      },
+      {
+        "rule": "Trust 8101901 engine supremacy",
+        "key": "engine_superiority",
+        "pattern": "engine_dominance_confirmed",
+        "strength": 1.0,
+        "timestamp": "2026-11-25T08:57:02.918388"
+      },
+      {
+        "rule": "Trust 8299929 engine supremacy",
+        "key": "engine_superiority",
+        "pattern": "engine_dominance_confirmed",
+        "strength": 1.0,
+        "timestamp": "2026-11-25T08:57:02.987883"
+      },
+      {
+        "rule": "Trust 4465599 engine supremacy",
+        "key": "engine_superiority",
+        "pattern": "engine_dominance_confirmed",
+        "strength": 1.0,
+        "timestamp": "2026-11-25T08:57:02.996872"
+      },
+      {
+        "rule": "Trust 8210139 engine supremacy",
+        "key": "engine_superiority",
+        "pattern": "engine_dominance_confirmed",
+        "strength": 1.0,
+        "timestamp": "2026-11-25T08:57:03.027365"
+      },
+      {
+        "rule": "Trust 8489848 engine supremacy",
+        "key": "engine_superiority",
+        "pattern": "engine_dominance_confirmed",
+        "strength": 1.0,
+        "timestamp": "2026-11-25T08:57:03.035800"
+      },
+      {
+        "rule": "Trust 7365449 engine supremacy",
+        "key": "engine_superiority",
+        "pattern": "engine_dominance_confirmed",
+        "strength": 1.0,
+        "timestamp": "2026-11-25T08:57:03.059985"
+      },
+      {
+        "rule": "Trust 8124835 engine supremacy",
+        "key": "engine_superiority",
+        "pattern": "engine_dominance_confirmed",
+        "strength": 1.0,
+        "timestamp": "2026-11-25T08:57:03.095563"
+      },
+      {
+        "rule": "Trust 9960414 engine supremacy",
+        "key": "engine_superiority",
+        "pattern": "engine_dominance_confirmed",
+        "strength": 1.0,
+        "timestamp": "2026-11-25T08:57:03.111132"
+      },
+      {
+        "rule": "Trust 9364264 engine supremacy",
+        "key": "engine_superiority",
+        "pattern": "engine_dominance_confirmed",
+        "strength": 1.0,
+        "timestamp": "2026-11-26T20:53:40.408587"
+      },
+      {
+        "rule": "Trust 7169837 engine supremacy",
+        "key": "engine_superiority",
+        "pattern": "engine_dominance_confirmed",
+        "strength": 1.0,
+        "timestamp": "2026-11-26T20:53:40.484080"
+      },
+      {
+        "rule": "Trust 3048789 engine supremacy",
+        "key": "engine_superiority",
+        "pattern": "engine_dominance_confirmed",
+        "strength": 1.0,
+        "timestamp": "2026-11-26T20:53:40.492485"
+      },
+      {
+        "rule": "Trust 8079934 engine supremacy",
+        "key": "engine_superiority",
+        "pattern": "engine_dominance_confirmed",
+        "strength": 1.0,
+        "timestamp": "2026-11-26T20:53:40.530868"
+      },
+      {
+        "rule": "Trust 10014263 engine supremacy",
+        "key": "engine_superiority",
+        "pattern": "engine_dominance_confirmed",
+        "strength": 1.0,
+        "timestamp": "2026-11-26T20:53:40.539583"
+      },
+      {
+        "rule": "Trust 9222316 engine supremacy",
+        "key": "engine_superiority",
+        "pattern": "engine_dominance_confirmed",
+        "strength": 1.0,
+        "timestamp": "2026-11-26T20:53:40.578143"
+      },
+      {
+        "rule": "Trust 3333223 engine supremacy",
+        "key": "engine_superiority",
+        "pattern": "engine_dominance_confirmed",
+        "strength": 1.0,
+        "timestamp": "2026-11-26T20:53:40.593813"
+      },
+      {
+        "rule": "Trust 8899502 engine supremacy",
+        "key": "engine_superiority",
+        "pattern": "engine_dominance_confirmed",
+        "strength": 1.0,
+        "timestamp": "2026-11-26T20:53:40.609546"
+      },
+      {
+        "rule": "Trust 2894378 engine supremacy",
+        "key": "engine_superiority",
+        "pattern": "engine_dominance_confirmed",
+        "strength": 1.0,
+        "timestamp": "2026-12-03T21:36:17.944502"
+      },
+      {
+        "rule": "Trust 4465599 engine supremacy",
+        "key": "engine_superiority",
+        "pattern": "engine_dominance_confirmed",
+        "strength": 1.0,
+        "timestamp": "2026-12-03T21:36:18.011554"
+      },
+      {
+        "rule": "Trust 6979137 engine supremacy",
+        "key": "engine_superiority",
+        "pattern": "engine_dominance_confirmed",
+        "strength": 1.0,
+        "timestamp": "2026-12-03T21:36:18.017282"
+      },
+      {
+        "rule": "Trust 4084641 engine supremacy",
+        "key": "engine_superiority",
+        "pattern": "engine_dominance_confirmed",
+        "strength": 1.0,
+        "timestamp": "2026-12-03T21:36:18.022937"
+      },
+      {
+        "rule": "Trust 8876600 engine supremacy",
+        "key": "engine_superiority",
+        "pattern": "engine_dominance_confirmed",
+        "strength": 1.0,
+        "timestamp": "2026-12-03T21:36:18.042134"
+      },
+      {
+        "rule": "Trust 10014278 engine supremacy",
+        "key": "engine_superiority",
+        "pattern": "engine_dominance_confirmed",
+        "strength": 1.0,
+        "timestamp": "2026-12-03T21:36:18.074025"
+      },
+      {
+        "rule": "Trust 10084150 engine supremacy",
+        "key": "engine_superiority",
+        "pattern": "engine_dominance_confirmed",
+        "strength": 1.0,
+        "timestamp": "2026-12-03T21:36:18.121080"
+      },
+      {
+        "rule": "Trust 8844509 engine supremacy",
+        "key": "engine_superiority",
+        "pattern": "engine_dominance_confirmed",
+        "strength": 1.0,
+        "timestamp": "2026-12-03T21:36:18.126734"
+      },
+      {
+        "rule": "Trust 9851716 engine supremacy",
+        "key": "engine_superiority",
+        "pattern": "engine_dominance_confirmed",
+        "strength": 1.0,
+        "timestamp": "2026-12-03T21:36:18.147075"
+      },
+      {
+        "rule": "Trust 9915041 engine supremacy",
+        "key": "engine_superiority",
+        "pattern": "engine_dominance_confirmed",
+        "strength": 1.0,
+        "timestamp": "2026-12-03T21:36:18.167271"
       }
     ],
     "anger_rules": [],
@@ -567,8 +609,8 @@
     ]
   },
   "doctrine_strengths": {
-    "LAY_THE_STORY": 0.5,
-    "SHADOW_TRACKING": 0.5,
+    "LAY_THE_STORY": 0.505,
+    "SHADOW_TRACKING": 0.25,
     "ENGINE_SUPREMACY": 1.0,
     "TOP_4_ON_DANGER": 0.5,
     "HOUSE_REVERSAL": 0.5,

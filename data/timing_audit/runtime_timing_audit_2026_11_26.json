@@ -1,0 +1,426 @@
+{
+  "date": "2026-11-26",
+  "commit_sha": "6749a3fd006566dfd699137bc90f7e93bd81cc40",
+  "source": "rp_merged",
+  "total_runtime_sec": 131.5067,
+  "spotlight_runners_parsed": 345,
+  "pdf_intel_runners_attached": 345,
+  "stages": [
+    {
+      "stage": "preflight",
+      "duration_sec": 16.2316,
+      "races": 0,
+      "runners": 0,
+      "notes": ""
+    },
+    {
+      "stage": "racecard_load",
+      "duration_sec": 6.1947,
+      "races": 37,
+      "runners": 0,
+      "notes": ""
+    },
+    {
+      "stage": "normalize",
+      "duration_sec": 0.3313,
+      "races": 37,
+      "runners": 368,
+      "notes": ""
+    },
+    {
+      "stage": "pdf_intel_preload",
+      "duration_sec": 1.8967,
+      "races": 5,
+      "runners": 0,
+      "notes": "5/5 courses with RP-merged data"
+    },
+    {
+      "stage": "persist",
+      "duration_sec": 105.6117,
+      "races": 35,
+      "runners": 345,
+      "notes": ""
+    },
+    {
+      "stage": "telegram",
+      "duration_sec": 0.2951,
+      "races": 0,
+      "runners": 0,
+      "notes": ""
+    },
+    {
+      "stage": "local_backup",
+      "duration_sec": 0.0211,
+      "races": 0,
+      "runners": 0,
+      "notes": ""
+    },
+    {
+      "stage": "runner_snapshots",
+      "duration_sec": 0.9245,
+      "races": 35,
+      "runners": 345,
+      "notes": ""
+    }
+  ],
+  "race_timings": [
+    {
+      "race_id": "931871",
+      "course": "Chelmsford (AW)",
+      "off_time": "4.30",
+      "runners": 13,
+      "score_race_velo_prime_sec": 2.8367,
+      "per_runner_avg_ms": 218.207,
+      "pdf_intel_attached_count": 13,
+      "spotlight_parsed_count": 13
+    },
+    {
+      "race_id": "933633",
+      "course": "Chelmsford (AW)",
+      "off_time": "5.00",
+      "runners": 12,
+      "score_race_velo_prime_sec": 1.0017,
+      "per_runner_avg_ms": 83.479,
+      "pdf_intel_attached_count": 12,
+      "spotlight_parsed_count": 12
+    },
+    {
+      "race_id": "934292",
+      "course": "Chelmsford (AW)",
+      "off_time": "5.30",
+      "runners": 13,
+      "score_race_velo_prime_sec": 1.376,
+      "per_runner_avg_ms": 105.844,
+      "pdf_intel_attached_count": 13,
+      "spotlight_parsed_count": 13
+    },
+    {
+      "race_id": "931870",
+      "course": "Chelmsford (AW)",
+      "off_time": "6.00",
+      "runners": 7,
+      "score_race_velo_prime_sec": 0.7255,
+      "per_runner_avg_ms": 103.645,
+      "pdf_intel_attached_count": 7,
+      "spotlight_parsed_count": 7
+    },
+    {
+      "race_id": "931868",
+      "course": "Chelmsford (AW)",
+      "off_time": "6.30",
+      "runners": 7,
+      "score_race_velo_prime_sec": 0.6584,
+      "per_runner_avg_ms": 94.051,
+      "pdf_intel_attached_count": 7,
+      "spotlight_parsed_count": 7
+    },
+    {
+      "race_id": "931866",
+      "course": "Chelmsford (AW)",
+      "off_time": "7.00",
+      "runners": 6,
+      "score_race_velo_prime_sec": 0.4886,
+      "per_runner_avg_ms": 81.434,
+      "pdf_intel_attached_count": 6,
+      "spotlight_parsed_count": 6
+    },
+    {
+      "race_id": "931872",
+      "course": "Chelmsford (AW)",
+      "off_time": "7.30",
+      "runners": 12,
+      "score_race_velo_prime_sec": 1.1223,
+      "per_runner_avg_ms": 93.526,
+      "pdf_intel_attached_count": 12,
+      "spotlight_parsed_count": 12
+    },
+    {
+      "race_id": "931869",
+      "course": "Chelmsford (AW)",
+      "off_time": "8.00",
+      "runners": 8,
+      "score_race_velo_prime_sec": 0.6371,
+      "per_runner_avg_ms": 79.642,
+      "pdf_intel_attached_count": 8,
+      "spotlight_parsed_count": 8
+    },
+    {
+      "race_id": "931867",
+      "course": "Chelmsford (AW)",
+      "off_time": "8.30",
+      "runners": 10,
+      "score_race_velo_prime_sec": 0.9361,
+      "per_runner_avg_ms": 93.606,
+      "pdf_intel_attached_count": 10,
+      "spotlight_parsed_count": 10
+    },
+    {
+      "race_id": "931666",
+      "course": "Lingfield",
+      "off_time": "12.37",
+      "runners": 7,
+      "score_race_velo_prime_sec": 0.4914,
+      "per_runner_avg_ms": 70.206,
+      "pdf_intel_attached_count": 7,
+      "spotlight_parsed_count": 7
+    },
+    {
+      "race_id": "931667",
+      "course": "Lingfield",
+      "off_time": "1.12",
+      "runners": 6,
+      "score_race_velo_prime_sec": 0.4967,
+      "per_runner_avg_ms": 82.776,
+      "pdf_intel_attached_count": 6,
+      "spotlight_parsed_count": 6
+    },
+    {
+      "race_id": "931663",
+      "course": "Lingfield",
+      "off_time": "1.47",
+      "runners": 12,
+      "score_race_velo_prime_sec": 1.0042,
+      "per_runner_avg_ms": 83.682,
+      "pdf_intel_attached_count": 12,
+      "spotlight_parsed_count": 12
+    },
+    {
+      "race_id": "931662",
+      "course": "Lingfield",
+      "off_time": "2.22",
+      "runners": 6,
+      "score_race_velo_prime_sec": 0.4405,
+      "per_runner_avg_ms": 73.42,
+      "pdf_intel_attached_count": 6,
+      "spotlight_parsed_count": 6
+    },
+    {
+      "race_id": "931664",
+      "course": "Lingfield",
+      "off_time": "2.57",
+      "runners": 9,
+      "score_race_velo_prime_sec": 0.7632,
+      "per_runner_avg_ms": 84.8,
+      "pdf_intel_attached_count": 9,
+      "spotlight_parsed_count": 9
+    },
+    {
+      "race_id": "931665",
+      "course": "Lingfield",
+      "off_time": "3.32",
+      "runners": 7,
+      "score_race_velo_prime_sec": 0.4646,
+      "per_runner_avg_ms": 66.377,
+      "pdf_intel_attached_count": 7,
+      "spotlight_parsed_count": 7
+    },
+    {
+      "race_id": "931669",
+      "course": "Market Rasen",
+      "off_time": "11.54",
+      "runners": 8,
+      "score_race_velo_prime_sec": 0.6759,
+      "per_runner_avg_ms": 84.488,
+      "pdf_intel_attached_count": 8,
+      "spotlight_parsed_count": 8
+    },
+    {
+      "race_id": "931674",
+      "course": "Market Rasen",
+      "off_time": "12.29",
+      "runners": 10,
+      "score_race_velo_prime_sec": 0.8924,
+      "per_runner_avg_ms": 89.239,
+      "pdf_intel_attached_count": 10,
+      "spotlight_parsed_count": 10
+    },
+    {
+      "race_id": "931668",
+      "course": "Market Rasen",
+      "off_time": "1.04",
+      "runners": 5,
+      "score_race_velo_prime_sec": 0.5446,
+      "per_runner_avg_ms": 108.917,
+      "pdf_intel_attached_count": 5,
+      "spotlight_parsed_count": 5
+    },
+    {
+      "race_id": "931672",
+      "course": "Market Rasen",
+      "off_time": "1.39",
+      "runners": 9,
+      "score_race_velo_prime_sec": 0.6866,
+      "per_runner_avg_ms": 76.294,
+      "pdf_intel_attached_count": 9,
+      "spotlight_parsed_count": 9
+    },
+    {
+      "race_id": "931670",
+      "course": "Market Rasen",
+      "off_time": "2.14",
+      "runners": 9,
+      "score_race_velo_prime_sec": 0.727,
+      "per_runner_avg_ms": 80.774,
+      "pdf_intel_attached_count": 9,
+      "spotlight_parsed_count": 9
+    },
+    {
+      "race_id": "931671",
+      "course": "Market Rasen",
+      "off_time": "2.49",
+      "runners": 10,
+      "score_race_velo_prime_sec": 0.7984,
+      "per_runner_avg_ms": 79.837,
+      "pdf_intel_attached_count": 10,
+      "spotlight_parsed_count": 10
+    },
+    {
+      "race_id": "931673",
+      "course": "Market Rasen",
+      "off_time": "3.24",
+      "runners": 9,
+      "score_race_velo_prime_sec": 0.7359,
+      "per_runner_avg_ms": 81.769,
+      "pdf_intel_attached_count": 9,
+      "spotlight_parsed_count": 9
+    },
+    {
+      "race_id": "931676",
+      "course": "Taunton",
+      "off_time": "12.20",
+      "runners": 6,
+      "score_race_velo_prime_sec": 0.4792,
+      "per_runner_avg_ms": 79.869,
+      "pdf_intel_attached_count": 6,
+      "spotlight_parsed_count": 6
+    },
+    {
+      "race_id": "931679",
+      "course": "Taunton",
+      "off_time": "12.55",
+      "runners": 8,
+      "score_race_velo_prime_sec": 0.6454,
+      "per_runner_avg_ms": 80.673,
+      "pdf_intel_attached_count": 8,
+      "spotlight_parsed_count": 8
+    },
+    {
+      "race_id": "931678",
+      "course": "Taunton",
+      "off_time": "1.30",
+      "runners": 7,
+      "score_race_velo_prime_sec": 0.6714,
+      "per_runner_avg_ms": 95.912,
+      "pdf_intel_attached_count": 7,
+      "spotlight_parsed_count": 7
+    },
+    {
+      "race_id": "931680",
+      "course": "Taunton",
+      "off_time": "2.05",
+      "runners": 11,
+      "score_race_velo_prime_sec": 1.1522,
+      "per_runner_avg_ms": 104.749,
+      "pdf_intel_attached_count": 11,
+      "spotlight_parsed_count": 11
+    },
+    {
+      "race_id": "934011",
+      "course": "Taunton",
+      "off_time": "2.40",
+      "runners": 5,
+      "score_race_velo_prime_sec": 0.4777,
+      "per_runner_avg_ms": 95.53,
+      "pdf_intel_attached_count": 5,
+      "spotlight_parsed_count": 5
+    },
+    {
+      "race_id": "931681",
+      "course": "Taunton",
+      "off_time": "3.15",
+      "runners": 6,
+      "score_race_velo_prime_sec": 0.5566,
+      "per_runner_avg_ms": 92.773,
+      "pdf_intel_attached_count": 6,
+      "spotlight_parsed_count": 6
+    },
+    {
+      "race_id": "934053",
+      "course": "Thurles",
+      "off_time": "12.11",
+      "runners": 14,
+      "score_race_velo_prime_sec": 1.2688,
+      "per_runner_avg_ms": 90.631,
+      "pdf_intel_attached_count": 14,
+      "spotlight_parsed_count": 14
+    },
+    {
+      "race_id": "934054",
+      "course": "Thurles",
+      "off_time": "12.46",
+      "runners": 7,
+      "score_race_velo_prime_sec": 0.6727,
+      "per_runner_avg_ms": 96.097,
+      "pdf_intel_attached_count": 7,
+      "spotlight_parsed_count": 7
+    },
+    {
+      "race_id": "934055",
+      "course": "Thurles",
+      "off_time": "1.21",
+      "runners": 16,
+      "score_race_velo_prime_sec": 1.5145,
+      "per_runner_avg_ms": 94.657,
+      "pdf_intel_attached_count": 16,
+      "spotlight_parsed_count": 16
+    },
+    {
+      "race_id": "934056",
+      "course": "Thurles",
+      "off_time": "1.56",
+      "runners": 11,
+      "score_race_velo_prime_sec": 1.0379,
+      "per_runner_avg_ms": 94.355,
+      "pdf_intel_attached_count": 11,
+      "spotlight_parsed_count": 11
+    },
+    {
+      "race_id": "934057",
+      "course": "Thurles",
+      "off_time": "2.31",
+      "runners": 20,
+      "score_race_velo_prime_sec": 2.1069,
+      "per_runner_avg_ms": 105.347,
+      "pdf_intel_attached_count": 20,
+      "spotlight_parsed_count": 20
+    },
+    {
+      "race_id": "934059",
+      "course": "Thurles",
+      "off_time": "3.06",
+      "runners": 18,
+      "score_race_velo_prime_sec": 1.6416,
+      "per_runner_avg_ms": 91.198,
+      "pdf_intel_attached_count": 18,
+      "spotlight_parsed_count": 18
+    },
+    {
+      "race_id": "934060",
+      "course": "Thurles",
+      "off_time": "3.39",
+      "runners": 21,
+      "score_race_velo_prime_sec": 1.7637,
+      "per_runner_avg_ms": 83.987,
+      "pdf_intel_attached_count": 21,
+      "spotlight_parsed_count": 21
+    }
+  ],
+  "flatline_summary": {
+    "flatline_count": 0,
+    "total_races": 35,
+    "flatline_pct": 0.0,
+    "fully_uniform_count": 0,
+    "majority_tied_count": 0,
+    "races": []
+  }
+}

@@ -1,9 +1,9 @@
 # VCP-03 — Coherence Burn-In — Operator Brief
-**Generated:** 2026-07-01T02:24:14.367085+00:00
+**Generated:** 2026-12-03T21:36:18.788687+00:00
 
-- Passing days: **2/10**
-- Days remaining: **8**
-- Total days logged: 2
+- Passing days: **6/10**
+- Days remaining: **4**
+- Total days logged: 6
 
 ## Final Classifications
 - VCP_03_BURN_IN_PROTOCOL_DOCUMENTED

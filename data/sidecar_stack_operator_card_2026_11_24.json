@@ -1,0 +1,709 @@
+{
+  "date": "2026-11-24",
+  "generated_at": "2026-11-24T09:11:47.344705+00:00",
+  "status": "OPERATOR_VISIBILITY_ONLY",
+  "thresholds": {
+    "vp30": 0.2979,
+    "mds_high": 0.1693,
+    "improve_high": 0.2892
+  },
+  "threshold_source": "place_signal_classifier.py",
+  "stacks": {
+    "ELITE_STACK": [
+      {
+        "race_id": "931843",
+        "horse": "Green Spain",
+        "horse_id": "9688532",
+        "course": "Lingfield (AW)",
+        "off_time": "12:38",
+        "race_name": "AWC Finals Day At Newcastle 26th March EBF Maiden Stakes (GBB Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.6287,
+        "market_deception_score": 0.2066,
+        "improvement_score": 0.3856,
+        "place_prob": 0.8528,
+        "stack_badges": [
+          "TIER_A",
+          "VP30",
+          "MDS_HIGH",
+          "IMP_HIGH"
+        ],
+        "stacks": [
+          "ELITE_STACK",
+          "STRONG_STACK_PLUS"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "934033",
+        "horse": "Forty Fifty",
+        "horse_id": "8210139",
+        "course": "Tramore",
+        "off_time": "12:45",
+        "race_name": "2027 Annual Badge At Tramore Racecourse Maiden Hurdle",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.5186,
+        "market_deception_score": 0.4322,
+        "improvement_score": 0.6743,
+        "place_prob": 0.9463,
+        "stack_badges": [
+          "TIER_A",
+          "VP30",
+          "MDS_HIGH",
+          "IMP_HIGH"
+        ],
+        "stacks": [
+          "ELITE_STACK",
+          "STRONG_STACK_PLUS"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "931835",
+        "horse": "Zajal",
+        "horse_id": "9991217",
+        "course": "Wolverhampton (AW)",
+        "off_time": "17:30",
+        "race_name": "All Weather Championship Is Back EBF Maiden Stakes (GBB/GBBPlus Race) (Div I)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.4859,
+        "market_deception_score": 0.2633,
+        "improvement_score": 0.2683,
+        "place_prob": 0.8412,
+        "stack_badges": [
+          "TIER_A",
+          "VP30",
+          "MDS_HIGH"
+        ],
+        "stacks": [
+          "ELITE_STACK",
+          "STRONG_STACK"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "934165",
+        "horse": "Haldon Fire",
+        "horse_id": "9960414",
+        "course": "Wolverhampton (AW)",
+        "off_time": "18:00",
+        "race_name": "All Weather Championship Is Back EBF Maiden Stakes (GBB/GBBPlus Race) (Div II)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.6655,
+        "market_deception_score": 0.2554,
+        "improvement_score": 0.3852,
+        "place_prob": 0.8959,
+        "stack_badges": [
+          "TIER_A",
+          "VP30",
+          "MDS_HIGH",
+          "IMP_HIGH"
+        ],
+        "stacks": [
+          "ELITE_STACK",
+          "STRONG_STACK_PLUS"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      }
+    ],
+    "STRONG_STACK_PLUS": [
+      {
+        "race_id": "931843",
+        "horse": "Green Spain",
+        "horse_id": "9688532",
+        "course": "Lingfield (AW)",
+        "off_time": "12:38",
+        "race_name": "AWC Finals Day At Newcastle 26th March EBF Maiden Stakes (GBB Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.6287,
+        "market_deception_score": 0.2066,
+        "improvement_score": 0.3856,
+        "place_prob": 0.8528,
+        "stack_badges": [
+          "TIER_A",
+          "VP30",
+          "MDS_HIGH",
+          "IMP_HIGH"
+        ],
+        "stacks": [
+          "ELITE_STACK",
+          "STRONG_STACK_PLUS"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "934033",
+        "horse": "Forty Fifty",
+        "horse_id": "8210139",
+        "course": "Tramore",
+        "off_time": "12:45",
+        "race_name": "2027 Annual Badge At Tramore Racecourse Maiden Hurdle",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.5186,
+        "market_deception_score": 0.4322,
+        "improvement_score": 0.6743,
+        "place_prob": 0.9463,
+        "stack_badges": [
+          "TIER_A",
+          "VP30",
+          "MDS_HIGH",
+          "IMP_HIGH"
+        ],
+        "stacks": [
+          "ELITE_STACK",
+          "STRONG_STACK_PLUS"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "934165",
+        "horse": "Haldon Fire",
+        "horse_id": "9960414",
+        "course": "Wolverhampton (AW)",
+        "off_time": "18:00",
+        "race_name": "All Weather Championship Is Back EBF Maiden Stakes (GBB/GBBPlus Race) (Div II)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.6655,
+        "market_deception_score": 0.2554,
+        "improvement_score": 0.3852,
+        "place_prob": 0.8959,
+        "stack_badges": [
+          "TIER_A",
+          "VP30",
+          "MDS_HIGH",
+          "IMP_HIGH"
+        ],
+        "stacks": [
+          "ELITE_STACK",
+          "STRONG_STACK_PLUS"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      }
+    ],
+    "STRONG_STACK": [
+      {
+        "race_id": "934034",
+        "horse": "Even Tho",
+        "horse_id": "8489848",
+        "course": "Tramore",
+        "off_time": "13:15",
+        "race_name": "New Years Day Discount Tickets Online Mares Maiden Hurdle",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "D",
+        "velo_prime_prob": 0.3029,
+        "market_deception_score": 0.21,
+        "improvement_score": 0.0769,
+        "place_prob": 0.2581,
+        "stack_badges": [
+          "VP30",
+          "MDS_HIGH"
+        ],
+        "stacks": [
+          "STRONG_STACK"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "931835",
+        "horse": "Zajal",
+        "horse_id": "9991217",
+        "course": "Wolverhampton (AW)",
+        "off_time": "17:30",
+        "race_name": "All Weather Championship Is Back EBF Maiden Stakes (GBB/GBBPlus Race) (Div I)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.4859,
+        "market_deception_score": 0.2633,
+        "improvement_score": 0.2683,
+        "place_prob": 0.8412,
+        "stack_badges": [
+          "TIER_A",
+          "VP30",
+          "MDS_HIGH"
+        ],
+        "stacks": [
+          "ELITE_STACK",
+          "STRONG_STACK"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      }
+    ],
+    "VP30_IMPROVE": [
+      {
+        "race_id": "931836",
+        "horse": "Baandee",
+        "horse_id": "8124835",
+        "course": "Wolverhampton (AW)",
+        "off_time": "17:00",
+        "race_name": "Midnite Ain't Your Grandad's Bookie EBF Novice Stakes (GBB Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.6834,
+        "market_deception_score": 0.148,
+        "improvement_score": 0.2904,
+        "place_prob": 0.8865,
+        "stack_badges": [
+          "TIER_A",
+          "VP30",
+          "IMP_HIGH"
+        ],
+        "stacks": [
+          "VP30_IMPROVE"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      }
+    ],
+    "VP30_BASE": [
+      {
+        "race_id": "931844",
+        "horse": "Fair Dinkum",
+        "horse_id": "4728086",
+        "course": "Lingfield (AW)",
+        "off_time": "11:38",
+        "race_name": "Midnite Ain't Your Grandad's Bookie Handicap",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.508,
+        "market_deception_score": 0.0472,
+        "improvement_score": 0.0763,
+        "place_prob": 0.7753,
+        "stack_badges": [
+          "TIER_A",
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "931639",
+        "horse": "Bravethewaves",
+        "horse_id": "3900247",
+        "course": "Southwell",
+        "off_time": "11:56",
+        "race_name": "Join The Southwell Racecourse Corporate Club Handicap Chase",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.3545,
+        "market_deception_score": 0.0532,
+        "improvement_score": 0.0763,
+        "place_prob": 0.5781,
+        "stack_badges": [
+          "TIER_A",
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "931848",
+        "horse": "Alpha Legend",
+        "horse_id": "9153175",
+        "course": "Lingfield (AW)",
+        "off_time": "12:08",
+        "race_name": "AWC Season 14 Has Begun Nursery Handicap",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.6084,
+        "market_deception_score": 0.0154,
+        "improvement_score": 0.0787,
+        "place_prob": 0.7068,
+        "stack_badges": [
+          "TIER_A",
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "931638",
+        "horse": "Could Be You",
+        "horse_id": "7139205",
+        "course": "Southwell",
+        "off_time": "12:26",
+        "race_name": "Dance Through The Decades Christmas Parties Novices' Handicap Chase",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.3955,
+        "market_deception_score": 0.0419,
+        "improvement_score": 0.0713,
+        "place_prob": 0.6648,
+        "stack_badges": [
+          "TIER_A",
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "931849",
+        "horse": "Defiant Dream",
+        "horse_id": "9331765",
+        "course": "Lingfield (AW)",
+        "off_time": "13:08",
+        "race_name": "All-Weather Championship Is Back Nursery Handicap",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.517,
+        "market_deception_score": 0.036,
+        "improvement_score": 0.0651,
+        "place_prob": 0.6795,
+        "stack_badges": [
+          "TIER_A",
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "934164",
+        "horse": "Made In Reugny",
+        "horse_id": "8299929",
+        "course": "Southwell",
+        "off_time": "13:26",
+        "race_name": "Winter Ladies Night Saturday 28th November Maiden Hurdle (GBB Race) (Div II)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "B",
+        "velo_prime_prob": 0.3689,
+        "market_deception_score": 0.1627,
+        "improvement_score": 0.0837,
+        "place_prob": 0.2368,
+        "stack_badges": [
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "931842",
+        "horse": "Shangri La",
+        "horse_id": "8101901",
+        "course": "Lingfield (AW)",
+        "off_time": "13:38",
+        "race_name": "Midnite It's Actually Pretty Good Maiden Stakes (GBB/GBBPlus Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.495,
+        "market_deception_score": 0.0859,
+        "improvement_score": 0.2266,
+        "place_prob": 0.7553,
+        "stack_badges": [
+          "TIER_A",
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "934035",
+        "horse": "Clash Gold",
+        "horse_id": "6921045",
+        "course": "Tramore",
+        "off_time": "13:45",
+        "race_name": "Book A Table For New Years Day Mares Handicap Hurdle",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "B",
+        "velo_prime_prob": 0.3408,
+        "market_deception_score": 0.0349,
+        "improvement_score": 0.0955,
+        "place_prob": 0.4663,
+        "stack_badges": [
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "931641",
+        "horse": "Nobody Told Me",
+        "horse_id": "4465599",
+        "course": "Southwell",
+        "off_time": "13:56",
+        "race_name": "Festive Fixtures At Southwell Racecourse Novices' Limited Handicap Hurdle",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.4682,
+        "market_deception_score": 0.0623,
+        "improvement_score": 0.1029,
+        "place_prob": 0.6781,
+        "stack_badges": [
+          "TIER_A",
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "931847",
+        "horse": "Sovereign Class",
+        "horse_id": "6974132",
+        "course": "Lingfield (AW)",
+        "off_time": "14:38",
+        "race_name": "ARC All Weather Bonus Is Back Handicap (Div I)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.3916,
+        "market_deception_score": 0.0151,
+        "improvement_score": 0.035,
+        "place_prob": 0.6528,
+        "stack_badges": [
+          "TIER_A",
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "931846",
+        "horse": "Akrivos",
+        "horse_id": "7816045",
+        "course": "Lingfield (AW)",
+        "off_time": "15:38",
+        "race_name": "AWC Trials Day - Lingfield 2nd Jan 2027 Handicap",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "B",
+        "velo_prime_prob": 0.3822,
+        "market_deception_score": 0.0096,
+        "improvement_score": 0.0339,
+        "place_prob": 0.288,
+        "stack_badges": [
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "931841",
+        "horse": "Mehmar",
+        "horse_id": "4315465",
+        "course": "Wolverhampton (AW)",
+        "off_time": "16:30",
+        "race_name": "Midnite It's Actually Pretty Good Apprentice Handicap",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.4535,
+        "market_deception_score": 0.0374,
+        "improvement_score": 0.0314,
+        "place_prob": 0.7214,
+        "stack_badges": [
+          "TIER_A",
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "931839",
+        "horse": "High Calibre",
+        "horse_id": "8881348",
+        "course": "Wolverhampton (AW)",
+        "off_time": "18:30",
+        "race_name": "AWC Finals Day At Newcastle 26th March Nursery Handicap (GBBPlus Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.7072,
+        "market_deception_score": 0.1178,
+        "improvement_score": 0.0308,
+        "place_prob": 0.934,
+        "stack_badges": [
+          "TIER_A",
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "931838",
+        "horse": "Enola Grey",
+        "horse_id": "4303378",
+        "course": "Wolverhampton (AW)",
+        "off_time": "19:30",
+        "race_name": "AWC Season 14 Has Begun Fillies' Handicap",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.3983,
+        "market_deception_score": 0.0163,
+        "improvement_score": 0.0693,
+        "place_prob": 0.6539,
+        "stack_badges": [
+          "TIER_A",
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "931837",
+        "horse": "Midnight Rumble",
+        "horse_id": "5285711",
+        "course": "Wolverhampton (AW)",
+        "off_time": "20:00",
+        "race_name": "Midnite Built Different Handicap (GBBPlus Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "B",
+        "velo_prime_prob": 0.3678,
+        "market_deception_score": 0.0128,
+        "improvement_score": 0.0778,
+        "place_prob": 0.4001,
+        "stack_badges": [
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "931840",
+        "horse": "Rye",
+        "horse_id": "6582580",
+        "course": "Wolverhampton (AW)",
+        "off_time": "20:30",
+        "race_name": "Midnite A Next Generation Betting App Handicap",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "B",
+        "velo_prime_prob": 0.4412,
+        "market_deception_score": 0.0858,
+        "improvement_score": 0.1282,
+        "place_prob": 0.8459,
+        "stack_badges": [
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      }
+    ],
+    "SUPPRESS": [
+      {
+        "race_id": "934039",
+        "horse": "Shuil Solas",
+        "horse_id": "9494778",
+        "course": "Tramore",
+        "off_time": "15:50",
+        "race_name": "Irish Stallion Farms EBF Mares (Ladies Pro/Am) INH Flat Race",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "B",
+        "velo_prime_prob": 0.2174,
+        "market_deception_score": 0.1672,
+        "improvement_score": 0.3208,
+        "place_prob": 0.5114,
+        "stack_badges": [
+          "IMP_HIGH"
+        ],
+        "stacks": [
+          "SUPPRESS"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      }
+    ]
+  },
+  "counts": {
+    "total_races": 33,
+    "metadata_complete_count": 33,
+    "metadata_missing_count": 0,
+    "metadata_coverage": 1.0,
+    "vp30_count": 22,
+    "elite_stack_count": 4,
+    "strong_stack_plus_count": 3,
+    "strong_stack_count": 2,
+    "vp30_improve_count": 1,
+    "vp30_base_count": 16,
+    "suppress_count": 1
+  },
+  "metadata_audit": {
+    "metadata_coverage": 1.0,
+    "metadata_complete_count": 33,
+    "metadata_missing_count": 0
+  },
+  "disclaimer": "OPERATOR VISIBILITY ONLY \u2014 These are sidecar stack signals. They do not change live scoring, do not trigger staking, and are not betting instructions."
+}

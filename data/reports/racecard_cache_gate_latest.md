@@ -1,18 +1,18 @@
-# Racecard Cache Gate — 2026-05-26
+# Racecard Cache Gate — 2026-12-03
 
 **Verdict:** PASS  
-**Source:** unknown  
-**Run at:** 2026-11-13T02:00:01.561591Z  
-**Races (UK/IRE):** 48  
-**Runners:** 384  
-**Courses:** Ballinrobe, Bath, Dundalk (AW), Leicester, Lingfield, Plumpton, Redcar
+**Source:** rp_merged  
+**Run at:** 2026-12-03T19:01:00.580582Z  
+**Races (UK/IRE):** 39  
+**Runners:** 343  
+**Courses:** Chelmsford (AW), Leicester, Market Rasen, Southwell (AW), Thurles, Wincanton
 
 ## Checks
 
-- ✓ **date_match**: date confirmed: 2026-05-26
-- ✓ **race_count**: 48 UK/IRE races with runners (min 15)
-- ✓ **course_coverage**: 7 unique courses: ['Ballinrobe', 'Bath', 'Dundalk (AW)', 'Leicester', 'Lingfield', 'Plumpton', 'Redcar'] (min 3)
-- ✓ **runner_count**: 384 total runners (min 80)
-- ✓ **metadata_coverage**: 384/384 runners have required fields (100.0%)
-- ✓ **rpr_live_leak** _(warn-only)_: 0 runners have rpr (accepted — RPR_ACCEPTED policy)
-- ✓ **sidecar_date_match** _(warn-only)_: Supabase unavailable — sidecar check skipped
+- ✓ **date_match**: date confirmed: 2026-12-03
+- ✓ **race_count**: 39 UK/IRE races with runners (min 15)
+- ✓ **course_coverage**: 6 unique courses: ['Chelmsford (AW)', 'Leicester', 'Market Rasen', 'Southwell (AW)', 'Thurles', 'Wincanton'] (min 3)
+- ✓ **runner_count**: 343 total runners (min 80)
+- ✓ **metadata_coverage**: 343/343 runners have required fields (100.0%) (rp_merged: jockey excluded — may not be declared)
+- ✓ **rpr_live_leak** _(warn-only)_: 296 runners have rpr (accepted — RPR_ACCEPTED policy)
+- ✓ **sidecar_date_match** _(warn-only)_: RPDC covers 39/39 racecard races (100%)

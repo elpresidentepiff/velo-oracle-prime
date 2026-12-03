@@ -1,0 +1,59 @@
+{
+  "races_studied": 39,
+  "predictions_matched": 39,
+  "results_matched": 39,
+  "winners_found": 10,
+  "strike_rate": 0.2564102564102564,
+  "top_1_accuracy": 0.2564102564102564,
+  "top_3_accuracy": null,
+  "top_3_accuracy_status": "UNAVAILABLE_MISSING_RANKING_DATA",
+  "brier_score": 0.27147062128205124,
+  "calibration_error": 0.2447051282051282,
+  "calibration_error_status": "CALCULATED",
+  "wrong_horse_count": 19,
+  "calibration_error_count": 10,
+  "market_lied_count": 0,
+  "chaos_race_count": 0,
+  "data_error_count": 0,
+  "biggest_confidence_misses": [
+    {
+      "race_id": "932898",
+      "horse": "Blue Samuna",
+      "prob": 0.9271,
+      "result": "LOSS"
+    },
+    {
+      "race_id": "932649",
+      "horse": "Mythical Bird",
+      "prob": 0.8416,
+      "result": "LOSS"
+    },
+    {
+      "race_id": "932666",
+      "horse": "Western Soldier",
+      "prob": 0.7361,
+      "result": "LOSS"
+    }
+  ],
+  "strongest_correct_predictions": [
+    {
+      "race_id": "932899",
+      "horse": "Intervention",
+      "prob": 0.7382,
+      "result": "WIN"
+    },
+    {
+      "race_id": "932663",
+      "horse": "Our Wee Horse",
+      "prob": 0.7193,
+      "result": "WIN"
+    },
+    {
+      "race_id": "932877",
+      "horse": "Seddeeg",
+      "prob": 0.6983,
+      "result": "WIN"
+    }
+  ],
+  "sigma_verdict": "WEAK_DAY"
+}
