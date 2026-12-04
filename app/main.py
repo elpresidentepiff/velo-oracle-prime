@@ -3030,7 +3030,9 @@ async def governed_card(date: str = Query(default=None), allow_fallback: bool = 
 
     # ── Source 1: local verdict JSON ─────────────────────────────────────────
     verdict_path = root / "data" / f"velo_prime_verdicts_{date_tag}.json"
-    if not verdict_path.exists():
+    # Always re-sync for today: picks up intraday rescores (file exists but is stale).
+    _is_today = date_tag == utc_now().strftime("%Y_%m_%d")
+    if not verdict_path.exists() or _is_today:
         try:
             from scripts.ops.sync_verdicts_from_supabase import (
                 sync_local_verdict_archive as _sync_local_verdict_archive,
