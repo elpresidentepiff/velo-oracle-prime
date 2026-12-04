@@ -3486,6 +3486,20 @@ async def governed_card(date: str = Query(default=None), allow_fallback: bool = 
             return "WATCH_SKEPTICAL", flags
         return "LOW_QUALITY_SKEPTICAL", flags
 
+    def _build_verdict_explanation(top: dict, course: str, verdict_row: dict) -> str:
+        try:
+            from src.intelligence.explanation_generator import generate_decision_explanation as _gen
+            race_ctx = {
+                "course": course,
+                "going": top.get("going") or verdict_row.get("going") or "",
+                "distance": top.get("distance") or verdict_row.get("distance") or "",
+                "tier": top.get("tier") or verdict_row.get("tier") or verdict_row.get("decision_tier") or "",
+            }
+            top["tier"] = race_ctx["tier"]
+            return _gen(top, race_ctx)
+        except Exception:
+            return ""
+
     def _course_master_key(value: str) -> str:
         key = re.sub(r"[^a-z0-9]+", "", str(value or "").lower())
         if key == "wolverhampton":
@@ -3723,6 +3737,7 @@ async def governed_card(date: str = Query(default=None), allow_fallback: bool = 
                 "course_master_confidence": _course_master.get("master_confidence"),
                 "course_master_reasons": _course_master.get("reasons") or [],
                 "course_master_warnings": _course_master.get("warnings") or [],
+                "verdict_explanation": _build_verdict_explanation(top, course, v),
             }
         )
 

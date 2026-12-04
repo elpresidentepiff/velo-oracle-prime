@@ -372,7 +372,7 @@ def build_scorecard(date: str) -> tuple[list[dict], dict]:
                 course=course,
                 off_time=off_time,
                 model_name="SQPE_NO_RPR_SHADOW",
-                lane_name="shadow",
+                lane_name="value_finder",
                 source_path="Supabase velo_verdicts.full_analysis.predictions[]",
                 source_field="sqpe_no_rpr_shadow_prob",
                 sort_direction="descending",
@@ -384,7 +384,7 @@ def build_scorecard(date: str) -> tuple[list[dict], dict]:
                 result_position=nr_outcome.get("position"),
                 win=nr_outcome.get("win"),
                 frame=nr_outcome.get("frame"),
-                policy_decision="N/A (no policy layer for this shadow field)",
+                policy_decision="ACTIVE_VALUE_FINDER (paper only, no live staking)",
                 stake_authorised=False,
                 dashboard_visible=True,
                 learning_class="TIE_UNRESOLVED"

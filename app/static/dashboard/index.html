@@ -3414,6 +3414,9 @@ table.mdl-table tr:hover { background: var(--bg-hover); }
 .tl-lane-label-nr  { color: var(--purple); }
 .tl-lane-label-sh  { color: var(--green); }
 .tl-lane-label-tri { color: var(--amber); }
+.rc-velo-voice { margin: 8px 0 4px; padding: 8px 12px; border-left: 2px solid var(--gold); background: rgba(255,200,0,0.04); font-size: 0.82rem; line-height: 1.5; color: var(--fg-secondary); }
+.rc-velo-voice-label { color: var(--gold); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.08em; margin-right: 8px; }
+.rc-velo-voice-text { color: var(--fg-primary); }
 .tl-lane-empty { color: var(--fg-muted); font-size: 9px; padding: 4px 0; }
 .tl-horse {
   font-family: var(--font-mono);
@@ -4480,7 +4483,7 @@ function renderRaceCards(rows, toMin, ovVerdicts, threeOptData) {
 
     // ── NO-RPR lane ────────────────────────────────────────────────
     html += '<div class="tl-lane">';
-    html += '<div class="tl-lane-header"><span class="tl-lane-label-nr">NO-RPR</span><span class="rc-full-field-note">DOCTRINE MODEL</span></div>';
+    html += '<div class="tl-lane-header"><span class="tl-lane-label-nr">VALUE FINDER</span><span class="rc-full-field-note">BIGGER PRICE COMPANION</span></div>';
 
     const canonicalNoRpr = canonicalRows.find(r => r.model_label === 'SQPE_NO_RPR_SHADOW' && Number(r.rank) === 1);
     const nrHorse = r0.no_rpr_top_horse || (canonicalNoRpr ? canonicalNoRpr.horse : '') || '';
@@ -4609,6 +4612,11 @@ function renderRaceCards(rows, toMin, ovVerdicts, threeOptData) {
     }
     html += '</div>'; // end Course Master lane
     html += '</div>'; // end tl-lanes
+
+    // ── VELO Voice ─────────────────────────────────────────────────────────
+    if (r0.verdict_explanation) {
+      html += `<div class="rc-velo-voice"><span class="rc-velo-voice-label">VELO</span><span class="rc-velo-voice-text">${esc(r0.verdict_explanation)}</span></div>`;
+    }
 
     if (runners.length > 3) {
       html += `<details class="rc-full-field">

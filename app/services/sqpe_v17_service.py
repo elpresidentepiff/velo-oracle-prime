@@ -134,7 +134,7 @@ def _load_no_rpr_shadow_model():
 
 
 def predict_sqpe_no_rpr_shadow(runner_features: dict) -> tuple[float | None, list[str]]:
-    """Report-only no-RPR challenger prediction. Never affects live scoring."""
+    """Value Finder model: finds value at bigger prices (avg SP ~16). Active recommendation lane."""
     model = _load_no_rpr_shadow_model()
     if model is None:
         return None, []

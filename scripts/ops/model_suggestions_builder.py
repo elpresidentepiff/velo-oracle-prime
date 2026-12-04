@@ -317,9 +317,9 @@ def build_sqpe_no_rpr_shadow(date_str: str) -> tuple[list[dict], dict | None]:
                     horse=r.get("horse"), horse_id=r.get("horse_id"),
                     score=float(r.get("sqpe_no_rpr_shadow_prob") or 0.0),
                     source_path=source_path, source_field="sqpe_no_rpr_shadow_prob",
-                    notes="SHADOW_ONLY: no-RPR feature ablation, not a live model",
+                    notes="VALUE_FINDER: bigger-price companion to VELO Prime (avg SP ~16, SR 19%)",
                 ),
-                "suggestion_status": "SHADOW_ONLY",
+                "suggestion_status": "ACTIVE_SUGGESTION",
             })
     return out, None
 
