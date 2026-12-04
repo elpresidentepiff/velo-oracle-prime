@@ -1478,6 +1478,9 @@ def _open_pipeline_run(db, date_str: str, rescore_reason: str | None = None) -> 
 
 def _close_pipeline_run(db, run_id: str | None, status: str, races: int, runners: int, error: str | None = None):
     """Close a pipeline_runs row with final stats."""
+    if status == "PASS" and (races <= 0 or runners <= 0):
+        status = "FAIL"
+        error = "EMPTY_SCORING_RUN"
     if not run_id:
         return
     try:
@@ -3130,9 +3133,12 @@ def main():
             print(f"  [HARNESS WARN] Observability packet write failed: {_obs_exc}")
     # ─────────────────────────────────────────────────────────────────────
 
-    if persist_fail > 0 and persist_ok == 0:
+    if (persist_fail > 0 and persist_ok == 0) or (persistence_enabled and (persist_ok <= 0 or total_runners <= 0)):
         # Total failure — nothing persisted
-        err_summary = f"{persist_fail} persist failures, {len(score_errors)} score errors"
+        err_summary = (
+            f"{persist_fail} persist failures, {len(score_errors)} score errors; "
+            f"persisted races={persist_ok}, runners={total_runners}"
+        )
         _close_pipeline_run(db, run_id, "FAIL", persist_ok, total_runners, err_summary)
         if persistence_enabled:
             _emit_daily_truth_packet(date_str, repair_local_archive=True)

@@ -62,13 +62,21 @@ def test_a_pass_records_how_many_races_and_results_it_settled(monkeypatch: pytes
     """2026-11-04 to 2026-11-14: every nightly row read PASS / 0 races / 0 results, settled or not."""
     patches = _capture_patches(monkeypatch)
 
-    sigma._close_sigma_run("run-1", status="PASS", races_processed=36, results_processed=35)
+    sigma._close_sigma_run("run-1", status="PASS", races_processed=36, results_processed=36)
 
     assert patches[0]["method"] == "PATCH"
     assert patches[0]["path"] == "/pipeline_runs?id=eq.run-1"
     data = patches[0]["data"]
     assert (data["status"], data["run_state"]) == ("PASS", "completed")
-    assert (data["races_processed"], data["results_processed"]) == (36, 35)
+    assert (data["races_processed"], data["results_processed"]) == (36, 36)
+
+
+@pytest.mark.parametrize("races,results", [(0, 0), (39, 37), (1, 0), (None, None), (1, 2)])
+def test_incomplete_sigma_cannot_close_as_pass(monkeypatch: pytest.MonkeyPatch, races, results) -> None:
+    patches = _capture_patches(monkeypatch)
+    sigma._close_sigma_run("run-1", status="PASS", races_processed=races, results_processed=results)
+    assert patches[0]["data"]["status"] == "FAIL"
+    assert patches[0]["data"]["error_message"] == "SIGMA_AUDIT_PERSISTENCE_INCOMPLETE"
 
 
 def test_a_failure_without_counts_leaves_the_count_columns_alone(monkeypatch: pytest.MonkeyPatch) -> None:
