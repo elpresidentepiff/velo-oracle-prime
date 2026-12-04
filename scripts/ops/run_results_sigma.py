@@ -278,6 +278,16 @@ def _open_sigma_run(source_date: str) -> str | None:
 _SIGMA_RUN_CLOSED = False
 
 
+def _sigma_persistence_complete(races_processed: int | None, results_processed: int | None) -> bool:
+    """A light Sigma run is complete only when every matched race has an audit row."""
+    return (
+        races_processed is not None
+        and results_processed is not None
+        and races_processed > 0
+        and results_processed == races_processed
+    )
+
+
 def _close_sigma_run(
     run_id: str | None,
     *,
@@ -294,6 +304,9 @@ def _close_sigma_run(
     and a PASS could not be told from an empty run.
     """
     global _SIGMA_RUN_CLOSED
+    if status == "PASS" and not _sigma_persistence_complete(races_processed, results_processed):
+        status = "FAIL"
+        error = "SIGMA_AUDIT_PERSISTENCE_INCOMPLETE"
     if not run_id or not SB_URL or not SB_KEY:
         return
     if _SIGMA_RUN_CLOSED:
@@ -1482,11 +1495,14 @@ def main():
         )
         if sb_upsert("/sigma_audits", sigma_row, "race_id"):
             sigma_ok += 1
-    print(
-        f"  PASS: {sigma_ok}/{total_matched} sigma_audits rows written"
-        if sigma_ok
-        else "  FAIL: sigma_audits writes failed"
-    )
+    if not _sigma_persistence_complete(total_matched, sigma_ok):
+        print(f"  FAIL: {sigma_ok}/{total_matched} sigma_audits rows written; learning blocked")
+        _close_sigma_run(
+            run_id, status="FAIL", error="SIGMA_AUDIT_PERSISTENCE_INCOMPLETE",
+            races_processed=total_matched, results_processed=sigma_ok,
+        )
+        sys.exit(1)
+    print(f"  PASS: {sigma_ok}/{total_matched} sigma_audits rows written")
 
     # ── STEP 7: Update learned_patterns for consistent hits ───────────────────
     # Schema: pattern_name (unique), description, confidence_level (numeric),

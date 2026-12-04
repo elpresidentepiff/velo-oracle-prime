@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from scripts.ops import run_prime_today
+import pytest
 
 
 class _Response:
@@ -56,3 +57,26 @@ def test_open_pipeline_run_persists_truth_row(monkeypatch):
     assert db.inserted[0]["id"] == result.run_id
     assert db.inserted[0]["source_date"] == "2026-06-08"
     assert db.inserted[0]["run_state"] == "running"
+
+
+@pytest.mark.parametrize("races,runners", [(0, 0), (3, 0), (0, 20)])
+def test_empty_scoring_run_cannot_close_as_pass(races, runners):
+    class UpdateDb:
+        def table(self, name):
+            assert name == "pipeline_runs"
+            return self
+
+        def update(self, payload):
+            self.payload = payload
+            return self
+
+        def eq(self, *_args):
+            return self
+
+        def execute(self):
+            return None
+
+    db = UpdateDb()
+    run_prime_today._close_pipeline_run(db, "run-1", "PASS", races, runners)
+    assert db.payload["status"] == "FAIL"
+    assert db.payload["error_message"] == "EMPTY_SCORING_RUN"
