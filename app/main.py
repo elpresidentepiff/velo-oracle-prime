@@ -3030,9 +3030,24 @@ async def governed_card(date: str = Query(default=None), allow_fallback: bool = 
 
     # ── Source 1: local verdict JSON ─────────────────────────────────────────
     verdict_path = root / "data" / f"velo_prime_verdicts_{date_tag}.json"
-    # Always re-sync for today: picks up intraday rescores (file exists but is stale).
+    # Sync from Supabase when local file is missing.
+    # For today: also sync when the local file lacks pipeline-format fields
+    # (course/off_time/top) — i.e. it only contains flat Supabase rows from a
+    # previous sync, not a full local pipeline run. This picks up intraday
+    # rescores without overwriting a rich pipeline file with flat Supabase data.
     _is_today = date_tag == utc_now().strftime("%Y_%m_%d")
-    if not verdict_path.exists() or _is_today:
+    _needs_sync = not verdict_path.exists()
+    if not _needs_sync and _is_today and verdict_path.exists():
+        try:
+            import json as _json_check
+            _sample = _json_check.loads(verdict_path.read_text(encoding="utf-8"))
+            _rows_sample = _sample if isinstance(_sample, list) else _sample.get("verdicts") or _sample.get("rows") or []
+            # Only re-sync if the existing file is flat Supabase format (no course/top fields).
+            if _rows_sample and not any(r.get("course") or r.get("top") for r in _rows_sample[:3]):
+                _needs_sync = True
+        except Exception:
+            _needs_sync = True
+    if _needs_sync:
         try:
             from scripts.ops.sync_verdicts_from_supabase import (
                 sync_local_verdict_archive as _sync_local_verdict_archive,
