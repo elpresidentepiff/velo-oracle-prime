@@ -168,6 +168,9 @@ from scripts.ops.stages.stage_step5_telegram import run_step5_telegram  # noqa: 
 from scripts.ops.stages.stage_step6_backup import run_step6_backup_and_timing  # noqa: E402
 from scripts.ops.stages.stage_step7_exit import run_step7_counts_and_exit  # noqa: E402
 from scripts.ops.stages.stage_scoring_readiness_gate import run_scoring_readiness_gate  # noqa: E402
+from scripts.ops.stages.stage_preflight_gate import run_preflight_gate  # noqa: E402
+from scripts.ops.stages.stage_flatline_summary import run_flatline_summary  # noqa: E402
+from scripts.ops.stages.stage_governed_card_summary import run_governed_card_summary  # noqa: E402
 from scripts.ops.stages.stage_normalize_races import run_normalize_races  # noqa: E402
 from scripts.ops.stages.stage_db_init import run_db_init  # noqa: E402
 
@@ -251,19 +254,8 @@ def main():
 
     _timer = _RuntimeTimer()
 
-    # ── PREFLIGHT GATE — must pass before anything else runs ─────────────────
-    print("\nPREFLIGHT")
-    print("-" * 40)
-    from src.preflight import preflight_or_die
-
-    pf_result = preflight_or_die(
-        tg_fn=tg,
-        require_telegram=notify_enabled,
-    )  # exits with sys.exit(1) on FAIL
-    print(f"  Status: {pf_result.status}")
-    print("-" * 40)
-    _timer.mark("preflight")
-    _gate("preflight", "COMPLETED")
+    # ── PREFLIGHT GATE ───────────────────────────────────────────────────────
+    pf_result = run_preflight_gate(tg, notify_enabled, _gate, _timer)
     # ─────────────────────────────────────────────────────────────────────────
 
     # ── SCORING READINESS GATE ───────────────────────────────────────────────
@@ -1213,37 +1205,11 @@ def main():
             log.warning("Rich Context challenger score persistence failed without affecting Prime: %s", _scores_store_err)
             print(f"  Rich Context challenger score persistence: FAIL_CLOSED ({_scores_store_err})")
 
-    # ── Flatline summary (Issue #85) ──────────────────────────────────────────
-    _flatline_summary = _flatline_summary_for_run(_flatlines, total_races=len(scored))
-    if _flatlines:
-        print(
-            f"\n  RP_FEATURE_FLATLINE: {_flatline_summary['flatline_count']}/{_flatline_summary['total_races']} races "
-            f"({_flatline_summary['flatline_pct']:.1%}) — "
-            f"{_flatline_summary['fully_uniform_count']} fully uniform, "
-            f"{_flatline_summary['majority_tied_count']} majority tied"
-        )
-        for _fl in _flatlines:
-            print(f"    {_fl['race_id']}: {_fl['warning'][:100]}")
-    else:
-        print(f"\n  RP_FEATURE_FLATLINE: 0/{len(scored)} races — VP well-differentiated")
+    # ── Flatline summary (S29) ──────────────────────────────────────────────
+    run_flatline_summary(_flatlines, scored, _flatline_summary_for_run)
 
-    # ── GOVERNED CARD SUMMARY ─────────────────────────────────────────────────
-    from collections import Counter
-
-    product_counts = Counter()
-    for _race, preds, _t, _ in scored:
-        top_pick = preds[0] if preds else {}
-        product_counts[top_pick.get("assigned_product", "UNKNOWN")] += 1
-    exec_total = sum(v for k, v in product_counts.items() if k in ("WIN_ONLY", "FRAME_ONLY", "EW_CANDIDATE"))
-    print("\n  ── GOVERNED CARD SUMMARY ──────────────────────────────")
-    print(f"  Scored:        {len(scored)}")
-    for prod in ["WIN_ONLY", "FRAME_ONLY", "EW_CANDIDATE", "VISION_ONLY", "PASS", "UNKNOWN"]:
-        n = product_counts.get(prod, 0)
-        if n:
-            exec_flag = " ← EXECUTION AUTHORIZED" if prod in ("WIN_ONLY", "FRAME_ONLY", "EW_CANDIDATE") else ""
-            print(f"  {prod:<20s} {n:3d}{exec_flag}")
-    print(f"  EXECUTION AUTHORIZED: {exec_total}")
-    print("  ──────────────────────────────────────────────────────")
+    # ── Governed card summary (S30) ──────────────────────────────────────────
+    exec_total = run_governed_card_summary(scored)
 
     # ── STEP 4: Persist to Supabase ───────────────────────────────────────────
     print("\nSTEP 4: Persist to velo_verdicts")
