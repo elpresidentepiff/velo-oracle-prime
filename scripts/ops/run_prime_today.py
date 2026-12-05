@@ -182,6 +182,7 @@ from scripts.ops.stages.stage_source_truth_gate import run_source_truth_gate  # 
 from scripts.ops.stages.stage_governed_execution_router import run_governed_execution_router  # noqa: E402
 from scripts.ops.stages.stage_pdf_intel_preload import run_pdf_intel_preload  # noqa: E402
 from scripts.ops.stages.stage_rich_context_shadow_store import run_rich_context_shadow_store  # noqa: E402
+from scripts.ops.stages.stage_rich_context_preload import run_rich_context_preload  # noqa: E402
 
 
 _SB_URL = resolve_supabase_url()
@@ -355,89 +356,11 @@ def main():
 
     router = ProductRouter()
 
-    # FormFav runs first in the governed orchestrator. Load only immutable,
-    # already-eligible manifests and bind them by exact canonical IDs. Missing
-    # evidence remains missing; there is no name or cross-date fallback.
-    _formfav_manifest_by_key: dict[tuple[str, str], dict] = {}
-    # Existing passport records are a separate, timestamped archive.  Load an
-    # exact-ID, factual allow-list only.  Per-race code below still rejects a
-    # row whose persisted_at is later than that race's off-time; this preload
-    # cannot make a later archive refresh look like pre-off evidence.
-    _passport_by_horse_id: dict[str, dict] = {}
-    _history_provider = CanonicalHistoryProvider(SupabaseHistoricalRunRepository(db)) if db else None
-    if db:
-        try:
-            _race_ids = [str(r.get("race_id") or "") for r in normalized if r.get("race_id")]
-            if _race_ids:
-                _manifest_rows = (
-                    db.table("formfav_rich_context_manifests")
-                    .select("*")
-                    .in_("canonical_race_id", _race_ids)
-                    .eq("training_eligible", True)
-                    .order("created_at", desc=True)
-                    .execute()
-                    .data
-                    or []
-                )
-                for _row in _manifest_rows:
-                    _key = (
-                        str(_row.get("canonical_race_id") or ""),
-                        str(_row.get("canonical_runner_id") or ""),
-                    )
-                    if not all(_key) or _key in _formfav_manifest_by_key:
-                        continue
-                    _formfav_manifest_by_key[_key] = {
-                        "training_eligible": bool(_row.get("training_eligible")),
-                        "derived_vector_hash": _row.get("derived_vector_sha256"),
-                        "families": _row.get("feature_families") or {},
-                    }
-        except Exception as _manifest_err:
-            log.warning("Rich Context FormFav manifest preload failed closed: %s", _manifest_err)
-            _formfav_manifest_by_key = {}
-        try:
-            # The passport archive's primary key is an RP numeric UID
-            # (BIGINT).  Do not coerce non-RP/world identifiers into that
-            # domain; they remain explicitly uncovered rather than risking a
-            # name or fuzzy bridge.  Log the count so this is not silent.
-            _passport_candidate_ids = sorted(
-                {
-                    str(runner.get("horse_id"))
-                    for race in normalized
-                    for runner in (race.get("runners") or [])
-                    if str(runner.get("horse_id") or "")
-                }
-            )
-            _passport_horse_ids = [
-                horse_id for horse_id in _passport_candidate_ids
-                if re.fullmatch(r"[0-9]+", horse_id)
-            ]
-            _unsupported_passport_ids = len(_passport_candidate_ids) - len(_passport_horse_ids)
-            if _unsupported_passport_ids:
-                log.info(
-                    "Rich Context passport source supports RP numeric UIDs only; "
-                    "%d non-RP identifiers remain uncovered",
-                    _unsupported_passport_ids,
-                )
-            if _passport_horse_ids:
-                _passport_rows = (
-                    db.table("new_build_horse_passports")
-                    .select(
-                        "horse_rp_uid,career_runs,wins,win_rate,last_run_date,"
-                        "source_sha256,persisted_at"
-                    )
-                    .in_("horse_rp_uid", _passport_horse_ids)
-                    .order("persisted_at", desc=True)
-                    .execute()
-                    .data
-                    or []
-                )
-                for _row in _passport_rows:
-                    _horse_key = str(_row.get("horse_rp_uid") or "")
-                    if _horse_key and _horse_key not in _passport_by_horse_id:
-                        _passport_by_horse_id[_horse_key] = _row
-        except Exception as _passport_err:
-            log.warning("Rich Context passport preload failed closed: %s", _passport_err)
-            _passport_by_horse_id = {}
+    # ── Rich Context FormFav + passport preload (S21) ─────────────────────────
+    _rc_preload = run_rich_context_preload(normalized, db)
+    _formfav_manifest_by_key = _rc_preload["formfav_manifest_by_key"]
+    _passport_by_horse_id = _rc_preload["passport_by_horse_id"]
+    _history_provider = _rc_preload["history_provider"]
 
     # Initialize Spotlight Engine
     from src.velo.rich_context_comment_intelligence import (
