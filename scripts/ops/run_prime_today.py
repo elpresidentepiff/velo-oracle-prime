@@ -164,6 +164,8 @@ from scripts.ops.stages.stage_telegram import (
     _legacy_tg,
     tg,
 )
+from scripts.ops.stages.stage_step5_telegram import run_step5_telegram  # noqa: E402
+from scripts.ops.stages.stage_step6_backup import run_step6_backup_and_timing  # noqa: E402
 
 
 _SB_URL = resolve_supabase_url()
@@ -1397,266 +1399,45 @@ def main():
 
     # ── STEP 5: Build Telegram output ─────────────────────────────────────────
     print("\nSTEP 5: Send to Telegram")
-
-    # A. Pre-flight report — reflects actual preflight result
-    pf_lines = [f"  {c.name}: {'OK' if c.passed else c.detail}" for c in pf_result.checks]
-    tg(
-        f"VELO PRE-FLIGHT REPORT — {_display_date}\n"
-        f"repo:       elpresidentepiff/velo-oracle-prime\n"
-        f"racecards:  {racecard_source}\n" + "\n".join(pf_lines) + "\n"
-        f"STATUS:     {pf_result.status}"
+    run_step5_telegram(
+        tg=tg,
+        pf_result=pf_result,
+        display_date=_display_date,
+        racecard_source=racecard_source,
+        feature_degraded_banner=_feature_degraded_banner,
+        degraded_components=_degraded_components,
+        notify_enabled=notify_enabled,
+        pdf_intel_cache=pdf_intel_cache,
+        scored=scored,
+        normalized=normalized,
+        persist_map=persist_map,
+        persist_ok=persist_ok,
+        persist_fail=persist_fail,
+        score_errors=score_errors,
+        raw_races=raw_races,
+        date_str=date_str,
     )
-    print("  Sent: pre-flight report")
-
-    # A0a. FEATURE_DEGRADED_BANNER — sent immediately after pre-flight if degraded
-    if _feature_degraded_banner and notify_enabled:
-        tg(_feature_degraded_banner, label="FEATURE_DEGRADED_BANNER")
-        print(f"  Sent: FEATURE_DEGRADED_BANNER ({', '.join(_degraded_components)})")
-
-    # A1. CASH RUNS — scan merged PDF data for postdata PLOT candidates
-    # Criteria: postdata_score >= 0.70 AND trainer_form == 'strong_positive'
-    #           AND or_compression_score > 0
-    # Sent as a dedicated message BEFORE day posture so it's always the first
-    # actionable signal the user sees — never buried in prediction output.
-    cash_runs = []
-    for cc, merged_data in pdf_intel_cache.items():
-        if not merged_data:
-            continue
-        for r_time, r_data in merged_data.get("races", {}).items():
-            for h in r_data.get("horses", []):
-                ps = float(h.get("postdata_score") or 0)
-                tf = str(h.get("trainer_form") or "")
-                ors = float(h.get("or_compression_score") or 0)
-                if ps >= 0.70 and tf == "strong_positive" and ors > 0:
-                    cash_runs.append({
-                        "venue": cc,
-                        "time": r_time,
-                        "name": h.get("horse_name", "?"),
-                        "postdata_score": ps,
-                        "or_compression_score": ors,
-                        "trainer_form": tf,
-                    })
-
-    if cash_runs:
-        lines = [f"CASH RUNS — {_display_date}", "=" * 34]
-        for cr in cash_runs:
-            lines.append(
-                f"{cr['venue'].upper()} {cr['time']}  {cr['name'].upper()}\n"
-                f"  postdata={cr['postdata_score']:.2f}  OR_compress={cr['or_compression_score']:.2f}"
-            )
-        tg("\n".join(lines))
-        print(f"  Sent: CASH RUNS ({len(cash_runs)} horses)")
-    else:
-        print("  Cash runs: none detected from RP-merged data")
-
-    # B. Decision Synthesis Layer — bucket already computed in STEP 3
-    buckets: dict = {"A": [], "B": [], "C": [], "D": [], "X": []}
-
-    for race, preds, tier, reasons in scored:
-        top = preds[0]
-        second = preds[1] if len(preds) > 1 else {}
-        buckets[tier].append((race, top, second, reasons))
-
-    a_n = len(buckets["A"])
-    b_n = len(buckets["B"])
-    c_n = len(buckets["C"])
-    d_n = len(buckets["D"])
-    x_n = len(buckets["X"])
-    overall = card_overall_label(a_n, b_n, len(scored))
-
-    # Day posture header
-    tg(
-        f"VELO DAY POSTURE — {_display_date}\n"
-        f"{'─' * 34}\n"
-        f"SOURCE:     {racecard_source}\n"
-        f"A-STRIKE:   {a_n}\n"
-        f"B-PLAYABLE: {b_n}\n"
-        f"C-WATCH:    {c_n}\n"
-        f"D-NO BET:   {d_n}\n"
-        f"X-CHAOS:    {x_n}\n"
-        f"Total:      {len(scored)}\n"
-        f"Overall:    {overall}"
-    )
-    print(f"  Sent: day posture  A={a_n} B={b_n} C={c_n} D={d_n} X={x_n}  [{overall}]")
-
-    # A-STRIKE — individual governed card per race
-    for race, top, second, reasons in buckets["A"]:
-        rid = race.get("race_id")
-        if persist_map.get(rid):
-            card = build_governed_card(race, top, second, "A", reasons, racecard_source, date_str)
-            tg(card)
-            print(f"  Sent: A-STRIKE (Governed) — {race.get('course')} {race.get('off_time')}")
-        else:
-            tg(
-                f"⚠ CRITICAL: PERSISTENCE FAILURE — A-STRIKE SUPPRESSED\nCourse: {race.get('course')} {race.get('off_time')}\nSignal exists but was not written to DB. Truth loop protected."
-            )
-            print(f"  SUPPRESSED: A-STRIKE — {race.get('course')} — persistence failed")
-
-    # B-PLAYABLE — individual governed card per race
-    for race, top, second, reasons in buckets["B"]:
-        rid = race.get("race_id")
-        if persist_map.get(rid):
-            card = build_governed_card(race, top, second, "B", reasons, racecard_source, date_str)
-            tg(card)
-            print(f"  Sent: B-PLAYABLE (Governed) — {race.get('course')} {race.get('off_time')}")
-        else:
-            tg(
-                f"⚠ WARNING: PERSISTENCE FAILURE — B-PLAYABLE SUPPRESSED\nCourse: {race.get('course')} {race.get('off_time')}\nSignal suppressed to protect truth loop."
-            )
-            print(f"  SUPPRESSED: B-PLAYABLE — {race.get('course')} — persistence failed")
-
-    # C-WATCH — grouped brief list
-    if buckets["C"]:
-        lines = [f"C-WATCH LIST — {_display_date}", "─" * 34]
-        for race, top, second, reasons in buckets["C"]:
-            course = race.get("course", "?").upper()
-            off = race.get("off_time", "?")
-            primary = top.get("horse", "?")
-            prob = float(top.get("velo_prime_prob") or 0)
-            place = float(top.get("place_prob") or 0)
-            gap = prob - float(second.get("velo_prime_prob") or 0)
-            r0 = reasons[1] if len(reasons) > 1 else reasons[0] if reasons else ""
-            panel = render_signal_attribution_panel(race, top, "C", compact=True)
-            lines.append(
-                f"{course} {off}  {primary}\n"
-                f"  prob {prob:.3f} | gap {gap:.3f} | place {place:.3f}\n"
-                f"{panel}\n"
-                f"  {r0}"
-            )
-        tg("\n".join(lines))
-        print(f"  Sent: C-WATCH list ({c_n} races)")
-
-    # PLACE SIGNALS — gated by VELO_ENABLE_PLACE_SIGNAL_TELEGRAM=1
-    if os.getenv("VELO_ENABLE_PLACE_SIGNAL_TELEGRAM", "0") == "1":
-        try:
-            place_msg = _build_place_signal_tg(scored, _display_date)
-            if place_msg:
-                tg(place_msg)
-                print("  Sent: PLACE SIGNALS — LIVE OPERATOR VISIBILITY")
-            else:
-                print("  Place signals: no active stacks (ELITE through BASE_TRUST) — nothing sent")
-        except Exception as _ps_err:
-            print(f"  Place signals: skipped — {_ps_err}")
-    else:
-        print("  Place signals: DISABLED (set VELO_ENABLE_PLACE_SIGNAL_TELEGRAM=1 to enable)")
-
-    # D / X — summary pass list
-    pass_races = buckets["D"] + buckets["X"]
-    if pass_races:
-        lines = [f"D/X PASS LIST — {_display_date}", "─" * 34]
-        for tier_tag, bucket in (("D", buckets["D"]), ("X", buckets["X"])):
-            for race, top, _second, reasons in bucket:
-                course = race.get("course", "?").upper()
-                off = race.get("off_time", "?")
-                primary = top.get("horse", "?")
-                r0 = reasons[0] if reasons else tier_tag
-                lines.append(f"{tier_tag} {course} {off}  {primary}  — {r0}")
-        tg("\n".join(lines))
-        print(f"  Sent: D/X pass list ({d_n + x_n} races)")
-
-    # C. Persistence report
-    persist_status = "PASS" if (persist_fail == 0 and len(score_errors) == 0) else "FAIL"
-    tg(
-        f"VELO PERSISTENCE REPORT — {_display_date}\n"
-        f"Races fetched:   {len(raw_races)}\n"
-        f"Races scored:    {len(scored)}\n"
-        f"Rows in Supabase: {persist_ok}\n"
-        f"Failures:         {persist_fail}\n"
-        f"Table:            velo_verdicts\n"
-        f"Status:           {persist_status}"
-    )
-    print(f"  Sent: persistence report ({persist_status})")
-
-    # D. Final proof report
-    final_status = "PASS" if (persist_fail == 0 and len(scored) == len(normalized)) else "FAIL"
-    tg(
-        f"VELO FINAL REPORT — {_display_date}\n"
-        f"Total races:     {len(normalized)}\n"
-        f"Scored by PRIME: {len(scored)}\n"
-        f"Persisted:       {persist_ok}\n"
-        f"Telegram:        {'YES' if notify_enabled else 'NO'}\n"
-        f"Final status:    {final_status}"
-    )
-    print(f"  Sent: final report ({final_status})")
     _timer.mark("telegram")
     _gate("telegram", "COMPLETED")
 
-    # ── STEP 6: Save local JSON (backup only — NOT system of record) ──────────
-    # Best-effort only — skipped silently on Railway ephemeral storage
-    try:
-        out_path = ROOT / "data" / f"velo_prime_verdicts_{date_tag}.json"
-        results_out = []
-        for race, preds, tier, _reasons in scored:
-            results_out.append(
-                {
-                    "race_id": race.get("race_id"),
-                    "course": race.get("course"),
-                    "off_time": race.get("off_time"),
-                    "race_name": race.get("race_name"),
-                    "scored": len(preds),
-                    "tier": tier,
-                    "top": preds[0] if preds else {},
-                    "signal_stack": preds[0].get("signal_stack") if preds else None,
-                }
-            )
-        out_path.parent.mkdir(parents=True, exist_ok=True)
-        out_path.write_text(json.dumps(results_out, indent=2, default=str))
-        print(f"\nLocal backup: {out_path.name} (NOT system of record)")
-    except Exception as e:
-        print(f"\nLocal backup skipped: {e}")
-    _timer.mark("local_backup")
-    _gate("local_backup", "COMPLETED")
-
-    # ── RUNNER SNAPSHOT STORE (Issue #80) ─────────────────────────────────────
-    # STORAGE ONLY — never alters scoring, routing, or execution.
-    # Batch write of all runners across all scored races.
-    # Failure logs a warning and returns 0; never aborts the pipeline.
-    #
-    # SIGMA-28B: when disabled (--verdicts-only / --no-runner-snapshots), the
-    # writer function itself is not called at all — write_runner_snapshots()
-    # always writes a local JSONL file regardless of supabase_client, so
-    # passing supabase_client=None alone would still produce local runner
-    # snapshot files. "Disabled" means the side-effect function never runs.
-    if runner_snapshots_enabled:
-        try:
-            _snapshot_n = _write_runner_snapshots(
-                scored=scored,
-                date_str=date_str,
-                date_tag=date_tag,
-                run_id=_snapshot_run_id,
-                supabase_client=db,
-            )
-            print(f"\nRUNNER SNAPSHOTS: {_snapshot_n} rows → runner_snapshots_{date_tag}_{_snapshot_run_id}.jsonl")
-        except Exception as _snap_exc:
-            print(f"\nRunner snapshot write skipped: {_snap_exc}")
-    else:
-        print("\nRUNNER SNAPSHOTS: skipped by --verdicts-only/--no-runner-snapshots")
-    _timer.mark("runner_snapshots", races=len(scored), runners=sum(len(p) for _, p, _, _ in scored))
-    _gate("runner_snapshots", "COMPLETED")
-
-    # ── TIMING AUDIT ──────────────────────────────────────────────────────────
-    try:
-        _timing_out = ROOT / "data" / "timing_audit" / f"runtime_timing_audit_{date_tag}.json"
-        _timing_payload = _timer.to_dict(
-            date=date_str,
-            commit_sha=commit_sha,
-            source=racecard_source,
-            race_timings=_race_timings,
-            spotlight_total=_spotlight_total,
-            pdf_intel_total=_pdf_intel_attached_total,
-        )
-        _timing_payload["flatline_summary"] = _flatline_summary
-        _timing_out.parent.mkdir(parents=True, exist_ok=True)
-        _timing_out.write_text(json.dumps(_timing_payload, indent=2, default=str))
-        print(f"\nTIMING AUDIT: {_timing_out.name}")
-        print(f"  total_runtime_sec       : {_timing_payload['total_runtime_sec']:.3f}s")
-        print(f"  spotlight_runners_parsed: {_timing_payload['spotlight_runners_parsed']}")
-        print(f"  pdf_intel_attached      : {_timing_payload['pdf_intel_runners_attached']}")
-        for _s in _timing_payload["stages"]:
-            _note = f"  [{_s['notes']}]" if _s.get("notes") else ""
-            print(f"  {_s['stage']:<22s}: {_s['duration_sec']:>8.3f}s  races={_s['races']}  runners={_s['runners']}{_note}")
-    except Exception as _timing_exc:
-        print(f"\nTiming audit write skipped: {_timing_exc}")
+    # ── STEP 6: Local backup + runner snapshots + timing audit ───────────────
+    run_step6_backup_and_timing(
+        scored=scored,
+        date_str=date_str,
+        date_tag=date_tag,
+        commit_sha=commit_sha,
+        racecard_source=racecard_source,
+        timer=_timer,
+        gate=_gate,
+        race_timings=_race_timings,
+        spotlight_total=_spotlight_total,
+        pdf_intel_attached_total=_pdf_intel_attached_total,
+        flatline_summary=_flatline_summary,
+        runner_snapshots_enabled=runner_snapshots_enabled,
+        snapshot_run_id=_snapshot_run_id,
+        db=db,
+        write_runner_snapshots=_write_runner_snapshots,
+    )
 
     # ── STEP 7: Verify counts ─────────────────────────────────────────────────
     print("\nSTEP 7: Count verification")
