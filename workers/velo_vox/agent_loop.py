@@ -55,6 +55,7 @@ def _sql(query: str, timeout: int = 20) -> list:
             return []
         return result or []
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in workers/velo_vox/agent_loop.py')
         return []
 
 
@@ -523,6 +524,7 @@ class VoxAgent:
             try:
                 self._zep_session_id = _zep.ensure_session(str(user_id))
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in workers/velo_vox/agent_loop.py')
                 pass
 
     def reset(self):
@@ -541,6 +543,7 @@ class VoxAgent:
             try:
                 self.session.refresh_races()
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in workers/velo_vox/agent_loop.py')
                 pass
 
         # ── Extract venue ──────────────────────────────────────────────────
@@ -639,6 +642,7 @@ class VoxAgent:
                 if graph_context:
                     injected.insert(0, graph_context)
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in workers/velo_vox/agent_loop.py')
                 pass
 
         # ── Zep session memory — synthesised prior-conversation context ────
@@ -650,6 +654,7 @@ class VoxAgent:
                     # Prepend as a system-level note, not as fetched data
                     injected.insert(0, f"[ZEP MEMORY — prior sessions]\n{zep_ctx}")
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in workers/velo_vox/agent_loop.py')
                 pass
 
         # ── Build messages ─────────────────────────────────────────────────
@@ -675,6 +680,7 @@ class VoxAgent:
             try:
                 _zep.add_exchange(self._zep_session_id, user_message, response)
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in workers/velo_vox/agent_loop.py')
                 pass
 
         return response

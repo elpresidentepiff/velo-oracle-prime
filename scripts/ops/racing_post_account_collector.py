@@ -204,6 +204,7 @@ def _rp_credentials() -> tuple[str, str]:
         from dotenv import load_dotenv
         load_dotenv(ROOT / ".env")
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/racing_post_account_collector.py')
         pass
     email = os.getenv("RP_EMAIL") or os.getenv("RACING_POST_EMAIL") or ""
     password = os.getenv("RP_PASSWORD") or os.getenv("RACING_POST_PASSWORD") or ""
@@ -272,6 +273,7 @@ def auto_login(
                         page.wait_for_timeout(1000)
                         break
                 except Exception:
+                    import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/racing_post_account_collector.py')
                     pass
 
             # Type rather than fill: the form is React-controlled and only
@@ -290,6 +292,7 @@ def auto_login(
                 diag["email_in_field"] = page.eval_on_selector("#email", "e => e.value")
                 diag["password_chars_in_field"] = page.eval_on_selector("#password", "e => e.value.length")
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/racing_post_account_collector.py')
                 pass
 
             submit = page.locator('button[type="submit"]').first
@@ -315,6 +318,7 @@ def auto_login(
                     diag["submit_retry"] = "enter"
                     page.wait_for_timeout(4000)
                 except Exception:
+                    import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/racing_post_account_collector.py')
                     pass
             try:
                 page.wait_for_load_state("networkidle", timeout=timeout_s * 1000)
@@ -330,6 +334,7 @@ def auto_login(
             try:
                 diag["page_text_head"] = " ".join(page.inner_text("body")[:600].split())
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/racing_post_account_collector.py')
                 pass
             diag["login_form_still_present"] = bool(page.locator("#password").count())
             try:
@@ -344,6 +349,7 @@ def auto_login(
                 if errs:
                     diag["field_errors"] = errs
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/racing_post_account_collector.py')
                 pass
             for marker in ("incorrect", "not recognised", "not recognized", "invalid",
                            "try again", "locked", "verify", "unable to log"):

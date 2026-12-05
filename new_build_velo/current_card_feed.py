@@ -78,6 +78,7 @@ def _to_float(value: Any, default: float = 0.0) -> float:
             return default
         return float(value)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in new_build_velo/current_card_feed.py')
         return default
 
 
@@ -87,6 +88,7 @@ def _to_int(value: Any, default: int = 0) -> int:
             return default
         return int(value)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in new_build_velo/current_card_feed.py')
         return default
 
 
@@ -379,12 +381,14 @@ def build_current_card_feed(*, execute: bool = False, racecard_path: Path | None
                 if race_date:
                     race_date_obj = date.fromisoformat(str(race_date)[:10])
             except (ValueError, TypeError):
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in new_build_velo/current_card_feed.py')
                 pass
             race_dist_f: float | None = None
             try:
                 if race.get("distance_furlongs") is not None:
                     race_dist_f = float(race["distance_furlongs"])
             except (ValueError, TypeError):
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in new_build_velo/current_card_feed.py')
                 pass
             for runner in race.get("runners", []):
                 if runner.get("non_runner"):
@@ -521,6 +525,7 @@ def build_current_card_feed(*, execute: bool = False, racecard_path: Path | None
             json.dumps(coverage_summary, indent=2), encoding="utf-8"
         )
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in new_build_velo/current_card_feed.py')
         pass
     passport_count = sum(1 for row in feed_rows if row["passport_found"])
     champion_count = sum(1 for row in feed_rows if row["champion_features_available"])

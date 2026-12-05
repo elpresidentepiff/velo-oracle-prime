@@ -183,6 +183,7 @@ def _sp_dec(sp_str: str) -> float:
             return round(int(num) / int(den) + 1, 2)
         return round(float(cleaned), 2)
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/parse_rp_results_capture.py')
         return 0.0
 
 
@@ -199,6 +200,7 @@ def _bst_hhmm(dt_str: str) -> str:
             h -= 12
         return f"{h}.{m:02d}"
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/parse_rp_results_capture.py')
         return dt_str
 
 
@@ -223,6 +225,7 @@ def _load_next_data(html_path: Path) -> dict[str, Any] | None:
             return {"_horseData": data}
         return None
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/parse_rp_results_capture.py')
         return None
 
 
@@ -246,6 +249,7 @@ def _canonical_url(html_path: Path) -> str:
         link = soup.find("link", rel=lambda v: v and "canonical" in v)
         return str(link.get("href") or "") if link else ""
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/parse_rp_results_capture.py')
         return ""
 
 
@@ -279,6 +283,7 @@ def _load_injection_index(date: str) -> dict[str, dict[str, Any]]:
             try:
                 data = json.loads(injection_path.read_text(encoding="utf-8"))
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/parse_rp_results_capture.py')
                 continue
             races = data if isinstance(data, list) else data.get("races", data.get("racecards", []))
             for race in races:
@@ -312,6 +317,7 @@ def _load_injection_index(date: str) -> dict[str, dict[str, Any]]:
                 try:
                     mdata = json.loads(path.read_text(encoding="utf-8"))
                 except Exception:
+                    import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/parse_rp_results_capture.py')
                     continue
                 venue_code = mdata.get("venue_code") or ""
                 course_name = mdata.get("venue") or mdata.get("course") or ""
@@ -374,6 +380,7 @@ def _load_injection_index(date: str) -> dict[str, dict[str, Any]]:
                     h12 = dt_bst.hour - 12 if dt_bst.hour > 12 else dt_bst.hour
                     used_off_times.add(f"{h12}.{dt_bst.minute:02d}")
                 except Exception:
+                    import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/parse_rp_results_capture.py')
                     pass
             free_off_times = [o for o in all_off_times if o not in used_off_times]
             if len(unindexed_rids) == 1 and len(free_off_times) == 1:
@@ -407,6 +414,7 @@ def _load_racecard_index(date: str) -> dict[str, dict[str, Any]]:
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/parse_rp_results_capture.py')
             continue
         venue = data.get("venue") or ""
         venue_code = data.get("venue_code") or ""
@@ -443,6 +451,7 @@ def _load_readiness_index(date: str) -> dict[str, dict[str, Any]]:
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/parse_rp_results_capture.py')
         return {}
     scorecards = data.get("race_day_scorecards") or []
     return {

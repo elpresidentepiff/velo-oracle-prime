@@ -51,6 +51,7 @@ def _load_snapshots(date_str: str) -> list[dict]:
                         try:
                             rows.append(json.loads(line))
                         except Exception:
+                            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/update_mission_control.py')
                             pass
     return rows
 
@@ -128,6 +129,7 @@ def _read_observability_source_truth(date_str: str, data_dir: Path | None = None
             label = packet.get("source_truth", "")
             ts = packet.get("timestamp", "")
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/update_mission_control.py')
             continue
         if label in _KNOWN_SOURCE_LABELS and ts >= best_ts:
             best_label, best_ts = label, ts
@@ -201,6 +203,7 @@ def _gate_v2_status() -> dict:
                 "mission_control_display": d.get("mission_control_display", {}),
             }
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/update_mission_control.py')
             pass
     return {
         "gate_v1_status": "GATE_V1_AUDIT_ONLY",
@@ -217,6 +220,7 @@ def _load_last_council_verdict(date_str: str) -> str:
             d = json.loads(run_path.read_text())
             return d.get("council_verdict", "NOT_RUN")
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/update_mission_control.py')
             pass
     # NEVER inherit another day's verdict (fixed 2026-08-04).
     #
@@ -289,6 +293,7 @@ def _sigma_artifact_status(date_str: str) -> dict:
                     "no_result_count": d.get("no_result_count"),
                 }
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/update_mission_control.py')
                 pass
     return {"status": "MISSING", "path": None, "sr": None}
 
@@ -369,12 +374,14 @@ def _learning_admission_status(date_str: str) -> dict:
                     }
                     break
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/update_mission_control.py')
                 pass
     elig: dict = {}
     if elig_path.exists():
         try:
             elig = json.loads(elig_path.read_text())
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/update_mission_control.py')
             pass
     if not elig and not build_result and nightly_path.exists():
         try:
@@ -396,6 +403,7 @@ def _learning_admission_status(date_str: str) -> dict:
                 "consumed_live": False,
             }
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/update_mission_control.py')
             pass
     return {
         "eligibility_status": elig.get("audit_status", "NOT_RUN"),
@@ -433,6 +441,7 @@ def _corpus_governance_status() -> dict:
                 "may_20_check": d.get("may_20_check"),
             }
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/update_mission_control.py')
             pass
     elif proto_path.exists():
         result = {"status": "EXISTS_NO_REBUILD_REPORT"}
@@ -480,6 +489,7 @@ def _precision_audit_status() -> dict:
                 "fav_vuln_ultra_compressed_verdict": ultra.get("verdict"),
             }
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/update_mission_control.py')
             pass
     if tracker_path.exists():
         try:
@@ -492,6 +502,7 @@ def _precision_audit_status() -> dict:
                 "midprice_trap": {"n": mt_t.get("n"), "sr": mt_t.get("sr"), "to_150": mt_t.get("needed_to_gate_150"), "verdict": mt_t.get("verdict")},
             }
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/update_mission_control.py')
             pass
     return result
 
@@ -531,6 +542,7 @@ def _race_shape_status() -> dict:
                 "race_count": d.get("race_count", 0),
             }
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/update_mission_control.py')
             pass
     overlap_result: dict = {"status": "NOT_RUN"}
     if overlap_path.exists():
@@ -547,6 +559,7 @@ def _race_shape_status() -> dict:
                 "shadow_candidates": q.get("q6_shadow_tracking_candidates"),
             }
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/update_mission_control.py')
             pass
     return {
         "race_shape_model_v1": "DESIGN_PENDING",
