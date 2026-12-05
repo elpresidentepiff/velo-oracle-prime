@@ -268,7 +268,7 @@ class ExtendedShadowRunner:
             fa_raw = row.get("full_analysis", [])
             if isinstance(fa_raw, str):
                 try: fa_raw = json.loads(fa_raw)
-                except: fa_raw = []
+                except Exception: fa_raw = []
             if not fa_raw:
                 continue
 

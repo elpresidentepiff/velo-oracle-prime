@@ -85,7 +85,7 @@ def build_card(date_str: str) -> None:
                     val = v["top"].get(k)
                 if val is not None:
                     try: return float(val)
-                    except: pass
+                    except Exception: pass
             return None
 
         vp = _get_val(["velo_prime_prob", "vp"])

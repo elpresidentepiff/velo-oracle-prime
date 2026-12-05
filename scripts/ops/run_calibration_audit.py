@@ -112,7 +112,7 @@ def run_calibration_audit(days_back: int = 30):
                 or_val = r.get("official_rating")
                 try:
                     or_val = float(or_val) if or_val is not None else -1
-                except:
+                except Exception:
                     or_val = -1
                     
                 if or_val > highest_or:

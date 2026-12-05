@@ -99,7 +99,7 @@ print("=" * 70)
 def sort_key(r):
     try:
         return int(r["pos"])
-    except:
+    except Exception:
         return 99
 
 found.sort(key=sort_key)

@@ -173,7 +173,7 @@ class CashrunDetector:
                     last_win_or = int(run.get("or"))
                     if current_or > 40 and last_win_or < 40: last_win_or *= 10
                     break
-                except: pass
+                except Exception: pass
         score = 0.0
         if last_win_or and (last_win_or - current_or) >= 0:
             score = min(30.0, 20.0 + ((last_win_or - current_or) * 2.0))

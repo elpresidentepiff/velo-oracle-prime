@@ -701,7 +701,7 @@ def _parse_result_page(
                     "race": {"raceId": str(race_id_from_html(html_path))},
                     "runners": runners_table
                 }
-        except: pass
+        except Exception: pass
     
     if not page_data:
         return None
