@@ -3,10 +3,13 @@ RP Selections Cross-Reference Audit (v3 - with debug)
 Compares VELO Tier A picks against Racing Post selections.
 """
 import json
+import logging
 import os
 from pathlib import Path
 import pandas as pd
 import re
+
+logger = logging.getLogger(__name__)
 
 ROOT = Path(".")
 DATA_DIR = ROOT / "data"
@@ -30,7 +33,8 @@ def norm_time(t):
         m = parts[1]
         if h > 12: h -= 12
         return f"{h}.{m}"
-    except:
+    except Exception as e:
+        logger.warning('Unexpected error in norm_time: %s', e, exc_info=True)
         return t
 
 def get_last_10_dates():
@@ -74,7 +78,8 @@ def run_audit():
                     daily_merged[(venue, r_time_norm)] = r_data
                     if venue_code:
                         daily_merged[(venue_code, r_time_norm)] = r_data
-            except: pass
+            except Exception as e:
+                logger.warning('Unexpected error in run_audit: %s', e, exc_info=True)
 
         if not daily_merged:
             print(f"  [WARN] No merged racecards found for {df}")

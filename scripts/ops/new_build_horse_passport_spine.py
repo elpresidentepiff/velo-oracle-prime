@@ -7,11 +7,14 @@ from __future__ import annotations
 
 import os
 import sys
+import logging
 from pathlib import Path
 import pandas as pd
 import numpy as np
 import json
 from datetime import datetime
+
+logger = logging.getLogger(__name__)
 
 # Path Setup
 ROOT = Path(__file__).resolve().parents[2]
@@ -69,7 +72,8 @@ def calculate_passport_and_intent():
             y = valid.values
             slope, _ = np.polyfit(x, y, 1)
             return round(float(slope), 3)
-        except:
+        except Exception as e:
+            logger.warning('Unexpected error in calculate_slope: %s', e, exc_info=True)
             return None
 
     df['pp_ts_trajectory'] = df.groupby('horse')['ts_num'].shift(1).rolling(6, min_periods=3).apply(calculate_slope, raw=False)
@@ -87,7 +91,9 @@ def calculate_passport_and_intent():
                 n, d = s.split("/")
                 return int(re.sub("[^0-9]", "", n)) / int(re.sub("[^0-9]", "", d)) + 1.0
             return float(s) + 1.0
-        except: return 10.0
+        except Exception as e:
+            logger.warning('Unexpected error in parse_sp: %s', e, exc_info=True)
+            return 10.0
     
     import re
     df['sp_dec'] = pd.to_numeric(df['sp'], errors='coerce').fillna(10.0) # Assume decimal first

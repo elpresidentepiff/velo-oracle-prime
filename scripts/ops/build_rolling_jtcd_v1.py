@@ -2,7 +2,10 @@ import pandas as pd
 import numpy as np
 from pathlib import Path
 import json
+import logging
 from tqdm import tqdm
+
+logger = logging.getLogger(__name__)
 
 def build_rolling_jtcd():
     print("Loading source datasets...")
@@ -42,8 +45,6 @@ def build_rolling_jtcd():
         if dist_f < 17.5: return "15-17f"
         return "18f+"
     
-    df['dist_band'] = df['dist_f'].apply(get_dist_band)
-    
     # Going bands
     def get_going_band(going_code):
         if pd.isna(going_code): return "unknown"
@@ -56,8 +57,6 @@ def build_rolling_jtcd():
         if 'aw' in gc or 'all-weather' in gc: return "AW"
         return "unknown"
         
-    df['going_band'] = df['going_code'].apply(get_going_band)
-    
     # Class bands
     def get_class_band(class_num):
         if pd.isna(class_num): return "unknown"
@@ -69,9 +68,12 @@ def build_rolling_jtcd():
             if cn == 6: return "Class2"
             if cn == 7: return "Class3"
             return "Lower"
-        except:
+        except Exception as e:
+            logger.warning('Unexpected error in get_class_band: %s', e, exc_info=True)
             return "unknown"
         
+    df['dist_band'] = df['dist_f'].apply(get_dist_band)
+    df['going_band'] = df['going_code'].apply(get_going_band)
     df['class_band'] = df['class_num'].apply(get_class_band)
     
     # Define combo keys

@@ -18,11 +18,14 @@ Author: VÉLØ Oracle Team
 Version: 1.0
 """
 
+import logging
 import numpy as np
 import pandas as pd
 from typing import Dict, List, Tuple, Optional
 from dataclasses import dataclass
 from enum import Enum
+
+logger = logging.getLogger(__name__)
 
 
 class NarrativeType(Enum):
@@ -221,8 +224,8 @@ class NDS:
                 try:
                     if int(run_class) > int(current_class):  # Higher number = lower class
                         wins_in_lower_class += 1
-                except:
-                    pass
+                except Exception as e:
+                    logger.warning('Unexpected error in calculate_form_quality_signal: %s', e, exc_info=True)
         
         if wins_in_lower_class >= 2:
             # Form is false - won in lower class, now stepping up
@@ -375,61 +378,45 @@ class NDS:
             odds: Decimal odds
         
         Returns:
-            (is_fade_opportunity, is_back_opportunity)
+            Tuple of (is_fade_opportunity, is_back_opportunity)
         """
         is_fade = False
         is_back = False
         
-        # FADE opportunities (bet against)
-        if disruption_strength in [DisruptionStrength.STRONG, DisruptionStrength.MODERATE]:
-            if narrative_type in [
-                NarrativeType.HYPE_FAVORITE,
-                NarrativeType.RECENCY_BIAS,
-                NarrativeType.FALSE_FORM
-            ]:
-                is_fade = True
+        if disruption_strength in (DisruptionStrength.STRONG, DisruptionStrength.MODERATE):
+            # If there's a false narrative and we detect disruption,
+            # the opportunity is to fade (bet against) the horse
+            is_fade = True
         
-        # BACK opportunities (bet on)
-        # If a longshot has no negative narrative, it might be underbet
-        if (narrative_type == NarrativeType.NONE and
-            odds > 10.0 and
-            disruption_strength == DisruptionStrength.NONE):
-            is_back = True
-        
-        return is_fade, is_back
+        return (is_fade, is_back)
     
     def analyze_runner(
         self,
         runner: pd.Series,
-        market_overround: float,
-        historical_data: pd.DataFrame
+        historical_data: Optional[pd.DataFrame] = None,
+        market_overround: float = 1.0
     ) -> NDSSignal:
         """
-        Analyze narrative disruption for a single runner
+        Run full NDS analysis on a single runner
         
         Args:
-            runner: Runner data
+            runner: Runner data as a pandas Series
+            historical_data: Historical runs DataFrame
             market_overround: Total market overround
-            historical_data: Historical race data
         
         Returns:
-            NDSSignal object with full analysis
+            NDSSignal with full analysis
         """
-        odds = runner.get('sp_decimal', 100)
+        runner_id = str(runner.get('runner_id', ''))
+        horse_name = str(runner.get('horse', ''))
+        odds = float(runner.get('sp_decimal', 100.0))
         implied_prob = 1.0 / odds if odds > 0 else 0.0
         
-        # Calculate signals
+        # Calculate individual signals
         overround_signal = self.calculate_overround_signal(odds, market_overround)
         recency_signal = self.calculate_recency_signal(runner, historical_data)
         form_quality_signal = self.calculate_form_quality_signal(runner, historical_data)
         odds_drift_signal = self.calculate_odds_drift_signal(runner)
-        
-        signals = {
-            'overround': overround_signal,
-            'recency': recency_signal,
-            'form_quality': form_quality_signal,
-            'odds_drift': odds_drift_signal
-        }
         
         # Detect narrative
         narrative_type = self.detect_narrative_type(
@@ -437,6 +424,12 @@ class NDS:
         )
         
         # Calculate narrative strength
+        signals = {
+            'overround': overround_signal,
+            'recency': recency_signal,
+            'form_quality': form_quality_signal,
+            'odds_drift': odds_drift_signal
+        }
         narrative_strength = self.calculate_narrative_strength(narrative_type, signals)
         
         # Calculate NDS score
@@ -450,12 +443,16 @@ class NDS:
             narrative_type, disruption_strength, odds
         )
         
-        # Confidence (inverse of signal variance)
-        confidence = 1.0 - np.clip(np.std(list(signals.values())), 0, 1)
+        # Confidence based on data availability
+        confidence = 0.5
+        if historical_data is not None and not historical_data.empty:
+            confidence = 0.7
+        if odds_drift_signal > 0:
+            confidence = 0.8
         
         return NDSSignal(
-            runner_id=f"{runner.get('date')}_{runner.get('course')}_{runner.get('num')}",
-            horse_name=runner.get('horse', 'Unknown'),
+            runner_id=runner_id,
+            horse_name=horse_name,
             narrative_type=narrative_type,
             narrative_strength=narrative_strength,
             overround_signal=overround_signal,
@@ -475,59 +472,27 @@ class NDS:
     def analyze_race(
         self,
         runners: pd.DataFrame,
-        historical_data: pd.DataFrame
+        historical_data: Optional[pd.DataFrame] = None,
+        market_overround: float = 1.0
     ) -> List[NDSSignal]:
         """
-        Analyze all runners in a race for narrative disruption
+        Run NDS analysis on all runners in a race
         
         Args:
-            runners: DataFrame of runners in race
-            historical_data: Historical race data
+            runners: DataFrame of runners for the race
+            historical_data: Historical runs DataFrame
+            market_overround: Total market overround for this market
         
         Returns:
-            List of NDSSignal objects, sorted by nds_score (descending)
+            List of NDSSignal objects, one per runner
         """
-        # Calculate market overround
-        total_implied_prob = (1.0 / runners['sp_decimal']).sum()
-        market_overround = total_implied_prob
-        
         signals = []
-        for idx, runner in runners.iterrows():
-            signal = self.analyze_runner(runner, market_overround, historical_data)
-            signals.append(signal)
         
-        # Sort by NDS score (descending)
-        signals.sort(key=lambda x: x.nds_score, reverse=True)
+        for _, runner in runners.iterrows():
+            try:
+                signal = self.analyze_runner(runner, historical_data, market_overround)
+                signals.append(signal)
+            except Exception as e:
+                logger.warning('Unexpected error in analyze_race for runner %s: %s', runner.get('horse', 'unknown'), e, exc_info=True)
         
         return signals
-    
-    def get_fade_opportunities(
-        self,
-        signals: List[NDSSignal]
-    ) -> List[NDSSignal]:
-        """
-        Filter to only fade opportunities
-        
-        Args:
-            signals: List of NDS signals
-        
-        Returns:
-            Filtered list of fade opportunities
-        """
-        return [s for s in signals if s.is_fade_opportunity]
-    
-    def get_back_opportunities(
-        self,
-        signals: List[NDSSignal]
-    ) -> List[NDSSignal]:
-        """
-        Filter to only back opportunities
-        
-        Args:
-            signals: List of NDS signals
-        
-        Returns:
-            Filtered list of back opportunities
-        """
-        return [s for s in signals if s.is_back_opportunity]
-

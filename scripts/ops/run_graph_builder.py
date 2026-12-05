@@ -10,11 +10,14 @@ Constructs a local relationship graph from passport and racecard data.
 
 import argparse
 import json
+import logging
 import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from collections import defaultdict
+
+logger = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -40,7 +43,8 @@ def get_sp_band(sp):
         if sp < 4.0: return "SHORT"
         if sp <= 10.0: return "MID"
         return "LONG"
-    except:
+    except Exception as e:
+        logger.warning('Unexpected error in get_sp_band: %s', e, exc_info=True)
         return "UNKNOWN"
 
 def build_graph(target_date: str):

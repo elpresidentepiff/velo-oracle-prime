@@ -22,12 +22,15 @@ Usage:
 
 import argparse
 import json
+import logging
 import os
 import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import List, Optional, Tuple
+
+logger = logging.getLogger(__name__)
 
 # Identify ROOT
 ROOT = Path(os.environ.get("VELO_GOVERNOR_ROOT", Path(__file__).resolve().parents[2]))
@@ -125,7 +128,8 @@ class GovernedTaskRunner:
             if match:
                 return json.loads(match.group(0))
             return {"raw_output": text}
-        except:
+        except Exception as e:
+            logger.warning('Unexpected error in _parse_json: %s', e, exc_info=True)
             return {"error": "Failed to parse JSON", "raw": text}
 
     def fail(self, reason: str):

@@ -1,7 +1,10 @@
 import json
 import re
+import logging
 from pathlib import Path
 from collections import defaultdict
+
+logger = logging.getLogger(__name__)
 
 def surgical_audit():
     sources = [
@@ -45,7 +48,8 @@ def surgical_audit():
                     date_match = re.search(r'/2026-06-\d\d/', url)
                     if date_match:
                         print(f"CONTAMINATION IDENTIFIED: {jf.name} in {label} is for date {date_match.group(0)}")
-            except: pass
+            except Exception as e:
+                logger.warning('Unexpected error in surgical_audit: %s', e, exc_info=True)
 
     print("\n--- THE REAL ONE TRUTH: JUNE 7TH CARD ---")
     venue_counts = defaultdict(int)

@@ -2,7 +2,10 @@ import sqlite3
 import csv
 import re
 import json
+import logging
 from pathlib import Path
+
+logger = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parents[2]
 DB_PATH = ROOT / "data" / "bha_official_data.db"
@@ -61,7 +64,9 @@ def build_db():
                 
                 def _pint(v):
                     try: return int(v) if v and v != "-" else None
-                    except: return None
+                    except Exception as e:
+                        logger.warning('Unexpected error in _pint: %s', e, exc_info=True)
+                        return None
 
                 cur.execute("""
                     INSERT OR REPLACE INTO ratings VALUES (?, ?, ?, ?, ?, ?, ?)

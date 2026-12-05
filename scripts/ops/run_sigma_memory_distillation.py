@@ -5,12 +5,15 @@ Extracts structured learning records from daily closed races (Sigma results + Ve
 """
 import argparse
 import json
+import logging
 import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 import re
 from collections import Counter
+
+logger = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -37,7 +40,8 @@ def norm_time(t):
         m = parts[1]
         if h <= 9: h += 12
         return f"{h}.{m}"
-    except:
+    except Exception as e:
+        logger.warning('Unexpected error in norm_time: %s', e, exc_info=True)
         return t
 
 def get_sp_band(sp):
@@ -114,7 +118,8 @@ def run_distillation(
                 rid = sc.get("race_id")
                 if rid and sc.get("lane_b_top3"):
                     nb_data[rid] = sc["lane_b_top3"][0].get("horse")
-        except: pass
+        except Exception as e:
+            logger.warning('Unexpected error in run_distillation: %s', e, exc_info=True)
 
     # Index verdicts by race ID first, then course/time fallback.
     verdicts_by_id = {}
@@ -157,7 +162,8 @@ def run_distillation(
                     if (course_norm, off_alt) in verdicts_map:
                         v = verdicts_map[(course_norm, off_alt)]
                         break
-            except: pass
+            except Exception as e:
+                logger.warning('Unexpected error in run_distillation: %s', e, exc_info=True)
             if not v:
                 print(f"No verdict match for {course_norm} {off}")
                 continue
@@ -310,26 +316,3 @@ def _update_summary():
         "doctrine_patch_candidates_count": len(patch_candidates),
         "top_patch_reasons": dict(patch_reasons.most_common()),
         "aw_tier_a_forward_watch": {
-            "candidate_only": True,
-            "live_velo_impact": False,
-            "pattern": "sidecar_tier=A|course_type=AW",
-            "n": len(aw_watch_rows),
-            "outcome_counts": dict(aw_watch_outcomes),
-            "status": "FORWARD_VALIDATION_ACCUMULATING",
-        },
-    }
-
-    summary_path = MEMORY_DIR / "sigma_memory_summary.json"
-    summary_path.write_text(json.dumps(summary, indent=2))
-    print(f"Updated memory summary: {summary_path.name}")
-
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--date", required=True, help="YYYY-MM-DD")
-    parser.add_argument("--verdicts-file", default=None)
-    parser.add_argument("--results-file", default=None)
-    args = parser.parse_args()
-    run_distillation(args.date, args.verdicts_file, args.results_file)
-
-if __name__ == "__main__":
-    main()

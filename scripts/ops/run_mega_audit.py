@@ -1,8 +1,11 @@
 import json
 import re
+import logging
 from pathlib import Path
 from collections import defaultdict
 from datetime import datetime, timedelta
+
+logger = logging.getLogger(__name__)
 
 def get_week_start(date_str):
     dt = datetime.strptime(date_str, "%Y-%m-%d")
@@ -39,7 +42,9 @@ def run_mega_audit():
                 for v in data:
                     key = (date_str, _norm_c(v["course"]), v["off_time"])
                     verdict_data[key] = v["top"]["horse"].lower()
-        except: continue
+        except Exception as e:
+            logger.warning('Unexpected error in run_mega_audit: %s', e, exc_info=True)
+            continue
     
     # 2. Gather all Results
     results_files = list(ROOT.glob("data/results_202*.json")) + list(ROOT.glob("data/results/rp_results_202*.json"))
@@ -59,7 +64,9 @@ def run_mega_audit():
                     if winner:
                         key = (date_str, _norm_c(r["course"]), _norm_t(r["off"]))
                         results_data[key] = winner.lower()
-        except: continue
+        except Exception as e:
+            logger.warning('Unexpected error in run_mega_audit: %s', e, exc_info=True)
+            continue
 
     # 3. Gather all Institutional Selections (Parsed Injection Files)
     # These contain the 'top_newspaper_tips' list
@@ -81,7 +88,9 @@ def run_mega_audit():
                         t_norm = race["race_time"].split("T")[1][:5]
                         key = (date_str, _norm_c(race["course"]), t_norm)
                         npc_data[key] = npc_horse
-        except: continue
+        except Exception as e:
+            logger.warning('Unexpected error in run_mega_audit: %s', e, exc_info=True)
+            continue
 
     # 4. Reconcile
     all_keys = set(results_data.keys()) & (set(verdict_data.keys()) | set(npc_data.keys()))

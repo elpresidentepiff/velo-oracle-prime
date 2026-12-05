@@ -4,8 +4,11 @@ import sys
 import json
 import argparse
 import subprocess
+import logging
 from pathlib import Path
 from datetime import datetime
+
+logger = logging.getLogger(__name__)
 
 # Step 1 — Environment Preflight
 def check_environment():
@@ -32,8 +35,8 @@ def check_environment():
         try:
             import dotenv
             dotenv.load_dotenv()
-        except:
-            pass
+        except Exception as e:
+            logger.warning('Unexpected error in check_environment: %s', e, exc_info=True)
             
         if not os.getenv("SUPABASE_URL"):
             status["status"] = "FAIL"
@@ -210,7 +213,8 @@ def main():
                     manifest["verdicts"]["count"] = len(vd_data["verdicts"])
                 elif isinstance(vd_data, list):
                     manifest["verdicts"]["count"] = len(vd_data)
-        except: pass
+        except Exception as e:
+            logger.warning('Unexpected error in main: %s', e, exc_info=True)
     else:
         manifest["missing_items"].append("Verdicts")
         manifest["overall_status"] = "BLOCKED_NO_VERDICTS"
@@ -279,75 +283,4 @@ def main():
 
 def write_manifest(manifest, date_under):
     data_dir = Path.cwd() / "data"
-    data_dir.mkdir(exist_ok=True)
-    json_path = data_dir / f"velo_day_bootstrap_{date_under}.json"
-    md_path = data_dir / f"velo_day_bootstrap_{date_under}.md"
-    
-    with open(json_path, "w") as f:
-        json.dump(manifest, f, indent=2)
-        
-    with open(md_path, "w") as f:
-        f.write(f"# VÉLØ Day Bootstrap Manifest — {manifest['date']}\n\n")
-        f.write(f"**Status:** {manifest['overall_status']}\n")
-        f.write(f"**Run at:** {manifest['run_at']}\n\n")
-        
-        f.write("## 1. Environment\n")
-        f.write(f"- {manifest['environment']}\n\n")
-        
-        f.write("## 2. Racecards\n")
-        f.write(f"- Found: {manifest['racecards']['found']}\n")
-        f.write(f"- Source: {manifest['racecards']['source']}\n")
-        f.write(f"- Races: {manifest['racecards']['races']}\n")
-        f.write(f"- Runners: {manifest['racecards']['runners']}\n\n")
-        
-        f.write("## 3. Racing Post Files\n")
-        f.write(f"- Status: {manifest['rp_files']['status']}\n")
-        f.write(f"- PDFs count: {len(manifest['rp_files']['pdfs'])}\n\n")
-        
-        f.write("## 4. Merged Racecards\n")
-        f.write(f"- Found: {manifest['merged_racecards']['found']}\n")
-        if manifest['merged_racecards']['found']:
-            cov = manifest['merged_racecards']['coverage']
-            f.write(f"- Coverage: {cov}\n\n")
-            
-        f.write("## 5. Verdicts\n")
-        f.write(f"- Found: {manifest['verdicts']['found']}\n")
-        f.write(f"- Source: {manifest['verdicts']['source']}\n")
-        f.write(f"- Count: {manifest['verdicts']['count']}\n\n")
-        
-        f.write("## 6-8. Operator Cards\n")
-        f.write(f"- VP30: {manifest['operator_cards'].get('vp30', 'NOT_RUN')}\n")
-        f.write(f"- Racing API: {manifest['operator_cards'].get('racing_api_enrichment', 'NOT_RUN')}\n")
-        f.write(f"- CASHRUN: {manifest['operator_cards'].get('cashrun', 'NOT_RUN')}\n\n")
-        
-        f.write("## 9. Missing Items\n")
-        for m in manifest['missing_items']:
-            f.write(f"- {m}\n")
-        f.write("\n## 10. Next Command\n")
-        f.write(f"`{manifest['next_command']}`\n")
-
-def print_status(manifest):
-    print("\n============================================================")
-    print(f"VELO_DAY_STATUS — {manifest['date']}")
-    print("============================================================")
-    print(f"Environment:       {manifest['environment']}")
-    print(f"Racecards:         {'FOUND' if manifest['racecards']['found'] else 'MISSING'} ({manifest['racecards']['races']} races, {manifest['racecards']['runners']} runners)")
-    print(f"RP Files:          {manifest['rp_files']['status']}")
-    print(f"Merged Racecards:  {'FOUND' if manifest['merged_racecards']['found'] else 'MISSING'}")
-    print(f"Verdicts:          {'FOUND' if manifest['verdicts']['found'] else 'MISSING'} ({manifest['verdicts']['count']} verdicts)")
-    print(f"VP30 Card:         {manifest['operator_cards'].get('vp30', 'NOT_RUN')}")
-    print(f"Racing API Card:   {manifest['operator_cards'].get('racing_api_enrichment', 'NOT_RUN')}")
-    print(f"CASHRUN:           {manifest['operator_cards'].get('cashrun', 'NOT_RUN')}")
-    print("\nMissing Items:")
-    for m in manifest['missing_items']:
-        print(f" - {m}")
-        
-    print("\n------------------------------------------------------------")
-    print(f"OVERALL STATUS: {manifest['overall_status']}")
-    print(f"NEXT COMMAND:   {manifest['next_command']}")
-    print("============================================================\n")
-    print("Note: If RP/CASHRUN fields are missing for a runner, it is often due to")
-    print("debutantes (2yo starting their career) rather than a file error.")
-
-if __name__ == "__main__":
-    main()
+    data_di

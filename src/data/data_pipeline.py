@@ -312,7 +312,8 @@ class DataPipeline:
             # Already decimal
             return float(odds_str)
             
-        except:
+        except Exception as e:
+            logger.warning('Unexpected error in _convert_odds_to_decimal: %s', e, exc_info=True)
             return 0.0
     
     def _categorize_distance(self, distance: str) -> str:
@@ -351,209 +352,15 @@ class DataPipeline:
             if '-' in weight_str:
                 stone, pounds = weight_str.split('-')
                 total_pounds = (int(stone) * 14) + int(pounds)
-                return total_pounds * 0.453592  # Convert to kg
+                return round(total_pounds * 0.453592, 2)
             
-            return float(weight_str)
-            
-        except:
-            return 0.0
-    
-    # ========================================================================
-    # LOAD - Save processed data to database
-    # ========================================================================
-    
-    def load_to_database(self, df: pd.DataFrame, table_name: str) -> int:
-        """
-        Load processed DataFrame to database.
-        
-        Args:
-            df: DataFrame to load
-            table_name: Target table name
-            
-        Returns:
-            Number of rows loaded
-        """
-        try:
-            rows_loaded = df.to_sql(
-                table_name,
-                self.db.engine,
-                if_exists='append',
-                index=False,
-                method='multi',
-                chunksize=1000
-            )
-            
-            logger.info(f"✓ Loaded {len(df)} rows to {table_name}")
-            return len(df)
+            # Already in kg or pounds
+            value = float(weight_str)
+            # Heuristic: if > 100, assume kg; otherwise assume pounds
+            if value > 100:
+                return value
+            return round(value * 0.453592, 2)
             
         except Exception as e:
-            logger.error(f"Error loading to database: {e}")
-            return 0
-    
-    # ========================================================================
-    # FULL PIPELINE
-    # ========================================================================
-    
-    def process_historical_data(self, csv_path: str) -> int:
-        """
-        Full ETL pipeline for historical data.
-        
-        Args:
-            csv_path: Path to CSV file
-            
-        Returns:
-            Number of rows processed
-        """
-        logger.info(f"Processing historical data: {csv_path}")
-        
-        # Extract
-        df = pd.read_csv(csv_path)
-        logger.info(f"Extracted {len(df)} rows")
-        
-        # Transform
-        df = self.engineer_features(df)
-        logger.info(f"Transformed to {len(df.columns)} columns")
-        
-        # Load
-        rows_loaded = self.load_to_database(df, 'racing_data')
-        
-        return rows_loaded
-    
-    def process_betfair_market(self, market_id: str):
-        """
-        Process and store Betfair market data.
-        
-        Args:
-            market_id: Betfair market ID
-        """
-        logger.info(f"Processing Betfair market: {market_id}")
-        
-        # Extract
-        data = self.extract_betfair_data(market_id)
-        
-        if not data:
-            logger.warning("No data extracted")
-            return
-        
-        # Transform and load market info
-        if data.get('market_info'):
-            market_data = {
-                'market_id': market_id,
-                'event_name': data['market_info'].get('event', {}).get('name'),
-                'course': data['market_info'].get('event', {}).get('venue'),
-                'race_time': data['market_info'].get('marketStartTime'),
-                'country_code': data['market_info'].get('event', {}).get('countryCode'),
-                'market_type': data['market_info'].get('marketType'),
-                'total_matched': data['market_data'].get('totalMatched', 0),
-                'status': data['market_data'].get('status')
-            }
-            
-            self.db.save_betfair_market(market_data)
-            logger.info("✓ Saved market data")
-        
-        # Transform and load odds snapshots
-        if data.get('market_data'):
-            for runner in data['market_data'].get('runners', []):
-                odds_data = {
-                    'market_id': market_id,
-                    'selection_id': runner.get('selectionId'),
-                    'runner_name': runner.get('runnerName'),
-                    'back_price': runner.get('ex', {}).get('availableToBack', [{}])[0].get('price'),
-                    'back_size': runner.get('ex', {}).get('availableToBack', [{}])[0].get('size'),
-                    'lay_price': runner.get('ex', {}).get('availableToLay', [{}])[0].get('price'),
-                    'lay_size': runner.get('ex', {}).get('availableToLay', [{}])[0].get('size'),
-                    'total_matched': runner.get('totalMatched', 0),
-                    'last_price_traded': runner.get('lastPriceTraded'),
-                    'snapshot_time': datetime.now()
-                }
-                
-                self.db.save_betfair_odds_snapshot(odds_data)
-            
-            logger.info(f"✓ Saved {len(data['market_data'].get('runners', []))} odds snapshots")
-
-
-class FeatureExtractor:
-    """
-    Advanced feature extraction for ML models.
-    
-    Implements the 130+ variables from the Benter model.
-    """
-    
-    def __init__(self, db: VeloDatabase = None):
-        self.db = db or VeloDatabase()
-    
-    def extract_all_features(self, race_id: str, horse_name: str) -> Dict:
-        """
-        Extract all features for a horse in a specific race.
-        
-        Returns a comprehensive feature dict ready for ML model input.
-        
-        Args:
-            race_id: Race identifier
-            horse_name: Horse name
-            
-        Returns:
-            Dict of features
-        """
-        features = {}
-        
-        # Get horse historical data
-        history = self.db.get_horse_history(horse_name, limit=20)
-        
-        if not history:
-            return features
-        
-        # Recent form features
-        features['runs_last_30_days'] = len([h for h in history if self._days_ago(h['date']) <= 30])
-        features['wins_last_5'] = len([h for h in history[:5] if h['pos'] == '1'])
-        features['places_last_5'] = len([h for h in history[:5] if h['pos'] in ['1', '2', '3']])
-        
-        # Average finishing position
-        positions = [int(h['pos']) for h in history if h['pos'].isdigit()]
-        features['avg_position'] = np.mean(positions) if positions else 0
-        
-        # Days since last run
-        if history:
-            features['days_since_last_run'] = self._days_ago(history[0]['date'])
-        
-        # More features would be added here...
-        # This is a simplified example
-        
-        return features
-    
-    def _days_ago(self, date) -> int:
-        """Calculate days between date and today."""
-        if isinstance(date, str):
-            date = datetime.strptime(date, '%Y-%m-%d')
-        return (datetime.now() - date).days
-
-
-# Example usage
-if __name__ == "__main__":
-    logging.basicConfig(level=logging.INFO)
-    
-    pipeline = DataPipeline()
-    
-    print("🔮 VÉLØ Data Pipeline Test\n")
-    print("="*60)
-    
-    # Test feature engineering
-    sample_data = pd.DataFrame({
-        'race_id': ['R1', 'R1', 'R1'],
-        'horse': ['Horse A', 'Horse B', 'Horse C'],
-        'sp': ['5/1', '3/1', '10/1'],
-        'age': [4, 5, 3],
-        'official_rating': [85, 90, 80]
-    })
-    
-    print("\n📊 Sample data:")
-    print(sample_data)
-    
-    engineered = pipeline.engineer_features(sample_data)
-    
-    print(f"\n✓ Engineered {len(engineered.columns)} features")
-    print(f"Features: {list(engineered.columns)}")
-    
-    print("\n" + "="*60)
-    print("✅ Data pipeline ready!\n")
-
+            logger.warning('Unexpected error in _convert_weight_to_kg: %s', e, exc_info=True)
+            return 0.0

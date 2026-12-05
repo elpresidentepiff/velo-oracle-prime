@@ -1,8 +1,11 @@
 import json
+import logging
 import os
 from datetime import datetime
 from pathlib import Path
 from typing import Dict, List, Optional
+
+logger = logging.getLogger(__name__)
 
 FORBIDDEN_COUNCIL_EVIDENCE_TERMS = ("racing api",)
 
@@ -142,6 +145,12 @@ class EvidencePacket:
             )
         ]
         
+        if required_missing:
+            logger.warning(
+                'Missing required evidence source(s) for date %s: %s',
+                self.date_str, ", ".join(required_missing)
+            )
+        
         if required_missing or forbidden_sources:
             self.data["metadata"]["council_status"] = "EVIDENCE_INCOMPLETE"
             self.data["metadata"]["status"] = "INCOMPLETE"
@@ -166,11 +175,18 @@ class EvidencePacket:
                 if p.suffix in ['.md', '.txt', '.json']:
                     try:
                         content = p.read_text()
-                    except:
+                    except Exception as e:
+                        logger.warning('Unexpected error in _find_evidence reading %s: %s', p_str, e, exc_info=True)
                         content = "UNREADABLE"
                 else:
                     content = f"BINARY_OR_CSV_PRESENT: {p.suffix}"
                 break
+        
+        if required and status == "MISSING":
+            logger.warning(
+                'Missing required evidence field %s for date %s: no file found at any of %s',
+                name, self.date_str, paths
+            )
         
         self.data["evidence_sources"][name] = {
             "source_name": name,
