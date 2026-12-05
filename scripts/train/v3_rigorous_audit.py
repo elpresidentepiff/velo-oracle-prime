@@ -37,12 +37,12 @@ def rigorous_leakage_audit():
     # pos is a large_string, can be '1', '2', '3', 'NR', etc.
     def _is_won(p):
         try: return str(p).strip() == '1'
-        except: return False
+        except Exception: return False
     def _is_framed(p):
         try: 
             s = str(p).strip()
             return s in ('1', '2', '3')
-        except: return False
+        except Exception: return False
         
     history['won'] = history['pos'].apply(_is_won)
     history['framed'] = history['pos'].apply(_is_framed)

@@ -123,7 +123,7 @@ class VeloScraper:
                             return None
                         try:
                             return float(val)
-                        except:
+                        except Exception:
                             return None
                     
                     # Helper function to convert to int or None
@@ -132,7 +132,7 @@ class VeloScraper:
                             return None
                         try:
                             return int(float(val))
-                        except:
+                        except Exception:
                             return None
                     
                     cursor.execute("""

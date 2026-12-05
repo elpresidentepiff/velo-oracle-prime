@@ -260,7 +260,7 @@ def main():
         fa = v.get("full_analysis")
         if isinstance(fa, str):
             try: fa = json.loads(fa)
-            except: fa = []
+            except Exception: fa = []
         if not fa:
             skipped += 1
             continue

@@ -185,7 +185,7 @@ class CashrunResultAudit:
         for r in subset:
             if str(r["won"]).lower() == 'true':
                 try: pnl += float(r["sp_dec"])
-                except: pass
+                except Exception: pass
         return {
             "n": n, "wins": wins, "places": places,
             "sr": (wins / n * 100) if n > 0 else 0,
