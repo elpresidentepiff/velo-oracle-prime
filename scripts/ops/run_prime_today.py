@@ -74,6 +74,13 @@ from scripts.ops.stages.helpers import (
     build_governed_card,
     card_overall_label,
     _derive_rpd_evidence,
+    TIER_LABELS,
+    TIER_ACTIONS,
+    SIGNAL_STACK_EVIDENCE,
+    SIGNAL_STACK_OPERATOR_NOTE,
+    VP_DRAG_NOTE,
+    MID_PRICE_NOTE,
+    SHORT_FAV_NOTE,
 )
 
 log = logging.getLogger("velo.run_prime")
@@ -171,71 +178,6 @@ from write_velo_run_observability import (
 from scripts.ops.stages.stage_racecard import load_racecards, _emit_daily_truth_packet  # noqa: E402
 
 
-# ── Decision Synthesis Layer ──────────────────────────────────────────────────
-# Tiers: A-STRIKE | B-PLAYABLE | C-WATCH | D-NO BET | X-CHAOS
-#
-# Rules (applied in order — first match wins):
-#
-# X-CHAOS  : prob < 0.10  (truly flat — model sees no leader)
-#             OR  (gap < 0.015 AND place < 0.40)  (no separation + no place floor)
-#             OR  (longshot > 0.35 AND sp_dec >= 10)  (SP-gated outsider pressure)
-#             OR  macro_chaos_mode == True
-#
-#   NOTE: gap=0.000 alone does NOT trigger X if place >= 0.40.
-#         That becomes D-NO BET or C-WATCH depending on prob/place.
-#
-# A-STRIKE : prob >= 0.32  AND  gap >= 0.08  AND  place >= 0.52
-#             AND  conf != 'low'  AND  trap != 'high'
-#
-# B-PLAYABLE: prob >= 0.15  AND  gap >= 0.03  AND  conf != 'low'
-#             AND  (place >= 0.45  OR  gap >= 0.08  OR  improve >= 0.18)
-#
-# C-WATCH  : (prob >= 0.13 AND gap >= 0.02)
-#             OR  (place >= 0.55 AND prob >= 0.11)   ← each-way floor rescue
-#
-# D-NO BET : everything else (some signal but not enough edge to act)
-#
-# Secondary modifiers (added to reason stack, do not change tier):
-#   market_deception_score > 0.55 → "possible overlay"
-#   market_deception_score < 0.15 → "market aligned"
-#   release_day_prob > 0.40       → "trainer release signal"
-#   improvement_score > 0.18      → "form improvement signal"
-#   favourite_trap_risk != normal → "favourite trap risk"
-# ─────────────────────────────────────────────────────────────────────────────
-
-
-# effective_confidence → imported from scripts.ops.stages.helpers
-
-
-TIER_LABELS = {
-    "A": "A-STRIKE",
-    "B": "B-PLAYABLE",
-    "C": "C-WATCH",
-    "D": "D-NO BET",
-    "X": "X-CHAOS",
-}
-
-TIER_ACTIONS = {
-    "A": "back win — primary selection",
-    "B": "playable if price >= fair value — check market",
-    "C": "watch price — each-way angle if generous",
-    "D": "no bet — insufficient edge",
-    "X": "pass — race shape unreliable",
-}
-
-
-# _apply_archetype → imported from scripts.ops.stages.helpers
-
-
-# _apply_tie_v3_gate → imported from scripts.ops.stages.helpers
-
-
-# synthesize_decision → imported from scripts.ops.stages.helpers
-
-
-# _add_secondary_signals → imported from scripts.ops.stages.helpers
-
-
 _SB_URL = resolve_supabase_url()
 _SB_KEY = resolve_supabase_service_key()
 _SB_HDRS = {
@@ -243,122 +185,9 @@ _SB_HDRS = {
     "Authorization": f"Bearer {_SB_KEY}",
     "Accept": "application/json",
 }
-
-
-# _load_bha_or_diff_lookup → imported from scripts.ops.stages.helpers
-
-
-# _attach_bha_or_diff → imported from scripts.ops.stages.helpers
-
-
-# ── BHA Performance Figures — surface trajectory ──────────────────────────────
-_BHA_PERF_LOOKUP: dict[str, list[tuple[str, int | None]]] = {}  # {norm_name: [(surf, fig_or_None), ...]} latest-first
-
-
-# _load_bha_perf_lookup → imported from scripts.ops.stages.helpers
-
-
-# _surf_traj_slope → imported from scripts.ops.stages.helpers
-
-
-# _attach_bha_perf_trajectory → imported from scripts.ops.stages.helpers
-
-
-# _apply_bha_or_diff_to_rpdc → imported from scripts.ops.stages.helpers
-
-
-# _attach_rpdc_from_row → imported from scripts.ops.stages.helpers
-
-
-# _attach_rpdc → imported from scripts.ops.stages.helpers
-
-
-# _rpdc_defaults → imported from scripts.ops.stages.helpers
-
-
-# build_decision_card → imported from scripts.ops.stages.helpers
-
-
-SIGNAL_STACK_EVIDENCE = {
-    "VP30_TIER_A": {"icon": "✅", "n": 162, "sr": 40.1, "frame": 77.2, "status": "SHADOW_CANDIDATE"},
-    "MDS_HIGH": {"icon": "🔥", "n": 31, "sr": 54.8, "frame": 96.8, "status": "SHADOW_CANDIDATE"},
-    "IMPROVE_HIGH": {"icon": "📈", "n": 62, "sr": 43.5, "frame": 82.3, "status": "SHADOW_CANDIDATE"},
-    "PLACE_PROB_HIGH": {"icon": "🟡", "n": 392, "sr": 31.6, "frame": 66.8, "status": "WATCHLIST"},
-    "B_LOW_VP_SUPPRESS": {"icon": "⚠️", "n": 272, "sr": 16.9, "frame": 44.1, "status": "SUPPRESS_CANDIDATE"},
-}
-SIGNAL_STACK_OPERATOR_NOTE = "SHADOW EVIDENCE ONLY — NO STAKING AUTOMATION"
-VP_DRAG_NOTE = "⚠️ VP_020_030_DRAG — 18.0% SR | 47.8% frame"
-MID_PRICE_NOTE = "🔬 MID_PRICE_ZONE_WATCH — SP 3.0–8.5 research zone | FORENSICS_ONLY"
-SHORT_FAV_NOTE = "⚠️ SHORT_FAV_OVERRIDE_WATCH — SP<3.0 compressed market zone"
-
-
-# _signal_stack_float → imported from scripts.ops.stages.helpers
-
-
-# _norm_horse_name → imported from scripts.ops.stages.helpers
-
-
-# _resolve_signal_stack_runner → imported from scripts.ops.stages.helpers
-
-
-# _resolve_signal_stack_odds → imported from scripts.ops.stages.helpers
-
-
-# _signal_stack_badges_and_risks → imported from scripts.ops.stages.helpers
-
-
-# _render_signal_badge_line → imported from scripts.ops.stages.helpers
-
-
-# _build_place_signal_tg → imported from scripts.ops.stages.helpers
-
-
-# render_signal_attribution_panel → imported from scripts.ops.stages.helpers
-
-
-# build_governed_card → imported from scripts.ops.stages.helpers
-
-
-# card_overall_label → imported from scripts.ops.stages.helpers
-
-
-# ── RPD-C evidence derivation ─────────────────────────────────────────────────
-
-
-# _derive_rpd_evidence → imported from scripts.ops.stages.helpers
-
-
-_PIPELINE_SERVICE_NAME = "velo-prime-scoring"
-
-
-# _validate_supplied_run_id → stages/stage_pipeline_run.py
-
-
-# _write_rescore_authorization_artifact → stages/stage_pipeline_run.py
-
-
-# _open_pipeline_run → stages/stage_pipeline_run.py
-
-
-# _close_pipeline_run → stages/stage_pipeline_run.py
-
-
-# sb_get → stages/stage_db.py
-
-
-# _fetch_race_rpdc → stages/stage_db.py
-
-
-# Day-level RPDC name-fallback map — loaded once per run, only when an exact
-# race_id join comes back empty (the June 9 synthetic-ID bypass pattern).
-# Deterministic unique-name matching only; ambiguity attaches nothing.
+_BHA_PERF_LOOKUP: dict[str, list[tuple[str, int | None]]] = {}
 _DAY_RPDC_NAME_MAP: dict | None = None
-
-
-# _get_day_rpdc_name_map → stages/stage_db.py
-
-
-# _resolve_persistence_modes → stages/stage_db.py
+_PIPELINE_SERVICE_NAME = "velo-prime-scoring"
 
 
 def main():
