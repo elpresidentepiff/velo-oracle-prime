@@ -180,6 +180,8 @@ from scripts.ops.stages.stage_db_init import run_db_init  # noqa: E402
 from scripts.ops.stages.stage_racecard_completeness_gate import run_racecard_completeness_gate  # noqa: E402
 from scripts.ops.stages.stage_source_truth_gate import run_source_truth_gate  # noqa: E402
 from scripts.ops.stages.stage_governed_execution_router import run_governed_execution_router  # noqa: E402
+from scripts.ops.stages.stage_pdf_intel_preload import run_pdf_intel_preload  # noqa: E402
+from scripts.ops.stages.stage_rich_context_shadow_store import run_rich_context_shadow_store  # noqa: E402
 
 
 _SB_URL = resolve_supabase_url()
@@ -471,39 +473,8 @@ def main():
     rpd_engine = RPDv2Engine(db_path=_rpd_db)
     print(f"  RPD-C engine: ready (db={_rpd_db})")
 
-    # Pre-load all available RP-merged intelligence for today's tracks.
-    pdf_intel_cache = {}
-    for race in normalized:
-        course_name = (race.get("course") or "").upper().replace(" ", "_")
-        course_code = (race.get("course_id") or race.get("course", "")).upper()
-        
-        # Try finding a merged racecard file for this course
-        cc = course_code[:3]
-        found_path = None
-        
-        # Check standard prefix first
-        pdf_path = ROOT / "data" / "racecard_merged" / f"racecard_{cc}_{date_str}.json"
-        if pdf_path.exists():
-            found_path = pdf_path
-        else:
-            # Try searching for course name in filenames
-            candidates = list((ROOT / "data" / "racecard_merged").glob(f"racecard_*{course_name}*{date_str}.json"))
-            if candidates:
-                found_path = candidates[0]
-                # Extract the code from the filename (e.g. racecard_HAPPY_VALLEY_2026-06-03.json -> HAPPY_VALLEY)
-                # Filename is usually racecard_CODE_DATE.json
-                parts = found_path.name.split("_")
-                if len(parts) >= 3:
-                    cc = "_".join(parts[1:-1])
-        
-        if found_path and cc not in pdf_intel_cache:
-            with open(found_path) as f:
-                pdf_intel_cache[cc] = json.load(f)
-        elif cc not in pdf_intel_cache:
-            pdf_intel_cache[cc] = None
-
-    _pdf_courses_loaded = sum(1 for v in pdf_intel_cache.values() if v is not None)
-    _timer.mark("pdf_intel_preload", races=_pdf_courses_loaded, notes=f"{_pdf_courses_loaded}/{len(pdf_intel_cache)} courses with RP-merged data")
+    # ── PDF intel preload (S16) ───────────────────────────────────────────────
+    pdf_intel_cache = run_pdf_intel_preload(normalized, date_str, ROOT, _timer)
 
     scored = []
     score_errors = []
@@ -939,42 +910,11 @@ def main():
             print(f"  FAIL  {cid} — {e}")
 
     print(f"\n  Scored: {len(scored)}  Errors: {len(score_errors)}")
-    print(
-        "  Rich Context comment shadow: "
-        f"{_rich_context_comment_eligible_total} runners eligible "
-        "(pre-off + exact identity + allowlisted facts; Prime unchanged)"
+    # ── Rich Context shadow store (S20) ──────────────────────────────────────
+    run_rich_context_shadow_store(
+        _rich_context_packets, _rich_context_comment_eligible_total,
+        date_tag, commit_sha, ROOT, persistence_enabled, db,
     )
-    _rich_context_store_result = {"attempted": 0, "inserted": 0, "existing": 0}
-    try:
-        from src.velo.rich_context_shadow_store import (
-            persist_supabase_rows as _persist_rich_context_rows,
-            write_local_jsonl as _write_rich_context_jsonl,
-        )
-
-        _rich_context_path = (
-            ROOT / "data" / "rich_context" / f"rich_context_shadow_{date_tag}_{commit_sha[:8]}.jsonl"
-        )
-        _local_packet_count = _write_rich_context_jsonl(
-            _rich_context_packets,
-            output_path=_rich_context_path,
-            code_sha=commit_sha,
-        )
-        if persistence_enabled and db:
-            _rich_context_store_result = _persist_rich_context_rows(
-                _rich_context_packets,
-                client=db,
-                code_sha=commit_sha,
-            )
-        else:
-            _rich_context_store_result["attempted"] = len(_rich_context_packets)
-        print(
-            "  Rich Context shadow packets: "
-            f"local={_local_packet_count} db={_rich_context_store_result} "
-            "model=AWAITING_FROZEN_MODEL_FIT"
-        )
-    except Exception as _rich_context_store_err:
-        log.warning("Rich Context shadow persistence failed without affecting Prime: %s", _rich_context_store_err)
-        print(f"  Rich Context shadow persistence: FAIL_CLOSED ({_rich_context_store_err})")
 
         # ── Official Handicap Ledger (S27) ─────────────────────────────────────────
     run_official_handicap_ledger(normalized, date_str, commit_sha, racecard_source, persistence_enabled, db, ROOT)
