@@ -59,6 +59,7 @@ def _safe_float(value: Any) -> float | None:
             return None
         return float(value)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/backtest/live_sidecar_ablation_audit.py')
         return None
 
 
@@ -66,6 +67,7 @@ def _position_num(value: Any) -> int | None:
     try:
         return int(str(value).strip())
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/backtest/live_sidecar_ablation_audit.py')
         return None
 
 

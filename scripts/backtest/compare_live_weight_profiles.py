@@ -103,6 +103,7 @@ def _f(val: Any, default: float = 0.0) -> float:
     try:
         return float(val) if val not in (None, "", "None", "nan") else default
     except (ValueError, TypeError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/backtest/compare_live_weight_profiles.py')
         return default
 
 

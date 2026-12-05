@@ -82,6 +82,7 @@ def _load_snapshot_races(date_str: str) -> dict[str, dict]:
                         row = json.loads(line)
                         races[row.get("race_id", "?")].append(row)
                     except Exception:
+                        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/midprice_winner_delta.py')
                         pass
 
     result = {}
@@ -110,6 +111,7 @@ def _load_winners(date_str: str) -> dict[str, dict]:
                 result[rid] = winner
         return result
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/midprice_winner_delta.py')
         return {}
 
 

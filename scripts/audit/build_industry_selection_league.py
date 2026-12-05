@@ -103,6 +103,7 @@ def result_code(position: Any, *, is_nr: bool = False) -> str:
     try:
         parsed = int(text)
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/build_industry_selection_league.py')
         return "NR"
     if parsed == 1:
         return "W"

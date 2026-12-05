@@ -95,6 +95,7 @@ def _parse_going_table(html: str) -> list[dict[str, Any]]:
                     if isinstance(item, dict) and "going" in str(item).lower():
                         rows.append({"raw": item, "source": "json_block"})
         except (json.JSONDecodeError, ValueError):
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/scrape_bha_going_stick.py')
             pass
 
     return rows
@@ -112,6 +113,7 @@ def _try_playwright_render(url: str) -> tuple[str, str]:
             try:
                 page.wait_for_selector("table", timeout=10000)
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/scrape_bha_going_stick.py')
                 pass
             html = page.content()
             browser.close()

@@ -56,6 +56,7 @@ class BaseParser:
         try:
             return int(value)
         except (ValueError, TypeError):
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in workers/ingestion_spine/parsers.py')
             return default
 
     def safe_str(self, value: Any, default: str = "") -> str:

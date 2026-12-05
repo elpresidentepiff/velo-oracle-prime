@@ -151,6 +151,7 @@ def feat_importance(model, feature_cols):
             r["importance_pct"] = round(r["importance"] / total * 100, 2)
         return rows
     except AttributeError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/new_build_intent_layer.py')
         return []
 
 

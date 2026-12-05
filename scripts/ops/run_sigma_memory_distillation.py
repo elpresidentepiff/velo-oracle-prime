@@ -66,6 +66,7 @@ def parse_sp_decimal(value):
             return round(float(num) / float(den) + 1, 2)
         return float(cleaned)
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/run_sigma_memory_distillation.py')
         return 0.0
 
 def is_aw_course(course: str | None) -> bool:

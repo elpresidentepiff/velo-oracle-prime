@@ -54,6 +54,7 @@ def _load_readiness(date_str: str) -> dict:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/new_build_sidecar_feed_writer.py')
         return {}
 
 

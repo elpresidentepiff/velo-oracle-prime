@@ -235,6 +235,7 @@ def main():
                             if untracked_check:
                                 f_diff = f_path.read_text(errors="replace")
                 except Exception:
+                    import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/task_contract_runner.py')
                     pass
                 
                 if f_diff:

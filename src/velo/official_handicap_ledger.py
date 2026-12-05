@@ -79,6 +79,7 @@ def _utc(value: Any) -> datetime | None:
     try:
         parsed = value if isinstance(value, datetime) else datetime.fromisoformat(str(value).strip().replace("Z", "+00:00"))
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/official_handicap_ledger.py')
         return None
     return parsed.astimezone(UTC) if parsed.tzinfo else None
 
@@ -89,6 +90,7 @@ def _int(value: Any) -> int | None:
     try:
         number = float(str(value).strip())
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/official_handicap_ledger.py')
         return None
     return int(number) if number.is_integer() else None
 

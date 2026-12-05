@@ -30,6 +30,7 @@ def _mapping(value: Any) -> dict[str, Any]:
         try:
             parsed = json.loads(value)
         except (TypeError, ValueError):
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/formfav_factual_ablation.py')
             return {}
         return dict(parsed) if isinstance(parsed, Mapping) else {}
     return {}

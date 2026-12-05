@@ -99,5 +99,6 @@ def authorize(order: Mapping[str, Any], state: Mapping[str, Any] | None, limits:
         if float(state["bankroll"]) - liab < limits.bankroll_floor:
             return _deny("BANKROLL_FLOOR")
     except (KeyError, TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/execution_risk.py')
         return _deny("MALFORMED_ORDER_OR_STATE")
     return Decision(True, "OK")

@@ -102,6 +102,7 @@ def _safe_float(v: Any) -> Optional[float]:
             return None
         return float(v)
     except (ValueError, TypeError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/sidecar_role_decision_board.py')
         return None
 
 

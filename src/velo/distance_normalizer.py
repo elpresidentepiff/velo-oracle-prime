@@ -68,6 +68,7 @@ def _parse_str_distance(s: str) -> float | None:
         try:
             return float(s_lower[:-1])
         except ValueError:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/distance_normalizer.py')
             return None
     # "XmYf" or "XmYfZy" patterns
     total = 0.0
@@ -77,6 +78,7 @@ def _parse_str_distance(s: str) -> float | None:
         try:
             total += float(parts[0]) * 8.0
         except ValueError:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/distance_normalizer.py')
             return None
         remainder = parts[1]
     else:
@@ -87,6 +89,7 @@ def _parse_str_distance(s: str) -> float | None:
         try:
             total += float(f_parts[0]) if f_parts[0] else 0.0
         except ValueError:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/distance_normalizer.py')
             pass
         remainder = f_parts[1]
     # yards (220y = 1f)
@@ -95,5 +98,6 @@ def _parse_str_distance(s: str) -> float | None:
         try:
             total += float(y_parts[0]) / 220.0
         except ValueError:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/distance_normalizer.py')
             pass
     return total if total > 0 else None

@@ -50,6 +50,7 @@ def _env() -> tuple[str, str]:
         from dotenv import load_dotenv
         load_dotenv(str(ROOT / ".env"))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/persist_nightly_learning_events.py')
         pass
     url = os.environ.get("SUPABASE_URL", "")
     key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or os.environ.get("SUPABASE_SERVICE_KEY", "")
@@ -99,6 +100,7 @@ def _applied(date_tag: str) -> bool:
         s = json.loads(p.read_text())
         return int(s.get("engine_updates_applied_first_run") or 0) > 0
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/persist_nightly_learning_events.py')
         return False
 
 

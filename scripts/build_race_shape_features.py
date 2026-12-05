@@ -61,6 +61,7 @@ def _load_snapshots(date_str: str) -> list[dict]:
                         try:
                             rows.append(json.loads(line))
                         except Exception:
+                            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/build_race_shape_features.py')
                             pass
     return rows
 
@@ -86,6 +87,7 @@ def _sp_to_dec(sp_str: str) -> float | None:
     try:
         return float(s)
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/build_race_shape_features.py')
         pass
     if "/" in s:
         parts = s.split("/")
@@ -93,6 +95,7 @@ def _sp_to_dec(sp_str: str) -> float | None:
             try:
                 return float(parts[0]) / float(parts[1]) + 1.0
             except (ValueError, ZeroDivisionError):
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/build_race_shape_features.py')
                 pass
     return None
 

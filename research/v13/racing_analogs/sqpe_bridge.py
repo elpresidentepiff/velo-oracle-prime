@@ -227,6 +227,7 @@ class LiveSQPEBridge:
                     rec = LiveSQPERecord.from_runner(rd, top_id)
                     records.append(rec)
                 except Exception:
+                    import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in research/v13/racing_analogs/sqpe_bridge.py')
                     continue
         return records
 

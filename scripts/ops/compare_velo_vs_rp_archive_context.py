@@ -56,6 +56,7 @@ def _extract_picks(path: Path) -> list[dict[str, Any]]:
     try:
         payload = _load(path, {})
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/compare_velo_vs_rp_archive_context.py')
         return []
     rows: list[dict[str, Any]] = []
     if isinstance(payload, dict):

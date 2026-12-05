@@ -53,6 +53,7 @@ def _ts(value: Any) -> datetime | None:
     try:
         parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/market_manipulation_shadow.py')
         return None
     return parsed if parsed.tzinfo else None
 
@@ -96,6 +97,7 @@ def _resolve_provider_race_key(race: dict) -> str | None:
     try:
         race_no_int = int(race_no)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/market_manipulation_shadow.py')
         return None
     return f"formfav:{country}:{date}:{slug}:r{race_no_int}"
 
@@ -140,6 +142,7 @@ def odds_history_for_runner(snapshots: list[dict], runner_key: str, off_time: da
         try:
             price = float(snapshot.get("best_win") or 0)
         except (TypeError, ValueError):
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/market_manipulation_shadow.py')
             continue
         if price <= 1.0:
             continue

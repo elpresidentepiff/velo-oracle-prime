@@ -140,6 +140,7 @@ def code_sha() -> str:
             ["git", "rev-parse", "HEAD"], text=True, timeout=5
         ).strip()
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/formfav_evidence_store.py')
         return "unknown"
 
 

@@ -27,6 +27,7 @@ def _num(value: Any, default: float = 0.0) -> float:
         out = float(value)
         return out
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_old_velo_three_option_card.py')
         return default
 
 

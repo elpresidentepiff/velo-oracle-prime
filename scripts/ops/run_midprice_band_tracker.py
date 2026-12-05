@@ -47,6 +47,7 @@ def _load_winner_sp_index() -> dict[str, float]:
         try:
             d = json.loads(path.read_text(encoding="utf-8"))
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/run_midprice_band_tracker.py')
             continue
         # Support both root formats: list (old) and dict with "results" key (new)
         results = d if isinstance(d, list) else d.get("results", [])
@@ -57,6 +58,7 @@ def _load_winner_sp_index() -> dict[str, float]:
                 try:
                     index[rid] = float(sp)
                 except (TypeError, ValueError):
+                    import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/run_midprice_band_tracker.py')
                     pass
     return index
 

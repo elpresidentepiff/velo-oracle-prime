@@ -314,6 +314,7 @@ def load_prev(prev_path: str | None) -> dict:
             for _, row in prev_df.iterrows()
         }
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/router_shadow_audit.py')
         return {}
 
 

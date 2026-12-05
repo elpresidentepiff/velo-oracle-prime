@@ -32,6 +32,7 @@ def _num(s):
     try:
         return float(s)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/run_horse_history_shadow.py')
         return np.nan
 
 

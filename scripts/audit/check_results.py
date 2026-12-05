@@ -100,6 +100,7 @@ def sort_key(r):
     try:
         return int(r["pos"])
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/check_results.py')
         return 99
 
 found.sort(key=sort_key)

@@ -98,10 +98,12 @@ def _sp_to_dec(sp_val):
         try:
             return float(parts[0]) / float(parts[1]) + 1.0
         except (ValueError, ZeroDivisionError):
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_results_01_audit.py')
             return None
     try:
         return float(s)
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_results_01_audit.py')
         return None
 
 
@@ -292,6 +294,7 @@ def _load_parquet_optional(path):
                 rows.append(row)
             return rows, "LOADED_PYARROW_DICT"
     except ImportError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_results_01_audit.py')
         pass
     try:
         import pandas as pd
@@ -594,6 +597,7 @@ def _section6_lane_performance(audit_rows, ledger_rows):
                     if r["_is_place"]:
                         vs_high_data["places"] += 1
             except (TypeError, ValueError):
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_results_01_audit.py')
                 pass
 
     def _sr(d):
@@ -720,6 +724,7 @@ def _section7_rpr_dependency(audit_rows, verdict_map):
                     }
                 )
             except (TypeError, ValueError):
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_results_01_audit.py')
                 pass
 
     n = len(rpr_data)
@@ -1036,6 +1041,7 @@ def _section12_training_gap(audit_rows):
             try:
                 sigma_dates = sorted(sigma_df["date"].dropna().unique().tolist())
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_results_01_audit.py')
                 pass
         elif isinstance(sigma_df, list) and sigma_df and "date" in sigma_df[0]:
             sigma_dates = sorted({str(r.get("date", ""))[:10] for r in sigma_df if r.get("date")})

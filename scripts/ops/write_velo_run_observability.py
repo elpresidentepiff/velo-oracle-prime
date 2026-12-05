@@ -73,6 +73,7 @@ def _get_commit_sha() -> str:
             ["git", "rev-parse", "HEAD"], cwd=ROOT, stderr=subprocess.DEVNULL
         ).decode().strip()
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/write_velo_run_observability.py')
         return "unknown"
 
 
@@ -83,6 +84,7 @@ def _get_branch() -> str:
             cwd=ROOT, stderr=subprocess.DEVNULL
         ).decode().strip()
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/write_velo_run_observability.py')
         return "unknown"
 
 

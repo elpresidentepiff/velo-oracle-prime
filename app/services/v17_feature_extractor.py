@@ -76,6 +76,7 @@ def _parse_sp_dec(sp_str: str) -> float | None:
     try:
         return float(s) + 1.0
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/services/v17_feature_extractor.py')
         return None
 
 
@@ -86,6 +87,7 @@ def _safe_float(val: Any) -> float | None:
         v = float(str(val).strip())
         return v if not np.isnan(v) else None
     except (ValueError, TypeError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/services/v17_feature_extractor.py')
         return None
 
 

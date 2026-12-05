@@ -45,6 +45,7 @@ class PlaybookGLiveAdapter(PlaybookGShadowAdapter):
                 prev_audit = json.loads(self.audit_path.read_text())
                 self.processed_keys = set(prev_audit.get("processed_keys", []))
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/playbook_g_live_adapter.py')
                 pass
 
         self.engine = SentientLoopbackEngine(state_file=str(self.state_path), disable_cloud_backup=True)

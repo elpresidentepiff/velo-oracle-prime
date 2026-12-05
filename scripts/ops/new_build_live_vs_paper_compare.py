@@ -59,6 +59,7 @@ def _or_baselines(racecard_path: Path) -> dict[str, dict[str, Any]]:
             try:
                 rating_f = float(rating)
             except (TypeError, ValueError):
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/new_build_live_vs_paper_compare.py')
                 continue
             candidates.append(
                 {

@@ -57,6 +57,7 @@ def rank_map(horses: list[dict[str, Any]], field: str) -> dict[str, int]:
         try:
             scored.append((normalize_name(horse.get("horse_name")), float(val)))
         except (TypeError, ValueError):
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_rp_velo_convergence_report.py')
             continue
     scored.sort(key=lambda item: item[1], reverse=True)
     return {name: idx + 1 for idx, (name, _) in enumerate(scored)}

@@ -61,6 +61,7 @@ def _position_int(pos) -> int | None:
     try:
         return int(pos)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/ingest_results_to_horse_runs.py')
         return None
 
 
@@ -69,6 +70,7 @@ def _to_float(v) -> float | None:
         f = float(str(v).replace("f", "").strip())
         return f if f > 0 else None
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/ingest_results_to_horse_runs.py')
         return None
 
 
@@ -77,6 +79,7 @@ def _to_int(v) -> int | None:
         i = int(float(str(v).strip()))
         return i
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/ingest_results_to_horse_runs.py')
         return None
 
 
@@ -87,6 +90,7 @@ def _class_int(v) -> int | None:
     try:
         return int(s)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/ingest_results_to_horse_runs.py')
         return None
 
 
@@ -137,6 +141,7 @@ def ingest_results(date_str: str) -> None:
             try:
                 sp_dec = float(runner.get("sp_dec") or 0) or None
             except (TypeError, ValueError):
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/ingest_results_to_horse_runs.py')
                 pass
 
             rows.append({

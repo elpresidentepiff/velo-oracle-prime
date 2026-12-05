@@ -57,6 +57,7 @@ def local_head() -> str:
             ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
         ).strip()
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/audit_railway_supabase_run_status.py')
         return "unknown"
 
 

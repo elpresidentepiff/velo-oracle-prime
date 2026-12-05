@@ -51,6 +51,7 @@ def evaluate_sidecar(sidecar_key, config, record):
         try:
             return float(val) > config["threshold"]
         except (ValueError, TypeError):
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/run_sidecar_elo.py')
             return False
 
 def run_elo_tournament():

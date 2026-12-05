@@ -133,6 +133,7 @@ def _date_to_int(value: str) -> int:
     try:
         return int(value.replace("-", ""))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in new_build_velo/outcome_diagnostics.py')
         return 0
 
 

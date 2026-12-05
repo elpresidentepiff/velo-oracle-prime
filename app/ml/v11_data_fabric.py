@@ -108,6 +108,7 @@ class V11DataFabric:
                 last_date = datetime.fromisoformat(last_run)
                 days_since = (datetime.now() - last_date).days
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/ml/v11_data_fabric.py')
                 pass
 
         return {"form_delta_last": delta, "form_trend": trend, "bounce_risk": bounce_risk, "days_since_run": days_since}

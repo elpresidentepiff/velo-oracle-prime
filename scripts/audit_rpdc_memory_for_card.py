@@ -91,6 +91,7 @@ def _load_runners_from_snapshots(date_str: str) -> tuple[list[dict], str]:
                 try:
                     r = json.loads(line)
                 except json.JSONDecodeError:
+                    import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit_rpdc_memory_for_card.py')
                     continue
                 key = f"{r.get('horse_id','')}__{r.get('race_id','')}"
                 if key not in seen:

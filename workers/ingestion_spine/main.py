@@ -112,6 +112,7 @@ async def lifespan(app: FastAPI):
         try:
             await cleanup_task
         except asyncio.CancelledError:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in workers/ingestion_spine/main.py')
             pass
     await app.state.db.close()
     await app.state.storage.close()

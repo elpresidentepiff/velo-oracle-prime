@@ -66,6 +66,7 @@ def load_sp_enrichment(csv_path: Path) -> dict[str, float]:
                     try:
                         result[rid] = float(sp_raw)
                     except ValueError:
+                        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in new_build_velo/sigma_retrieval.py')
                         pass
     except Exception:
         import logging as _log_tmp; _log_tmp.getLogger(__name__).warning('Swallowed exception: %s', e, exc_info=True)
@@ -105,6 +106,7 @@ def load_json(path: Path, default: Any) -> Any:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in new_build_velo/sigma_retrieval.py')
         return default
 
 
@@ -126,6 +128,7 @@ def band_prob(value: Any) -> str:
     try:
         v = float(value)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in new_build_velo/sigma_retrieval.py')
         return UNKNOWN
     if v < 0.10:
         return "P00_10"
@@ -149,6 +152,7 @@ def g_adjustment_applied(verdict: dict[str, Any] | None) -> bool | None:
         vp_f = float(vp)
         base_f = float(g_base)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in new_build_velo/sigma_retrieval.py')
         return None
     return abs(vp_f - base_f) >= 0.005
 
@@ -157,6 +161,7 @@ def longshot_specialty(value: Any, sp_value: Any = None) -> str:
     try:
         prob = float(value)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in new_build_velo/sigma_retrieval.py')
         return UNKNOWN
     sp_band_value = band_sp(sp_value)
     if prob >= 0.50 and sp_band_value in {"SP_8_16", "SP_16_PLUS", UNKNOWN}:
@@ -170,6 +175,7 @@ def band_sp(value: Any) -> str:
     try:
         v = float(value)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in new_build_velo/sigma_retrieval.py')
         return UNKNOWN
     if v < 2:
         return "SP_LT_2"
@@ -199,6 +205,7 @@ def load_jsonl(path: Path) -> list[dict[str, Any]]:
         try:
             payload = json.loads(line)
         except json.JSONDecodeError:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in new_build_velo/sigma_retrieval.py')
             continue
         if isinstance(payload, dict):
             rows.append(payload)
@@ -528,6 +535,7 @@ def _date_value(value: Any) -> datetime | None:
         try:
             return datetime.fromisoformat(str(value) + "T00:00:00+00:00")
         except ValueError:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in new_build_velo/sigma_retrieval.py')
             return None
 
 

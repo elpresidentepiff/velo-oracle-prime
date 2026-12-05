@@ -96,6 +96,7 @@ def infer_expected_venues(date_str: str) -> list[str]:
                 if course_id and str(course_id).isalpha() and len(str(course_id)) <= 4:
                     venues.add(str(course_id).upper())
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/ensure_old_velo_rp_newspaper_files.py')
             pass
 
     url_list = DATA / "racing_post_url_lists" / f"rp_racecards_{date_str}.txt"
@@ -121,6 +122,7 @@ def iter_candidate_pdfs(search_dirs: list[Path], compact_date: str) -> list[Path
             try:
                 resolved = path.resolve()
             except OSError:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/ensure_old_velo_rp_newspaper_files.py')
                 continue
             if resolved in seen:
                 continue
@@ -137,6 +139,7 @@ def copy_to_stage(src: Path, stage_dir: Path) -> Path:
             if dest.stat().st_size == src.stat().st_size:
                 return dest
         except OSError:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/ensure_old_velo_rp_newspaper_files.py')
             pass
     shutil.copy2(src, dest)
     return dest

@@ -71,6 +71,7 @@ def safe_float(value: Any, default: float = 0.0) -> float:
             return default
         return float(value)
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/deep_dive_recent_results.py')
         return default
 
 

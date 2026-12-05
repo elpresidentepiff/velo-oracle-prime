@@ -67,6 +67,7 @@ def fetch_sigma_audits() -> list | None:
             with urllib.request.urlopen(req, timeout=60) as resp:
                 batch = json.loads(resp.read().decode())
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/audit_sigma_roi_clv.py')
             return None
         rows.extend(batch)
         if len(batch) < 1000:
@@ -182,6 +183,7 @@ def econ_from_innovation() -> dict:
                 if mp > ip:
                     overlay += 1
         except ValueError:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/audit_sigma_roi_clv.py')
             pass
     return {
         "n_priced": n,

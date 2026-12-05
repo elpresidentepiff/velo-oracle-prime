@@ -76,12 +76,14 @@ def _load_scored_runners(date_str: str) -> tuple[list[dict], str]:
                     try:
                         r = json.loads(line)
                     except json.JSONDecodeError:
+                        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit_rpdc_scoring_comparison.py')
                         continue
                     key = f"{r.get('horse_id','')}__{r.get('race_id','')}"
                     if key not in seen:
                         seen[key] = r
             return list(seen.values()), f"snapshot:{Path(path).name}"
         except Exception as e:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed in scripts/audit_rpdc_scoring_comparison.py: %s', e)
             pass
 
     # Fall back to verdict file
@@ -99,6 +101,7 @@ def _load_scored_runners(date_str: str) -> tuple[list[dict], str]:
                     runners.append(top)
             return runners, f"verdict:{verdict_path.name}"
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit_rpdc_scoring_comparison.py')
             pass
 
     return [], ""

@@ -58,6 +58,7 @@ def _parse_date_str(date_str: str) -> str:
         d = datetime.strptime(date_str.strip(), "%d%b%y")
         return d.strftime("%Y-%m-%d")
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/parse_rp_form_history.py')
         return date_str
 
 
@@ -183,6 +184,7 @@ def _parse_weight_cell(text: str) -> dict:
             st, lb = weight_str.split("-")
             lbs_total = int(st) * 14 + int(lb)
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/parse_rp_form_history.py')
         pass
 
     return {"weight_raw": text, "weight_lbs": lbs_total, "gear": gear}
@@ -199,6 +201,7 @@ def _parse_sp(sp_str: str) -> float | None:
             return round(int(n) / int(d) + 1, 2)
         return float(sp_str)
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/parse_rp_form_history.py')
         return None
 
 
@@ -240,6 +243,7 @@ def parse_form_history_from_html(html_path: str, horse_name: str, horse_uid: int
                 try:
                     return int(s.replace("—", "").strip()) if s and s not in ("—", "-", "") else None
                 except Exception:
+                    import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/parse_rp_form_history.py')
                     return None
 
             run = {
@@ -274,6 +278,7 @@ def parse_form_history_from_html(html_path: str, horse_name: str, horse_uid: int
             }
             runs.append(run)
         except Exception as e:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed in scripts/ops/parse_rp_form_history.py: %s', e)
             continue
 
     return runs

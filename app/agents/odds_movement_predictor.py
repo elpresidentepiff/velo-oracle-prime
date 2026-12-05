@@ -356,6 +356,7 @@ class NarrativeAnalyzer:
             if len(recent) >= 2:
                 return recent[0] < recent[-1]  # Most recent better than older
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/agents/odds_movement_predictor.py')
             pass
 
         return False

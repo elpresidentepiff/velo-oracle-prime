@@ -1055,6 +1055,7 @@ def _sp_to_dec(sp_str):
             v = float(sp_str)
             return v if v > 0 else None
         except (TypeError, ValueError):
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_course_00_audit.py')
             return None
     s = str(sp_str).strip().replace(",", ".")
     # Strip favourite/joint markers e.g. "7/4F", "7/4JF", "11/10f"
@@ -1065,6 +1066,7 @@ def _sp_to_dec(sp_str):
         try:
             return round(float(parts[0]) / float(parts[1]) + 1.0, 4)
         except (ValueError, ZeroDivisionError):
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_course_00_audit.py')
             return None
     # Handle "7-2" style
     if "-" in s:
@@ -1072,10 +1074,12 @@ def _sp_to_dec(sp_str):
         try:
             return round(float(parts[0]) / float(parts[1]) + 1.0, 4)
         except (ValueError, ZeroDivisionError):
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_course_00_audit.py')
             return None
     try:
         return float(s)
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_course_00_audit.py')
         return None
 
 
@@ -1106,6 +1110,7 @@ def _safe_float(v, default=None):
     try:
         return float(v)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_course_00_audit.py')
         return default
 
 
@@ -1113,6 +1118,7 @@ def _safe_int(v, default=0):
     try:
         return int(v)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_course_00_audit.py')
         return default
 
 

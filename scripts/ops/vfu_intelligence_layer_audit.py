@@ -68,6 +68,7 @@ def load_verdict_index(data_dir: Path | None = None) -> dict[str, dict]:
         try:
             races = json.loads(f.read_text(encoding="utf-8"))
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/vfu_intelligence_layer_audit.py')
             continue
         for race in races:
             top = race.get("top")
@@ -89,12 +90,14 @@ def load_sigma_rows(cutoff: str, through: str,
         try:
             fd = date(int(parts[2]), int(parts[3]), int(parts[4]))
         except (ValueError, IndexError):
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/vfu_intelligence_layer_audit.py')
             continue
         if not (d0 <= fd <= d1):
             continue
         try:
             d = json.loads(f.read_text(encoding="utf-8"))
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/vfu_intelligence_layer_audit.py')
             continue
         for row in d.get("rows", []):
             row["_date"] = fd.isoformat()
@@ -195,6 +198,7 @@ def _count_output_files(directory: Path, pattern: str) -> tuple[int, list[str]]:
             try:
                 dates.append(f"{parts[-3]}-{parts[-2]}-{parts[-1]}")
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/vfu_intelligence_layer_audit.py')
                 pass
     return len(files), dates
 

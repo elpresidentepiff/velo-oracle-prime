@@ -54,10 +54,12 @@ def replay_date(verdict_path: Path, sigma_path: Path) -> list[tuple[list[str], f
     try:
         verdicts = json.loads(verdict_path.read_text())
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/backfill_playbook_g_doctrine_strengths.py')
         return []
     try:
         sigma = json.loads(sigma_path.read_text())
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/backfill_playbook_g_doctrine_strengths.py')
         return []
 
     outcome_by_race = {}

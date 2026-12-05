@@ -179,6 +179,7 @@ def q5_doctrine(db) -> str:
             try:
                 state = json.loads(state)
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/velo_morning_cockpit.py')
                 pass
         races = state.get("total_races_observed", "?")
         appetite = state.get("appetite_state", {})

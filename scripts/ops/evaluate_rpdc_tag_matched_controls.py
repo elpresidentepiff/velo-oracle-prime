@@ -42,6 +42,7 @@ def _position(row: dict[str, Any]) -> int | None:
     try:
         pos = int(row.get("position_int"))
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/evaluate_rpdc_tag_matched_controls.py')
         return None
     return pos if pos > 0 else None
 

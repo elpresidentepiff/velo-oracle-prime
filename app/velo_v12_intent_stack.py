@@ -267,6 +267,7 @@ def compute_ICM(race: Race, role_map: dict[str, str], scg_role_map: dict[str, st
                 days_off_norm = clamp01(days_off / 60.0)
                 run_cycle_prep = 1.0 if days_off > 45 else 0.0
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/velo_v12_intent_stack.py')
                 pass
         FPC = sigmoid(1.2 * days_off_norm + 0.8 * run_cycle_prep)
 

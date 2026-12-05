@@ -122,6 +122,7 @@ def _to_float(v) -> float | None:
         f = float(str(v).replace("f", "").strip())
         return f if f > 0 else None
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_rpdc_daily.py')
         return None
 
 
@@ -129,6 +130,7 @@ def _to_int(v) -> int | None:
     try:
         return int(float(str(v).strip()))
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_rpdc_daily.py')
         return None
 
 
@@ -505,6 +507,7 @@ def compute_rpdc(
                 delta = (today - date.fromisoformat(rd)).days
                 days_since_run = delta
             except ValueError:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_rpdc_daily.py')
                 pass
 
         if rd:
@@ -512,6 +515,7 @@ def compute_rpdc(
                 if date.fromisoformat(rd).year == current_year:
                     campaign_run_no += 1
             except ValueError:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_rpdc_daily.py')
                 pass
 
         pos = run.get("position_int")
@@ -542,6 +546,7 @@ def compute_rpdc(
         try:
             or_delta_to_win = int(current_or) - int(last_winning_or)
         except (TypeError, ValueError):
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_rpdc_daily.py')
             pass
 
     # ── Class delta ───────────────────────────────────────────────────────────
@@ -550,6 +555,7 @@ def compute_rpdc(
         try:
             class_delta = int(current_or) - int(history[0]["official_rating"])
         except (TypeError, ValueError):
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_rpdc_daily.py')
             pass
 
     # ── Flags ─────────────────────────────────────────────────────────────────
@@ -790,6 +796,7 @@ def build_rpdc_for_date(date_str: str, injection_path: str | Path | None = None)
                                         "dist_f": None,
                                     }
                         except (json.JSONDecodeError, KeyError):
+                            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_rpdc_daily.py')
                             continue
                 runners_to_score = list(_seen_runners.values())
                 log.info("Loaded %d runners from runner_snapshots", len(runners_to_score))

@@ -69,6 +69,7 @@ def load_sigma_index(sigma_dir: Path | None = None) -> dict[tuple[str, str], str
         try:
             d = json.loads(f.read_text(encoding="utf-8"))
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/vfu_markov_state_audit.py')
             continue
         for row in d.get("rows", []):
             race_id = str(row.get("race_id", ""))

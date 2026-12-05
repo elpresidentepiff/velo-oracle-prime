@@ -78,6 +78,7 @@ def _sr_by_band(sub: pd.DataFrame, col: str, n_bins: int = 4) -> list[dict]:
             })
         return result
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit_international_signal_baselines.py')
         return []
 
 

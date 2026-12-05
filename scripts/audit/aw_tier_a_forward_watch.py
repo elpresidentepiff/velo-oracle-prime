@@ -32,6 +32,7 @@ def load_json(path: Path, default: Any) -> Any:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/aw_tier_a_forward_watch.py')
         return default
 
 

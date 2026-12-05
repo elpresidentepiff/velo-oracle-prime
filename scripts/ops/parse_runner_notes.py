@@ -96,6 +96,7 @@ def parse_from_results_json(results_path: Path) -> list[dict[str, Any]]:
     try:
         data = json.loads(results_path.read_text(encoding="utf-8"))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/parse_runner_notes.py')
         return []
 
     rows = []
@@ -123,6 +124,7 @@ def parse_from_verdict_json(verdict_path: Path) -> list[dict[str, Any]]:
     try:
         verdicts = json.loads(verdict_path.read_text(encoding="utf-8"))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/parse_runner_notes.py')
         return []
 
     rows = []

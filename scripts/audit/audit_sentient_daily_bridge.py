@@ -57,6 +57,7 @@ def _load(path: Path) -> dict | list | None:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/audit_sentient_daily_bridge.py')
         return None
 
 
@@ -86,6 +87,7 @@ def _load_today_events(date_str: str) -> list[dict]:
             if ev.get("event_date") == date_str:
                 events.append(ev)
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/audit_sentient_daily_bridge.py')
             pass
     return events
 

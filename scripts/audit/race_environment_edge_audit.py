@@ -57,6 +57,7 @@ def vp_bucket(value: object) -> str:
     try:
         v = float(value)
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/race_environment_edge_audit.py')
         return "UNKNOWN"
     if v < 0.20:
         return "VP_LT_20"
@@ -71,6 +72,7 @@ def field_bucket(value: object) -> str:
     try:
         n = int(float(value))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/race_environment_edge_audit.py')
         return "UNKNOWN"
     if n <= 6:
         return "FIELD_2_6"
@@ -85,6 +87,7 @@ def class_bucket(value: object) -> str:
     try:
         n = int(float(value))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/race_environment_edge_audit.py')
         return "UNKNOWN"
     if n <= 3:
         return "CLASS_1_3"

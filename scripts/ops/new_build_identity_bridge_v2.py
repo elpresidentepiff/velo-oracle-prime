@@ -92,6 +92,7 @@ def load_results_horses() -> dict:
                     if name:
                         names[_norm(name)] = name
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/new_build_identity_bridge_v2.py')
             continue
     return names
 

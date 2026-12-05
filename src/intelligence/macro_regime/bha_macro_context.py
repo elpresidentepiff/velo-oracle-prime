@@ -216,6 +216,7 @@ def get_macro_context(year: int, race_code: str) -> MacroContext:
             import math
             return None if math.isnan(float(val)) else float(val)
         except (TypeError, ValueError):
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/intelligence/macro_regime/bha_macro_context.py')
             return val
 
     ctx = MacroContext(

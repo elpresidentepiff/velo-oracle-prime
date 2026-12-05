@@ -60,6 +60,7 @@ def _parse_ts(value: Any) -> datetime | None:
     try:
         parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/formfav_head_to_head.py')
         return None
     return parsed if parsed.tzinfo else None
 

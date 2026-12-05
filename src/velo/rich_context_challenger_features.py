@@ -35,6 +35,7 @@ def _num(value: Any) -> float | None:
     try:
         return None if value is None else float(value)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/rich_context_challenger_features.py')
         return None
 
 

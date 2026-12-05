@@ -163,6 +163,7 @@ def _load_convergence(date: str) -> dict[str, dict]:
                 }
         return result
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/build_named_lane_operator_card.py')
         return {}
 
 
@@ -190,6 +191,7 @@ def _load_cashrun_report(date: str) -> dict[str, str]:
                 result[horse_raw.lower()] = current_class
         return result
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/build_named_lane_operator_card.py')
         return {}
 
 

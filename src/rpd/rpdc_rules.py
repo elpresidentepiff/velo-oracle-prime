@@ -442,6 +442,7 @@ def _safe_int(v) -> Optional[int]:
     try:
         return int(v) if v is not None else None
     except (ValueError, TypeError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/rpd/rpdc_rules.py')
         return None
 
 
@@ -449,4 +450,5 @@ def _safe_float(v) -> Optional[float]:
     try:
         return float(v) if v is not None else None
     except (ValueError, TypeError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/rpd/rpdc_rules.py')
         return None

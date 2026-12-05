@@ -45,6 +45,7 @@ def main() -> int:
             races = json.loads(Path(f).read_text())
             races = races if isinstance(races, list) else races.get("races", [])
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_local_truth_duckdb.py')
             continue
         for r in races:
             top = r.get("top") or {}
@@ -73,6 +74,7 @@ def main() -> int:
         try:
             d = json.loads(Path(f).read_text())
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_local_truth_duckdb.py')
             continue
         races_list = d if isinstance(d, list) else d.get("results", [])
         for r in races_list:

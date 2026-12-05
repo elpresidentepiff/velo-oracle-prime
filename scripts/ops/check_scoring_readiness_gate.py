@@ -60,6 +60,7 @@ def _pdf_eligible_courses(date_us: str) -> set[str] | None:
     try:
         d = json.loads(cache_path.read_text())
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/check_scoring_readiness_gate.py')
         return None
     races = d if isinstance(d, list) else d.get("racecards", [])
     eligible = set()
@@ -139,6 +140,7 @@ def check_passport_coverage(date_us: str) -> tuple[bool, dict]:
             try:
                 row = json.loads(line)
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/check_scoring_readiness_gate.py')
                 continue
             stats["total"] += 1
             found = bool(row.get("passport_found"))
@@ -189,6 +191,7 @@ def _coverage_threshold() -> float:
         try:
             return max(0.0, min(1.0, float(raw)))
         except ValueError:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/check_scoring_readiness_gate.py')
             pass
     return 0.70
 

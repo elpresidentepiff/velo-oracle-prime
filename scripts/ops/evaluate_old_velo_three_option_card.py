@@ -128,6 +128,7 @@ def _parse_time_to_minutes(value: str) -> int | None:
         h = int(parts[0])
         mi = int(parts[1])
     except (ValueError, IndexError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/evaluate_old_velo_three_option_card.py')
         return None
     if h < 10:
         h += 12

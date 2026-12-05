@@ -30,6 +30,7 @@ def odds_to_probability(odds_str):
             if dec > 1:
                 return 1.0 / dec, dec
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/pipeline/value_betting.py')
         pass
 
     return 0.5, 2.0
@@ -44,6 +45,7 @@ def safe_float(value):
             return 0.0
         return float(s)
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/pipeline/value_betting.py')
         return 0.0
 
 

@@ -97,6 +97,7 @@ def vp_band(vp) -> str:
     try:
         v = float(vp)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/vfu_sigma_investigation_unit.py')
         return "VP_MISSING"
     if v != v:  # NaN
         return "VP_MISSING"
@@ -116,6 +117,7 @@ def _safe_float(v) -> float | None:
         f = float(v)
         return None if f != f else round(f, 6)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/vfu_sigma_investigation_unit.py')
         return None
 
 
@@ -371,6 +373,7 @@ def load_sigma_results_rows() -> list[dict]:
         try:
             data = json.loads(f.read_text(encoding="utf-8"))
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/vfu_sigma_investigation_unit.py')
             continue
         race_date = data.get("date")
         rows = data.get("rows", [])
@@ -410,6 +413,7 @@ def load_archive_sigma() -> list[dict]:
     try:
         data = json.loads(ARCHIVE_SIGMA_INPUT.read_text(encoding="utf-8"))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/vfu_sigma_investigation_unit.py')
         return []
     out = []
     rows = data if isinstance(data, list) else data.get("rows", [data])

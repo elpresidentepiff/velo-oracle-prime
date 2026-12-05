@@ -63,6 +63,7 @@ def _find_injection_path(date_str: str) -> Path | None:
             payload = json.loads(p.read_text(encoding="utf-8"))
             return len(payload.get("races", []))
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/backfill_races_table.py')
             return -1
 
     return max(candidates, key=_races_count)

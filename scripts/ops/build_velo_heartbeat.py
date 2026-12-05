@@ -42,6 +42,7 @@ def _load_living_state() -> dict | None:
     try:
         return json.loads(_LIVING_STATE.read_text(encoding="utf-8"))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_velo_heartbeat.py')
         return None
 
 

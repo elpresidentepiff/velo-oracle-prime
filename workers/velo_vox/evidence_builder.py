@@ -229,6 +229,7 @@ def build_race_evidence(race_id: str) -> dict:
         try:
             rpdc_history = _fetch_rpdc_history(horse_name, limit=3)
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in workers/velo_vox/evidence_builder.py')
             pass
 
         # Spotlight: Racing API runner payload (primary — always fresh)

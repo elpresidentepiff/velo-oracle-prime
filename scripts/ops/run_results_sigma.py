@@ -207,6 +207,7 @@ def _candidate_bst_times(off_time: str) -> list[str]:
             cands.append(f"{t // 60:02d}.{t % 60:02d}")
         return cands
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/run_results_sigma.py')
         return [off_time]
 
 SIGMA_SERVICE = "velo-results-sigma"
@@ -507,6 +508,7 @@ def _extract_pick_sp_from_prediction(prediction: dict) -> float | None:
             try:
                 return float(sp)
             except (TypeError, ValueError):
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/run_results_sigma.py')
                 return None
     return None
 
@@ -533,6 +535,7 @@ def _extract_top_pick_name_from_prediction(prediction: dict | None) -> str | Non
         try:
             full_analysis = json.loads(full_analysis)
         except (TypeError, ValueError, json.JSONDecodeError):
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/run_results_sigma.py')
             return None
 
     if isinstance(full_analysis, dict):
@@ -576,6 +579,7 @@ def _extract_field_size_from_prediction(prediction: dict) -> int | None:
     try:
         return int(size)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/run_results_sigma.py')
         return None
 
 
@@ -782,6 +786,7 @@ def main():
                 if "improvement_score" in excluded or "market_deception_score" in excluded:
                     degraded_count += 1
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/run_results_sigma.py')
             pass
 
         if rid not in predictions:
@@ -899,6 +904,7 @@ def main():
                     parsed = urlparse(str(value or ""))
                     return parsed.scheme == "https" and parsed.hostname in _allowed_rp_host
                 except Exception:
+                    import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/run_results_sigma.py')
                     return False
 
             try:
@@ -1583,6 +1589,7 @@ def main():
         try:
             pred_sp = float(row.get("predicted_sp") or 0) or None
         except (ValueError, TypeError):
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/run_results_sigma.py')
             pass
         horse_in_results = not str(row.get("reconciliation_provenance", "")).endswith("HORSE_ABSENT")
 

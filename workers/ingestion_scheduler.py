@@ -768,6 +768,7 @@ def _parse_int(val) -> int:
     try:
         return int(float(str(val).replace(",", "").replace("£", "").strip()))
     except (ValueError, TypeError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in workers/ingestion_scheduler.py')
         return 0
 
 
@@ -775,6 +776,7 @@ def _parse_float(val) -> float:
     try:
         return float(str(val).replace(",", "").strip())
     except (ValueError, TypeError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in workers/ingestion_scheduler.py')
         return 0.0
 
 
@@ -783,6 +785,7 @@ def _parse_distance(val) -> float:
     try:
         return float(str(val).replace("f", "").strip())
     except (ValueError, TypeError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in workers/ingestion_scheduler.py')
         return 0.0
 
 

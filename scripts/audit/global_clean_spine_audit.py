@@ -44,6 +44,7 @@ def safe_float(value: Any) -> float | None:
     try:
         number = float(value)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/global_clean_spine_audit.py')
         return None
     if math.isnan(number) or math.isinf(number):
         return None

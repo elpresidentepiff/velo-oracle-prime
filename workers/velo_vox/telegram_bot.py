@@ -185,6 +185,7 @@ async def handle_message_text(
                 action=ChatAction.TYPING,
             )
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in workers/velo_vox/telegram_bot.py')
             pass
 
     try:

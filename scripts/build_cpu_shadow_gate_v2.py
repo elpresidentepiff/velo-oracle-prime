@@ -72,6 +72,7 @@ def _load_clean_snapshots() -> dict:
                     try:
                         rows.append(json.loads(line))
                     except Exception:
+                        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/build_cpu_shadow_gate_v2.py')
                         pass
 
         if is_contaminated:
@@ -145,6 +146,7 @@ def _count_top_picks(by_date: dict) -> dict:
                             if row.get("rank", 99) == 0:
                                 top_picks += 1
                         except Exception:
+                            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/build_cpu_shadow_gate_v2.py')
                             pass
         result[date_str] = top_picks
     return result

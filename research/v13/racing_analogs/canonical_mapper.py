@@ -385,6 +385,7 @@ class CanonicalMapper:
                     from datetime import datetime
                     return datetime.strptime(val[:10], fmt).date()
                 except ValueError:
+                    import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in research/v13/racing_analogs/canonical_mapper.py')
                     continue
         from datetime import date as d
         return d.today()
@@ -398,4 +399,5 @@ class CanonicalMapper:
         try:
             return enum_cls(str(val))
         except ValueError:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in research/v13/racing_analogs/canonical_mapper.py')
             return None

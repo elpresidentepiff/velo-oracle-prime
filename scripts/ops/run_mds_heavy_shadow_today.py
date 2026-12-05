@@ -50,6 +50,7 @@ def _num(v):
     try:
         return float(v) if v is not None else None
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/run_mds_heavy_shadow_today.py')
         return None
 
 
@@ -92,6 +93,7 @@ def main() -> int:
         from dotenv import load_dotenv
         load_dotenv(str(ROOT / ".env"))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/run_mds_heavy_shadow_today.py')
         pass
 
     verdicts, method = load_verdicts(args.date, select="race_id,generated_at,full_analysis")

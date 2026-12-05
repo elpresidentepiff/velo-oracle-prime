@@ -34,6 +34,7 @@ def _frac_sp(sp_raw: str) -> Optional[float]:
             return round(int(n) / int(d) + 1, 2)
         return float(s)
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in new_build_velo/horse_passport.py')
         return None
 
 
@@ -43,6 +44,7 @@ def _parse_date(d: str) -> Optional[date]:
             return d
         return date.fromisoformat(d.split("T")[0])
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in new_build_velo/horse_passport.py')
         return None
 
 def _dist_to_f(d: str) -> Optional[float]:
@@ -65,6 +67,7 @@ def _dist_to_f(d: str) -> Optional[float]:
             
         return total_f
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in new_build_velo/horse_passport.py')
         return None
 
 def _margin_to_float(m: str | float | None) -> Optional[float]:
@@ -100,6 +103,7 @@ def _margin_to_float(m: str | float | None) -> Optional[float]:
             
         return val
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in new_build_velo/horse_passport.py')
         return None
 
 
@@ -524,6 +528,7 @@ class HorsePassportBuilder:
                 slope, _ = np.polyfit(x, y, 1)
                 pp_ts_trajectory = round(float(slope), 3)
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in new_build_velo/horse_passport.py')
                 pass
 
         class_movement = None

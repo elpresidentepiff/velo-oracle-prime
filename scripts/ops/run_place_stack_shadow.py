@@ -152,6 +152,7 @@ def load_snapshot(date: str) -> list[dict]:
             try:
                 row = json.loads(line)
             except json.JSONDecodeError:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/run_place_stack_shadow.py')
                 continue
             rid, h = str(row.get("race_id") or ""), _norm(row.get("horse"))
             if rid and h:

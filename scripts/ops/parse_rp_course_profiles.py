@@ -367,6 +367,7 @@ def parse_html_file(path: Path) -> dict | None:
             source_url = meta.get("url", meta.get("source_url", meta.get("final_url", "")))
             http_status = meta.get("http_status")
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/parse_rp_course_profiles.py')
             pass
 
     # Fallback URL from filename

@@ -192,6 +192,7 @@ def _load_previous_snapshot() -> dict | None:
     try:
         return json.loads(snapshots[-1].read_text(encoding="utf-8"))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/run_weekly_signal_lane_tracker.py')
         return None
 
 
@@ -216,6 +217,7 @@ def _corpus_progress() -> dict:
             manifest = json.loads(manifest_path.read_text())
             n = int(manifest.get("result_matched_rows") or manifest.get("rows_with_results", 0))
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/run_weekly_signal_lane_tracker.py')
             pass
     if n is None:
         try:

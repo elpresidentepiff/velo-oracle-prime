@@ -75,6 +75,7 @@ def _ensure_env() -> None:
 
         load_dotenv(str(ROOT / ".env"))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_canonical_model_scorecard.py')
         pass
 
 
@@ -94,6 +95,7 @@ def _sb_get(path: str) -> list[dict]:
         with urllib.request.urlopen(req, timeout=15) as r:
             return json.loads(r.read().decode())
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_canonical_model_scorecard.py')
         return []
 
 
@@ -172,6 +174,7 @@ def _captured_before_off(date: str, off_time: Any, captured_at: Any) -> bool:
         off = datetime.combine(datetime.fromisoformat(date).date(), time(hour, minute), ZoneInfo("Europe/London"))
         return captured.astimezone(UTC) < off.astimezone(UTC)
     except (TypeError, ValueError, OverflowError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_canonical_model_scorecard.py')
         return False
 
 
@@ -635,6 +638,7 @@ def build_scorecard(date: str) -> tuple[list[dict], dict]:
             try:
                 _c = json.loads(_card.read_text(encoding="utf-8"))
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_canonical_model_scorecard.py')
                 continue
             _races = _c.get("races") or {}
             for _race in _races.values() if isinstance(_races, dict) else _races:

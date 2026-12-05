@@ -73,6 +73,7 @@ class SupabaseReader:
             try:
                 return int(cr.split("/")[-1])
             except ValueError:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/prove_supabase_persistence.py')
                 return None
         return None
 
@@ -82,6 +83,7 @@ class SupabaseReader:
             try:
                 return json.loads(body)
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/prove_supabase_persistence.py')
                 return None
         return None
 
@@ -166,6 +168,7 @@ def build_proof(date_str: str) -> dict:
                 1 for r in races if (r.get("top") or {}).get("rpdc_lookup_status") == "attached"
             )
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/prove_supabase_persistence.py')
             pass
     c["expected_race_count_local_backup"] = expected
     c["local_backup_rpdc_attached"] = local_rpdc_attached

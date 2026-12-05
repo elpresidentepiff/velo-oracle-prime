@@ -150,6 +150,7 @@ def _safe_float(v) -> float | None:
         f = float(v)
         return None if f != f else round(f, 4)  # NaN check
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/vfu_time_safe_passport_override_validation.py')
         return None
 
 
@@ -159,6 +160,7 @@ def _safe_int(v) -> int | None:
         f = float(v)
         return None if math.isnan(f) else int(f)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/vfu_time_safe_passport_override_validation.py')
         return None
 
 

@@ -29,6 +29,7 @@ def _load_json(path: Path, default: Any = None) -> Any:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/evaluate_deep_race_agent_v1.py')
         return default
 
 

@@ -188,6 +188,7 @@ def _load_runners_for_audit(date_str: str) -> tuple[list[dict], str]:
                     runners.append(runner)
             return runners, f"racecard:{racecard_path.name}"
         except Exception as e:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed in scripts/audit_improvement_feature_availability.py: %s', e)
             pass
 
     # Try runner snapshot (has improvement_score etc. but not ofr/rpr/age from racecard)
@@ -204,6 +205,7 @@ def _load_runners_for_audit(date_str: str) -> tuple[list[dict], str]:
                     try:
                         r = json.loads(line)
                     except json.JSONDecodeError:
+                        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit_improvement_feature_availability.py')
                         continue
                     key = f"{r.get('horse_id','')}__{r.get('race_id','')}"
                     if key not in seen:
@@ -213,6 +215,7 @@ def _load_runners_for_audit(date_str: str) -> tuple[list[dict], str]:
                         seen[key] = r
             return list(seen.values()), f"snapshot:{Path(path).name}"
         except Exception as e:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed in scripts/audit_improvement_feature_availability.py: %s', e)
             pass
 
     return [], "none"
@@ -237,6 +240,7 @@ def _parse_age(age_raw) -> int | None:
     try:
         return int(str(age_raw).split("-")[0])
     except (ValueError, TypeError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit_improvement_feature_availability.py')
         return None
 
 

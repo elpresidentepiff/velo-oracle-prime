@@ -60,6 +60,7 @@ def _parse(ts: Any) -> datetime | None:
         dt = datetime.fromisoformat(str(ts).replace("Z", "+00:00"))
         return dt if dt.tzinfo else dt.replace(tzinfo=UTC)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/formfav_cache_client.py')
         return None
 
 
@@ -158,6 +159,7 @@ class CachedFormFavClient:
             try:
                 number = int(capture.get("provider_runner_number"))
             except (TypeError, ValueError):
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/formfav_cache_client.py')
                 continue
             if number not in latest_captures:
                 latest_captures[number] = capture
@@ -263,6 +265,7 @@ class CachedFormFavClient:
             try:
                 number = int(row.get("runner_number"))
             except (TypeError, ValueError):
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/formfav_cache_client.py')
                 continue
             if number not in latest and isinstance(row.get("market_payload"), dict):
                 latest[number] = row["market_payload"]

@@ -39,6 +39,7 @@ class RatingsAnalyzer:
                     if f > 0:
                         return f
                 except (ValueError, TypeError):
+                    import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/engine/agents/ratings_analyzer.py')
                     pass
         return 0.0
 
@@ -69,6 +70,7 @@ class RatingsAnalyzer:
             try:
                 return float(str(val).replace("-", "0") or 0)
             except (ValueError, TypeError):
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/engine/agents/ratings_analyzer.py')
                 return default
 
         or_rating = _to_float(runner.get("or_rating") or runner.get("or") or runner.get("ofr") or 0)

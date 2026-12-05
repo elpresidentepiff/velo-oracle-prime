@@ -88,6 +88,7 @@ def _load_rp_results_cdo_lookup() -> tuple:
                         if rid_num:
                             numeric_rid[(rid_num, nm)] = str(sp_dec)
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/vfu_21_pick_sp_backfill.py')
             continue
     return cdo_lookup, numeric_rid
 
@@ -140,6 +141,7 @@ def _load_results_sp_lookup() -> dict:
                         if key not in lookup:
                             lookup[key] = str(sp_dec)
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/vfu_21_pick_sp_backfill.py')
             continue
     return lookup
 
@@ -160,6 +162,7 @@ def _load_sigma_sp_lookup() -> dict:
                         if key not in lookup:
                             lookup[key] = str(sp)
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/vfu_21_pick_sp_backfill.py')
             continue
     return lookup
 

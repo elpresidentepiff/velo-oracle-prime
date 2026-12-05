@@ -144,6 +144,7 @@ def maybe_enrich_from_adapter(adapter: Any, runner: dict[str, Any] | None, race:
         if enriched.get("racing_api_enrichment_shadow_score") is not None:
             return enriched
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/acca_detector.py')
         pass
     return enrichment_from_top(top)
 

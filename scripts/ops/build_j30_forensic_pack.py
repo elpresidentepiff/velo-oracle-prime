@@ -88,6 +88,7 @@ def _load(path: Path) -> Any:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_j30_forensic_pack.py')
         return None
 
 
@@ -99,6 +100,7 @@ def _sp_to_dec(sp_str: str) -> float | None:
     try:
         return float(s)
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_j30_forensic_pack.py')
         pass
     if "/" in s:
         parts = s.split("/")
@@ -106,6 +108,7 @@ def _sp_to_dec(sp_str: str) -> float | None:
             try:
                 return float(parts[0]) / float(parts[1]) + 1.0
             except (ValueError, ZeroDivisionError):
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_j30_forensic_pack.py')
                 pass
     return None
 
@@ -167,6 +170,7 @@ def _load_all() -> dict:
                 if row.get("date") == _DATE:
                     nb_map[str(row["race_id"])] = row
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_j30_forensic_pack.py')
         pass
 
     races: list[dict] = []

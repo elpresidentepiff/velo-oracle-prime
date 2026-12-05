@@ -64,6 +64,7 @@ def _read_json(path: Path) -> dict | None:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_velo_living_state.py')
         return None
 
 
@@ -74,6 +75,7 @@ def _repo_head() -> str:
             cwd=_REPO_ROOT, stderr=subprocess.DEVNULL
         ).decode().strip()
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_velo_living_state.py')
         return "UNKNOWN"
 
 

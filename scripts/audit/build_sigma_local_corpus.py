@@ -48,6 +48,7 @@ def _float(v: Any) -> float | None:
     try:
         return float(v) if v is not None and v != "" else None
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/build_sigma_local_corpus.py')
         return None
 
 

@@ -61,6 +61,7 @@ class CashrunResultAudit:
                             placed = True
                             place_rule = "TOP3_PROVISIONAL"
                     except ValueError:
+                        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/cashrun_result_audit.py')
                         pass
                         
                     res_obj = {

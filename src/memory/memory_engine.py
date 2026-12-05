@@ -47,6 +47,7 @@ def _from_json(text: Optional[str]) -> Any:
     try:
         return json.loads(text)
     except (json.JSONDecodeError, TypeError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/memory/memory_engine.py')
         return text
 
 
@@ -233,6 +234,7 @@ class VeloMemoryEngine:
                 try:
                     pos_map[name] = int(pos)
                 except (ValueError, TypeError):
+                    import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/memory/memory_engine.py')
                     pass
 
         def _evaluate(horse_name: Optional[str]) -> str:

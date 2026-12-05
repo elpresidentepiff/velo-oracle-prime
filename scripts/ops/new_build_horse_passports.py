@@ -58,6 +58,7 @@ def load_intent_notes_index(limit_per_horse: int = 6) -> dict[str, list[dict]]:
         try:
             data = json.loads(f.read_text(encoding="utf-8"))
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/new_build_horse_passports.py')
             continue
         note_date = data.get("date", "")
         for row in data.get("trainer_intent") or []:
@@ -124,6 +125,7 @@ def load_all_horses() -> dict[str, list[dict]]:
                     # Create a dummy run entry to ensure the horse gets a passport
                     by_horse[key] = [{"horse_name": name, "horse_rp_uid": uid}]
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/new_build_horse_passports.py')
             continue
 
     return by_horse

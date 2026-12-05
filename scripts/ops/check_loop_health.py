@@ -53,6 +53,7 @@ def _status_from_artifact(path: Path, key: str) -> str | None:
     try:
         return json.loads(path.read_text()).get(key)
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/check_loop_health.py')
         return None
 
 

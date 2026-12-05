@@ -115,6 +115,7 @@ def _is_placed(position: str, field_size: int) -> bool:
             return pos <= 2
         return pos <= 3
     except (ValueError, TypeError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/cashrun_results_audit.py')
         return False
 
 
@@ -122,6 +123,7 @@ def _is_win(position: str) -> bool:
     try:
         return int(position) == 1
     except (ValueError, TypeError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/cashrun_results_audit.py')
         return False
 
 
@@ -129,6 +131,7 @@ def _sp(runner: dict) -> Optional[float]:
     try:
         return float(runner.get("sp_dec") or 0) or None
     except (ValueError, TypeError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/cashrun_results_audit.py')
         return None
 
 
@@ -147,6 +150,7 @@ def load_results(date_str: str) -> dict[tuple[str, str], dict]:
     try:
         raw = json.loads(path.read_text(encoding="utf-8"))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/cashrun_results_audit.py')
         return {}
 
     index: dict[tuple[str, str], dict] = {}
@@ -352,6 +356,7 @@ def aggregate(records: list[HorseRecord]) -> dict[str, ClassStats]:
         try:
             s.positions.append(int(r.position))
         except (TypeError, ValueError):
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/cashrun_results_audit.py')
             pass
         if r.won:
             s.wins += 1

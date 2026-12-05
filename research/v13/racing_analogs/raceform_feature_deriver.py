@@ -77,6 +77,7 @@ def _parse_enum_value(enum_cls: type, val: Any, default: Any) -> Any:
     try:
         return enum_cls(val)
     except (ValueError, TypeError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in research/v13/racing_analogs/raceform_feature_deriver.py')
         return default
 
 
@@ -89,6 +90,7 @@ def _parse_date(val: Any) -> Optional[date]:
     try:
         return datetime.strptime(str(val)[:10], "%Y-%m-%d").date()
     except (ValueError, TypeError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in research/v13/racing_analogs/raceform_feature_deriver.py')
         return None
 
 
@@ -99,6 +101,7 @@ def _parse_float(val: Any) -> Optional[float]:
     try:
         return float(val)
     except (ValueError, TypeError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in research/v13/racing_analogs/raceform_feature_deriver.py')
         return None
 
 
@@ -109,6 +112,7 @@ def _parse_int(val: Any) -> Optional[int]:
     try:
         return int(float(val))
     except (ValueError, TypeError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in research/v13/racing_analogs/raceform_feature_deriver.py')
         return None
 
 
@@ -125,6 +129,7 @@ def _parse_sp(sp_str: Any) -> Optional[float]:
     try:
         return float(s)
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in research/v13/racing_analogs/raceform_feature_deriver.py')
         pass
     # Fractional odds: '5/1' -> 6.0, '9/4' -> 3.25
     m = re.match(r"(\d+)/(\d+)", s)
@@ -146,6 +151,7 @@ def _parse_place(place_str: Any) -> Optional[int]:
     try:
         return int(s)
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in research/v13/racing_analogs/raceform_feature_deriver.py')
         return None
 
 
@@ -175,6 +181,7 @@ def _distance_to_furlongs(dist_str: Any) -> Optional[float]:
     try:
         return float(s.rstrip("fF"))
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in research/v13/racing_analogs/raceform_feature_deriver.py')
         pass
     # Handle '1m2f' format
     m = re.match(r"(\d+)m(\d*)f?", s)

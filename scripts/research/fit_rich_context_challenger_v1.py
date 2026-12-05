@@ -85,6 +85,7 @@ def _load_all_numeric_runs(client) -> dict[str, list[dict]]:
         try:
             row["_d"] = _date.fromisoformat(str(row["run_date"])[:10])
         except (TypeError, ValueError, KeyError):
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/research/fit_rich_context_challenger_v1.py')
             continue
         rows.setdefault(hid, []).append(row)
     for horse_rows in rows.values():

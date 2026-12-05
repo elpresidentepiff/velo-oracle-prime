@@ -73,6 +73,7 @@ def _captured_at_from_race(race_info: dict) -> datetime | None:
     try:
         parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_arrival_snapshot_packets.py')
         return None
     return parsed if parsed.tzinfo else None
 

@@ -42,6 +42,7 @@ def _extract_num(token: str | None) -> int | None:
     try:
         return int(float(match.group("num")))
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_rp_runner_signals.py')
         return None
 
 

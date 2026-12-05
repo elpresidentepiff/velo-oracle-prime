@@ -329,4 +329,5 @@ class Sentinel:
             )
             return result.stdout.strip() or "unknown"
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/harness/sentinel.py')
             return "unknown"

@@ -23,6 +23,7 @@ def off_key(raw):
             elif h == 0: h = 12
             return f"{h}.{m:02d}"
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/investigate_performance_trend.py')
             pass
     return s
 

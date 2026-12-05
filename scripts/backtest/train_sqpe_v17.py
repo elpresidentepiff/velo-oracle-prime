@@ -68,6 +68,7 @@ def parse_sp(sp_str):
     try:
         return float(s) + 1.0
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/backtest/train_sqpe_v17.py')
         return np.nan
 
 
@@ -146,6 +147,7 @@ def parse_wgt(wgt_str):
     try:
         return float(s)
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/backtest/train_sqpe_v17.py')
         return np.nan
 
 
@@ -158,6 +160,7 @@ def parse_numeric(val):
     try:
         return float(s)
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/backtest/train_sqpe_v17.py')
         return np.nan
 
 
@@ -574,6 +577,7 @@ def load_raw_txt(path, max_rows=None):
                     continue
                 rows.append(row)
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/backtest/train_sqpe_v17.py')
                 continue
     df = pd.DataFrame(rows)
     print(f"  {len(df):,} UK/IRE rows loaded")
