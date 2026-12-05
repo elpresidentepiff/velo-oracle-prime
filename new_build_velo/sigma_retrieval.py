@@ -68,6 +68,7 @@ def load_sp_enrichment(csv_path: Path) -> dict[str, float]:
                     except ValueError:
                         pass
     except Exception:
+        import logging as _log_tmp; _log_tmp.getLogger(__name__).warning('Swallowed exception: %s', e, exc_info=True)
         pass
     return result
 

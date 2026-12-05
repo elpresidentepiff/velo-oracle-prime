@@ -502,7 +502,7 @@ class FeatureBuilderV11:
                 ran_num = int(ran) if ran else pos_num
                 pct = 1.0 - ((pos_num - 1) / max(ran_num - 1, 1))
                 percentiles.append(pct)
-            except:
+            except Exception:
                 continue
         
         if len(percentiles) == 0:
@@ -539,7 +539,7 @@ class FeatureBuilderV11:
         for (pos,) in rows:
             try:
                 positions.append(int(pos))
-            except:
+            except Exception:
                 continue
         
         if len(positions) < 3:
@@ -580,7 +580,7 @@ class FeatureBuilderV11:
         for (pos,) in rows:
             try:
                 positions.append(int(pos))
-            except:
+            except Exception:
                 continue
         
         if len(positions) < 2:
