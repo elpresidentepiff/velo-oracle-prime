@@ -167,6 +167,9 @@ from scripts.ops.stages.stage_telegram import (
 from scripts.ops.stages.stage_step5_telegram import run_step5_telegram  # noqa: E402
 from scripts.ops.stages.stage_step6_backup import run_step6_backup_and_timing  # noqa: E402
 from scripts.ops.stages.stage_step7_exit import run_step7_counts_and_exit  # noqa: E402
+from scripts.ops.stages.stage_scoring_readiness_gate import run_scoring_readiness_gate  # noqa: E402
+from scripts.ops.stages.stage_normalize_races import run_normalize_races  # noqa: E402
+from scripts.ops.stages.stage_db_init import run_db_init  # noqa: E402
 
 
 _SB_URL = resolve_supabase_url()
@@ -263,56 +266,8 @@ def main():
     _gate("preflight", "COMPLETED")
     # ─────────────────────────────────────────────────────────────────────────
 
-    # ── SCORING READINESS GATE — passport + PDF ingestion, hard law 2026-07-18 ──
-    # Nothing scores for a date until New Build's passport feed exists AND every
-    # racing venue has RP PDF ratings-sheet enrichment merged in. Rule origin:
-    # every day the same failure repeated -- scoring ran before PDFs landed,
-    # forcing a manual re-run of 6+ downstream reports after the fact once PDFs
-    # arrived, and repeatedly opened the door to phantom-race/ID-mismatch bugs.
-    from scripts.ops.check_scoring_readiness_gate import (
-        check_passport, check_passport_coverage, check_pdf_ingestion, format_coverage_line,
-    )
-
-    print("\nSCORING READINESS GATE")
-    print("-" * 40)
-    passport_ok, passport_msg = check_passport(date_str)
-    print(f"  Passport:       {'OK   ' if passport_ok else 'FAIL '} {passport_msg}")
-    _cov_ok, _cov_stats = check_passport_coverage(date_str)
-    for _i, _line in enumerate(format_coverage_line(_cov_stats)):
-        print(f"  Passport cover: {_line}" if _i == 0 else f"  {_line}")
-
-    # PDF ingestion is a WARNING here, not a blocker (operator ruling 2026-08-02).
-    #
-    # THIS GATE IS A SECOND COPY. run_full_raceday.py has its own, and on
-    # 2026-08-02 only that one was flipped to WARN -- this file was left hard,
-    # which is exactly what ONE_TRUTH's own text warned about ("hard-wired into
-    # BOTH run_prime_today.py and run_full_raceday.py"). Consequence on
-    # 2026-08-04: the orchestrator warned about Lingfield having no sheets and
-    # proceeded, then Step 9 blocked here and killed a day whose capture,
-    # passport feed and RPDC had all succeeded (252 runners scored by RPDC, 27
-    # races captured). Both copies must agree or the day dies at the second one.
-    #
-    # The ordering argument is unchanged: of the three inputs only live capture
-    # is perishable -- RP drops a course from its index once it finishes racing.
-    # PDFs ingest identically at 07:00 or at midnight. Blocking the perishable
-    # path on the non-perishable input is backwards.
-    if args.allow_missing_pdfs:
-        pdf_ok = True
-        print("  PDF ingestion:  SKIP  --allow-missing-pdfs set")
-    else:
-        pdf_ok, ok_venues, missing_venues = check_pdf_ingestion(date_str)
-        print(f"  PDF ingestion:  {'OK   ' if pdf_ok else 'WARN '} ingested={ok_venues or []} missing={missing_venues or []}")
-        if not pdf_ok:
-            print("  [WARN] Scoring proceeds without PDF enrichment for the venues above.\n"
-                  "         Old VELO/No-RPR lose postdata_score + or_compression_score;\n"
-                  "         New Build / Champion Intent / RPDC are unaffected.")
-    print("-" * 40)
-    # Passport stays HARD and non-overridable: scoring against an empty passport
-    # bank emits silent garbage lanes.
-    if not passport_ok:
-        print("\nSCORING BLOCKED — passport feed missing or empty. This check is not "
-              "overridable; run Step 6 (new_build_current_card_feed.py) first.\n")
-        sys.exit(1)
+    # ── SCORING READINESS GATE ───────────────────────────────────────────────
+    passport_ok, pdf_ok = run_scoring_readiness_gate(date_str, args.allow_missing_pdfs)
     # ─────────────────────────────────────────────────────────────────────────
 
     from app.services.velo_prime_service import persist_race_predictions, score_race_velo_prime
@@ -327,26 +282,8 @@ def main():
         flatline_summary_for_run as _flatline_summary_for_run,
     )
     from src.velo.signal_stack import build_signal_stack_payload as _build_signal_stack
-    from supabase import create_client as _sb_create
-    from workers.racing_api_normalizer import normalize_race
-
-    _sb_url = resolve_supabase_url()
-    _sb_key = resolve_supabase_service_key()
-    db = _sb_create(_sb_url, _sb_key) if _sb_url and _sb_key else None
-    run_open = (
-        _open_pipeline_run(db, date_str, rescore_reason=args.authorised_rescore_reason)
-        if (db and persistence_enabled)
-        else None
-    )
-    run_id = run_open.run_id if run_open else None
-    os.environ["_ACTIVE_PIPELINE_RUN_ID"] = run_id or ""
-    if not persistence_enabled:
-        print("  pipeline_run: SKIPPED â€” dry-run mode (no persistence side effects)")
-    elif not db:
-        print("  pipeline_run: SKIPPED — no Supabase creds (monitoring blind this run) ⚠")
-    elif run_open and run_open.blocked_reason:
-        log.error("pipeline_run blocked: %s", run_open.blocked_reason)
-        print(f"  pipeline_run: BLOCKED — {run_open.blocked_reason}")
+    _db_init = run_db_init(date_str, persistence_enabled, notify_enabled, args.authorised_rescore_reason, _gate, _timer)
+    if _db_init.get("status") == "BLOCKED":
         return RunPrimeResult(
             status="BLOCKED",
             exit_code=1,
@@ -354,18 +291,9 @@ def main():
             notifications_enabled=notify_enabled,
             persistence_enabled=persistence_enabled,
         )
-    elif run_open and run_open.error:
-        log.error("pipeline_run open failed: %s", run_open.error)
-        print(f"  pipeline_run: OPEN FAILED — {run_open.error} ⚠")
-        return RunPrimeResult(
-            status="FAIL",
-            exit_code=1,
-            date_str=date_str,
-            notifications_enabled=notify_enabled,
-            persistence_enabled=persistence_enabled,
-        )
-    else:
-        print(f"  pipeline_run: {run_id}")
+    db = _db_init["db"]
+    run_id = _db_init["run_id"]
+    run_open = _db_init["run_open"]
 
     # ── STEP 1: Load racecards (cache or direct API fetch) ────────────────────
     print("\nSTEP 1: Load racecards")
@@ -488,31 +416,7 @@ def main():
         sys.exit(1)
     # ── END GATE ──────────────────────────────────────────────────────────────
 
-    # ── STEP 2: Normalize ALL races before any scoring ────────────────────────
-    print("\nSTEP 2: Normalize (canonical schema — no raw payloads to workers)")
-    normalized = []
-    fetch_time = datetime.now(UTC).isoformat()
-    for r in races_with_runners:
-        n = normalize_race(r)
-        if n.get("runners"):
-            n["fetch_timestamp"] = fetch_time
-            normalized.append(n)
-    print(f"  Normalized: {len(normalized)} races")
-    _n_runners_total = sum(len(r.get("runners", [])) for r in normalized)
-    _timer.mark("normalize", races=len(normalized), runners=_n_runners_total)
-    _gate("normalize", "COMPLETED" if len(normalized) >= 1 else "FAILED", races=len(normalized))
-
-    # ── STEP 2b: UK/IRE jurisdiction filter ──────────────────────────────
-    # Jurisdiction is resolved canonically by normalize_race() via _resolve_jurisdiction().
-    # Raw API region "GB" → "uk", "IRE" → "ire", anything else → "other"/"unknown".
-    # We score only UK and Irish racing. France/HK/US are out of scope for VÉLØ.
-    pre_filter = len(normalized)
-    normalized = [r for r in normalized if r.get("jurisdiction") in ("uk", "ire")]
-    filtered_out = pre_filter - len(normalized)
-    if filtered_out:
-        print(f"  Jurisdiction filter: kept {len(normalized)} UK/IRE races, dropped {filtered_out} other/unknown")
-    else:
-        print(f"  Jurisdiction filter: {len(normalized)} UK/IRE races (no other jurisdictions in feed)")
+    normalized = run_normalize_races(races_with_runners, _gate, _timer)
 
     # ── STEP 3: Score through REAL PRIME path ─────────────────────────────────
     # scored entries: (race, preds, tier, reasons)

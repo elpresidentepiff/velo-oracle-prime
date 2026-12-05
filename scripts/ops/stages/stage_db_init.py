@@ -13,7 +13,7 @@ def run_db_init(
     _timer,
 ) -> dict:
     from supabase import create_client as _sb_create
-    from scripts.ops.stages.helpers import resolve_supabase_url, resolve_supabase_service_key
+    from app.core.runtime_env import resolve_supabase_url, resolve_supabase_service_key
     from scripts.ops.stages.stage_pipeline_run import _open_pipeline_run
 
     _sb_url = resolve_supabase_url()
