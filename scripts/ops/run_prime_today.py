@@ -119,26 +119,10 @@ _TG_NOTIFY_ENABLED = True
 CANONICAL_ENDPOINT = "https://velo-oracle-production.up.railway.app"
 
 
-def _legacy_tg(text: str) -> bool:
-    """Disable Telegram for containment."""
-    print(f"[CONTAINMENT NO-OP] TG: {text[:60]}")
-    return False
+# _legacy_tg → stages/stage_telegram.py
 
 
-def tg(text: str, label: str = "generic") -> bool:
-    preview = text.splitlines()[0] if text else ""
-    sent = _legacy_tg(text)
-    if _TG_DATE:
-        append_telegram_event(
-            date_str=_TG_DATE,
-            service=_TG_SERVICE,
-            event_type=label,
-            sent=sent,
-            notify_enabled=bool(TOKEN and CHAT_ID) and _TG_NOTIFY_ENABLED,
-            message_preview=preview,
-            error=None if sent else ("NO_TOKEN_OR_CHAT" if not TOKEN or not CHAT_ID else "SEND_FAILED"),
-        )
-    return sent
+# tg → stages/stage_telegram.py
 
 
 from scripts.ops.stages.stage_options import RunPrimeOptions, RunPrimeResult  # noqa: E402
@@ -176,6 +160,10 @@ from write_velo_run_observability import (
     write_observability_packet as _write_obs_packet,
 )
 from scripts.ops.stages.stage_racecard import load_racecards, _emit_daily_truth_packet  # noqa: E402
+from scripts.ops.stages.stage_telegram import (
+    _legacy_tg,
+    tg,
+)
 
 
 _SB_URL = resolve_supabase_url()
