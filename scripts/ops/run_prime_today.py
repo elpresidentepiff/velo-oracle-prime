@@ -178,6 +178,7 @@ from scripts.ops.stages.stage_rich_context_overlay import run_rich_context_overl
 from scripts.ops.stages.stage_normalize_races import run_normalize_races  # noqa: E402
 from scripts.ops.stages.stage_db_init import run_db_init  # noqa: E402
 from scripts.ops.stages.stage_racecard_completeness_gate import run_racecard_completeness_gate  # noqa: E402
+from scripts.ops.stages.stage_source_truth_gate import run_source_truth_gate  # noqa: E402
 
 
 _SB_URL = resolve_supabase_url()
@@ -297,94 +298,20 @@ def main():
     raw_races, racecard_source = load_racecards(date_tag, date_str, source=args.source)
     races_with_runners = [r for r in raw_races if r.get("runners")]
 
-    # ── SOURCE TRUTH HEADER ───────────────────────────────────────────────────
-    # Detect if loaded card is actually for the requested date
-    loaded_dates = set()
-    for r in raw_races:
-        d = r.get("date") or r.get("race_date") or r.get("off_dt", "")[:10]
-        if d:
-            loaded_dates.add(d)
-    loaded_date_str = ", ".join(sorted(loaded_dates)) if loaded_dates else "unknown"
-    date_mismatch = loaded_dates and date_str not in loaded_dates
-    is_live = racecard_source == "rp_merged"
-    live_label = {"cache": "CACHE", "rp_merged": "RP_MERGED"}.get(racecard_source, racecard_source.upper())
-    commit_sha = get_commit_sha()
-    _snapshot_run_id = _build_run_id(date_tag, commit_sha)
-
-    print(f"\n{'=' * 60}")
-    print("  SOURCE TRUTH HEADER")
-    print(f"  requested_date : {date_str}")
-    print(f"  loaded_date(s) : {loaded_date_str}")
-    print(f"  source         : {live_label} ({racecard_source})")
-    print(f"  commit_sha     : {commit_sha}")
-    print("  router_version : ProductRouter v1 (live-safe)")
-    if date_mismatch:
-        print(f"  ⚠ DATE MISMATCH — loaded card is NOT for {date_str}")
-        print("  ⚠ This is a cache/stale fetch. Marking output NON-LIVE.")
-    elif not is_live:
-        print("  ℹ Source = CACHE. Card date matches request.")
-    else:
-        print("  ✓ Source = authenticated Racing Post evidence. Card date matches request.")
-    print(f"{'=' * 60}\n")
-
-    if date_mismatch and notify_enabled:
-        print("  TELEGRAM SUPPRESSED — date mismatch, would send stale card as live")
-        notify_enabled = False
-        _TG_NOTIFY_ENABLED = False
-
-    # ── HARNESS GATE: Source Truth Enforcement ─────────────────────────────────
-    # Translates loader label to canonical harness label.
-    # SOURCE_UNKNOWN_BLOCK raises immediately — execution cannot continue.
-    # RP_MERGED_DEGRADED continues with warning and records in observability.
-    # This runs BEFORE normalization and BEFORE scoring. No scoring logic touched.
-    print("\n  HARNESS: Source truth enforcement")
-    import warnings as _warnings
-    _source_truth_warnings: list[str] = []
-    try:
-        with _warnings.catch_warnings(record=True) as _caught_warnings:
-            _warnings.simplefilter("always")
-            _source_truth_result = _enforce_source_truth(
-                racecard_source, races=raw_races, raise_on_block=True
-            )
-        for _w in _caught_warnings:
-            if issubclass(_w.category, _SourceTruthDegradedWarning):
-                _source_truth_warnings.append(str(_w.message))
-                print(f"  [HARNESS WARN] {_w.message}")
-    except _SourceTruthBlockError as _block_err:
-        # Hard stop — write observability packet recording the block, then exit
-        print(f"\n  [HARNESS BLOCK] SOURCE_UNKNOWN_BLOCK: {_block_err}")
-        _obs_block = _build_obs_packet(
-            date_str=date_str,
-            source_truth="SOURCE_UNKNOWN_BLOCK",
-            feature_health="BLOCKED",
-            active_formula="BLOCKED_BEFORE_SCORING",
-            excluded_live_components=[],
-            race_scoring_coverage_pct=0.0,
-            persistence_status="BLOCKED",
-            supabase_write_attempt_success=False,
-            decision_tier_status="BLOCKED",
-            learning_gate="BLOCKED_SOURCE_UNKNOWN",
-            next_safe_command="python scripts/ops/velo_session_start_check.py",
-            races_processed=0,
-            runners_processed=0,
-            warnings=[str(_block_err)],
-            gate_fires={"gate_source_unknown_block": True},
-            extra={"git_commit_sha": commit_sha, "racecard_source_raw": racecard_source},
-        )
-        _write_obs_packet(_obs_block)
-        return RunPrimeResult(
-            status="BLOCKED",
-            exit_code=1,
-            date_str=date_str,
-            racecard_source=racecard_source,
-            notifications_enabled=notify_enabled,
-            persistence_enabled=persistence_enabled,
-        )
-    _canonical_source = _source_truth_result.canonical_label
-    print(f"  source_truth_canonical : {_canonical_source}")
-    if _source_truth_result.degraded:
-        print("  [HARNESS WARN] RP_MERGED_DEGRADED — feature degradation active, learning will be blocked")
-    # ─────────────────────────────────────────────────────────────────────
+    # ── SOURCE TRUTH HEADER + HARNESS GATE (S17) ─────────────────────────────
+    _st_result = run_source_truth_gate(
+        raw_races, racecard_source, date_str, date_tag, notify_enabled, persistence_enabled
+    )
+    if hasattr(_st_result, "status"):
+        return _st_result  # BLOCKED
+    commit_sha = _st_result["commit_sha"]
+    _snapshot_run_id = _st_result["snapshot_run_id"]
+    _canonical_source = _st_result["canonical_source"]
+    _source_truth_result = _st_result["source_truth_result"]
+    _source_truth_warnings = _st_result["source_truth_warnings"]
+    notify_enabled = _st_result["notify_enabled"]
+    _TG_NOTIFY_ENABLED = notify_enabled
+    # ─────────────────────────────────────────────────────────────────────────
 
     print(f"  Source: {racecard_source}  races: {len(raw_races)}  with runners: {len(races_with_runners)}")
     _timer.mark("racecard_load", races=len(raw_races))
