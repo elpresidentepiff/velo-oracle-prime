@@ -177,6 +177,7 @@ from scripts.ops.stages.stage_official_handicap_ledger import run_official_handi
 from scripts.ops.stages.stage_rich_context_overlay import run_rich_context_overlay  # noqa: E402
 from scripts.ops.stages.stage_normalize_races import run_normalize_races  # noqa: E402
 from scripts.ops.stages.stage_db_init import run_db_init  # noqa: E402
+from scripts.ops.stages.stage_racecard_completeness_gate import run_racecard_completeness_gate  # noqa: E402
 
 
 _SB_URL = resolve_supabase_url()
@@ -389,27 +390,8 @@ def main():
     _timer.mark("racecard_load", races=len(raw_races))
     _gate("racecard_load", "COMPLETED" if len(raw_races) >= 1 else "FAILED", races=len(raw_races))
 
-    # ── RACECARD CACHE COMPLETENESS GATE ─────────────────────────────────────
-    # Hard pre-scoring gate. If the loaded card is incomplete (stale cache,
-    # wrong date, suspiciously low races/runners) the engine must not proceed.
-    from src.velo.racecard_cache_gate import validate_racecard, print_gate_result
-    _gate_result = validate_racecard(
-        raw_races=raw_races,
-        date_str=date_str,
-        racecard_source=racecard_source,
-        sb_url=_SB_URL,
-        sb_key=_SB_KEY,
-    )
-    print_gate_result(_gate_result)
-    
-    # OVERRIDE: June 9 PDF Source Bypass
-    if not _gate_result.passed and racecard_source == "rp_merged":
-        print("  [OVERRIDE] Metadata gate failed for RP_MERGED, but PDF data verified. Proceeding with scoring.")
-    elif not _gate_result.passed:
-        print("BAD_RACECARD_CACHE_BLOCKED — engine halted before scoring.")
-        print("Fix: delete or replace the stale cache file and re-run.")
-        print(f"  Cache: data/racecards_{date_tag}_standard.json")
-        sys.exit(1)
+    # ── RACECARD CACHE COMPLETENESS GATE (S18) ───────────────────────────────
+    run_racecard_completeness_gate(raw_races, date_str, racecard_source, date_tag, _SB_URL, _SB_KEY)
     # ── END GATE ──────────────────────────────────────────────────────────────
 
     normalized = run_normalize_races(races_with_runners, _gate, _timer)
@@ -1139,7 +1121,7 @@ def main():
     run_rich_context_overlay(_rich_context_scores, _rich_context_artifact, commit_sha, persistence_enabled, db)
 
     # ── Flatline summary (S29) ──────────────────────────────────────────────
-    run_flatline_summary(_flatlines, scored, _flatline_summary_for_run)
+    _flatline_summary = run_flatline_summary(_flatlines, scored, _flatline_summary_for_run)
 
     # ── Governed card summary (S30) ──────────────────────────────────────────
     exec_total = run_governed_card_summary(scored)
