@@ -5,12 +5,15 @@ Computes calibration metrics (Brier score, Decile curve, OR baseline) for Old VE
 """
 import argparse
 import json
+import logging
 import os
 import sys
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 import pandas as pd
 import numpy as np
+
+logger = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -51,7 +54,8 @@ def run_calibration_audit(days_back: int = 30):
             verdicts = json.loads(verdicts_path.read_text(encoding="utf-8"))
             raw_results = json.loads(results_path.read_text(encoding="utf-8"))
             results_list = raw_results.get("results", []) if isinstance(raw_results, dict) else raw_results
-        except:
+        except Exception as e:
+            logger.warning('Unexpected error in run_calibration_audit: %s', e, exc_info=True)
             continue
 
         # Index verdicts
@@ -74,7 +78,9 @@ def run_calibration_audit(days_back: int = 30):
                         if (course_norm, off_alt) in v_map:
                             v = v_map[(course_norm, off_alt)]
                             break
-                except: pass
+                except Exception as e:
+                    logger.warning('Unexpected error in run_calibration_audit: %s', e, exc_info=True)
+                    pass
                 if not v: continue
 
             winner = ""
@@ -153,7 +159,7 @@ def run_calibration_audit(days_back: int = 30):
     df['naive_prob'] = 1.0 / df['field_size']
     df['naive_brier_loss'] = (df['naive_prob'] - df['won']) ** 2
     naive_brier_score = df['naive_brier_loss'].mean()
-
+    
     # 3. OR Baseline Comparison
     velo_sr = r_df['velo_won'].mean()
     or_sr = r_df['or_won'].mean()

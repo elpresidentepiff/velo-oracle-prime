@@ -1,6 +1,9 @@
 import os
 import shutil
+import logging
 from pathlib import Path
+
+logger = logging.getLogger(__name__)
 
 def flatten_and_clean():
     root = Path("data/racing_post_account_raw")
@@ -43,8 +46,8 @@ def flatten_and_clean():
                 if "html_path" in c:
                     c["html_path"] = str(dest / Path(c["html_path"]).name)
                 combined_captures.append(c)
-        except:
-            pass
+        except Exception as e:
+            logger.warning('Unexpected error in flatten_and_clean: %s', e, exc_info=True)
             
     unified_manifest = {
         "mode": "capture_unified",

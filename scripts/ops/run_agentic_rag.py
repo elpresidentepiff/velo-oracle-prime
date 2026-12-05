@@ -10,10 +10,13 @@ Assembles a structured evidence dossier for each Tier A runner by pulling from l
 
 import argparse
 import json
+import logging
 import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+
+logger = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -146,7 +149,8 @@ def run_agentic_rag(target_date: str):
                 dominant = max(counts, key=counts.get)
                 sigma_context["dominant_miss_type"] = dominant
             # Using hardcoded 0.401 for now as historical_sr_tier_a is tracked outside of sigma_memory_summary.
-        except: pass
+        except Exception as e:
+            logger.warning('Unexpected error in run_agentic_rag (sigma_memory): %s', e, exc_info=True)
 
     # Elo Context
     elo_context = {"best_sidecar_today": "UNKNOWN", "elo": 0}
@@ -157,7 +161,8 @@ def run_agentic_rag(target_date: str):
             if rankings:
                 best = rankings[0]
                 elo_context = {"best_sidecar_today": best.get("sidecar"), "elo": best.get("elo")}
-        except: pass
+        except Exception as e:
+            logger.warning('Unexpected error in run_agentic_rag (elo): %s', e, exc_info=True)
 
     dossiers = []
 

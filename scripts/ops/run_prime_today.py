@@ -95,6 +95,46 @@ class _RuntimeTimer:
             "race_timings": race_timings,
         }
 
+import dataclasses as _dc
+
+@_dc.dataclass
+class StageGate:
+    stage: str
+    status: str = "PENDING"  # COMPLETED | PARTIAL | FAILED | SKIPPED
+    races: int = 0
+    detail: str = ""
+
+_stage_gates: dict[str, "StageGate"] = {}
+
+def _gate(stage: str, status: str, races: int = 0, detail: str = "") -> "StageGate":
+    """Record a stage outcome. Call immediately after each pipeline stage."""
+    import logging as _lg
+    g = StageGate(stage=stage, status=status, races=races, detail=detail)
+    _stage_gates[stage] = g
+    if status == "FAILED":
+        _lg.getLogger(__name__).error("Stage %s FAILED: %s", stage, detail or "no detail")
+    elif status == "PARTIAL":
+        _lg.getLogger(__name__).warning("Stage %s PARTIAL: %s", stage, detail or "no detail")
+    return g
+
+def _require_gate(stage: str, min_races: int = 1) -> bool:
+    """Return True if stage completed with enough races. Logs and returns False otherwise."""
+    import logging as _lg
+    g = _stage_gates.get(stage)
+    if g is None or g.status == "FAILED":
+        _lg.getLogger(__name__).error(
+            "Pipeline halted: required stage %s not completed (status=%s)",
+            stage, g.status if g else "MISSING",
+        )
+        return False
+    if min_races > 0 and g.races < min_races:
+        _lg.getLogger(__name__).error(
+            "Pipeline halted: stage %s returned %d races (min=%d)", stage, g.races, min_races
+        )
+        return False
+    return True
+
+
 TODAY = datetime.now().strftime("%Y_%m_%d")
 TODAY_DISPLAY = datetime.now().strftime("%d %b %Y")
 TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
@@ -1665,6 +1705,7 @@ def main():
     print(f"  Status: {pf_result.status}")
     print("-" * 40)
     _timer.mark("preflight")
+    _gate("preflight", "COMPLETED")
     # ─────────────────────────────────────────────────────────────────────────
 
     # ── SCORING READINESS GATE — passport + PDF ingestion, hard law 2026-07-18 ──
@@ -1867,6 +1908,7 @@ def main():
 
     print(f"  Source: {racecard_source}  races: {len(raw_races)}  with runners: {len(races_with_runners)}")
     _timer.mark("racecard_load", races=len(raw_races))
+    _gate("racecard_load", "COMPLETED" if len(raw_races) >= 1 else "FAILED", races=len(raw_races))
 
     # ── RACECARD CACHE COMPLETENESS GATE ─────────────────────────────────────
     # Hard pre-scoring gate. If the loaded card is incomplete (stale cache,
@@ -1903,6 +1945,7 @@ def main():
     print(f"  Normalized: {len(normalized)} races")
     _n_runners_total = sum(len(r.get("runners", [])) for r in normalized)
     _timer.mark("normalize", races=len(normalized), runners=_n_runners_total)
+    _gate("normalize", "COMPLETED" if len(normalized) >= 1 else "FAILED", races=len(normalized))
 
     # ── STEP 2b: UK/IRE jurisdiction filter ──────────────────────────────
     # Jurisdiction is resolved canonically by normalize_race() via _resolve_jurisdiction().
@@ -2766,6 +2809,7 @@ def main():
 
     print(f"  Verdicts: {persist_ok} OK / {persist_fail} FAIL / {len(scored)} total")
     _timer.mark("persist", races=persist_ok + persist_fail, runners=sum(len(p) for _, p, _, _ in scored))
+    _gate("persist", "COMPLETED" if persist_ok > 0 else "PARTIAL" if persist_fail > 0 else "FAILED", races=persist_ok)
 
     # ── Gate 2: Detect feature degradation ────────────────────────────────────
     # Check if any live-weighted component was excluded from the ensemble on >80%
@@ -2982,6 +3026,7 @@ def main():
     )
     print(f"  Sent: final report ({final_status})")
     _timer.mark("telegram")
+    _gate("telegram", "COMPLETED")
 
     # ── STEP 6: Save local JSON (backup only — NOT system of record) ──────────
     # Best-effort only — skipped silently on Railway ephemeral storage
@@ -3007,6 +3052,7 @@ def main():
     except Exception as e:
         print(f"\nLocal backup skipped: {e}")
     _timer.mark("local_backup")
+    _gate("local_backup", "COMPLETED")
 
     # ── RUNNER SNAPSHOT STORE (Issue #80) ─────────────────────────────────────
     # STORAGE ONLY — never alters scoring, routing, or execution.
@@ -3033,6 +3079,7 @@ def main():
     else:
         print("\nRUNNER SNAPSHOTS: skipped by --verdicts-only/--no-runner-snapshots")
     _timer.mark("runner_snapshots", races=len(scored), runners=sum(len(p) for _, p, _, _ in scored))
+    _gate("runner_snapshots", "COMPLETED")
 
     # ── TIMING AUDIT ──────────────────────────────────────────────────────────
     try:

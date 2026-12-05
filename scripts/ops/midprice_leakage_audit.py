@@ -3,10 +3,13 @@ Mid-Price Leakage Deep Dive (Broad Search v2)
 Audit across results and verdicts to understand why VELO misses in the 3.0-8.5 SP zone.
 """
 import json
+import logging
 import os
 from pathlib import Path
 import pandas as pd
 import re
+
+logger = logging.getLogger(__name__)
 
 ROOT = Path(".")
 DATA_DIR = ROOT / "data"
@@ -83,7 +86,8 @@ def run_audit():
                         if (course_norm, off_alt) in verdicts_map:
                             v = verdicts_map[(course_norm, off_alt)]
                             break
-                except: pass
+                except Exception as e:
+                    logger.warning('Unexpected error in run_audit: %s', e, exc_info=True)
                 if not v: continue
 
             top_pick = v.get("top") or {}
