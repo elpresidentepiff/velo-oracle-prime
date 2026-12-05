@@ -136,6 +136,7 @@ def main() -> int:
             if off_dt.tzinfo is None:
                 off_dt = off_dt.replace(tzinfo=UTC)
         except (TypeError, ValueError):
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/run_formfav_global_shadow.py')
             continue
         if off_dt <= generated_at:
             stat["skipped_post_off"] += 1

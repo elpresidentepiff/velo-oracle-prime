@@ -35,6 +35,7 @@ def _safe_float(value: Any, default: float = 0.0) -> float:
             return default
         return out
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/cash_run_deep_dive.py')
         return default
 
 

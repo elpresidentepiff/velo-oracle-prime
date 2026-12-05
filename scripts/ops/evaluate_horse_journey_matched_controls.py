@@ -32,6 +32,7 @@ def _mapping(value: Any) -> dict[str, Any]:
         try:
             decoded = json.loads(value)
         except json.JSONDecodeError:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/evaluate_horse_journey_matched_controls.py')
             return {}
         return dict(decoded) if isinstance(decoded, Mapping) else {}
     return {}

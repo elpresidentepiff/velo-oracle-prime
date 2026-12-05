@@ -411,6 +411,7 @@ def _parse_horse_row(line: str) -> dict | None:
         }
 
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in workers/raceform_card_parser.py')
         return None
 
 

@@ -91,6 +91,7 @@ def load(date: str, root: Path = ROOT) -> dict | None:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/new_build_input_health.py')
         return None
 
 

@@ -53,6 +53,7 @@ def import_csv_batch(csv_file, conn, batch_size=10000):
                 try:
                     return float(val)
                 except Exception:
+                    import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in database/import_data.py')
                     return None
             
             # Helper function to convert to int or None
@@ -62,6 +63,7 @@ def import_csv_batch(csv_file, conn, batch_size=10000):
                 try:
                     return int(float(val))
                 except Exception:
+                    import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in database/import_data.py')
                     return None
             
             data.append((

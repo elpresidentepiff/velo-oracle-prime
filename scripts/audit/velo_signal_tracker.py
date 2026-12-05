@@ -143,6 +143,7 @@ def _sb_get(path: str, params: str = "") -> list:
             data = json.loads(resp.read())
             return data if isinstance(data, list) else []
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/velo_signal_tracker.py')
         return []
 
 
@@ -174,6 +175,7 @@ def load_sidecar(date_str: str) -> dict | None:
         try:
             return json.loads(path.read_text(encoding="utf-8"))
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/velo_signal_tracker.py')
             pass
     # Fallback to dashboard latest
     latest = ROOT / "app" / "static" / "dashboard" / "sidecar_stack_latest.json"
@@ -183,6 +185,7 @@ def load_sidecar(date_str: str) -> dict | None:
             if d.get("date") == date_str:
                 return d
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/velo_signal_tracker.py')
             pass
     return None
 

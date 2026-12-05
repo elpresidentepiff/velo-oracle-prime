@@ -467,6 +467,7 @@ def parse_spotlight_pdf(path: Path) -> dict:
                     horse["spotlight_flags"] = nlp_result.get("flags", [])
                     horse["spotlight_score"] = nlp_result.get("sentiment_score", 0)
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/ingest_racecard_pdfs.py')
         pass
 
     return races

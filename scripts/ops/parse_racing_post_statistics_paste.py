@@ -55,6 +55,7 @@ def _parse_money(value: str) -> float | None:
     try:
         return float(value)
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/parse_racing_post_statistics_paste.py')
         return None
 
 
@@ -62,6 +63,7 @@ def _parse_percent(value: str) -> float | None:
     try:
         return float(value.replace("%", "").strip())
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/parse_racing_post_statistics_paste.py')
         return None
 
 
@@ -79,6 +81,7 @@ def _parse_float(value: str) -> float | None:
     try:
         return float(value.replace("+", "").strip())
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/parse_racing_post_statistics_paste.py')
         return None
 
 

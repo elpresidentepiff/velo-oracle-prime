@@ -69,6 +69,7 @@ def _safe_float(val: str | float | None) -> float | None:
     try:
         return float(val)
     except (ValueError, TypeError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit_race_shape_midprice_overlap.py')
         return None
 
 

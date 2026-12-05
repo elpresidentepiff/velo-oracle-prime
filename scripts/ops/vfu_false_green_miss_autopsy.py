@@ -111,6 +111,7 @@ def safe_float(v):
         f = float(v)
         return None if f != f else f
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/vfu_false_green_miss_autopsy.py')
         return None
 
 

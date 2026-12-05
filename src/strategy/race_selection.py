@@ -168,6 +168,7 @@ class RaceSelectionProtocol:
             elif type_multiplier < 0.8:
                 reasons.append(f"{race_type} races are harder to predict profitably")
         except ValueError:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/strategy/race_selection.py')
             pass
         
         # Class adjustment
@@ -179,6 +180,7 @@ class RaceSelectionProtocol:
             if class_multiplier > 1.0:
                 reasons.append(f"Class {race_class} offers better value opportunities")
         except ValueError:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/strategy/race_selection.py')
             pass
         
         return min(score, 100.0)

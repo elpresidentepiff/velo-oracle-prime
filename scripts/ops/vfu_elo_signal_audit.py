@@ -66,6 +66,7 @@ def load_verdict_index(data_dir: Path | None = None) -> dict[str, dict]:
         try:
             races = json.loads(f.read_text(encoding="utf-8"))
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/vfu_elo_signal_audit.py')
             continue
         for race in races:
             top = race.get("top")
@@ -89,12 +90,14 @@ def load_sigma_rows(cutoff: str, through: str, sigma_dir: Path | None = None) ->
         try:
             file_date = date(int(parts[2]), int(parts[3]), int(parts[4]))
         except (ValueError, IndexError):
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/vfu_elo_signal_audit.py')
             continue
         if not (d0 <= file_date <= d1):
             continue
         try:
             d = json.loads(f.read_text(encoding="utf-8"))
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/vfu_elo_signal_audit.py')
             continue
         for row in d.get("rows", []):
             row["_date"] = file_date.isoformat()
@@ -112,6 +115,7 @@ def _fired(top: dict, sidecar_key: str) -> bool:
     try:
         return float(val) > cfg["threshold"]
     except (ValueError, TypeError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/vfu_elo_signal_audit.py')
         return False
 
 

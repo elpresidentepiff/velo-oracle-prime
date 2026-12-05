@@ -70,6 +70,7 @@ def _safe_float(val) -> float | None:
     try:
         return float(val)
     except (ValueError, TypeError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/build_race_shape_shadow_ledger.py')
         return None
 
 
@@ -118,6 +119,7 @@ def _load_sigma_outcomes(date_str: str) -> dict[str, str]:
             outcomes[race_id] = "WIN" if winner_name == top_pick else "MISS"
         return outcomes
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/build_race_shape_shadow_ledger.py')
         return {}
 
 

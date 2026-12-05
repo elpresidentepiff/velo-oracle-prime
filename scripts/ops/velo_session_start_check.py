@@ -48,6 +48,7 @@ def _run_git(*args: str) -> str:
             ["git", *args], cwd=ROOT, stderr=subprocess.DEVNULL
         ).decode().strip()
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/velo_session_start_check.py')
         return ""
 
 
@@ -156,6 +157,7 @@ def check_learning_blocks() -> dict:
                 if len(parts) == 3:
                     blocked.append("-".join(parts))
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/velo_session_start_check.py')
             pass
     if blocked:
         value = ", ".join(blocked[-5:])

@@ -36,6 +36,7 @@ def _parse_dt(value: Any) -> datetime | None:
     try:
         dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/world_scorecard_store.py')
         return None
     return dt if dt.tzinfo else dt.replace(tzinfo=UTC)
 

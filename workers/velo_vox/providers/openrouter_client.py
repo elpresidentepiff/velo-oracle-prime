@@ -142,6 +142,7 @@ class OpenRouterClient:
             try:
                 body_text = e.read().decode("utf-8")[:500]
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in workers/velo_vox/providers/openrouter_client.py')
                 pass
             logger.error(
                 "[OpenRouterClient] HTTP %d from OpenRouter: %s", e.code, body_text

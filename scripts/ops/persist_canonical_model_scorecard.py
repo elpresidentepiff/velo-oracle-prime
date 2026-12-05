@@ -56,6 +56,7 @@ def _get_commit_sha() -> str:
     try:
         return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT).decode().strip()
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/persist_canonical_model_scorecard.py')
         return "UNKNOWN"
 
 
@@ -98,6 +99,7 @@ def _to_num(v: str):
     try:
         return float(v)
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/persist_canonical_model_scorecard.py')
         return None
 
 
@@ -107,6 +109,7 @@ def _to_int(v: str):
     try:
         return int(float(v))
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/persist_canonical_model_scorecard.py')
         return None
 
 
@@ -168,6 +171,7 @@ def _sb_upsert(rows: list[dict]) -> tuple[int, str | None]:
         from dotenv import load_dotenv
         load_dotenv(str(ROOT / ".env"))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/persist_canonical_model_scorecard.py')
         pass
     url = os.environ.get("SUPABASE_URL")
     key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or os.environ.get("SUPABASE_KEY")

@@ -503,6 +503,7 @@ class FeatureBuilderV11:
                 pct = 1.0 - ((pos_num - 1) / max(ran_num - 1, 1))
                 percentiles.append(pct)
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/features/builder_v11.py')
                 continue
         
         if len(percentiles) == 0:
@@ -540,6 +541,7 @@ class FeatureBuilderV11:
             try:
                 positions.append(int(pos))
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/features/builder_v11.py')
                 continue
         
         if len(positions) < 3:
@@ -581,6 +583,7 @@ class FeatureBuilderV11:
             try:
                 positions.append(int(pos))
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/features/builder_v11.py')
                 continue
         
         if len(positions) < 2:

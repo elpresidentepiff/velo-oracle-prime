@@ -61,6 +61,7 @@ def _load_snapshots(date_str: str) -> list[dict]:
                     try:
                         rows.append(json.loads(line))
                     except Exception:
+                        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit_20260522_learning_eligibility.py')
                         pass
     return rows
 

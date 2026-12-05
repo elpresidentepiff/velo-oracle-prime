@@ -55,6 +55,7 @@ def _safe_float(v: Any) -> float | None:
         f = float(v)
         return f if math.isfinite(f) else None
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/formfav_enrichment.py')
         return None
 
 
@@ -95,6 +96,7 @@ def _ff_local_minutes(start_time: Any, tz_name: str | None) -> int | None:
         local = dt.astimezone(tz)
         return local.hour * 60 + local.minute
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/formfav_enrichment.py')
         return None
 
 

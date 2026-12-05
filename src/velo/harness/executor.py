@@ -159,6 +159,7 @@ class HarnessExecutor:
                 if f not in verification.forbidden_files_dirty
             ]
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/harness/executor.py')
             pass
 
         # Collect created artifacts

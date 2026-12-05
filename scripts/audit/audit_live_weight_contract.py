@@ -86,12 +86,14 @@ def _best_decimal_from_runner_raw(raw_payload: Any) -> float | None:
             try:
                 decimals.append(float(value))
             except (TypeError, ValueError):
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/audit_live_weight_contract.py')
                 continue
         return min(decimals) if decimals else None
     if odds not in ("", None, "-", "SP"):
         try:
             return float(odds)
         except (TypeError, ValueError):
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/audit_live_weight_contract.py')
             return None
     return None
 

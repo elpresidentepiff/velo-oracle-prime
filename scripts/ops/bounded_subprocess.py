@@ -31,6 +31,7 @@ def timeout_from_env(name: str, default: float) -> float:
     try:
         value = float(raw)
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/bounded_subprocess.py')
         return default
     return value if value > 0 else default
 
@@ -47,6 +48,7 @@ def _kill_tree(process: subprocess.Popen) -> None:
         try:
             os.killpg(process.pid, signal.SIGKILL)
         except ProcessLookupError:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/bounded_subprocess.py')
             pass
     try:
         process.wait(timeout=30)

@@ -33,6 +33,7 @@ def _int(value: Any) -> int:
     try:
         return int(value or 0)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_rpdc_tag_cumulative_scorecard.py')
         return 0
 
 

@@ -45,6 +45,7 @@ def _num(value: Any) -> float | None:
     try:
         return float(value) if value is not None else None
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/formfav_global_eod.py')
         return None
 
 
@@ -52,6 +53,7 @@ def _int(value: Any) -> int | None:
     try:
         return int(value) if value is not None else None
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/formfav_global_eod.py')
         return None
 
 

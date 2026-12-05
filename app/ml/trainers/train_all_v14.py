@@ -210,6 +210,7 @@ def calculate_auc(y_true, y_pred):
     try:
         return roc_auc_score(y_true, y_pred)
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/ml/trainers/train_all_v14.py')
         return 0.5
 
 

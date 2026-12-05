@@ -449,6 +449,7 @@ class FeatureArmoryV11:
                 percentile = (pos_num - 1) / max(ran_num - 1, 1)
                 percentiles.append(percentile)
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/features/armory_v11.py')
                 continue
         
         if len(percentiles) == 0:
@@ -485,6 +486,7 @@ class FeatureArmoryV11:
             try:
                 positions.append(int(pos))
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/features/armory_v11.py')
                 continue
         
         if len(positions) < 3:
@@ -525,6 +527,7 @@ class FeatureArmoryV11:
             try:
                 positions.append(int(pos))
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/features/armory_v11.py')
                 continue
         
         if len(positions) < 2:

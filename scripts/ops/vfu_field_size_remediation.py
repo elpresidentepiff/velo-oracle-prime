@@ -229,6 +229,7 @@ def build_tier1_index():
         try:
             d = json.loads(Path(fn).read_text(encoding="utf-8"))
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/vfu_field_size_remediation.py')
             return
         if not isinstance(d, dict):
             return
@@ -278,6 +279,7 @@ def build_tier2_index():
         try:
             d = json.loads(Path(fn).read_text(encoding="utf-8"))
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/vfu_field_size_remediation.py')
             continue
         if not isinstance(d, dict):
             continue

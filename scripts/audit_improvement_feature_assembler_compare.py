@@ -129,6 +129,7 @@ def _load_runners_from_snapshot(date_str: str) -> tuple[list[dict], str]:
             try:
                 r = json.loads(line)
             except json.JSONDecodeError:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit_improvement_feature_assembler_compare.py')
                 continue
             key = f"{r.get('horse_id','')}__{r.get('race_id','')}"
             if key not in seen:
@@ -171,12 +172,14 @@ def _parse_racecard(path: Path) -> dict[str, dict]:
                 if v > 0:
                     ofr_vals.append(v)
             except (TypeError, ValueError):
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit_improvement_feature_assembler_compare.py')
                 pass
             try:
                 v = float(r.get("rpr") or 0)
                 if v > 0:
                     rpr_vals.append(v)
             except (TypeError, ValueError):
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit_improvement_feature_assembler_compare.py')
                 pass
 
         avg_ofr = sum(ofr_vals) / len(ofr_vals) if ofr_vals else 0.0

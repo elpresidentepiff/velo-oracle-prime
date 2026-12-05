@@ -163,6 +163,7 @@ def _f(v: Any, default: float = 0.0) -> float:
     try:
         return float(v) if v is not None else default
     except (ValueError, TypeError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/execution_bridge.py')
         return default
 
 

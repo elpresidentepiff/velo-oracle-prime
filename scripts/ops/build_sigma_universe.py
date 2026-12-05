@@ -64,6 +64,7 @@ def fetch_sigma_audits() -> list | None:
             with urllib.request.urlopen(req, timeout=60) as resp:
                 batch = json.loads(resp.read().decode())
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_sigma_universe.py')
             return None
         rows.extend(batch)
         if len(batch) < 1000:
@@ -101,6 +102,7 @@ def main() -> int:
             day_tot_w += d.get("wins") or 0
             day_tot_e += d.get("evaluated_count") or 0
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_sigma_universe.py')
             pass
     universe["sources"]["local_sigma_results"] = {
         "classification": "DAY_SIGMA (summaries — derived from race sigma)",

@@ -165,6 +165,7 @@ def _load_sidecar(date_str: str) -> dict | None:
         try:
             return json.loads(path.read_text(encoding="utf-8"))
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/velo_daily_harness.py')
             pass
     # Try dashboard latest
     latest = ROOT / "app" / "static" / "dashboard" / "sidecar_stack_latest.json"
@@ -174,6 +175,7 @@ def _load_sidecar(date_str: str) -> dict | None:
             if d.get("date") == date_str:
                 return d
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/velo_daily_harness.py')
             pass
     return None
 

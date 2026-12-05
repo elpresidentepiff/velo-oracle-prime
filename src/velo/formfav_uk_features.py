@@ -38,6 +38,7 @@ def _safe_float(v: Any) -> float | None:
         f = float(v)
         return f if math.isfinite(f) else None
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/formfav_uk_features.py')
         return None
 
 
@@ -184,6 +185,7 @@ def _bias_for_barrier(track_bias: dict[str, Any] | None, barrier: Any) -> dict[s
             if int(row.get("barrierNumber")) == b:
                 return row
         except (TypeError, ValueError):
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/formfav_uk_features.py')
             continue
     return None
 

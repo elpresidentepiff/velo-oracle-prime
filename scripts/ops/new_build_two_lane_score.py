@@ -63,6 +63,7 @@ def resolve_lane_c_pkl(
     try:
         promoted_from = json.loads(registry.read_text(encoding="utf-8")).get("promoted_from")
     except (OSError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/new_build_two_lane_score.py')
         return None
     return champion if promoted_from == "soft_label_challenger" else None
 
@@ -103,6 +104,7 @@ def _to_float(v, default=None):
     try:
         return default if v in (None, "") else float(v)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/new_build_two_lane_score.py')
         return default
 
 
@@ -528,6 +530,7 @@ def _markdown(p: dict) -> str:
                 from datetime import datetime as _dt
                 return _dt.fromisoformat(val).strftime("%H:%M")
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/new_build_two_lane_score.py')
                 pass
         return str(val)[:5]
 

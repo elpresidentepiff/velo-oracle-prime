@@ -47,6 +47,7 @@ def _f(v, default=None):
     try:
         return float(v)
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/signal_promotion_board.py')
         return default
 
 

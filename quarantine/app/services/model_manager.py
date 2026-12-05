@@ -255,6 +255,7 @@ class ModelManager:
         try:
             return float(s) + 1.0
         except ValueError:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in quarantine/app/services/model_manager.py')
             return 10.0
 
     @staticmethod
@@ -316,6 +317,7 @@ class ModelManager:
         try:
             return float(s)
         except ValueError:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in quarantine/app/services/model_manager.py')
             return 126.0
 
     @staticmethod
@@ -324,6 +326,7 @@ class ModelManager:
             v = float(str(val).strip())
             return v if not math.isnan(v) else 0.0
         except (ValueError, TypeError):
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in quarantine/app/services/model_manager.py')
             return 0.0
 
     def _build_v17_feature_vector(self, runner: dict, race: dict) -> np.ndarray:

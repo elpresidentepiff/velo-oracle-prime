@@ -77,6 +77,7 @@ def _load_json(path: Path, default=None) -> Any:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/new_build_dashboard_server.py')
         return default
 
 
@@ -99,6 +100,7 @@ def _sb_get(path: str) -> list[dict]:
         from dotenv import load_dotenv
         load_dotenv(str(ROOT / ".env"))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/new_build_dashboard_server.py')
         pass
     url = os.environ.get("SUPABASE_URL")
     # Railway names the service key SUPABASE_SERVICE_KEY. Without that fallback this returned []
@@ -153,6 +155,7 @@ def _fmt_time(val: str | None) -> str | None:
         try:
             return datetime.fromisoformat(s).strftime("%H:%M")
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/new_build_dashboard_server.py')
             pass
     # RP dot notation: "2.20" = 14:20, "9.00" = 21:00 — UK racing is always PM (13:00–22:00)
     if "." in s and ":" not in s:
@@ -163,6 +166,7 @@ def _fmt_time(val: str | None) -> str | None:
                 h += 12
             return f"{h:02d}:{m:02d}"
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/new_build_dashboard_server.py')
             pass
     return s[:5] if len(s) >= 5 else s
 

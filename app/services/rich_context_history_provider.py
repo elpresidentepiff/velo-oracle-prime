@@ -214,6 +214,7 @@ def _number(value: Any) -> float | None:
     try:
         return float(value)
     except (TypeError, ValueError, ArithmeticError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/services/rich_context_history_provider.py')
         return None
 
 

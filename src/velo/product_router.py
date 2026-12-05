@@ -98,6 +98,7 @@ class ProductRouter:
                 if int(draw) > 8:
                     return self._finalize(VeloProduct.PASS, ["GEOMETRY_BLOCKER"])
             except (ValueError, TypeError):
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/product_router.py')
                 pass
 
         if tier == "A" and conf == "HIGH" and market_sp < self.FORTRESS_MAX_SP and prob_gap >= self.FORTRESS_MIN_GAP:

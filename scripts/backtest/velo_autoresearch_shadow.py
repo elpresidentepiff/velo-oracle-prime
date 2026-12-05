@@ -58,6 +58,7 @@ def predicted_sp(record: Any) -> float:
             try:
                 return float(runner.get("sp_dec") or 0.0)
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/backtest/velo_autoresearch_shadow.py')
                 return 0.0
     return 0.0
 

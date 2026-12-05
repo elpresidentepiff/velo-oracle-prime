@@ -45,6 +45,7 @@ def _iter_jsonl(path: Path) -> list[dict[str, Any]]:
             try:
                 rows.append(json.loads(line))
             except json.JSONDecodeError:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_rp_archive_outcome_bridge.py')
                 continue
     return rows
 

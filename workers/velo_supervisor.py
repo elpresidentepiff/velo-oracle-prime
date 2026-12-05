@@ -38,6 +38,7 @@ def generate_forensic_report(date: str) -> Path:
             jt = data.get("job_type", a.stem)
             job_summary[jt] = data.get("status", "UNKNOWN")
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in workers/velo_supervisor.py')
             pass
 
     report_lines = [

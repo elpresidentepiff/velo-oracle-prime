@@ -118,6 +118,7 @@ def _load_mc(date_str: str) -> dict:
         try:
             return json.loads(p.read_text())
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/council/agents.py')
             pass
     return {}
 
@@ -133,6 +134,7 @@ def _load_sigma(date_str: str) -> dict:
             try:
                 return json.loads(p.read_text())
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/council/agents.py')
                 pass
     return {}
 
@@ -350,6 +352,7 @@ class MidPriceSummaryAgent(CouncilAgent):
                     "data": d,
                 }
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/council/agents.py')
                 pass
 
         if delta_path.exists():

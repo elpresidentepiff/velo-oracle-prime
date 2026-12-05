@@ -654,6 +654,7 @@ def cmd_bulk_shadow_consume(args: argparse.Namespace) -> None:
         ops_tmp = OpsService(dry_run=True, execute=False)
         cloud_ts_before = _get_cloud_backup_updated_at(ops_tmp)
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in workers/velo_ops_worker.py')
         pass
 
     engine = LearningEngine(dry_run=dry, execute=not dry, target_state=target)
@@ -715,6 +716,7 @@ def cmd_bulk_shadow_consume(args: argparse.Namespace) -> None:
     try:
         cloud_ts_after = _get_cloud_backup_updated_at(ops_tmp)
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in workers/velo_ops_worker.py')
         pass
 
     if cloud_ts_before and cloud_ts_after and cloud_ts_after != cloud_ts_before:

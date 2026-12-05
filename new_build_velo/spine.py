@@ -122,6 +122,7 @@ def _to_int(value: Any, default: int = 0) -> int:
     try:
         return int(value or default)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in new_build_velo/spine.py')
         return default
 
 

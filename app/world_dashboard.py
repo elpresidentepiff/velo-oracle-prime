@@ -194,6 +194,7 @@ def _int(value: Any) -> int | None:
     try:
         return None if value is None else int(value)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/world_dashboard.py')
         return None
 
 
@@ -201,6 +202,7 @@ def _utc_datetime(value: Any) -> datetime | None:
     try:
         parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/world_dashboard.py')
         return None
     if parsed.tzinfo is None:
         return None
@@ -664,6 +666,7 @@ def _when(value: Any) -> datetime | None:
     try:
         parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00").replace(" ", "T"))
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/world_dashboard.py')
         return None
     return parsed if parsed.tzinfo else parsed.replace(tzinfo=UTC)
 
@@ -945,6 +948,7 @@ def _price(value: Any) -> float | None:
     try:
         number = float(value)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/world_dashboard.py')
         return None
     return number if number > 1.0 else None
 

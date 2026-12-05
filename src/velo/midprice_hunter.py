@@ -205,6 +205,7 @@ def _field_band(field_size: int | None) -> str:
     try:
         fs = int(field_size or 0)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/midprice_hunter.py')
         return ""
     if 2 <= fs <= 5:
         return "FS_2_5"

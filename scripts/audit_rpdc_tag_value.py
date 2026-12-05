@@ -130,6 +130,7 @@ def _load_rpdc_index(path: Path) -> dict[tuple[str, str], dict]:
         try:
             row = json.loads(line)
         except json.JSONDecodeError:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit_rpdc_tag_value.py')
             continue
         total += 1
         race_date = str(row.get("race_date", ""))[:10]

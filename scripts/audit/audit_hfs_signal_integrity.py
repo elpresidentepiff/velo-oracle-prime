@@ -149,6 +149,7 @@ def _table_exists(table: str) -> bool:
             data = json.loads(resp.read().decode())
             return isinstance(data, list)
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/audit_hfs_signal_integrity.py')
         return False
 
 
@@ -160,6 +161,7 @@ def _safe_float(v: Any) -> Optional[float]:
             return None
         return float(v)
     except (ValueError, TypeError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/audit_hfs_signal_integrity.py')
         return None
 
 
@@ -190,6 +192,7 @@ def _has_ordered_vec(r: dict) -> bool:
         try:
             return bool(json.loads(fj).get("strictly_ordered_vector"))
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/audit_hfs_signal_integrity.py')
             return False
     return fj is not None  # If feature_json exists but not a dict/str, count as present
 

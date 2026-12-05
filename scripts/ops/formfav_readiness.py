@@ -29,6 +29,7 @@ def _parse(ts: Any) -> datetime | None:
         dt = datetime.fromisoformat(str(ts).replace("Z", "+00:00"))
         return dt if dt.tzinfo else dt.replace(tzinfo=UTC)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/formfav_readiness.py')
         return None
 
 
@@ -114,6 +115,7 @@ def _hours_from_env(name: str, default: timedelta) -> timedelta:
     try:
         hours = float((os.getenv(name) or "").strip())
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/formfav_readiness.py')
         return default
     return timedelta(hours=hours) if hours > 0 else default
 

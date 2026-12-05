@@ -615,6 +615,7 @@ def _load_bha_or_diff_lookup() -> dict[str, dict[str, int]]:
                         try:
                             discs[disc] = int(v.replace("+", ""))
                         except ValueError:
+                            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/run_prime_today.py')
                             pass
                 if discs:
                     lookup[norm] = discs
@@ -984,6 +985,7 @@ def _signal_stack_float(value, default=0.0) -> float:
     try:
         return float(value)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/run_prime_today.py')
         return default
 
 
@@ -1259,6 +1261,7 @@ def _derive_rpd_evidence(runner: dict, race: dict, runner_rpdc: dict = None) -> 
             if 3.0 <= odds <= 9.0:
                 evidence.append("form_reversal")
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/run_prime_today.py')
             pass
 
     # consistent_form: last 4 non-zero positions within a 2-position band → H evidence
@@ -1277,6 +1280,7 @@ def _derive_rpd_evidence(runner: dict, race: dict, runner_rpdc: dict = None) -> 
             elif days < 10:
                 evidence.append("quick_turnaround")  # E evidence
         except (ValueError, TypeError):
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/run_prime_today.py')
             pass
 
     # Gear additions: visor, cheekpieces, tongue-tie, hood → T evidence
@@ -1290,6 +1294,7 @@ def _derive_rpd_evidence(runner: dict, race: dict, runner_rpdc: dict = None) -> 
         if odds >= 20.0:
             evidence.append("market_volatility")
     except (ValueError, TypeError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/run_prime_today.py')
         pass
 
     return evidence, False, won_last_time
@@ -2180,6 +2185,7 @@ def main():
                             merged_horses = r_data.get("horses", [])
                             break
                 except Exception:
+                    import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/run_prime_today.py')
                     pass
 
             for runner in race.get("runners", []):
@@ -3373,5 +3379,6 @@ if __name__ == "__main__":
                 _db = _sb_create(_sb_url, _sb_key)
                 _close_pipeline_run(_db, active_run_id, "FAIL", 0, 0, str(exc))
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/run_prime_today.py')
                 pass
         raise

@@ -149,6 +149,7 @@ def _parse_dt(value: Any) -> datetime | None:
             dt = dt.replace(tzinfo=UTC)
         return dt.astimezone(UTC)
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/formfav_live_worker.py')
         return None
 
 

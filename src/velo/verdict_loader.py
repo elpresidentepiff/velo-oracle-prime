@@ -92,6 +92,7 @@ def known_race_ids_for_date(date_str: str, root: Path | None = None) -> list[str
     try:
         payload = json.loads(path.read_text(encoding="utf-8"))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/verdict_loader.py')
         return []
     races = payload.get("racecards", []) if isinstance(payload, dict) else payload
     if not isinstance(races, list):
@@ -162,6 +163,7 @@ def _load_verdicts_local_file(date_str: str, root: Path) -> list[dict]:
         try:
             payload = json.loads(candidate.read_text(encoding="utf-8"))
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/verdict_loader.py')
             continue
         if isinstance(payload, dict) and isinstance(payload.get("verdicts"), list):
             return payload["verdicts"]

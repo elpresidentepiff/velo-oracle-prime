@@ -74,6 +74,7 @@ def _to_int(v) -> int | None:
     try:
         return int(float(str(v).strip()))
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/backfill_rpdc_historical_local.py')
         return None
 
 
@@ -82,6 +83,7 @@ def _to_float(v) -> float | None:
         f = float(str(v).replace("f", "").strip())
         return f if f > 0 else None
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/backfill_rpdc_historical_local.py')
         return None
 
 
@@ -89,6 +91,7 @@ def _position_int(pos) -> int | None:
     try:
         return int(float(str(pos).split()[0]))
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/backfill_rpdc_historical_local.py')
         return None
 
 
@@ -295,6 +298,7 @@ def compute_rpdc_local(
             try:
                 days_since_run = (today - date.fromisoformat(rd)).days
             except ValueError:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/backfill_rpdc_historical_local.py')
                 pass
 
         if rd:
@@ -302,6 +306,7 @@ def compute_rpdc_local(
                 if date.fromisoformat(rd).year == current_year:
                     campaign_run_no += 1
             except ValueError:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/backfill_rpdc_historical_local.py')
                 pass
 
         if not found_win:
@@ -330,6 +335,7 @@ def compute_rpdc_local(
         try:
             or_delta_to_win = int(current_or) - int(last_winning_or)
         except (TypeError, ValueError):
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/backfill_rpdc_historical_local.py')
             pass
 
     class_delta = None
@@ -337,6 +343,7 @@ def compute_rpdc_local(
         try:
             class_delta = int(current_or) - int(history[0]["official_rating"])
         except (TypeError, ValueError):
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/backfill_rpdc_historical_local.py')
             pass
 
     course_return_flag = (
@@ -555,6 +562,7 @@ def run_backfill(
                         if r.get("race_date") != target_date:
                             existing.append(r)
                     except json.JSONDecodeError:
+                        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/backfill_rpdc_historical_local.py')
                         pass
             merged = existing + all_rows
             with open(output_path, "w", encoding="utf-8") as f:

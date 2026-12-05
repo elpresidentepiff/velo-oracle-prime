@@ -39,6 +39,7 @@ def _to_float(value: Any, default: float = 0.0) -> float:
     try:
         return float(value)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in new_build_velo/features.py')
         return default
 
 
@@ -46,6 +47,7 @@ def _to_int(value: Any, default: int = 0) -> int:
     try:
         return int(value)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in new_build_velo/features.py')
         return default
 
 

@@ -240,6 +240,7 @@ class CanonicalRaceState:
             try:
                 return ecls(val)
             except ValueError:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in research/v13/racing_analogs/schema.py')
                 return None
 
         self.sqpe_band              = _enum(SQPEBand, self.sqpe_band)              or SQPEBand.MEDIUM

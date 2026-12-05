@@ -71,6 +71,7 @@ def _load_json(path: Path, default=None) -> Any:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/model_suggestions_builder.py')
         return default
 
 
@@ -80,6 +81,7 @@ def _read_jsonl(path: Path) -> list[dict]:
     try:
         return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/model_suggestions_builder.py')
         return []
 
 
@@ -268,6 +270,7 @@ def _find_intent_shadow_scorecard_path(date_str: str) -> Path | None:
         if legacy.exists():
             return legacy
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/model_suggestions_builder.py')
         pass
     return generic
 

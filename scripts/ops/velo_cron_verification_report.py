@@ -194,6 +194,7 @@ def _check_data_gap() -> dict:
             last_date = date.fromisoformat(last_date_str)
             gap_days = (date.today() - last_date).days
         except ValueError:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/velo_cron_verification_report.py')
             pass
     status = "OK" if gap_days is not None and gap_days <= 1 else "DATA_GAP_ACTIVE"
     return {

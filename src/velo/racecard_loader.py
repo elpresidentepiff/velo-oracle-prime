@@ -112,6 +112,7 @@ def _parse_betting_forecast(forecast_str: str | None) -> dict[str, float]:
                     continue
             result[horse_name.strip().lower()] = dec
         except (ValueError, ZeroDivisionError):
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/racecard_loader.py')
             continue
     return result
 
@@ -142,12 +143,14 @@ def _distance_furlongs(race_info, race_data):
             if v not in (None, "") and float(v) > 0:
                 return float(v)
         except (TypeError, ValueError):
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/racecard_loader.py')
             pass
     d = race_data.get("distance")
     try:
         if d not in (None, "") and float(d) > 0:
             return float(d)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/racecard_loader.py')
         pass
     return None
 
@@ -184,6 +187,7 @@ def load_rp_merged_as_racecards(date_str: str, data_root: Path) -> list[dict[str
         try:
             rp = json.loads(rp_path.read_text())
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/racecard_loader.py')
             continue
 
         venue_name: str = rp.get("venue", rp_path.stem.split("_")[1])

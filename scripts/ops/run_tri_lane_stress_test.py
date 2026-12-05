@@ -44,6 +44,7 @@ def _load_json(path: Path, default: Any = None) -> Any:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/run_tri_lane_stress_test.py')
         return default
 
 
@@ -57,6 +58,7 @@ def _float(value: Any, default: float | None = None) -> float | None:
             return default
         return float(value)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/run_tri_lane_stress_test.py')
         return default
 
 

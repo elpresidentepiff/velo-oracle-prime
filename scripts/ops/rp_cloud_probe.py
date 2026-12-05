@@ -94,6 +94,7 @@ def cloud_login(b) -> dict:
                 try:
                     d["page_text_head"] = " ".join(page.inner_text("body")[:300].split())
                 except Exception:
+                    import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/rp_cloud_probe.py')
                     pass
                 d["rp_authenticated_cookie"] = True
                 d["status"] = "PASS"
@@ -135,12 +136,14 @@ def cloud_login(b) -> dict:
             try:
                 page.wait_for_load_state("networkidle", timeout=20000)
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/rp_cloud_probe.py')
                 pass
             d["final_url"] = page.url
             d["login_form_still_present"] = bool(page.locator("#password").count())
             try:
                 d["page_text_head"] = " ".join(page.inner_text("body")[:300].split())
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/rp_cloud_probe.py')
                 pass
             d["rp_authenticated_cookie"] = any(c["name"] == "rp_authenticated" for c in b.cookies())
         d["status"] = "PASS" if (d["rp_authenticated_cookie"] and not d["login_form_still_present"]) else "FAIL"
@@ -175,6 +178,7 @@ def cloud_capture(b, date: str) -> dict:
                 try:
                     page.wait_for_load_state("networkidle", timeout=25000)
                 except Exception:
+                    import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/rp_cloud_probe.py')
                     pass
                 # Meetings below the fold load as the page scrolls; walk down and back up.
                 for _ in range(12):

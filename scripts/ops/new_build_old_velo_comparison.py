@@ -46,6 +46,7 @@ def _load_json(path: Path, default=None) -> Any:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/new_build_old_velo_comparison.py')
         return default
 
 
@@ -62,6 +63,7 @@ def _fmt_time(val: str | None) -> str | None:
         try:
             return datetime.fromisoformat(val).strftime("%H:%M")
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/new_build_old_velo_comparison.py')
             pass
     return str(val)[:5] if len(str(val)) >= 5 else val
 

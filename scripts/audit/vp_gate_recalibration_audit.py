@@ -36,6 +36,7 @@ def _load(csv_path: Path) -> list[dict]:
             sp = float(r["sp_dec"]) if r.get("sp_dec") else None
             pnl = float(r["flat_profit_loss"]) if r.get("flat_profit_loss") else None
         except (ValueError, TypeError):
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/vp_gate_recalibration_audit.py')
             continue
         if vp is None or win is None:
             continue

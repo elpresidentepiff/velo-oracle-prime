@@ -150,6 +150,7 @@ def process_date(sigma_date: str, dry_run: bool) -> dict:
                     try:
                         winner_sp = float((evt.get("result_snapshot") or {}).get("winner_sp") or 0)
                     except (ValueError, TypeError):
+                        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/backfill_sigma_vp.py')
                         pass
                     vp_present = vpp is not None
                     reconstructed.append(

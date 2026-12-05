@@ -125,6 +125,7 @@ def safe_float(v) -> float | None:
         f = float(v)
         return None if f != f else f  # NaN → None
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/vfu_sp_data_recovery.py')
         return None
 
 
@@ -191,6 +192,7 @@ def build_rp_results_lookups() -> tuple:
         try:
             data = json.loads(f.read_text(encoding="utf-8"))
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/vfu_sp_data_recovery.py')
             continue
         if not isinstance(data, dict):
             continue

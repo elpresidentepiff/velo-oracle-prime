@@ -38,6 +38,7 @@ def _number(value: Any) -> float | None:
     try:
         return float(value) if value is not None else None
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_formfav_premium_shadow_ablation.py')
         return None
 
 
@@ -151,6 +152,7 @@ def _timestamp(value: Any) -> datetime | None:
     try:
         parsed = datetime.fromisoformat(text)
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_formfav_premium_shadow_ablation.py')
         return None
     return parsed if parsed.tzinfo else parsed.replace(tzinfo=UTC)
 

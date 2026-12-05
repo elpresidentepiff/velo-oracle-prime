@@ -81,6 +81,7 @@ def load_index():
                     _by_name[name.strip().lower()] = p
                 count += 1
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in new_build_velo/passport_lookup.py')
                 continue
     
     print(f"Passport index loaded: {count} horses")
@@ -159,6 +160,7 @@ def lookup_passport_features(
             elif days_since >= 30: layoff_val = 1
             else: layoff_val = 0
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in new_build_velo/passport_lookup.py')
             pass
             
     res["pp_days_since_last"] = float(days_since) if days_since is not None else None

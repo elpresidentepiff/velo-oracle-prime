@@ -107,6 +107,7 @@ def score_date(date_str: str) -> dict:
             try:
                 prob = float(model.predict_proba(row)[0][1])
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/run_midprice_shadow_today.py')
                 continue
             odds = _resolve_decimal_odds(runner)
             in_band = bool(odds and band_lo <= odds <= band_hi)

@@ -39,6 +39,7 @@ def _load_verdicts(date_tag: str) -> dict[str, dict]:
     try:
         verdicts = json.loads(path.read_text(encoding="utf-8"))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/run_post_race_truth_loop.py')
         return {}
 
     out: dict[str, dict] = {}
@@ -81,6 +82,7 @@ def _load_sigma_rows(date_tag: str) -> dict[str, dict]:
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/run_post_race_truth_loop.py')
         return {}
     return {
         str(r["race_id"]): r
@@ -326,6 +328,7 @@ def build_weekly_rollup(as_of: date) -> dict:
                 try:
                     all_records.append(json.loads(line))
                 except Exception:
+                    import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/run_post_race_truth_loop.py')
                     pass
         dates_loaded.append(str(d))
 

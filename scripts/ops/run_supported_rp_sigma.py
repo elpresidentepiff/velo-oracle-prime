@@ -42,6 +42,7 @@ def parse_sp(value: Any) -> float:
             return round(float(n) / float(d) + 1.0, 2)
         return float(cleaned)
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/run_supported_rp_sigma.py')
         return 0.0
 
 

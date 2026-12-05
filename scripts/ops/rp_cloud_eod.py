@@ -114,6 +114,7 @@ def _safe_artifact_path(source_path: str) -> Path | None:
     try:
         target.relative_to(ROOT.resolve())
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/rp_cloud_eod.py')
         return None
     return target
 

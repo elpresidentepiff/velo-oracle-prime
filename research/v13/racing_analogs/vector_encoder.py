@@ -304,4 +304,5 @@ class VectorEncoder:
         try:
             return band_order.index(band)
         except ValueError:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in research/v13/racing_analogs/vector_encoder.py')
             return 2

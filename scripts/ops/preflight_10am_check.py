@@ -82,6 +82,7 @@ def tg(text: str):
         urllib.request.urlopen(req, timeout=10)
         return True
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/preflight_10am_check.py')
         return False
 
 

@@ -219,6 +219,7 @@ def main() -> None:
         try:
             d = json.loads(Path(fp).read_text(encoding="utf-8"))
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/learning_identity_audit_v1.py')
             continue
         results = d.get("results", []) if isinstance(d, dict) else d
         for race in results:

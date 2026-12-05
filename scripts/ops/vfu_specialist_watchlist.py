@@ -55,6 +55,7 @@ def load_sigma_rows(cutoff: str, through: str) -> list[dict]:
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/vfu_specialist_watchlist.py')
             continue
         for row in data.get("rows", []):
             rows.append({**row, "_date": date_str})

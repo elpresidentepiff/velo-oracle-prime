@@ -46,6 +46,7 @@ def _kg_to_lbs(v: Any) -> int | None:
         f=float(v)
         return round(f*2.2046226218) if f>0 else None
     except (TypeError,ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/formfav_card_adapter.py')
         return None
 
 
@@ -56,6 +57,7 @@ def _local_off(start_time: str | None, tz_name: str | None) -> str:
         dt=datetime.fromisoformat(start_time.replace("Z","+00:00"))
         return dt.astimezone(ZoneInfo(tz_name or "UTC")).strftime("%H:%M")
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/formfav_card_adapter.py')
         return str(start_time)
 
 

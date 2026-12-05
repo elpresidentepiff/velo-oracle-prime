@@ -81,6 +81,7 @@ def _sb_page(env: dict, table: str, select: str, order: str) -> list | None:
             with urllib.request.urlopen(req, timeout=60) as resp:
                 batch = json.loads(resp.read().decode())
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_100_day_truth_ledger.py')
             return None
         rows.extend(batch)
         if len(batch) < 1000:
@@ -126,6 +127,7 @@ def _read_json(path: Path):
     try:
         return json.loads(path.read_text())
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_100_day_truth_ledger.py')
         return None
 
 

@@ -50,6 +50,7 @@ def _classify_miss(sp: float | str | None) -> str:
     try:
         sp = float(sp)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/run_multimodel_sigma.py')
         return ""
     if sp > 0 and sp <= 3.0:
         return "short_fav_won"

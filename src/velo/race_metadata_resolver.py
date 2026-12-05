@@ -228,6 +228,7 @@ class RaceMetadataResolver:
                             if rid not in self._runner_idx:
                                 self._runner_idx[rid] = race.get("horses", [])
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/race_metadata_resolver.py')
                 pass
 
         # 3. Local Verdicts (Source of Truth for what was scored)
@@ -258,6 +259,7 @@ class RaceMetadataResolver:
                                 elif isinstance(fa, list) and fa: top = fa[0]
                                 if top: self._runner_idx[rid] = [top]
                 except Exception:
+                    import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/race_metadata_resolver.py')
                     pass
 
     def resolve(self, race_id: str, verdict_full_analysis: Any | None = None) -> RaceMetadata:
@@ -302,6 +304,7 @@ class RaceMetadataResolver:
                 meta.race_name = row.get("race_name") or meta.race_name
                 meta.source_used = "supabase_races"
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/race_metadata_resolver.py')
             pass
 
     def _from_verdict_fallback(self, meta: RaceMetadata, full_analysis: Any) -> None:

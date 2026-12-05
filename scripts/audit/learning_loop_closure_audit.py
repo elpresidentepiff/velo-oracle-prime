@@ -215,6 +215,7 @@ def run_audit() -> dict[str, Any]:
             sentient_state2 = json.loads(sentient_path2.read_text(encoding="utf-8"))
             sentient_status = "FOUND_BOTH"
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/learning_loop_closure_audit.py')
             pass
 
     # ── 7. Sidecar ablation audit ─────────────────────────────────────────────
@@ -248,6 +249,7 @@ def run_audit() -> dict[str, Any]:
                 if any(r.get("position") for r in runners):
                     results_with_positions += 1
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/learning_loop_closure_audit.py')
             pass
 
     # ── 9. Daily closure status ────────────────────────────────────────────────

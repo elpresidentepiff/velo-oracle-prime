@@ -150,6 +150,7 @@ def audit_column(df: pd.DataFrame, col: str) -> dict:
             corr = series.fillna(0).corr(df["target"])
             result["corr_with_target"] = round(float(corr), 5)
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit_international_arena_leakage.py')
         pass
 
     # Keyword checks

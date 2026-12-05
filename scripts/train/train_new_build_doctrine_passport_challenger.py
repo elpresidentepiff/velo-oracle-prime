@@ -131,6 +131,7 @@ def top1_metrics(df: pd.DataFrame, proba: np.ndarray) -> dict[str, Any]:
             rank = targets.index(1) + 1
             mrrs.append(1.0 / rank)
         except ValueError:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/train/train_new_build_doctrine_passport_challenger.py')
             pass
 
     return {

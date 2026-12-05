@@ -67,6 +67,7 @@ def _safe_float(val: Any, default: float = 0.0) -> float:
     try:
         return float(s)
     except (ValueError, TypeError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in workers/racing_api_normalizer.py')
         return default
 
 
@@ -88,6 +89,7 @@ def _parse_rating(val: Any) -> Optional[float]:
         v = float(s)
         return v if v > 0 else None
     except (ValueError, TypeError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in workers/racing_api_normalizer.py')
         return None
 
 
@@ -152,6 +154,7 @@ def _best_decimal(odds_list: Any) -> float:
         try:
             decimals.append(float(d))
         except (ValueError, TypeError):
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in workers/racing_api_normalizer.py')
             continue
     return min(decimals) if decimals else 0.0
 

@@ -51,6 +51,7 @@ def load_results_index():
         try:
             d = json.loads(f.read_text())
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_rpdc_training_corpus.py')
             continue
         races = d.get("results", []) if isinstance(d, dict) else d
         if not isinstance(races, list):

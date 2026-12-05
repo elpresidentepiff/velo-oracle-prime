@@ -105,6 +105,7 @@ def _env() -> tuple[str, str]:
         from dotenv import load_dotenv
         load_dotenv(str(ROOT / ".env"))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/persist_daily_artifacts.py')
         pass
     url = os.environ.get("SUPABASE_URL", "")
     key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or os.environ.get("SUPABASE_SERVICE_KEY", "")
@@ -167,6 +168,7 @@ def _num(v):
     try:
         return float(v) if v not in (None, "") else None
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/persist_daily_artifacts.py')
         return None
 
 

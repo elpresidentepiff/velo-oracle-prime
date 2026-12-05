@@ -181,12 +181,14 @@ def capture(url_list: Path, capture_date: str, raw_dir: Path, profile_dir: Path,
                         if r.status == 200:
                             record_json = r.json()
                     except Exception:
+                        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/capture_rp_horse_form_api.py')
                         pass
                     try:
                         r = page.request.get(API_PROFILE.format(hid=hid))
                         if r.status == 200:
                             profile_json = r.json()
                     except Exception:
+                        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/capture_rp_horse_form_api.py')
                         pass
 
                     doc = {

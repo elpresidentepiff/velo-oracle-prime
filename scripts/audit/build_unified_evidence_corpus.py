@@ -146,6 +146,7 @@ def _f(value, default=None):
     try:
         return float(value)
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/build_unified_evidence_corpus.py')
         return default
 
 
@@ -155,6 +156,7 @@ def _i(value, default=None):
     try:
         return int(value)
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/build_unified_evidence_corpus.py')
         return default
 
 
@@ -214,6 +216,7 @@ def _precedence_rank(source_name: str, field: str) -> int:
     try:
         return order.index(source_name)
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/build_unified_evidence_corpus.py')
         return len(order)
 
 
@@ -338,6 +341,7 @@ def load_local_verdict_rows() -> list[dict]:
         try:
             verdicts = json.loads(path.read_text(encoding="utf-8"))
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/build_unified_evidence_corpus.py')
             continue
         file_date = re.search(r"(\d{4}_\d{2}_\d{2})", path.name)
         file_date = file_date.group(1).replace("_", "-") if file_date else ""
@@ -374,6 +378,7 @@ def load_local_results_map() -> dict[tuple[str, str], dict]:
         try:
             payload = json.loads(path.read_text(encoding="utf-8"))
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/build_unified_evidence_corpus.py')
             continue
         for race in payload.get("results", []):
             race_id = race.get("race_id")

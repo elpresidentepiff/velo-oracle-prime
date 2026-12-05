@@ -139,6 +139,7 @@ def _as_utc(value: datetime | str | None) -> datetime | None:
         try:
             parsed = datetime.fromisoformat(text)
         except ValueError:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/rich_context_comment_intelligence.py')
             return None
     if parsed.tzinfo is None:
         return None
@@ -162,6 +163,7 @@ def resolve_race_off_time_utc(race: dict[str, Any]) -> datetime | None:
             date.fromisoformat(race_date[:10]), clock, tzinfo=ZoneInfo("Europe/London")
         )
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/rich_context_comment_intelligence.py')
         return None
     return local.astimezone(UTC)
 

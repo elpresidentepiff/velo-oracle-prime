@@ -71,6 +71,7 @@ def _int_or_none(value: Any) -> int | None:
     try:
         return int(digits)
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/upload_rp_archive_to_supabase.py')
         return None
 
 

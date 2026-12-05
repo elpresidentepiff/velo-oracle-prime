@@ -277,6 +277,7 @@ def run():
         try:
             x = int(x)
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/new_build_passport_2025_test.py')
             return "Unknown"
         if x <= 7:  return "<=7 runners"
         if x <= 11: return "8-11 runners"
@@ -287,6 +288,7 @@ def run():
         try:
             x = int(x)
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/new_build_passport_2025_test.py')
             return "Unknown"
         if x <= 2:  return "Class 1-2"
         if x <= 4:  return "Class 3-4"
@@ -297,6 +299,7 @@ def run():
         try:
             x = float(x)
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/new_build_passport_2025_test.py')
             return "Unknown"
         if x <= 1.5: return "Firm"
         if x <= 2.5: return "Good"

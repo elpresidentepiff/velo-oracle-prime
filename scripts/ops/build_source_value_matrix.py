@@ -89,6 +89,7 @@ def _rpdc_rows() -> dict[str, list[dict[str, Any]]]:
             try:
                 row = json.loads(line)
             except json.JSONDecodeError:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_source_value_matrix.py')
                 continue
             if row.get("horse"):
                 out[_norm(row["horse"])].append(row)

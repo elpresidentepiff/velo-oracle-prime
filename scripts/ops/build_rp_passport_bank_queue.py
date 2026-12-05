@@ -206,6 +206,7 @@ def add_racing_imminent_candidates(
             try:
                 data = json.loads(path.read_text(encoding="utf-8"))
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_rp_passport_bank_queue.py')
                 continue
             races = data.get("races", [])
             if isinstance(races, dict):

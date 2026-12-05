@@ -48,6 +48,7 @@ def _safe(val, default=0.0):
         v = float(val)
         return v if not math.isnan(v) else default
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/services/velo_prime_service.py')
         return default
 
 
@@ -72,6 +73,7 @@ def _build_live_features(runner: dict, race: dict, field_or_vals: list[float], f
             f = float(v)
             return f if f > 0 else None
         except (TypeError, ValueError):
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/services/velo_prime_service.py')
             return None
 
     or_raw = _clean_rating(runner.get("official_rating"))
@@ -302,6 +304,7 @@ def _apply_bha_intelligence(prob: float, runner: dict, race_code: str) -> tuple[
                 final_prob *= 0.90
                 reasons.append(f"DECLINE_CURVE_PENALTY({traj}:-10%)")
     except (ValueError, TypeError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/services/velo_prime_service.py')
         pass
 
     return round(final_prob, 4), reasons
@@ -345,6 +348,7 @@ def score_race_velo_prime(
         try:
             return float(v)
         except (TypeError, ValueError):
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/services/velo_prime_service.py')
             return 0.0
 
     field_or = [
@@ -699,6 +703,7 @@ def _enrich_full_analysis_from_warehouse(
                 try:
                     race_dist_y = round(float(_df) * 220)
                 except Exception:
+                    import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/services/velo_prime_service.py')
                     pass
 
         # Derive canonical warehouse label from yards for trainer_distance_analysis query.
@@ -803,18 +808,21 @@ def _enrich_full_analysis_from_warehouse(
             try:
                 return float(v) if v is not None else None
             except (TypeError, ValueError):
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/services/velo_prime_service.py')
                 return None
 
         def _si(v):
             try:
                 return int(v) if v is not None else None
             except (TypeError, ValueError):
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/services/velo_prime_service.py')
                 return None
 
         def _pos_num(pos_str):
             try:
                 return float(str(pos_str).strip())
             except (TypeError, ValueError):
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/services/velo_prime_service.py')
                 return None
 
         # -- Inject into each runner block --

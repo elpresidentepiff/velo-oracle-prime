@@ -167,6 +167,7 @@ def _load_existing_merged(out_path: Path, date: str) -> dict[str, dict] | None:
     try:
         existing = json.loads(out_path.read_text(encoding="utf-8"))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_racecard_merged_from_injection.py')
         return None
     if existing.get("date") != date:
         return None
@@ -215,6 +216,7 @@ def to_off_time_key(iso_ts: str) -> str:
             h = 12
         return f"{h}.{m:02d}"
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_racecard_merged_from_injection.py')
         return iso_ts
 
 
@@ -225,6 +227,7 @@ def safe_numeric(val) -> float | None:
     try:
         return float(val)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_racecard_merged_from_injection.py')
         return None
 
 
@@ -259,6 +262,7 @@ def build_betting_forecast(runners: list[dict]) -> str:
         try:
             net = round(float(net), 3)
         except (TypeError, ValueError):
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_racecard_merged_from_injection.py')
             continue
         # A net price is never negative. Anything below zero means the upstream
         # value was not what we think it is — skip it rather than publish a

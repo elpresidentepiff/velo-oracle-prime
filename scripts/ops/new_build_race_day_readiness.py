@@ -138,6 +138,7 @@ def build_readiness(target_date: str, execute: bool = False) -> dict:
                 dt = datetime.fromisoformat(val)
                 return dt.strftime("%H:%M")
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/new_build_race_day_readiness.py')
                 pass
         return val[:5] if len(val) >= 5 else val
 

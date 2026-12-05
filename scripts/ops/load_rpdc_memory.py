@@ -98,6 +98,7 @@ def load_rpdc_memory(path: Path | str | None = None) -> dict:
             try:
                 row = json.loads(line)
             except json.JSONDecodeError:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/load_rpdc_memory.py')
                 continue
 
             horse_id = row.get("horse_id", "")

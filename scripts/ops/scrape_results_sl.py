@@ -217,6 +217,7 @@ def _sp_dec(odds_str: str) -> float:
             return round(int(num) / int(den) + 1, 2)
         return float(odds_str)
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/scrape_results_sl.py')
         return 0.0
 
 

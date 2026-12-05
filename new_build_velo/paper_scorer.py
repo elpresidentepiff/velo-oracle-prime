@@ -85,6 +85,7 @@ def _to_float(value: Any, default: float | None = None) -> float | None:
             return default
         return float(value)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in new_build_velo/paper_scorer.py')
         return default
 
 
@@ -94,6 +95,7 @@ def _to_int(value: Any, default: int | None = None) -> int | None:
             return default
         return int(value)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in new_build_velo/paper_scorer.py')
         return default
 
 
@@ -142,6 +144,7 @@ def _load_bha_perf_figures_lookup() -> dict[str, list[tuple[str, int | None]]]:
                 if figs:
                     lookup[norm] = figs
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in new_build_velo/paper_scorer.py')
         pass
     return lookup
 

@@ -78,6 +78,7 @@ def _sb_get(env: dict, path: str) -> list | None:
         with urllib.request.urlopen(req, timeout=30) as resp:
             return json.loads(resp.read().decode())
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/check_rpdc_integrity.py')
         return None
 
 

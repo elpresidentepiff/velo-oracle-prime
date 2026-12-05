@@ -72,6 +72,7 @@ def main():
         try:
             verdicts = json.loads(vf.read_text())
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/analysis/g_mult_multidate_test.py')
             continue
 
         date_tag = vf.stem.replace("velo_prime_verdicts_", "")

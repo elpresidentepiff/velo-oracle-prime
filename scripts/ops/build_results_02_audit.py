@@ -1384,10 +1384,12 @@ def _sp_to_dec(sp_str):
         try:
             return float(parts[0]) / float(parts[1]) + 1.0
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_results_02_audit.py')
             return None
     try:
         return float(s)
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_results_02_audit.py')
         return None
 
 

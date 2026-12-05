@@ -92,6 +92,7 @@ def _int_or_none(v):
     try:
         i = int(v)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/parse_rp_form_history_api.py')
         return None
     return i
 

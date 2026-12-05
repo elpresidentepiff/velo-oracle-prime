@@ -310,4 +310,5 @@ def _f(d: dict, key: str, default: float) -> float:
     try:
         return float(v)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/intelligence/horse_state_engine.py')
         return default

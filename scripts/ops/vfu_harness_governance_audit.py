@@ -91,6 +91,7 @@ def audit_council(council_dir: Path | None = None) -> dict:
         try:
             d = json.loads(f.read_text(encoding="utf-8"))
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/vfu_harness_governance_audit.py')
             continue
         file_date = f.stem.replace("council_run_", "")
         rows.append({
@@ -135,6 +136,7 @@ def audit_learning_gate(data_dir: Path | None = None) -> dict:
         try:
             d = json.loads(f.read_text(encoding="utf-8"))
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/vfu_harness_governance_audit.py')
             continue
         rows.append({
             "date":        d.get("date", "UNKNOWN"),

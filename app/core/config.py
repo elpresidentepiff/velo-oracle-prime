@@ -46,6 +46,7 @@ class Settings(BaseSettings):
                 try:
                     return json.loads(v)
                 except json.JSONDecodeError:
+                    import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/core/config.py')
                     pass
             # Comma-separated or plain wildcard
             return [item.strip() for item in v.split(",") if item.strip()]

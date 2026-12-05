@@ -371,6 +371,7 @@ class SQPEEngine:
                 class_val = int(runner['class'])
                 return np.clip((8 - class_val) / 7.0, 0, 1)
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/intelligence/sqpe.py')
                 pass
         return 0.5
     

@@ -89,6 +89,7 @@ def _safe_int(value: Any, default: int | None = None) -> int | None:
             return default
         return int(value)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in new_build_velo/passport_bank.py')
         return default
 
 
@@ -98,6 +99,7 @@ def _safe_float(value: Any, default: float | None = None) -> float | None:
             return default
         return float(value)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in new_build_velo/passport_bank.py')
         return default
 
 

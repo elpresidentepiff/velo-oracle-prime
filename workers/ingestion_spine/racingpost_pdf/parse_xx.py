@@ -101,6 +101,7 @@ def _parse_xx_page(page: pdfplumber.page.Page, course_name: str, meeting_date: s
             minute = int(time_parts[1])
             off_time = time(hour=hour, minute=minute)
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in workers/ingestion_spine/racingpost_pdf/parse_xx.py')
             continue
 
         # Parse distance

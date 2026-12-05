@@ -95,6 +95,7 @@ def _sf(v, default=None):
     try:
         return float(v)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/publish_daily_predictions_to_dashboard.py')
         return default
 
 
@@ -439,6 +440,7 @@ def publish(date_str: str) -> dict:
                         _velo_rid = f"rp_{_crs}_{date_tag.replace('-','')}_{_dot}"
                         _nb_num_to_velo[_num] = _velo_rid
                 except Exception:
+                    import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/publish_daily_predictions_to_dashboard.py')
                     pass
 
             for sc in nb_payload.get("race_day_scorecards", []):
@@ -555,6 +557,7 @@ def publish(date_str: str) -> dict:
                 reverse=True,
             )
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/publish_daily_predictions_to_dashboard.py')
             pass
 
         # Build no-RPR rank within this race (independent of Old VELO rank)
@@ -728,6 +731,7 @@ def main():
         from app.core.runtime_env import load_optional_env_file
         load_optional_env_file(None)
     except (ImportError, Exception):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/publish_daily_predictions_to_dashboard.py')
         pass
 
     publish(date_str)

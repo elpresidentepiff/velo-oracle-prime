@@ -98,6 +98,7 @@ def parse_sp(val: str | None) -> float | None:
         f = float(str(val).strip())
         return f if f > 0.0 else None
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/vfu_enrich_pick_sp.py')
         return None
 
 

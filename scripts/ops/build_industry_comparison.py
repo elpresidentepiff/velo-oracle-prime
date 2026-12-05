@@ -157,6 +157,7 @@ def result_code(position: str | None, is_nr: bool = False) -> str:
             return "P"
         return "M"
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_industry_comparison.py')
         return "NR"
 
 
@@ -292,6 +293,7 @@ def _load_velo_picks_from_local_json(date_str: str) -> dict:
     try:
         races = json.loads(path.read_text())
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_industry_comparison.py')
         return {}
     index = {}
     for race in races:

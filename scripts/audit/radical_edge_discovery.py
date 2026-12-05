@@ -60,6 +60,7 @@ def _safe_float(value: Any, default: float = 0.0) -> float:
             return default
         return f
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/radical_edge_discovery.py')
         return default
 
 
@@ -252,6 +253,7 @@ def load_sigma_daily_rows() -> pd.DataFrame:
         try:
             obj = json.loads(path.read_text(encoding="utf-8"))
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/radical_edge_discovery.py')
             continue
         for row in obj.get("rows", []) if isinstance(obj, dict) else []:
             rows.append(

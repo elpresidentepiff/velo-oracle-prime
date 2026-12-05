@@ -69,6 +69,7 @@ def _read_json(path: Path, default=None):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/run_llm_intel_brief.py')
         return default
 
 

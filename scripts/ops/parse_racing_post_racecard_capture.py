@@ -116,6 +116,7 @@ def _num(value: Any, default: int = -1) -> int | float:
     try:
         return float(value)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/parse_racing_post_racecard_capture.py')
         return default
 
 
@@ -260,6 +261,7 @@ def _clean_rating(value: Any) -> Any:
     try:
         return int(value)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/parse_racing_post_racecard_capture.py')
         return None
 
 
@@ -270,6 +272,7 @@ def _extract_off_time(race_time: str | None) -> str | None:
         dt = datetime.fromisoformat(race_time)
         return dt.strftime("%H:%M")
     except (ValueError, TypeError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/parse_racing_post_racecard_capture.py')
         return None
 
 

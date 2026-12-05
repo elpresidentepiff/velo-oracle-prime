@@ -22,6 +22,7 @@ def _int(value: Any) -> int | None:
     try:
         return int(value)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/horse_journey_shadow.py')
         return None
 
 
@@ -29,6 +30,7 @@ def _date(value: Any) -> date | None:
     try:
         return date.fromisoformat(str(value)[:10])
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/horse_journey_shadow.py')
         return None
 
 
@@ -38,6 +40,7 @@ def _utc(value: Any) -> datetime | None:
     try:
         parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/horse_journey_shadow.py')
         return None
     return parsed.astimezone(UTC) if parsed.tzinfo else None
 
@@ -62,6 +65,7 @@ def _same_distance(run: Mapping[str, Any], runner: Mapping[str, Any]) -> bool:
         current = float(runner.get("distance_f") or runner.get("dist_f"))
         historical = float(run.get("distance_f") or run.get("dist_f"))
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/horse_journey_shadow.py')
         return False
     return abs(current - historical) <= 0.5
 

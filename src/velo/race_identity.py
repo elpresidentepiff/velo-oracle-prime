@@ -77,6 +77,7 @@ def parse_utc(value: Any) -> datetime | None:
         try:
             dt = datetime.fromisoformat(str(value).replace("Z", "+00:00").replace(" ", "T", 1))
         except ValueError:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/race_identity.py')
             return None
     return (dt if dt.tzinfo else dt.replace(tzinfo=UTC)).astimezone(UTC)
 
@@ -87,6 +88,7 @@ def _zone(tz_name: Any) -> ZoneInfo | None:
     try:
         return ZoneInfo(str(tz_name))
     except (ZoneInfoNotFoundError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/race_identity.py')
         return None
 
 
@@ -108,6 +110,7 @@ def _int(value: Any) -> int | None:
     try:
         return None if value is None or value == "" else int(value)
     except (TypeError, ValueError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/race_identity.py')
         return None
 
 

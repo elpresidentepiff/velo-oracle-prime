@@ -194,6 +194,7 @@ def _top1_metrics(df: pd.DataFrame, proba: np.ndarray, race_col: str = "race_id"
             rank = targets.index(1) + 1
             mrrs.append(1.0 / rank)
         except ValueError:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/passport_sigma_training_test.py')
             pass
     return {
         "races": int(tmp[race_col].nunique()),

@@ -87,6 +87,7 @@ def _fetch_candidates(date_str: str) -> list | None:
             with urllib.request.urlopen(req, timeout=30) as resp:
                 batch = json.loads(resp.read().decode())
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/check_rpdc_attach_preflight.py')
             return None
         rows.extend(batch)
         if len(batch) < 1000:
@@ -101,6 +102,7 @@ def _load_card_runners(date_str: str) -> list[dict] | None:
 
         races = load_rp_merged_as_racecards(date_str, ROOT / "data")
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/check_rpdc_attach_preflight.py')
         return None
     if not races:
         return None

@@ -47,6 +47,7 @@ def status_from_position(position: str) -> str:
     try:
         value = int(position)
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/acca_results_audit.py')
         return "NR"
     if value == 1:
         return "WIN"

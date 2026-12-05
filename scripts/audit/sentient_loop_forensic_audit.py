@@ -45,6 +45,7 @@ def _load_json(path: Path) -> dict | None:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/sentient_loop_forensic_audit.py')
         return None
 
 
@@ -58,6 +59,7 @@ def _load_jsonl(path: Path) -> list[dict]:
             try:
                 events.append(json.loads(line))
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/sentient_loop_forensic_audit.py')
                 pass
     return events
 

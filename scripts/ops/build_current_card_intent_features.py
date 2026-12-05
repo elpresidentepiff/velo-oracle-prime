@@ -96,6 +96,7 @@ def _safe_float(val: Any) -> float | None:
         v = float(str(val).strip())
         return v if v == v else None  # nan check
     except (ValueError, TypeError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_current_card_intent_features.py')
         return None
 
 
@@ -109,6 +110,7 @@ def load_run_history() -> dict[str, list[dict]]:
         try:
             data = json.loads(Path(f).read_text(encoding="utf-8"))
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_current_card_intent_features.py')
             continue
         for run in data.get("runs", []):
             uid = run.get("horse_rp_uid")

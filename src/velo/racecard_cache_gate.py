@@ -301,6 +301,7 @@ def validate_racecard(
             if status in ("PARTIAL_MEETING_CONTAINED", "CERTIFIED_MEETING_CONTAINED"):
                 force_card = True
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/racecard_cache_gate.py')
             pass
 
 
@@ -358,6 +359,7 @@ def print_gate_result(result: CacheGateResult) -> None:
             if status in ("PARTIAL_MEETING_CONTAINED", "CERTIFIED_MEETING_CONTAINED"):
                 force_card = True
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/racecard_cache_gate.py')
             pass
 
     verdict = "PASS" if result.passed else "BAD_RACECARD_CACHE_BLOCKED"

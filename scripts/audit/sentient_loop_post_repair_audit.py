@@ -46,6 +46,7 @@ def _load(path: Path) -> dict | None:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/sentient_loop_post_repair_audit.py')
         return None
 
 
@@ -241,6 +242,7 @@ def run_audit() -> dict:
                 rec = json.loads(line)
                 consumed_keys.append(rec.get("consumption_key", ""))
             except Exception:
+                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/sentient_loop_post_repair_audit.py')
                 pass
 
     key_counts: dict[str, int] = {}
@@ -258,6 +260,7 @@ def run_audit() -> dict:
             rec = json.loads(line)
             target_states.add(rec.get("target_state", ""))
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/sentient_loop_post_repair_audit.py')
             pass
 
     K = {

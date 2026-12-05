@@ -243,6 +243,7 @@ def _parse_utc(value: Any) -> datetime | None:
     try:
         dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in src/velo/learning/prediction_run_selector.py')
         return None
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=UTC)

@@ -60,6 +60,7 @@ def _parse_sp(sp_str) -> float:
     try:
         return float(s) + 1.0
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/engine/v16_predictor.py')
         return np.nan
 
 
@@ -133,6 +134,7 @@ def _parse_wgt(wgt_str) -> float:
     try:
         return float(s)
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/engine/v16_predictor.py')
         return np.nan
 
 
@@ -145,6 +147,7 @@ def _num(val) -> float:
     try:
         return float(s)
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/engine/v16_predictor.py')
         return np.nan
 
 

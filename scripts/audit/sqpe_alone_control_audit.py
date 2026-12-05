@@ -103,6 +103,7 @@ def _safe_float(v: Any) -> Optional[float]:
             return None
         return float(v)
     except (ValueError, TypeError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/sqpe_alone_control_audit.py')
         return None
 
 
@@ -110,6 +111,7 @@ def _position_int(v: Any) -> Optional[int]:
     try:
         return int(str(v).strip())
     except (ValueError, TypeError):
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/sqpe_alone_control_audit.py')
         return None
 
 

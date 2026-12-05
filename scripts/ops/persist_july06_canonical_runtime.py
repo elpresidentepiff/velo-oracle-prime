@@ -53,6 +53,7 @@ def _get_commit_sha() -> str:
     try:
         return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT).decode().strip()
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/persist_july06_canonical_runtime.py')
         return "UNKNOWN"
 
 
@@ -73,6 +74,7 @@ def _to_num(v):
     try:
         return float(v)
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/persist_july06_canonical_runtime.py')
         return None
 
 
@@ -82,6 +84,7 @@ def _to_int(v):
     try:
         return int(float(v))
     except ValueError:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/persist_july06_canonical_runtime.py')
         return None
 
 
@@ -173,6 +176,7 @@ def _sb_upsert(table: str, rows: list[dict], conflict_cols: str) -> tuple[int, s
         from dotenv import load_dotenv
         load_dotenv(str(ROOT / ".env"))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/persist_july06_canonical_runtime.py')
         pass
     url = os.environ.get("SUPABASE_URL")
     key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or os.environ.get("SUPABASE_KEY")
@@ -198,6 +202,7 @@ def _sb_count(table: str, run_date: str) -> int | None:
         from dotenv import load_dotenv
         load_dotenv(str(ROOT / ".env"))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/persist_july06_canonical_runtime.py')
         pass
     url = os.environ.get("SUPABASE_URL")
     key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or os.environ.get("SUPABASE_KEY")
@@ -214,6 +219,7 @@ def _sb_count(table: str, run_date: str) -> int | None:
                 return int(cr.split("/")[-1])
             return len(json.loads(r.read().decode()))
     except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/persist_july06_canonical_runtime.py')
         return None
 
 

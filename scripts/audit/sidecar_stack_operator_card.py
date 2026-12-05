@@ -266,6 +266,7 @@ def build_card(date_str: str) -> dict:
             p = t_str.split(":")
             return int(p[0]) * 60 + int(p[1])
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/audit/sidecar_stack_operator_card.py')
             return 9999
 
     stacks: dict[str, list[dict]] = {k: [] for k in STACK_ORDER}

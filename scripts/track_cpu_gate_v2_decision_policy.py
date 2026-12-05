@@ -73,6 +73,7 @@ def _load_decisions() -> list[dict]:
             results = results_raw.get("results", []) if isinstance(results_raw, dict) else results_raw
             result_map = {r["race_id"]: r for r in results}
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/track_cpu_gate_v2_decision_policy.py')
             continue
 
         for v in verdicts:
@@ -278,6 +279,7 @@ def _load_gate_v2_total() -> int:
             d = json.loads(gate_path.read_text())
             return d.get("decision_policy_gate", {}).get("top_pick_decisions", 0)
         except Exception:
+            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/track_cpu_gate_v2_decision_policy.py')
             pass
     return 0
 
