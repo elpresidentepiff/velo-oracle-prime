@@ -11,6 +11,20 @@ _SB_KEY: str = ''
 _SB_HDRS: dict = {}
 
 
+def configure_db_access(sb_url: str, sb_key: str, sb_headers: dict) -> None:
+    """Inject the read-only connection context owned by the runner.
+
+    The scoring stage owns no credentials.  This explicit setup preserves the
+    runner's existing configuration while ensuring the extracted DB helpers do
+    not silently operate against their empty module defaults.
+    """
+    global _SB_URL, _SB_KEY, _SB_HDRS, _DAY_RPDC_NAME_MAP
+    _SB_URL = sb_url
+    _SB_KEY = sb_key
+    _SB_HDRS = dict(sb_headers)
+    _DAY_RPDC_NAME_MAP = None
+
+
 def sb_get(path: str) -> list[dict]:
     """Helper to fetch from Supabase."""
     if not _SB_URL or not _SB_KEY:

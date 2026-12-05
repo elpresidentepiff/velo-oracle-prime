@@ -93,12 +93,14 @@ from scripts.ops.stages.stage_timer import _RuntimeTimer  # noqa: E402
 
 import dataclasses as _dc
 from scripts.ops.stages.stage_db import (
+    configure_db_access,
     sb_get,
     _fetch_race_rpdc,
     _get_day_rpdc_name_map,
     _resolve_persistence_modes,
 )
 from scripts.ops.stages.stage_pipeline_run import (
+    PipelineRunOpenResult,
     _validate_supplied_run_id,
     _write_rescore_authorization_artifact,
     _open_pipeline_run,
@@ -147,6 +149,7 @@ def _bootstrap_runtime(env_file: str | None = None, notify: bool = True) -> None
     }
     _BHA_OR_DIFF_LOOKUP = _load_bha_or_diff_lookup()
     _BHA_PERF_LOOKUP = _load_bha_perf_lookup()
+    configure_db_access(_SB_URL, _SB_KEY, _SB_HDRS)
 
 
 # ── HARNESS: source truth enforcement + observability writer (Phase 2) ─────────
@@ -332,6 +335,7 @@ def main():
     _scoring = run_prime_scoring_loop(
         normalized, date_str, date_tag, racecard_source, ROOT,
         db, persistence_enabled, _timer, commit_sha,
+        _BHA_OR_DIFF_LOOKUP, _BHA_PERF_LOOKUP,
     )
     scored = _scoring["scored"]
     score_errors = _scoring["score_errors"]

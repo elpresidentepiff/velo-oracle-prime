@@ -36,6 +36,9 @@ sys.path.insert(0, str(ROOT / "scripts" / "ops"))
 sys.path.insert(0, str(ROOT / "src"))
 
 RUN_PRIME_PATH = ROOT / "scripts" / "ops" / "run_prime_today.py"
+STEP7_EXIT_PATH = ROOT / "scripts" / "ops" / "stages" / "stage_step7_exit.py"
+SOURCE_TRUTH_GATE_PATH = ROOT / "scripts" / "ops" / "stages" / "stage_source_truth_gate.py"
+RACECARD_STAGE_PATH = ROOT / "scripts" / "ops" / "stages" / "stage_racecard.py"
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -55,6 +58,14 @@ class TestStaticWiring:
     @pytest.fixture(scope="class")
     def tree(self, source):
         return ast.parse(source)
+
+    @pytest.fixture(scope="class")
+    def step7_source(self):
+        return STEP7_EXIT_PATH.read_text(encoding="utf-8")
+
+    @pytest.fixture(scope="class")
+    def source_truth_stage_source(self):
+        return SOURCE_TRUTH_GATE_PATH.read_text(encoding="utf-8")
 
     def test_source_truth_enforcer_is_imported(self, source):
         """source_truth_enforcer must be imported in run_prime_today.py."""
@@ -100,66 +111,61 @@ class TestStaticWiring:
             "HARNESS GATE comment missing — enforcement point is not marked"
         )
 
-    def test_build_and_write_obs_defined(self, source):
-        """_build_and_write_obs helper must be defined in main()."""
-        assert "_build_and_write_obs" in source, (
-            "_build_and_write_obs not found in run_prime_today.py — "
+    def test_build_and_write_obs_defined(self, step7_source):
+        """The Step 7 exit stage must own observability on controlled exits."""
+        assert "_build_and_write_obs" in step7_source, (
+            "_build_and_write_obs not found in stage_step7_exit.py — "
             "observability is not wired into the exit paths"
         )
 
-    def test_obs_called_on_fail_path(self, source):
+    def test_obs_called_on_fail_path(self, step7_source):
         """_build_and_write_obs must be called with 'FAIL' in the FAIL path."""
-        assert '_build_and_write_obs("FAIL")' in source, (
+        assert '_build_and_write_obs("FAIL")' in step7_source, (
             "_build_and_write_obs(\"FAIL\") not found — "
             "observability is silently skipped on FAIL"
         )
 
-    def test_obs_called_on_degraded_path(self, source):
+    def test_obs_called_on_degraded_path(self, step7_source):
         """_build_and_write_obs must be called with 'DEGRADED' in the DEGRADED path."""
-        assert '_build_and_write_obs("DEGRADED")' in source, (
+        assert '_build_and_write_obs("DEGRADED")' in step7_source, (
             "_build_and_write_obs(\"DEGRADED\") not found — "
             "observability is silently skipped on DEGRADED"
         )
 
-    def test_obs_called_on_pass_path(self, source):
+    def test_obs_called_on_pass_path(self, step7_source):
         """_build_and_write_obs must be called with 'PASS' in the PASS path."""
-        assert '_build_and_write_obs("PASS")' in source, (
+        assert '_build_and_write_obs("PASS")' in step7_source, (
             "_build_and_write_obs(\"PASS\") not found — "
             "observability is silently skipped on PASS"
         )
 
-    def test_source_unknown_block_handled_before_normalization(self, source):
-        """SOURCE_UNKNOWN_BLOCK block must appear before STEP 2 normalization."""
-        block_pos = source.find("_SourceTruthBlockError")
-        step2_pos = source.find("STEP 2: Normalize")
-        assert block_pos != -1, "_SourceTruthBlockError not found in source"
-        assert step2_pos != -1, "STEP 2 not found in source"
-        assert block_pos < step2_pos, (
-            "SOURCE_UNKNOWN_BLOCK handler appears AFTER STEP 2 normalization. "
+    def test_source_unknown_block_handled_before_normalization(self, source, source_truth_stage_source):
+        """The source-truth gate must run and block before runner normalization."""
+        gate_call_pos = source.find("run_source_truth_gate(")
+        normalize_pos = source.find("run_normalize_races(")
+        assert gate_call_pos != -1, "run_source_truth_gate() call not found in orchestrator"
+        assert normalize_pos != -1, "run_normalize_races() call not found in orchestrator"
+        assert gate_call_pos < normalize_pos, (
+            "SOURCE_UNKNOWN_BLOCK handler appears AFTER normalization. "
             "Blocking must happen BEFORE normalization."
         )
+        assert "except _SourceTruthBlockError" in source_truth_stage_source
 
-    def test_enforce_source_truth_called_before_step2(self, source):
-        """_enforce_source_truth call must appear before STEP 2."""
-        enforce_pos = source.find("_enforce_source_truth(")
-        step2_pos = source.find("STEP 2: Normalize")
-        assert enforce_pos != -1, "_enforce_source_truth() call not found"
-        assert step2_pos != -1, "STEP 2 not found"
-        assert enforce_pos < step2_pos, (
-            "_enforce_source_truth() is called AFTER STEP 2. "
-            "Source truth enforcement must run BEFORE normalization."
-        )
+    def test_enforce_source_truth_is_called_by_source_truth_stage(self, source_truth_stage_source):
+        """The extracted source-truth stage must retain enforcement invocation."""
+        assert "_enforce_source_truth(" in source_truth_stage_source
 
-    def test_harness_imports_before_load_racecards_wrapper(self, source):
-        """Harness imports must appear before the load_racecards wrapper function."""
+    def test_harness_stage_and_racecard_stage_are_explicitly_imported(self, source):
+        """The coordinator must import the extracted stage boundaries it invokes."""
         harness_import_pos = source.find("HARNESS: source truth enforcement")
-        load_wrapper_pos = source.find("def load_racecards(date_tag")
+        racecard_import_pos = source.find("from scripts.ops.stages.stage_racecard import load_racecards")
         assert harness_import_pos != -1, "Harness import comment not found"
-        assert load_wrapper_pos != -1, "load_racecards wrapper not found"
-        assert harness_import_pos < load_wrapper_pos, (
-            "Harness imports appear AFTER load_racecards wrapper. "
+        assert racecard_import_pos != -1, "stage_racecard import not found"
+        assert harness_import_pos < racecard_import_pos, (
+            "Harness imports appear AFTER the racecard-stage import. "
             "Import order is wrong."
         )
+        assert "def load_racecards(" in RACECARD_STAGE_PATH.read_text(encoding="utf-8")
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -376,7 +382,7 @@ class TestSourceTruthWiring:
 
     def test_three_obs_calls_exist_in_step7(self):
         """Exactly 3 _build_and_write_obs calls must exist (PASS, FAIL, DEGRADED)."""
-        source = RUN_PRIME_PATH.read_text(encoding="utf-8")
+        source = STEP7_EXIT_PATH.read_text(encoding="utf-8")
         count = source.count("_build_and_write_obs(")
         assert count >= 3, (
             f"Expected at least 3 _build_and_write_obs() calls (PASS/FAIL/DEGRADED), "

@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 
 from scripts.ops import run_prime_today
+from scripts.ops.stages import helpers
 
 
 def test_bootstrap_runtime_disables_notifications_when_requested(monkeypatch):
@@ -62,12 +63,12 @@ def test_attach_rpdc_marks_ambiguous_latest_and_uses_newest_row(monkeypatch):
                 ]
             ).encode("utf-8")
 
-    monkeypatch.setattr(run_prime_today, "_SB_URL", "https://example.supabase.co")
-    monkeypatch.setattr(run_prime_today, "_SB_HDRS", {"Authorization": "Bearer token"})
-    monkeypatch.setattr(run_prime_today.urllib.request, "urlopen", lambda *args, **kwargs: _Response())
+    monkeypatch.setattr(helpers, "_SB_URL", "https://example.supabase.co", raising=False)
+    monkeypatch.setattr(helpers, "_SB_HDRS", {"Authorization": "Bearer token"}, raising=False)
+    monkeypatch.setattr(helpers.urllib.request, "urlopen", lambda *args, **kwargs: _Response())
 
     top = {"horse_id": "horse-1"}
-    run_prime_today._attach_rpdc(top, "race-1")
+    helpers._attach_rpdc(top, "race-1")
 
     assert top["rpdc_lookup_status"] == "ambiguous_latest"
     assert top["rpdc_cash_window_flag"] is True

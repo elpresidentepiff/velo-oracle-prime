@@ -57,7 +57,10 @@ from scripts.ops.stages.stage_pdf_intel_preload import run_pdf_intel_preload
 
 log = logging.getLogger("velo.run_prime")
 
-def run_prime_scoring_loop(normalized, date_str, date_tag, racecard_source, ROOT, db, persistence_enabled, _timer, commit_sha):
+def run_prime_scoring_loop(
+    normalized, date_str, date_tag, racecard_source, ROOT, db,
+    persistence_enabled, _timer, commit_sha, bha_or_diff_lookup, bha_perf_lookup,
+):
     _rich_context_artifact = _load_rich_context_artifact()
     print(
         "  Rich Context challenger artifact: "
@@ -384,8 +387,12 @@ def run_prime_scoring_loop(normalized, date_str, date_tag, racecard_source, ROOT
                 top["rpdc_attach_method"] = _top_attach_method
                 if _top_attach_method == "ambiguous_blocked":
                     top["rpdc_lookup_status"] = "ambiguous_blocked"
-                _attach_bha_or_diff(top, race.get("type") or race.get("race_type") or "")
-                _attach_bha_perf_trajectory(top, race.get("type") or race.get("race_type") or "")
+                _attach_bha_or_diff(
+                    top, race.get("type") or race.get("race_type") or "", bha_or_diff_lookup
+                )
+                _attach_bha_perf_trajectory(
+                    top, race.get("type") or race.get("race_type") or "", bha_perf_lookup
+                )
                 _apply_bha_or_diff_to_rpdc(top)
                 _rt = (race.get("type") or race.get("race_type") or "").lower()
                 if "claim" in _rt:

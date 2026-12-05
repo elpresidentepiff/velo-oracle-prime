@@ -7,7 +7,7 @@ import json
 
 import pytest
 
-from scripts.ops.run_prime_today import (
+from scripts.ops.stages.stage_pipeline_run import (
     PipelineRunOpenResult,
     _open_pipeline_run,
     _validate_supplied_run_id,
@@ -123,9 +123,9 @@ def test_completed_fail_does_not_block(monkeypatch):
 
 def test_authorised_rescore_bypasses_block_and_writes_artifact(monkeypatch, tmp_path):
     monkeypatch.delenv("PIPELINE_RUN_ID", raising=False)
-    import scripts.ops.run_prime_today as rpt
+    import scripts.ops.stages.stage_pipeline_run as pipeline_stage
 
-    monkeypatch.setattr(rpt, "ROOT", tmp_path)
+    monkeypatch.setattr(pipeline_stage, "ROOT", tmp_path)
     inserted = []
 
     def responder(table, filters, insert_row):

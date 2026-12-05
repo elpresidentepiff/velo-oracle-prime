@@ -1,0 +1,61 @@
+{
+  "task_id": "VELORIUM-STABILIZATION-01",
+  "title": "Repair dependency wiring and verification after PRIME-stage extraction",
+  "classification": "MODULARISATION_SAFETY_REPAIR",
+  "allowed_paths": [
+    "ops/task_contracts/VELORIUM-STABILIZATION-01.json",
+    "scripts/ops/run_prime_today.py",
+    "scripts/ops/stages/helpers.py",
+    "scripts/ops/stages/stage_db.py",
+    "scripts/ops/stages/stage_prime_scoring_loop.py",
+    "scripts/ops/stages/stage_telegram.py",
+    "tests/test_run_prime_bootstrap.py",
+    "tests/test_run_prime_today_admission.py",
+    "tests/test_harness_wiring.py",
+    "tests/test_velorium_stabilization_wiring.py",
+    "docs/current/DIARY.md"
+  ],
+  "forbidden_paths": [
+    ".env",
+    "models/",
+    "src/intelligence/velo_prime_ensemble.py",
+    "src/velo/execution_bridge.py",
+    "app/agents/betfair_execution_agent.py",
+    "app/agents/betfair_trading_agents.py",
+    "data/sentient_state.json"
+  ],
+  "allowed_actions": [
+    "repair_explicit_dependency_wiring",
+    "migrate_tests_to_stage_boundaries",
+    "add_regression_tests",
+    "run_static_and_unit_verification",
+    "run_dry_run_only_after_preflight"
+  ],
+  "forbidden_actions": [
+    "model_weight_change",
+    "prime_probability_change",
+    "source_substitution",
+    "supabase_write",
+    "telegram_send",
+    "model_promotion",
+    "live_betting",
+    "production_deploy",
+    "credential_change",
+    "gate_bypass"
+  ],
+  "forbidden_keywords": [
+    "VELO_ALLOW_SUPABASE_WRITES=true",
+    "bot.send_message",
+    "promote_model",
+    "execution_mode=live"
+  ],
+  "classification_required": [
+    "EXPLICIT_STAGE_DEPENDENCIES",
+    "NO_LIVE_SCORING_CHANGE",
+    "NO_MODEL_WEIGHT_CHANGE",
+    "NO_SUPABASE_WRITES",
+    "NO_TELEGRAM_SEND",
+    "NO_MODEL_PROMOTION",
+    "PAPER_SIM_ONLY"
+  ]
+}

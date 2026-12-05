@@ -9,6 +9,7 @@ import json
 import logging
 import os
 import re
+import urllib.request
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -25,9 +26,6 @@ logger = logging.getLogger(__name__)
 log = logger  # alias used by extracted functions
 
 # Module-level cache globals (populated by _load_* functions called once per run)
-_BHA_OR_DIFF_LOOKUP: dict[str, dict[str, int]] = {}
-_BHA_PERF_LOOKUP: dict[str, list] = {}
-
 # Constants referenced by helper functions
 TIER_LABELS = {
     "A": "A-STRIKE", "B": "B-PLAYABLE", "C": "C-WATCH", "D": "D-NO BET", "X": "X-CHAOS",
@@ -348,10 +346,12 @@ def _load_bha_or_diff_lookup() -> dict[str, dict[str, int]]:
         log.warning("BHA OR diff load failed: %s", exc)
     return lookup
 
-def _attach_bha_or_diff(top: dict, race_type: str) -> None:
+def _attach_bha_or_diff(
+    top: dict, race_type: str, bha_or_diff_lookup: dict[str, dict[str, int]]
+) -> None:
     """Attach BHA official rating diff to the top pick (observability badge only).
 
-    Looks up top['horse'] in _BHA_OR_DIFF_LOOKUP by normalised name.
+    Looks up top['horse'] in the caller-supplied lookup by normalised name.
     Selects the discipline column matching race_type:
       Flat / flat / turf → flat diff
       AWT / aw / allweather → awt diff
@@ -363,7 +363,7 @@ def _attach_bha_or_diff(top: dict, race_type: str) -> None:
     """
     import re as _re
 
-    if not _BHA_OR_DIFF_LOOKUP:
+    if not bha_or_diff_lookup:
         top.setdefault("bha_or_diff", None)
         top.setdefault("bha_or_diff_flag", None)
         top.setdefault("bha_or_diff_magnitude", None)
@@ -383,7 +383,7 @@ def _attach_bha_or_diff(top: dict, race_type: str) -> None:
     else:
         disc = "flat"
 
-    horse_discs = _BHA_OR_DIFF_LOOKUP.get(norm)
+    horse_discs = bha_or_diff_lookup.get(norm)
     diff = None
     if horse_discs:
         diff = horse_discs.get(disc)
@@ -454,7 +454,9 @@ def _surf_traj_slope(values: list[int]) -> float:
     den = sum((i - xm) ** 2 for i in range(n))
     return num / den if den else 0.0
 
-def _attach_bha_perf_trajectory(top: dict, race_type: str) -> None:
+def _attach_bha_perf_trajectory(
+    top: dict, race_type: str, bha_perf_lookup: dict[str, list]
+) -> None:
     """Attach BHA surface trajectory badge to the top pick (observability only).
 
     Selects performance figures matching today's race surface:
@@ -477,7 +479,7 @@ def _attach_bha_perf_trajectory(top: dict, race_type: str) -> None:
         "surf_traj_flag": "SPARSE",
     }
 
-    if not _BHA_PERF_LOOKUP:
+    if not bha_perf_lookup:
         top.update({k: v for k, v in _defaults.items() if k not in top})
         return
 
@@ -485,7 +487,7 @@ def _attach_bha_perf_trajectory(top: dict, race_type: str) -> None:
     raw_name = (top.get("horse") or "").strip()
     norm = _suffix_re.sub("", raw_name).lower().strip()
 
-    horse_figs = _BHA_PERF_LOOKUP.get(norm)
+    horse_figs = bha_perf_lookup.get(norm)
     if not horse_figs:
         top.update(_defaults)
         return
