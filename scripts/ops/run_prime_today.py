@@ -98,42 +98,7 @@ from scripts.ops.stages.stage_pipeline_run import (
     _close_pipeline_run,
 )
 
-@_dc.dataclass
-class StageGate:
-    stage: str
-    status: str = "PENDING"  # COMPLETED | PARTIAL | FAILED | SKIPPED
-    races: int = 0
-    detail: str = ""
-
-_stage_gates: dict[str, "StageGate"] = {}
-
-def _gate(stage: str, status: str, races: int = 0, detail: str = "") -> "StageGate":
-    """Record a stage outcome. Call immediately after each pipeline stage."""
-    import logging as _lg
-    g = StageGate(stage=stage, status=status, races=races, detail=detail)
-    _stage_gates[stage] = g
-    if status == "FAILED":
-        _lg.getLogger(__name__).error("Stage %s FAILED: %s", stage, detail or "no detail")
-    elif status == "PARTIAL":
-        _lg.getLogger(__name__).warning("Stage %s PARTIAL: %s", stage, detail or "no detail")
-    return g
-
-def _require_gate(stage: str, min_races: int = 1) -> bool:
-    """Return True if stage completed with enough races. Logs and returns False otherwise."""
-    import logging as _lg
-    g = _stage_gates.get(stage)
-    if g is None or g.status == "FAILED":
-        _lg.getLogger(__name__).error(
-            "Pipeline halted: required stage %s not completed (status=%s)",
-            stage, g.status if g else "MISSING",
-        )
-        return False
-    if min_races > 0 and g.races < min_races:
-        _lg.getLogger(__name__).error(
-            "Pipeline halted: stage %s returned %d races (min=%d)", stage, g.races, min_races
-        )
-        return False
-    return True
+from scripts.ops.stages.stage_gate import StageGate, _gate, _require_gate  # noqa: E402
 
 
 TODAY = datetime.now().strftime("%Y_%m_%d")
