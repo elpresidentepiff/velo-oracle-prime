@@ -448,7 +448,7 @@ class FeatureArmoryV11:
                 ran_num = int(ran) if ran else pos_num
                 percentile = (pos_num - 1) / max(ran_num - 1, 1)
                 percentiles.append(percentile)
-            except:
+            except Exception:
                 continue
         
         if len(percentiles) == 0:
@@ -484,7 +484,7 @@ class FeatureArmoryV11:
         for (pos,) in rows:
             try:
                 positions.append(int(pos))
-            except:
+            except Exception:
                 continue
         
         if len(positions) < 3:
@@ -524,7 +524,7 @@ class FeatureArmoryV11:
         for (pos,) in rows:
             try:
                 positions.append(int(pos))
-            except:
+            except Exception:
                 continue
         
         if len(positions) < 2:

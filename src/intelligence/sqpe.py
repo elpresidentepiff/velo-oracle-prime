@@ -370,7 +370,7 @@ class SQPEEngine:
             try:
                 class_val = int(runner['class'])
                 return np.clip((8 - class_val) / 7.0, 0, 1)
-            except:
+            except Exception:
                 pass
         return 0.5
     
