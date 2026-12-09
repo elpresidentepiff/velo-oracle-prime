@@ -266,6 +266,7 @@ def persist_rows(race: dict, reading: dict, scored_rows: list[dict], *, upsert: 
         payload = {
             "run_date": run_date,
             "race_id": str(race_id),
+            "runner_key": f"{race_id}__{_norm_name(row.get('horse'))}",
             "horse_id": str(row.get("horse_id")) if row.get("horse_id") is not None else None,
             "horse": row.get("horse"),
             "provider_race_key": reading.get("provider_race_key"),
