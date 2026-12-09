@@ -120,10 +120,17 @@ recovery; a manual re-run in a healthy window also works (idempotent upsert).
 
 1. `ALTER TABLE horse_history_shadow ADD COLUMN detail text;` — the Supabase
    `sql()` RPC is **not exposed** (404 verified), so DDL cannot be run over REST.
-2. **Railway credentials**: a `RAILWAY_TOKEN` exists in the environment but is
-   rejected ("Invalid RAILWAY_TOKEN" — the expired key; the CLI login pairing is
-   still awaiting operator approval). Without it, deployments cannot be verified
-   from the repo.
+2. ~~Railway credentials~~ — **RESOLVED 2026-12-09 ~14:50 UTC.** The supplied
+   token is a WORKSPACE token; it belongs in `RAILWAY_API_TOKEN` (not
+   `RAILWAY_TOKEN`, which is project-token-only — founder-confirmed). Stored in
+   gitignored `.env` as `RAILWAY_API_TOKEN` + `RAILWAY_PROJECT_ID`. Verified:
+   real API is backboard.railway.com/graphql/v2; `railway status` works;
+   project/sincere-empathy has 14 services; latest deployments for
+   velo-results-sigma, velo-prime-scoring and velo-oracle are all
+   **SUCCESS @ fe52ffd2** (main HEAD, deployed 12:50:22Z); sigma
+   `nextCronRunAt = 2026-12-09T21:00:00.000Z`. `railway list` cannot work
+   with a workspace token (account-scoped `me` query) — expected limitation;
+   direct GraphQL covers it.
 3. **LLM Morning Brief is dead on BOTH environments.** Corrected 12:47 UTC after a
    real inference test: `POST /chat/completions` with the local `DEEPSEEK_API_KEY`
    returns 401 **"User not found"** — the OpenRouter account behind these keys no
