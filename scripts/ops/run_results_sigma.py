@@ -665,6 +665,7 @@ def _build_sigma_row(
         "decision_tier": decision_tier,
         "miss_reason": miss_reason,
         "top_pick_position": top_pick_position,
+        "top_strike_correct": (top_pick_position == 1) if top_pick_position is not None else None,
         "actual_winner_id": actual_winner_id,
         "actual_winner_name": actual_winner_name,
         "actual_winner_sp": actual_winner_sp,
