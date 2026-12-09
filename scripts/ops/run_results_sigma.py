@@ -590,7 +590,7 @@ def _extract_field_size_from_prediction(prediction: dict) -> int | None:
     """Read the persisted field size from a verdict row.
 
     Source: velo_verdicts.predicted_field_size (SIGMA-25 confirmed-persisted
-    source). Returns None if absent - never invented.
+    source). Returns None if absent — never invented.
     """
     if not prediction:
         return None
@@ -606,17 +606,6 @@ def _extract_field_size_from_prediction(prediction: dict) -> int | None:
 
 def _extract_race_type_from_prediction(prediction: dict) -> str | None:
     """Read the persisted race_type from a verdict row.
-
-def _extract_confidence_level_from_prediction(prediction: dict) -> str | None:
-    """Read the confidence_level from a verdict row.
-
-    Source: velo_verdicts.confidence_level (high/normal/low). Returns None if
-    absent - never invented.
-    """
-    if not prediction:
-        return None
-    return prediction.get("confidence_level") or None
-
 
     Source: velo_verdicts.race_type, populated by SIGMA-26's persistence patch
     (app/services/velo_prime_service.py::_build_race_type_fields). Rows written
@@ -681,10 +670,6 @@ def _build_sigma_row(
     race_type = _extract_race_type_from_prediction(prediction)
     if race_type is not None:
         row["race_type"] = race_type
-
-    confidence_level = _extract_confidence_level_from_prediction(prediction)
-    if confidence_level is not None:
-        row["confidence_level"] = confidence_level
 
     return row
 
