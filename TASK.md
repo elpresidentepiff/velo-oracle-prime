@@ -106,6 +106,11 @@ recovery; a manual re-run in a healthy window also works (idempotent upsert).
 1. **21:00–21:15 UTC tonight** — check the `velo-results-sigma` row in
    `pipeline_runs` (Job 1 proof).
 2. `ALTER TABLE horse_history_shadow ADD COLUMN detail text;`
-3. Sync `DEEPSEEK_API_KEY` on Railway (velo-prime-scoring) — LLM Morning Brief 401
-   is a stale Railway env var; local `.env` keys both return 200 on OpenRouter.
+3. **LLM Morning Brief is dead on BOTH environments.** Corrected 12:47 UTC after a
+   real inference test: `POST /chat/completions` with the local `DEEPSEEK_API_KEY`
+   returns 401 **"User not found"** — the OpenRouter account behind these keys no
+   longer exists. (The earlier "200" checks hit `/api/v1/models`, which is public
+   and does not validate the key — false positive, corrected.) Action: create new
+   OpenRouter (or DeepSeek-native) keys and set them in both local `.env`
+   (`DEEPSEEK_API_KEY`) and the Railway velo-prime-scoring environment.
 4. Restore `RAILWAY_TOKEN` in `.env` so deployments are verifiable from the repo.
