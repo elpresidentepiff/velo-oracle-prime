@@ -69,6 +69,11 @@ def run_prime_scoring_loop(
 
     router = ProductRouter()
 
+    from scripts.ops.stages.stage_formfav_price_bridge import load_formfav_prices, attach_formfav_prices
+    from scripts.ops.stages.stage_market_movement_features import attach_market_movement
+    _formfav_prices_by_horse = load_formfav_prices(db, date_str)
+    log.info("FormFav price bridge: %d horses loaded", len(_formfav_prices_by_horse))
+
     _rc_preload = run_rich_context_preload(normalized, db)
     _formfav_manifest_by_key = _rc_preload["formfav_manifest_by_key"]
     _passport_by_horse_id = _rc_preload["passport_by_horse_id"]
@@ -133,6 +138,8 @@ def run_prime_scoring_loop(
                     pass
 
             for runner in race.get("runners", []):
+                attach_formfav_prices(runner, _formfav_prices_by_horse)
+                attach_market_movement(runner)
                 api_name = (runner.get("horse_name") or "").lower().strip()
                 api_key = re.sub(r"[^a-z]", "", api_name)
                 for h in merged_horses:
