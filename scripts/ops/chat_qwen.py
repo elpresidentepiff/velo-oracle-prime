@@ -104,6 +104,32 @@ TOOLS = [
     {
         "type": "function",
         "function": {
+            "name": "write_file",
+            "description": (
+                "Write or overwrite a file in the VELO project. "
+                "Path is relative to project root. Creates parent directories if needed. "
+                "Use this to create new scripts, stages, or config files. "
+                "Returns confirmation with bytes written."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "path": {
+                        "type": "string",
+                        "description": "File path relative to project root (e.g. scripts/ops/stages/stage_formfav_price_bridge.py)"
+                    },
+                    "content": {
+                        "type": "string",
+                        "description": "Full content to write to the file"
+                    }
+                },
+                "required": ["path", "content"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
             "name": "list_dir",
             "description": (
                 "List files and directories inside the VELO project. "
@@ -527,10 +553,21 @@ def _tool_railway(action: str, lines: int = 100, service: str = "velo-oracle-pri
         return f"ERROR (Railway/{action}/{service}): {exc}"
 
 
+def _tool_write_file(path: str, content: str) -> str:
+    target = (PROJECT_ROOT / path).resolve()
+    if not str(target).startswith(str(PROJECT_ROOT.resolve())):
+        return "ERROR: path escapes project root — refused"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(content, encoding="utf-8")
+    return f"OK: wrote {len(content.encode())} bytes to {path}"
+
+
 def execute_tool(name: str, arguments: dict[str, Any]) -> str:
     """Dispatch a tool call and return string result."""
     if name == "read_file":
         return _tool_read_file(arguments.get("path", ""), arguments.get("max_chars", 8000))
+    if name == "write_file":
+        return _tool_write_file(arguments.get("path", ""), arguments.get("content", ""))
     if name == "list_dir":
         return _tool_list_dir(arguments.get("path", "."))
     if name == "run_script":
@@ -726,7 +763,7 @@ def main():
     else:
         print(f"\033[33m[Agent memory: not loaded (check SUPABASE_URL/KEY)]\033[0m")
 
-    print(f"\033[90m[Tools: read_file, list_dir, run_script, query_supabase, get_formfav_meetings, get_formfav_prices, railway]\033[0m")
+    print(f"\033[90m[Tools: read_file, write_file, list_dir, run_script, query_supabase, get_formfav_meetings, get_formfav_prices, railway]\033[0m")
 
     messages: list[dict] = [{"role": "system", "content": system_content}]
 
