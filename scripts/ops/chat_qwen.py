@@ -43,7 +43,7 @@ except ImportError:
 # ---------------------------------------------------------------------------
 
 OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
-MODEL = "qwen/qwen3-8b"
+MODEL = "qwen/qwen3.7-plus"
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
 
 PROJECT_ROOT = Path(__file__).parent.parent.parent
