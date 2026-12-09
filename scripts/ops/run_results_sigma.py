@@ -279,8 +279,26 @@ def _open_sigma_run(source_date: str) -> str | None:
 _SIGMA_RUN_CLOSED = False
 
 
-def _sigma_persistence_complete(races_processed: int | None, results_processed: int | None) -> bool:
-    """A light Sigma run is complete only when every matched race has an audit row."""
+def _sigma_persistence_complete(
+    races_processed: int | None,
+    results_processed: int | None,
+    expected_rows: int | None = None,
+) -> bool:
+    """A light Sigma run is complete only when every race that requires an audit row has one.
+
+    ``expected_rows`` overrides the default (one row per matched race) for rows that are
+    legitimately excluded by design — e.g. tier-X abstentions, which have no selection to
+    audit. Until 2026-12-09 the gate assumed one row per matched race, so any card that
+    contained a tier-X race guaranteed a false SIGMA_AUDIT_PERSISTENCE_INCOMPLETE failure
+    (seen 2026-12-05, 2026-12-06, 2026-12-08).
+    """
+    if expected_rows is not None:
+        return (
+            races_processed is not None
+            and results_processed is not None
+            and races_processed > 0
+            and results_processed == expected_rows
+        )
     return (
         races_processed is not None
         and results_processed is not None
@@ -296,6 +314,7 @@ def _close_sigma_run(
     error: str | None = None,
     races_processed: int | None = None,
     results_processed: int | None = None,
+    expected_rows: int | None = None,
 ) -> None:
     """Close the durable run row.
 
@@ -305,7 +324,9 @@ def _close_sigma_run(
     and a PASS could not be told from an empty run.
     """
     global _SIGMA_RUN_CLOSED
-    if status == "PASS" and not _sigma_persistence_complete(races_processed, results_processed):
+    if status == "PASS" and not _sigma_persistence_complete(
+        races_processed, results_processed, expected_rows
+    ):
         status = "FAIL"
         error = "SIGMA_AUDIT_PERSISTENCE_INCOMPLETE"
     if not run_id or not SB_URL or not SB_KEY:
@@ -1395,10 +1416,15 @@ def main():
     # One row per race — insert (no unique key on run_date)
     print("\nSTEP 6: Persist sigma audit")
     sigma_ok = 0
+    sigma_blocked_x = 0
     for row in all_matched:
         _tier_raw = predictions.get(row["race_id"], {}).get("decision_tier")
         if _tier_raw == "X":
-            print(f"  [BLOCK] {row['race_id']}: tier X blocked from sigma audit")
+            sigma_blocked_x += 1
+            print(
+                f"  [BLOCK] {row['race_id']}: tier X abstention — no selection to audit "
+                f"(excluded from expected writes)"
+            )
             continue
 
         miss_reason = row["miss_class"] if row["outcome"] == "MISS" else None
@@ -1501,14 +1527,22 @@ def main():
         )
         if sb_upsert("/sigma_audits", sigma_row, "race_id"):
             sigma_ok += 1
-    if not _sigma_persistence_complete(total_matched, sigma_ok):
-        print(f"  FAIL: {sigma_ok}/{total_matched} sigma_audits rows written; learning blocked")
+    expected_audit_rows = total_matched - sigma_blocked_x
+    if not _sigma_persistence_complete(total_matched, sigma_ok, expected_rows=expected_audit_rows):
+        print(
+            f"  FAIL: {sigma_ok}/{expected_audit_rows} sigma_audits rows written "
+            f"({sigma_blocked_x} tier-X abstentions excluded); learning blocked"
+        )
         _close_sigma_run(
             run_id, status="FAIL", error="SIGMA_AUDIT_PERSISTENCE_INCOMPLETE",
             races_processed=total_matched, results_processed=sigma_ok,
+            expected_rows=expected_audit_rows,
         )
         sys.exit(1)
-    print(f"  PASS: {sigma_ok}/{total_matched} sigma_audits rows written")
+    print(
+        f"  PASS: {sigma_ok}/{expected_audit_rows} sigma_audits rows written"
+        + (f" ({sigma_blocked_x} tier-X abstentions excluded)" if sigma_blocked_x else "")
+    )
 
     # ── STEP 7: Update learned_patterns for consistent hits ───────────────────
     # Schema: pattern_name (unique), description, confidence_level (numeric),
@@ -1734,8 +1768,10 @@ def main():
     )
     print(f"  Sent: final report ({sigma_status})")
 
-    # Hard fail if all sigma writes failed — this run produced no truth
-    if sigma_ok == 0 and total_matched > 0:
+    # Hard fail if all sigma writes failed — this run produced no truth.
+    # (A card where every matched race is a tier-X abstention has nothing to write
+    # and is not a failure.)
+    if sigma_ok == 0 and expected_audit_rows > 0:
         tg(
             f"VELO ALERT — SIGMA FAIL — {_display_date}\n"
             f"All {total_matched} sigma_audits writes failed.\n"
@@ -1860,8 +1896,15 @@ def main():
     print(f"  EW_CANDIDATE: {len(ew_rows)} picks  place_rate={ew_place_rate:.1%} ({len(ew_placed)} placed, {len(ew_won)} won)")
     print(f"  Miss classes: {miss_classes}")
     print(f"  Sigma note:   {sigma_note}")
-    print(f"  Supabase:     sigma_audits={sigma_ok} learned_patterns={patterns_saved}")
-    _close_sigma_run(run_id, status="PASS", races_processed=total_matched, results_processed=sigma_ok)
+    print(
+        f"  Supabase:     sigma_audits={sigma_ok}"
+        + (f" (+{sigma_blocked_x} tier-X abstentions excluded)" if sigma_blocked_x else "")
+        + f" learned_patterns={patterns_saved}"
+    )
+    _close_sigma_run(
+        run_id, status="PASS", races_processed=total_matched, results_processed=sigma_ok,
+        expected_rows=expected_audit_rows,
+    )
 
 
 if __name__ == "__main__":

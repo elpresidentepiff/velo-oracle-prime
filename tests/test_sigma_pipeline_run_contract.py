@@ -106,9 +106,50 @@ def test_an_unknown_commit_is_recorded_as_null_not_guessed(monkeypatch: pytest.M
     assert sigma._sigma_commit_sha() is None
 
 
-def test_the_final_pass_passes_its_counts() -> None:
+def test_the_final_pass_passes_its_counts_and_expected_rows() -> None:
+    """The final PASS must report how many rows it was expected to write.
+
+    2026-12-09: tier-X abstentions are deliberately excluded from sigma_audits,
+    so the close must pass expected_rows=expected_audit_rows; a close without it
+    would re-introduce the false SIGMA_AUDIT_PERSISTENCE_INCOMPLETE gate.
+    """
     from pathlib import Path
 
-    src = (Path(__file__).parents[1] / "scripts" / "ops" / "run_results_sigma.py").read_text(encoding="utf-8")
-    assert '_close_sigma_run(run_id, status="PASS", races_processed=total_matched, results_processed=sigma_ok)' in src
-    assert '_close_sigma_run(run_id, status="PASS")' not in src
+    raw = (Path(__file__).parents[1] / "scripts" / "ops" / "run_results_sigma.py").read_text(encoding="utf-8")
+    src = " ".join(raw.split())
+    assert (
+        '_close_sigma_run( run_id, status="PASS", races_processed=total_matched, '
+        "results_processed=sigma_ok, expected_rows=expected_audit_rows, )" in src
+    )
+    assert '_close_sigma_run( run_id, status="PASS" )' not in src
+
+
+@pytest.mark.parametrize(
+    "races,results,expected_rows",
+    [(36, 34, 34), (39, 37, 37), (10, 10, 10), (1, 0, 0)],
+)
+def test_tier_x_abstentions_are_excluded_from_the_persistence_gate(
+    monkeypatch: pytest.MonkeyPatch, races, results, expected_rows
+) -> None:
+    """races > expected_rows with results == expected_rows closes as PASS."""
+    patches = _capture_patches(monkeypatch)
+    sigma._close_sigma_run(
+        "run-x", status="PASS", races_processed=races, results_processed=results,
+        expected_rows=expected_rows,
+    )
+    assert patches[0]["data"]["status"] == "PASS"
+    assert patches[0]["data"]["run_state"] == "completed"
+
+
+@pytest.mark.parametrize("races,results,expected_rows", [(36, 33, 34), (39, 37, 38)])
+def test_a_real_shortfall_still_fails_despite_expected_rows(
+    monkeypatch: pytest.MonkeyPatch, races, results, expected_rows
+) -> None:
+    """expected_rows relaxes the gate only to the scoreable count, never below it."""
+    patches = _capture_patches(monkeypatch)
+    sigma._close_sigma_run(
+        "run-x", status="PASS", races_processed=races, results_processed=results,
+        expected_rows=expected_rows,
+    )
+    assert patches[0]["data"]["status"] == "FAIL"
+    assert patches[0]["data"]["error_message"] == "SIGMA_AUDIT_PERSISTENCE_INCOMPLETE"
