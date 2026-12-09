@@ -213,10 +213,12 @@ TOOLS = [
         "function": {
             "name": "railway",
             "description": (
-                "Query Railway — the cloud platform hosting the VELO dashboard. "
-                "Actions: 'status' (deployments + health), 'logs' (recent service logs), "
-                "'variables' (env vars, values redacted), 'services' (list all services). "
-                "Uses RAILWAY_TOKEN from .env."
+                "Query Railway — the cloud platform running all VELO services. "
+                "Actions: 'status' (recent deployments), 'logs' (live logs), "
+                "'variables' (env var key names, values redacted), 'services' (list all). "
+                "Services: velo-oracle-prime, velo-oracle, velo-results-sigma, "
+                "velo-prime-scoring, velo-formfav-live, velo-daily-ingestion, "
+                "velo-rp-capture, velo-shadow-lab, hermes-agent, ingestion-spine."
             ),
             "parameters": {
                 "type": "object",
@@ -226,9 +228,14 @@ TOOLS = [
                         "description": "One of: status, logs, variables, services",
                         "enum": ["status", "logs", "variables", "services"]
                     },
+                    "service": {
+                        "type": "string",
+                        "description": "Service name (default: velo-oracle-prime)",
+                        "default": "velo-oracle-prime"
+                    },
                     "lines": {
                         "type": "integer",
-                        "description": "Number of log lines to return (default 100, logs action only)",
+                        "description": "Log lines to return (default 100, max 200)",
                         "default": 100
                     }
                 },
@@ -403,6 +410,23 @@ def _tool_get_formfav_prices(race_date: str, track: str, race: int, country: str
 
 RAILWAY_GQL = "https://backboard.railway.app/graphql/v2"
 
+# VELO Railway project — sincere-empathy
+RAILWAY_PROJECT_ID = "37d7f632-b248-4d7a-91ba-e860d1151c90"
+RAILWAY_ENV_ID = "4d829a93-1cea-4211-8e62-e229288fefb1"
+RAILWAY_SERVICES = {
+    "velo-oracle-prime":    "e48d14ce-b1a9-4a48-9217-130e521d5cf3",
+    "velo-oracle":          "0992976e-a59d-4cc8-a51f-76e330057493",
+    "velo-results-sigma":   "660ea177-923f-4abf-80fa-70a8015b4c3a",
+    "velo-prime-scoring":   "6f9e7864-a14a-46e5-982d-361b762a80c7",
+    "velo-formfav-live":    "37f6f44b-07a4-4a14-85cb-353854d06e35",
+    "velo-daily-ingestion": "7e7d840d-d837-42c9-be0b-beebf1062474",
+    "velo-rp-capture":      "b02733d3-f9f3-4ec1-b3b2-f4eb254a21ac",
+    "velo-shadow-lab":      "b772d439-be21-4a02-9d46-4c79c7bf2ede",
+    "hermes-agent":         "71327cad-0322-4f20-bf1e-82997141c5ce",
+    "presidente-bot":       "7e7d840d-d837-42c9-be0b-beebf1062474",
+    "ingestion-spine":      "b9a52e75-6d98-4077-98d0-d9e68b16033e",
+}
+
 
 def _railway_gql(query: str, variables: dict | None = None) -> dict:
     token = os.getenv("RAILWAY_TOKEN", "")
@@ -421,106 +445,80 @@ def _railway_gql(query: str, variables: dict | None = None) -> dict:
     return data.get("data", {})
 
 
-def _tool_railway(action: str, lines: int = 100) -> str:
+def _tool_railway(action: str, lines: int = 100, service: str = "velo-oracle-prime") -> str:
+    svc_id = RAILWAY_SERVICES.get(service)
+    if not svc_id and action not in ("services",):
+        # fuzzy match
+        for k, v in RAILWAY_SERVICES.items():
+            if service.lower() in k:
+                svc_id = v
+                service = k
+                break
+        if not svc_id:
+            svc_id = RAILWAY_SERVICES["velo-oracle-prime"]
+            service = "velo-oracle-prime"
+
     try:
         if action == "services":
-            data = _railway_gql("""
-                query { me { projects { edges { node {
-                    id name
-                    services { edges { node { id name } } }
-                } } } } }
-            """)
-            projects = data.get("me", {}).get("projects", {}).get("edges", [])
-            out = []
-            for pe in projects:
-                p = pe["node"]
-                svcs = [s["node"]["name"] for s in p.get("services", {}).get("edges", [])]
-                out.append(f"Project: {p['name']} ({p['id']})\n  Services: {', '.join(svcs) or '(none)'}")
-            return "\n".join(out) or "No projects found"
+            lines_out = [f"VELO Railway project: sincere-empathy ({RAILWAY_PROJECT_ID})", "Services:"]
+            for name, sid in RAILWAY_SERVICES.items():
+                lines_out.append(f"  {name}  ({sid})")
+            return "\n".join(lines_out)
 
-        if action in ("status", "logs", "variables"):
-            # Get projects + services first
-            data = _railway_gql("""
-                query { me { projects { edges { node {
-                    id name
-                    services { edges { node { id name } } }
-                    environments { edges { node { id name } } }
-                } } } } }
-            """)
-            projects = data.get("me", {}).get("projects", {}).get("edges", [])
-            if not projects:
-                return "No Railway projects found"
-
-            # Use first project (velo-oracle)
-            project = projects[0]["node"]
-            project_id = project["id"]
-            services = project.get("services", {}).get("edges", [])
-            envs = project.get("environments", {}).get("edges", [])
-            env_id = envs[0]["node"]["id"] if envs else None
-
-            if action == "status":
-                if not services:
-                    return f"Project '{project['name']}' has no services"
-                svc_id = services[0]["node"]["id"]
-                svc_name = services[0]["node"]["name"]
-                dep_data = _railway_gql("""
-                    query($serviceId: String!, $projectId: String!) {
-                        deployments(input: { serviceId: $serviceId, projectId: $projectId }) {
-                            edges { node {
-                                id status createdAt
-                                url
-                            } }
-                        }
+        if action == "status":
+            dep_data = _railway_gql("""
+                query($serviceId: String!, $projectId: String!) {
+                    deployments(input: { serviceId: $serviceId, projectId: $projectId }) {
+                        edges { node { id status createdAt url } }
                     }
-                """, {"serviceId": svc_id, "projectId": project_id})
-                deps = dep_data.get("deployments", {}).get("edges", [])[:5]
-                lines_out = [f"Service: {svc_name}"]
-                for d in deps:
-                    n = d["node"]
-                    lines_out.append(f"  {n['status']}  {n.get('createdAt','?')[:19]}  {n.get('url') or ''}")
-                return "\n".join(lines_out)
+                }
+            """, {"serviceId": svc_id, "projectId": RAILWAY_PROJECT_ID})
+            deps = dep_data.get("deployments", {}).get("edges", [])[:5]
+            out = [f"Service: {service}"]
+            for d in deps:
+                n = d["node"]
+                out.append(f"  {n['status']}  {(n.get('createdAt') or '')[:19]}  {n.get('url') or ''}")
+            return "\n".join(out) if deps else f"{service}: no deployments found"
 
-            if action == "logs":
-                if not services or not env_id:
-                    return "Need at least one service and environment"
-                svc_id = services[0]["node"]["id"]
-                svc_name = services[0]["node"]["name"]
-                log_data = _railway_gql("""
-                    query($projectId: String!, $serviceId: String!, $environmentId: String!, $limit: Int!) {
-                        logs(projectId: $projectId, serviceId: $serviceId,
-                             environmentId: $environmentId, limit: $limit) {
-                            message severity timestamp
-                        }
+        if action == "logs":
+            log_data = _railway_gql("""
+                query($projectId: String!, $serviceId: String!, $environmentId: String!, $limit: Int!) {
+                    logs(projectId: $projectId, serviceId: $serviceId,
+                         environmentId: $environmentId, limit: $limit) {
+                        message severity timestamp
                     }
-                """, {
-                    "projectId": project_id, "serviceId": svc_id,
-                    "environmentId": env_id, "limit": min(lines, 200)
-                })
-                log_lines = log_data.get("logs") or []
-                out = [f"Logs for {svc_name} (last {len(log_lines)} lines):"]
-                for l in log_lines:
-                    ts = (l.get("timestamp") or "")[:19]
-                    out.append(f"  [{ts}] {l.get('message', '')}")
-                return "\n".join(out)
+                }
+            """, {
+                "projectId": RAILWAY_PROJECT_ID,
+                "serviceId": svc_id,
+                "environmentId": RAILWAY_ENV_ID,
+                "limit": min(lines, 200),
+            })
+            log_lines = log_data.get("logs") or []
+            out = [f"Logs for {service} (last {len(log_lines)} lines):"]
+            for entry in log_lines:
+                ts = (entry.get("timestamp") or "")[:19]
+                out.append(f"  [{ts}] {entry.get('message', '')}")
+            return "\n".join(out)
 
-            if action == "variables":
-                if not services or not env_id:
-                    return "Need at least one service and environment"
-                svc_id = services[0]["node"]["id"]
-                var_data = _railway_gql("""
-                    query($projectId: String!, $serviceId: String!, $environmentId: String!) {
-                        variables(projectId: $projectId, serviceId: $serviceId,
-                                  environmentId: $environmentId)
-                    }
-                """, {"projectId": project_id, "serviceId": svc_id, "environmentId": env_id})
-                raw = var_data.get("variables") or {}
-                # Redact values — show key names only
-                keys = list(raw.keys()) if isinstance(raw, dict) else []
-                return f"Environment variables set ({len(keys)} keys):\n" + "\n".join(f"  {k}" for k in sorted(keys))
+        if action == "variables":
+            var_data = _railway_gql("""
+                query($projectId: String!, $serviceId: String!, $environmentId: String!) {
+                    variables(projectId: $projectId, serviceId: $serviceId,
+                              environmentId: $environmentId)
+                }
+            """, {
+                "projectId": RAILWAY_PROJECT_ID,
+                "serviceId": svc_id,
+                "environmentId": RAILWAY_ENV_ID,
+            })
+            raw = var_data.get("variables") or {}
+            keys = sorted(raw.keys()) if isinstance(raw, dict) else []
+            return f"{service} env vars ({len(keys)}):\n" + "\n".join(f"  {k}" for k in keys)
 
         return f"ERROR: unknown action '{action}'"
     except Exception as exc:
-        return f"ERROR (Railway/{action}): {exc}"
+        return f"ERROR (Railway/{action}/{service}): {exc}"
 
 
 def execute_tool(name: str, arguments: dict[str, Any]) -> str:
@@ -541,7 +539,7 @@ def execute_tool(name: str, arguments: dict[str, Any]) -> str:
             arguments["race"], arguments["country"]
         )
     if name == "railway":
-        return _tool_railway(arguments.get("action", "status"), arguments.get("lines", 100))
+        return _tool_railway(arguments.get("action", "status"), arguments.get("lines", 100), arguments.get("service", "velo-oracle-prime"))
     return f"ERROR: unknown tool '{name}'"
 
 
