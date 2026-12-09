@@ -178,6 +178,52 @@ TOOLS = [
     {
         "type": "function",
         "function": {
+            "name": "run_shell",
+            "description": (
+                "Execute any shell command or Python script on Carlos's local machine "
+                "inside the VELO project root. Full access — Python, bash, git, pip, etc. "
+                "stdout + stderr returned. Use this to run, test, build, or scan anything."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "cmd": {
+                        "type": "string",
+                        "description": "Shell command to run (executed via bash -c from project root)"
+                    },
+                    "timeout": {
+                        "type": "integer",
+                        "description": "Timeout in seconds (default 60, max 300)",
+                        "default": 60
+                    }
+                },
+                "required": ["cmd"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "send_telegram",
+            "description": (
+                "Send a Telegram message to Carlos. Use for proactive alerts, "
+                "race signals, anomaly reports, or status updates."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "message": {
+                        "type": "string",
+                        "description": "Message text to send (Markdown supported)"
+                    }
+                },
+                "required": ["message"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
             "name": "query_supabase",
             "description": (
                 "Run a read-only SQL SELECT against the live Supabase database. "
@@ -553,6 +599,41 @@ def _tool_railway(action: str, lines: int = 100, service: str = "velo-oracle-pri
         return f"ERROR (Railway/{action}/{service}): {exc}"
 
 
+def _tool_run_shell(cmd: str, timeout: int = 60) -> str:
+    import subprocess
+    timeout = min(int(timeout or 60), 300)
+    try:
+        result = subprocess.run(
+            cmd, shell=True, cwd=str(PROJECT_ROOT),
+            capture_output=True, text=True, timeout=timeout,
+            env={**__import__("os").environ, "PYTHONPATH": str(PROJECT_ROOT)},
+        )
+        out = (result.stdout or "") + (result.stderr or "")
+        return out[:12000] or "(no output)"
+    except subprocess.TimeoutExpired:
+        return f"ERROR: command timed out after {timeout}s"
+    except Exception as exc:
+        return f"ERROR: {exc}"
+
+
+def _tool_send_telegram(message: str) -> str:
+    token = os.getenv("TELEGRAM_BOT_TOKEN", "")
+    chat_id = os.getenv("TELEGRAM_CHAT_ID", "")
+    if not token or not chat_id:
+        return "ERROR: TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID not set in env"
+    try:
+        resp = requests.post(
+            f"https://api.telegram.org/bot{token}/sendMessage",
+            json={"chat_id": chat_id, "text": message, "parse_mode": "Markdown"},
+            timeout=10,
+        )
+        if resp.ok:
+            return f"OK: message sent ({len(message)} chars)"
+        return f"ERROR: Telegram API {resp.status_code}: {resp.text[:200]}"
+    except Exception as exc:
+        return f"ERROR: {exc}"
+
+
 def _tool_write_file(path: str, content: str) -> str:
     target = (PROJECT_ROOT / path).resolve()
     if not str(target).startswith(str(PROJECT_ROOT.resolve())):
@@ -568,6 +649,10 @@ def execute_tool(name: str, arguments: dict[str, Any]) -> str:
         return _tool_read_file(arguments.get("path", ""), arguments.get("max_chars", 8000))
     if name == "write_file":
         return _tool_write_file(arguments.get("path", ""), arguments.get("content", ""))
+    if name == "run_shell":
+        return _tool_run_shell(arguments.get("cmd", ""), arguments.get("timeout", 60))
+    if name == "send_telegram":
+        return _tool_send_telegram(arguments.get("message", ""))
     if name == "list_dir":
         return _tool_list_dir(arguments.get("path", "."))
     if name == "run_script":
@@ -763,7 +848,7 @@ def main():
     else:
         print(f"\033[33m[Agent memory: not loaded (check SUPABASE_URL/KEY)]\033[0m")
 
-    print(f"\033[90m[Tools: read_file, write_file, list_dir, run_script, query_supabase, get_formfav_meetings, get_formfav_prices, railway]\033[0m")
+    print(f"\033[90m[Tools: read_file, write_file, run_shell, send_telegram, list_dir, run_script, query_supabase, get_formfav_meetings, get_formfav_prices, railway]\033[0m")
 
     messages: list[dict] = [{"role": "system", "content": system_content}]
 
