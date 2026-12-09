@@ -1,0 +1,574 @@
+#!/usr/bin/env python3
+"""
+chat_qwen.py — Interactive Qwen chat with full VELO tool access via OpenRouter.
+
+Usage:
+  PYTHONPATH=. venv/bin/python scripts/ops/chat_qwen.py
+  PYTHONPATH=. venv/bin/python scripts/ops/chat_qwen.py --no-context
+  PYTHONPATH=. venv/bin/python scripts/ops/chat_qwen.py --file path/to/file.py
+  PYTHONPATH=. venv/bin/python scripts/ops/chat_qwen.py --date 2026-12-09
+  PYTHONPATH=. venv/bin/python scripts/ops/chat_qwen.py --model qwen/qwen3-14b
+
+Qwen has tools to read any file, browse directories, run safe scripts,
+query Supabase (SELECT only), and fetch live FormFav data.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import textwrap
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+import argparse
+
+try:
+    import requests
+except ImportError:
+    print("ERROR: requests not installed. Run: venv/bin/pip install requests")
+    sys.exit(1)
+
+try:
+    from dotenv import load_dotenv
+    load_dotenv(Path(__file__).parent.parent.parent / ".env")
+except ImportError:
+    pass
+
+# ---------------------------------------------------------------------------
+# Config
+# ---------------------------------------------------------------------------
+
+OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
+MODEL = "qwen/qwen3-8b"
+API_URL = "https://openrouter.ai/api/v1/chat/completions"
+
+PROJECT_ROOT = Path(__file__).parent.parent.parent
+
+CONTEXT_FILES = [
+    "CLAUDE.md",
+    "THE_ONE_TRUTH.md",
+    "docs/current/ONE_TRUTH.md",
+    "docs/current/RACE_DAY_RUNBOOK.md",
+    "TASK.md",
+]
+
+# Scripts Qwen is allowed to run (read-only or reporting, never destructive)
+SAFE_SCRIPTS = {
+    "session_start_check": "scripts/ops/velo_session_start_check.py",
+    "formfav_readiness": "scripts/ops/formfav_readiness.py",
+    "sigma_check": "scripts/ops/run_results_sigma.py",
+    "pipeline_status": "scripts/ops/check_pipeline_status.py",
+}
+
+# ---------------------------------------------------------------------------
+# Tool definitions (OpenAI function-calling format)
+# ---------------------------------------------------------------------------
+
+TOOLS = [
+    {
+        "type": "function",
+        "function": {
+            "name": "read_file",
+            "description": (
+                "Read any file from the VELO project. Use this to inspect source code, "
+                "data files, configs, logs, verdicts, sigma output, scorecard JSON, etc. "
+                "Path is relative to the project root."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "path": {
+                        "type": "string",
+                        "description": "File path relative to project root, e.g. 'scripts/ops/run_prime_today.py'"
+                    },
+                    "max_chars": {
+                        "type": "integer",
+                        "description": "Max characters to return (default 8000, max 32000)",
+                        "default": 8000
+                    }
+                },
+                "required": ["path"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "list_dir",
+            "description": (
+                "List files and directories inside the VELO project. "
+                "Path is relative to project root. Use '.' for the root."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "path": {
+                        "type": "string",
+                        "description": "Directory path relative to project root",
+                        "default": "."
+                    }
+                },
+                "required": []
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "run_script",
+            "description": (
+                "Run a safe, read-only VELO reporting script and return its output. "
+                f"Available scripts: {', '.join(SAFE_SCRIPTS.keys())}. "
+                "These are reporting/check scripts only — nothing that writes or scores."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "script": {
+                        "type": "string",
+                        "description": f"Script name. One of: {', '.join(SAFE_SCRIPTS.keys())}"
+                    },
+                    "args": {
+                        "type": "array",
+                        "items": {"type": "string"},
+                        "description": "Extra CLI arguments to pass to the script",
+                        "default": []
+                    }
+                },
+                "required": ["script"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "query_supabase",
+            "description": (
+                "Run a read-only SQL SELECT against the live Supabase database. "
+                "Only SELECT statements are permitted. Returns up to 500 rows as JSON. "
+                "Key tables: velo_verdicts, pipeline_runs, model_scorecard, "
+                "horse_history_shadow, official_handicap_ledger, formfav_evidence_capture, "
+                "world_status_summary, sigma_audit_log, learning_events."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "sql": {
+                        "type": "string",
+                        "description": "A SQL SELECT statement. Must start with SELECT."
+                    }
+                },
+                "required": ["sql"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "get_formfav_meetings",
+            "description": "Fetch today's (or any date's) live racing meetings from FormFav.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "race_date": {
+                        "type": "string",
+                        "description": "Date in YYYY-MM-DD format (default: today)"
+                    },
+                    "race_code": {
+                        "type": "string",
+                        "description": "Race code: 'gallops' (default) or 'jumps'",
+                        "default": "gallops"
+                    }
+                },
+                "required": []
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "get_formfav_prices",
+            "description": (
+                "Fetch live market prices for a specific race from FormFav. "
+                "Returns best available odds per runner."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "race_date": {"type": "string", "description": "YYYY-MM-DD"},
+                    "track": {"type": "string", "description": "Track/venue name, e.g. 'Cheltenham'"},
+                    "race": {"type": "integer", "description": "Race number (1-based)"},
+                    "country": {"type": "string", "description": "Country code, e.g. 'gb'"}
+                },
+                "required": ["race_date", "track", "race", "country"]
+            }
+        }
+    },
+]
+
+# ---------------------------------------------------------------------------
+# Tool execution
+# ---------------------------------------------------------------------------
+
+def _tool_read_file(path: str, max_chars: int = 8000) -> str:
+    max_chars = min(int(max_chars), 32000)
+    target = (PROJECT_ROOT / path).resolve()
+    # Security: must stay inside project root
+    try:
+        target.relative_to(PROJECT_ROOT.resolve())
+    except ValueError:
+        return f"ERROR: path '{path}' is outside the project root"
+    if not target.exists():
+        return f"ERROR: file not found: {path}"
+    if not target.is_file():
+        return f"ERROR: not a file: {path}"
+    try:
+        content = target.read_text(encoding="utf-8", errors="replace")
+        if len(content) > max_chars:
+            return content[:max_chars] + f"\n\n... [truncated at {max_chars} chars, total {len(content)}]"
+        return content
+    except Exception as exc:
+        return f"ERROR reading {path}: {exc}"
+
+
+def _tool_list_dir(path: str = ".") -> str:
+    target = (PROJECT_ROOT / path).resolve()
+    try:
+        target.relative_to(PROJECT_ROOT.resolve())
+    except ValueError:
+        return f"ERROR: path '{path}' is outside the project root"
+    if not target.exists():
+        return f"ERROR: directory not found: {path}"
+    if not target.is_dir():
+        return f"ERROR: not a directory: {path}"
+    entries = sorted(target.iterdir(), key=lambda p: (p.is_file(), p.name))
+    lines = []
+    for e in entries[:200]:
+        rel = e.relative_to(PROJECT_ROOT)
+        tag = "/" if e.is_dir() else ""
+        lines.append(f"  {rel}{tag}")
+    if len(list(target.iterdir())) > 200:
+        lines.append("  ... (truncated at 200 entries)")
+    return "\n".join(lines) or "(empty directory)"
+
+
+def _tool_run_script(script: str, args: list[str] | None = None) -> str:
+    if script not in SAFE_SCRIPTS:
+        return (
+            f"ERROR: '{script}' is not in the safe-scripts allowlist. "
+            f"Allowed: {', '.join(SAFE_SCRIPTS.keys())}"
+        )
+    script_path = PROJECT_ROOT / SAFE_SCRIPTS[script]
+    if not script_path.exists():
+        return f"ERROR: script not found on disk: {SAFE_SCRIPTS[script]}"
+    cmd = [str(PROJECT_ROOT / "venv/bin/python"), str(script_path)] + (args or [])
+    try:
+        result = subprocess.run(
+            cmd,
+            capture_output=True, text=True,
+            cwd=str(PROJECT_ROOT),
+            env={**os.environ, "PYTHONPATH": str(PROJECT_ROOT)},
+            timeout=60,
+        )
+        out = (result.stdout + result.stderr).strip()
+        return out[:8000] if out else "(no output)"
+    except subprocess.TimeoutExpired:
+        return "ERROR: script timed out after 60 seconds"
+    except Exception as exc:
+        return f"ERROR running script: {exc}"
+
+
+def _tool_query_supabase(sql: str) -> str:
+    sql_stripped = sql.strip()
+    if not sql_stripped.upper().startswith("SELECT"):
+        return "ERROR: only SELECT statements are permitted"
+
+    # Try direct Postgres connection first (fastest, most reliable)
+    db_url = os.getenv("DATABASE_URL") or os.getenv("SUPABASE_DB_URL") or os.getenv("DIRECT_URL", "")
+    if db_url:
+        try:
+            import psycopg2  # noqa: PLC0415
+            from psycopg2.extras import RealDictCursor  # noqa: PLC0415
+            with psycopg2.connect(db_url, connect_timeout=10) as conn:
+                with conn.cursor(cursor_factory=RealDictCursor) as cur:
+                    cur.execute(sql_stripped)
+                    rows = [dict(r) for r in cur.fetchmany(500)]
+            return json.dumps(rows, indent=2, default=str)
+        except Exception as exc:
+            pass  # fall through to REST
+
+    # Fallback: PostgREST REST API
+    url = os.getenv("SUPABASE_URL", "").rstrip("/")
+    key = (
+        os.getenv("SUPABASE_SERVICE_ROLE_KEY")
+        or os.getenv("SUPABASE_SERVICE_KEY")
+        or os.getenv("SUPABASE_KEY", "")
+    )
+    if not url or not key:
+        return "ERROR: no DATABASE_URL and no SUPABASE_URL/KEY configured"
+
+    try:
+        resp = requests.post(
+            f"{url}/rest/v1/rpc/exec_sql",
+            headers={
+                "apikey": key,
+                "Authorization": f"Bearer {key}",
+                "Content-Type": "application/json",
+            },
+            json={"query": sql_stripped},
+            timeout=30,
+        )
+        if resp.status_code == 404:
+            return (
+                "ERROR: exec_sql RPC not exposed and no direct DATABASE_URL set. "
+                "Ask Carlos to add DATABASE_URL to .env, or expose an exec_sql RPC in Supabase."
+            )
+        resp.raise_for_status()
+        rows = resp.json()
+        if isinstance(rows, list) and len(rows) > 500:
+            rows = rows[:500]
+        return json.dumps(rows, indent=2, default=str)
+    except Exception as exc:
+        return f"ERROR querying Supabase: {exc}"
+
+
+def _tool_get_formfav_meetings(race_date: str | None = None, race_code: str = "gallops") -> str:
+    race_date = race_date or date.today().isoformat()
+    try:
+        sys.path.insert(0, str(PROJECT_ROOT))
+        from src.velo.formfav_client import FormFavClient, FormFavError  # noqa: PLC0415
+        ff = FormFavClient()
+        payload = ff.meetings(date=race_date, race_code=race_code, timezone="Europe/London")
+        return json.dumps(payload, indent=2, default=str)
+    except Exception as exc:
+        return f"ERROR: {exc}"
+
+
+def _tool_get_formfav_prices(race_date: str, track: str, race: int, country: str) -> str:
+    try:
+        sys.path.insert(0, str(PROJECT_ROOT))
+        from src.velo.formfav_client import FormFavClient, best_live_prices  # noqa: PLC0415
+        ff = FormFavClient()
+        payload = ff.prices(
+            date=race_date, track=track, race=race,
+            country=country, timezone="Europe/London"
+        )
+        # Enrich with best prices per runner
+        runners = payload.get("runners") or []
+        result = []
+        for r in runners:
+            best = best_live_prices(r)
+            result.append({
+                "name": r.get("name"),
+                "best_win": best.get("win"),
+                "best_place": best.get("place"),
+                "sp_forecast": r.get("sp_forecast"),
+            })
+        return json.dumps({"race_info": payload.get("race", {}), "runners": result}, indent=2, default=str)
+    except Exception as exc:
+        return f"ERROR: {exc}"
+
+
+def execute_tool(name: str, arguments: dict[str, Any]) -> str:
+    """Dispatch a tool call and return string result."""
+    if name == "read_file":
+        return _tool_read_file(arguments.get("path", ""), arguments.get("max_chars", 8000))
+    if name == "list_dir":
+        return _tool_list_dir(arguments.get("path", "."))
+    if name == "run_script":
+        return _tool_run_script(arguments.get("script", ""), arguments.get("args", []))
+    if name == "query_supabase":
+        return _tool_query_supabase(arguments.get("sql", ""))
+    if name == "get_formfav_meetings":
+        return _tool_get_formfav_meetings(arguments.get("race_date"), arguments.get("race_code", "gallops"))
+    if name == "get_formfav_prices":
+        return _tool_get_formfav_prices(
+            arguments["race_date"], arguments["track"],
+            arguments["race"], arguments["country"]
+        )
+    return f"ERROR: unknown tool '{name}'"
+
+
+# ---------------------------------------------------------------------------
+# Context loading
+# ---------------------------------------------------------------------------
+
+def load_context(project_root: Path) -> str:
+    parts = []
+    for rel in CONTEXT_FILES:
+        p = project_root / rel
+        if p.exists():
+            try:
+                content = p.read_text(encoding="utf-8", errors="replace")[:6000]
+                parts.append(f"\n\n--- {rel} ---\n{content}")
+            except Exception:
+                pass
+    return "".join(parts)
+
+
+# ---------------------------------------------------------------------------
+# Chat (with tool-call loop)
+# ---------------------------------------------------------------------------
+
+SYSTEM_PROMPT = f"""You are Qwen, an AI assistant with FULL access to the VÉLØ Oracle Prime
+horse-racing prediction system. Today is {date.today().isoformat()}.
+
+You have tools to read any file, browse directories, run reporting scripts, query the live
+Supabase database, and fetch live FormFav race data and prices. Use them freely — don't guess
+when you can look it up.
+
+Operator (Carlos) rules you must never break:
+- Racing API is PERMANENTLY DECOMMISSIONED. RP HTML is the only live source.
+- No live staking. Execution bridge is SIM/PAPER only.
+- Live model weights are FROZEN unless operator explicitly promotes them.
+- Sigma Telegram format is LOCKED — never change it. Always use run_results_sigma.py.
+- run_full_raceday.py is the ONE daily command.
+
+When Carlos asks about races, verdicts, scores, or the pipeline — use your tools to fetch
+the actual live data rather than giving a generic answer.
+"""
+
+
+def chat_with_tools(messages: list, stream: bool = True) -> tuple[str, list]:
+    """Send messages, handle tool calls, return (final_text, updated_messages)."""
+    if not OPENROUTER_API_KEY:
+        print("\nERROR: OPENROUTER_API_KEY not set. Add it to .env or export it.")
+        sys.exit(1)
+
+    headers = {
+        "Authorization": f"Bearer {OPENROUTER_API_KEY}",
+        "Content-Type": "application/json",
+        "HTTP-Referer": "https://github.com/velo-oracle-prime",
+        "X-Title": "VELO Oracle Prime",
+    }
+
+    while True:
+        payload: dict[str, Any] = {
+            "model": MODEL,
+            "messages": messages,
+            "tools": TOOLS,
+            "tool_choice": "auto",
+        }
+
+        # Only stream the final text response (not tool-call rounds)
+        is_final_pass = False
+        resp = requests.post(API_URL, headers=headers, json=payload, timeout=120)
+        resp.raise_for_status()
+        data = resp.json()
+
+        choice = data["choices"][0]
+        msg = choice["message"]
+        finish = choice.get("finish_reason", "")
+
+        tool_calls = msg.get("tool_calls") or []
+
+        if not tool_calls:
+            # Final text response
+            text = msg.get("content") or ""
+            messages.append({"role": "assistant", "content": text})
+            if stream:
+                print(f"\n\033[36mQwen\033[0m: {text}")
+            return text, messages
+
+        # --- execute all tool calls in this round ---
+        messages.append({"role": "assistant", "content": msg.get("content") or "", "tool_calls": tool_calls})
+
+        for tc in tool_calls:
+            fn_name = tc["function"]["name"]
+            try:
+                fn_args = json.loads(tc["function"].get("arguments") or "{}")
+            except json.JSONDecodeError:
+                fn_args = {}
+
+            print(f"\033[90m  [tool] {fn_name}({', '.join(f'{k}={repr(v)}' for k,v in fn_args.items())})\033[0m")
+            result = execute_tool(fn_name, fn_args)
+            # Cap tool result to avoid blowing context
+            if len(result) > 12000:
+                result = result[:12000] + "\n... [truncated]"
+
+            messages.append({
+                "role": "tool",
+                "tool_call_id": tc["id"],
+                "content": result,
+            })
+        # loop back to let model respond to tool results
+
+
+# ---------------------------------------------------------------------------
+# Main
+# ---------------------------------------------------------------------------
+
+def main():
+    global MODEL
+    parser = argparse.ArgumentParser(description="Chat with Qwen (full VELO access) via OpenRouter")
+    parser.add_argument("--no-context", action="store_true", help="Skip static doc context")
+    parser.add_argument("--file", metavar="PATH", help="Attach a file to the first message")
+    parser.add_argument("--model", default=MODEL, help=f"OpenRouter model id (default: {MODEL})")
+    parser.add_argument("--date", default=date.today().isoformat(), metavar="YYYY-MM-DD",
+                        help="Race date hint injected into system prompt")
+    args = parser.parse_args()
+    MODEL = args.model
+
+    system_content = SYSTEM_PROMPT.replace(date.today().isoformat(), args.date, 1)
+
+    if not args.no_context:
+        ctx = load_context(PROJECT_ROOT)
+        if ctx:
+            system_content += f"\n\nProject docs loaded for reference:{ctx}"
+            print(f"\033[90m[Static context: {len(ctx):,} chars]\033[0m")
+
+    print(f"\033[90m[Tools: read_file, list_dir, run_script, query_supabase, get_formfav_meetings, get_formfav_prices]\033[0m")
+
+    messages: list[dict] = [{"role": "system", "content": system_content}]
+
+    file_note = ""
+    if args.file:
+        fp = Path(args.file)
+        if fp.exists():
+            file_note = f"\n\n[Attached file: {fp.name}]\n```\n{fp.read_text(errors='replace')[:8000]}\n```"
+            print(f"\033[90m[File attached: {fp}]\033[0m")
+        else:
+            print(f"\033[33m[Warning: file not found: {fp}]\033[0m")
+
+    print(f"\n\033[1mVELO × Qwen ({MODEL}) — full access\033[0m — type 'exit' to quit")
+    print("────────────────────────────────────────────────")
+
+    try:
+        while True:
+            try:
+                user_input = input("\n\033[33mYou\033[0m: ").strip()
+            except (EOFError, KeyboardInterrupt):
+                print("\n\033[90mBye.\033[0m")
+                break
+
+            if not user_input:
+                continue
+            if user_input.lower() in ("exit", "quit", "bye"):
+                print("\033[90mBye.\033[0m")
+                break
+
+            content = user_input + file_note
+            file_note = ""
+            messages.append({"role": "user", "content": content})
+
+            try:
+                _, messages = chat_with_tools(messages)
+            except requests.HTTPError as e:
+                print(f"\n\033[31mAPI error: {e}\033[0m")
+                if e.response is not None:
+                    print(e.response.text[:500])
+                messages.pop()  # remove the failed user message
+            except requests.RequestException as e:
+                print(f"\n\033[31mNetwork error: {e}\033[0m")
+                messages.pop()
+
+    except KeyboardInterrupt:
+        print("\n\033[90mBye.\033[0m")
+
+
+if __name__ == "__main__":
+    main()
