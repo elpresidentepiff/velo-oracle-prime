@@ -101,11 +101,29 @@ recovery; a manual re-run in a healthy window also works (idempotent upsert).
 | `a648d17a` | Job 1 — tier-X gate fix + contract tests | this session (VELORIUM), ~12:10 UTC |
 | `6a6ffb60` | Jobs 2 + 3 — wrapper honesty, robust fetch, S33, stale-test repair | **a parallel agent session at 12:35:21 UTC** (Co-Authored-By: Claude Sonnet 4.6); contents verified line-by-line identical to this session's final code; working tree has zero source drift vs origin/main |
 
-## Operator actions still needed
+## Actions — self-served vs. operator-only (updated 12:50 UTC)
 
-1. **21:00–21:15 UTC tonight** — check the `velo-results-sigma` row in
-   `pipeline_runs` (Job 1 proof).
-2. `ALTER TABLE horse_history_shadow ADD COLUMN detail text;`
+### Self-served (background processes launched from this session, best-effort —
+### they die if the machine sleeps before their trigger time)
+
+- **EOD watcher (PID 49591)** — at 21:10 UTC tonight: polls `pipeline_runs` for the
+  `velo-results-sigma` row (up to 21:40), writes the verdict to
+  `data/reports/eod_tierx_verification_2026-12-09.json` and to Supabase
+  (episode + knowledge row 1). Job 1's live proof will be recorded without
+  operator action.
+- **Shadow-lane retry (PID 49932)** — at 10:00 UTC 2026-12-10: if the morning
+  run's lane attempt for 2026-12-10 is missing or FAILED, re-runs the lane once
+  (idempotent) and records morning+retry outcomes to
+  `data/reports/shadow_lane_retry_2026_12_10.json` and a Supabase episode.
+
+### Operator-only (genuinely not possible from this shell)
+
+1. `ALTER TABLE horse_history_shadow ADD COLUMN detail text;` — the Supabase
+   `sql()` RPC is **not exposed** (404 verified), so DDL cannot be run over REST.
+2. **Railway credentials**: a `RAILWAY_TOKEN` exists in the environment but is
+   rejected ("Invalid RAILWAY_TOKEN" — the expired key; the CLI login pairing is
+   still awaiting operator approval). Without it, deployments cannot be verified
+   from the repo.
 3. **LLM Morning Brief is dead on BOTH environments.** Corrected 12:47 UTC after a
    real inference test: `POST /chat/completions` with the local `DEEPSEEK_API_KEY`
    returns 401 **"User not found"** — the OpenRouter account behind these keys no
@@ -113,4 +131,3 @@ recovery; a manual re-run in a healthy window also works (idempotent upsert).
    and does not validate the key — false positive, corrected.) Action: create new
    OpenRouter (or DeepSeek-native) keys and set them in both local `.env`
    (`DEEPSEEK_API_KEY`) and the Railway velo-prime-scoring environment.
-4. Restore `RAILWAY_TOKEN` in `.env` so deployments are verifiable from the repo.
