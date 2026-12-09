@@ -10,7 +10,7 @@ Usage:
   PYTHONPATH=. venv/bin/python scripts/ops/chat_qwen.py --model qwen/qwen3-14b
 
 Qwen has tools to read any file, browse directories, run safe scripts,
-query Supabase (SELECT only), and fetch live FormFav data.
+query Supabase (SELECT only), fetch live FormFav data, and inspect Railway deployments/logs.
 """
 
 from __future__ import annotations
@@ -208,6 +208,34 @@ TOOLS = [
             }
         }
     },
+    {
+        "type": "function",
+        "function": {
+            "name": "railway",
+            "description": (
+                "Query Railway — the cloud platform hosting the VELO dashboard. "
+                "Actions: 'status' (deployments + health), 'logs' (recent service logs), "
+                "'variables' (env vars, values redacted), 'services' (list all services). "
+                "Uses RAILWAY_TOKEN from .env."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "action": {
+                        "type": "string",
+                        "description": "One of: status, logs, variables, services",
+                        "enum": ["status", "logs", "variables", "services"]
+                    },
+                    "lines": {
+                        "type": "integer",
+                        "description": "Number of log lines to return (default 100, logs action only)",
+                        "default": 100
+                    }
+                },
+                "required": ["action"]
+            }
+        }
+    },
 ]
 
 # ---------------------------------------------------------------------------
@@ -373,6 +401,128 @@ def _tool_get_formfav_prices(race_date: str, track: str, race: int, country: str
         return f"ERROR: {exc}"
 
 
+RAILWAY_GQL = "https://backboard.railway.app/graphql/v2"
+
+
+def _railway_gql(query: str, variables: dict | None = None) -> dict:
+    token = os.getenv("RAILWAY_TOKEN", "")
+    if not token:
+        raise RuntimeError("RAILWAY_TOKEN not set in .env")
+    resp = requests.post(
+        RAILWAY_GQL,
+        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+        json={"query": query, "variables": variables or {}},
+        timeout=20,
+    )
+    resp.raise_for_status()
+    data = resp.json()
+    if "errors" in data:
+        raise RuntimeError(f"Railway GraphQL error: {data['errors']}")
+    return data.get("data", {})
+
+
+def _tool_railway(action: str, lines: int = 100) -> str:
+    try:
+        if action == "services":
+            data = _railway_gql("""
+                query { me { projects { edges { node {
+                    id name
+                    services { edges { node { id name } } }
+                } } } } }
+            """)
+            projects = data.get("me", {}).get("projects", {}).get("edges", [])
+            out = []
+            for pe in projects:
+                p = pe["node"]
+                svcs = [s["node"]["name"] for s in p.get("services", {}).get("edges", [])]
+                out.append(f"Project: {p['name']} ({p['id']})\n  Services: {', '.join(svcs) or '(none)'}")
+            return "\n".join(out) or "No projects found"
+
+        if action in ("status", "logs", "variables"):
+            # Get projects + services first
+            data = _railway_gql("""
+                query { me { projects { edges { node {
+                    id name
+                    services { edges { node { id name } } }
+                    environments { edges { node { id name } } }
+                } } } } }
+            """)
+            projects = data.get("me", {}).get("projects", {}).get("edges", [])
+            if not projects:
+                return "No Railway projects found"
+
+            # Use first project (velo-oracle)
+            project = projects[0]["node"]
+            project_id = project["id"]
+            services = project.get("services", {}).get("edges", [])
+            envs = project.get("environments", {}).get("edges", [])
+            env_id = envs[0]["node"]["id"] if envs else None
+
+            if action == "status":
+                if not services:
+                    return f"Project '{project['name']}' has no services"
+                svc_id = services[0]["node"]["id"]
+                svc_name = services[0]["node"]["name"]
+                dep_data = _railway_gql("""
+                    query($serviceId: String!, $projectId: String!) {
+                        deployments(input: { serviceId: $serviceId, projectId: $projectId }) {
+                            edges { node {
+                                id status createdAt
+                                url
+                            } }
+                        }
+                    }
+                """, {"serviceId": svc_id, "projectId": project_id})
+                deps = dep_data.get("deployments", {}).get("edges", [])[:5]
+                lines_out = [f"Service: {svc_name}"]
+                for d in deps:
+                    n = d["node"]
+                    lines_out.append(f"  {n['status']}  {n.get('createdAt','?')[:19]}  {n.get('url') or ''}")
+                return "\n".join(lines_out)
+
+            if action == "logs":
+                if not services or not env_id:
+                    return "Need at least one service and environment"
+                svc_id = services[0]["node"]["id"]
+                svc_name = services[0]["node"]["name"]
+                log_data = _railway_gql("""
+                    query($projectId: String!, $serviceId: String!, $environmentId: String!, $limit: Int!) {
+                        logs(projectId: $projectId, serviceId: $serviceId,
+                             environmentId: $environmentId, limit: $limit) {
+                            message severity timestamp
+                        }
+                    }
+                """, {
+                    "projectId": project_id, "serviceId": svc_id,
+                    "environmentId": env_id, "limit": min(lines, 200)
+                })
+                log_lines = log_data.get("logs") or []
+                out = [f"Logs for {svc_name} (last {len(log_lines)} lines):"]
+                for l in log_lines:
+                    ts = (l.get("timestamp") or "")[:19]
+                    out.append(f"  [{ts}] {l.get('message', '')}")
+                return "\n".join(out)
+
+            if action == "variables":
+                if not services or not env_id:
+                    return "Need at least one service and environment"
+                svc_id = services[0]["node"]["id"]
+                var_data = _railway_gql("""
+                    query($projectId: String!, $serviceId: String!, $environmentId: String!) {
+                        variables(projectId: $projectId, serviceId: $serviceId,
+                                  environmentId: $environmentId)
+                    }
+                """, {"projectId": project_id, "serviceId": svc_id, "environmentId": env_id})
+                raw = var_data.get("variables") or {}
+                # Redact values — show key names only
+                keys = list(raw.keys()) if isinstance(raw, dict) else []
+                return f"Environment variables set ({len(keys)} keys):\n" + "\n".join(f"  {k}" for k in sorted(keys))
+
+        return f"ERROR: unknown action '{action}'"
+    except Exception as exc:
+        return f"ERROR (Railway/{action}): {exc}"
+
+
 def execute_tool(name: str, arguments: dict[str, Any]) -> str:
     """Dispatch a tool call and return string result."""
     if name == "read_file":
@@ -390,6 +540,8 @@ def execute_tool(name: str, arguments: dict[str, Any]) -> str:
             arguments["race_date"], arguments["track"],
             arguments["race"], arguments["country"]
         )
+    if name == "railway":
+        return _tool_railway(arguments.get("action", "status"), arguments.get("lines", 100))
     return f"ERROR: unknown tool '{name}'"
 
 
@@ -521,7 +673,7 @@ def main():
             system_content += f"\n\nProject docs loaded for reference:{ctx}"
             print(f"\033[90m[Static context: {len(ctx):,} chars]\033[0m")
 
-    print(f"\033[90m[Tools: read_file, list_dir, run_script, query_supabase, get_formfav_meetings, get_formfav_prices]\033[0m")
+    print(f"\033[90m[Tools: read_file, list_dir, run_script, query_supabase, get_formfav_meetings, get_formfav_prices, railway]\033[0m")
 
     messages: list[dict] = [{"role": "system", "content": system_content}]
 
