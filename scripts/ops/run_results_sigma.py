@@ -616,17 +616,6 @@ def _extract_race_type_from_prediction(prediction: dict) -> str | None:
     return prediction.get("race_type") or None
 
 
-def _extract_confidence_level_from_prediction(prediction: dict) -> str | None:
-    """Read the confidence_level from a verdict row.
-
-    Source: velo_verdicts.confidence_level (high/normal/low). Returns None if
-    absent — never invented.
-    """
-    if not prediction:
-        return None
-    return prediction.get("confidence_level") or None
-
-
 def _build_sigma_row(
     race_id: str,
     race_date: str,
@@ -681,10 +670,6 @@ def _build_sigma_row(
     race_type = _extract_race_type_from_prediction(prediction)
     if race_type is not None:
         row["race_type"] = race_type
-
-    confidence_level = _extract_confidence_level_from_prediction(prediction)
-    if confidence_level is not None:
-        row["confidence_level"] = confidence_level
 
     return row
 
