@@ -44,6 +44,7 @@ import argparse
 import json
 import os
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -79,11 +80,40 @@ PASSPORT_CAPTURE_TIMEOUT_SECONDS = 1500  # 400 horses at 1.2s plus the request t
 SCORING_TIMEOUT_SECONDS = 1800
 
 
-def run(label: str, cmd: list[str], *, critical: bool, results: list[dict], timeout: float | None = None) -> bool:
+def _probe_lane_status(path: Path, not_before: float) -> tuple[str | None, str | None]:
+    """Read a shadow lane's own status artifact, if this step wrote it.
+
+    Fail-soft lanes (exit 0 by contract) report their real outcome in a dated JSON
+    file.  A status older than this step's start is a previous attempt and is
+    ignored: the wrapper must not report a stale lane as today's result.
+    Returns (status, detail); (None, None) when the artifact is absent/stale/unreadable.
+    """
+    try:
+        if not path.exists() or path.stat().st_mtime < not_before - 2:
+            return None, None
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            return None, None
+        status = data.get("status")
+        return (str(status) if status is not None else None), str(data.get("detail") or "")
+    except Exception:
+        return None, None
+
+
+def run(
+    label: str,
+    cmd: list[str],
+    *,
+    critical: bool,
+    results: list[dict],
+    timeout: float | None = None,
+    status_probe: Path | None = None,
+) -> bool:
     print(f"\n{'='*70}\n{label}\n{'='*70}")
     print("  $ " + " ".join(cmd), flush=True)
     limit = timeout or timeout_from_env("VELO_STEP_TIMEOUT_SECONDS", DEFAULT_STEP_TIMEOUT_SECONDS)
     timed_out = False
+    step_started = time.time()
     try:
         returncode: int | None = run_bounded(
             label, cmd, cwd=ROOT, env={"PYTHONPATH": "."} | os.environ.copy(), timeout=limit
@@ -92,11 +122,26 @@ def run(label: str, cmd: list[str], *, critical: bool, results: list[dict], time
         returncode, timed_out = None, True
         print(f"  [TIMEOUT] {exc}")
     ok = returncode == 0
+    lane_status: str | None = None
+    lane_detail: str | None = None
+    if status_probe is not None and not timed_out:
+        lane_status, lane_detail = _probe_lane_status(status_probe, step_started)
+        if lane_status is not None and lane_status.upper() not in {"OK", "PASS"}:
+            ok = False
+            print(
+                f"  [LANE STATUS {lane_status}] {label} exited {returncode} but its lane "
+                f"reports {lane_status}{': ' + lane_detail[:200] if lane_detail else ''}"
+            )
     results.append(
-        {"step": label, "cmd": cmd, "returncode": returncode, "ok": ok, "critical": critical, "timed_out": timed_out}
+        {
+            "step": label, "cmd": cmd, "returncode": returncode, "ok": ok,
+            "critical": critical, "timed_out": timed_out, "lane_status": lane_status,
+        }
     )
     if not ok:
-        outcome = "timed out" if timed_out else f"exited {returncode}"
+        outcome = "timed out" if timed_out else (
+            f"exited {returncode}" if lane_status is None else f"lane status {lane_status}"
+        )
         print(f"  [{'CRITICAL FAIL' if critical else 'NON-CRITICAL FAIL'}] {label} {outcome}")
         if critical:
             print("\nSTOPPING — critical step failed. Fix and rerun (safe to resume with --skip-capture if capture already succeeded).")
@@ -738,8 +783,11 @@ def main() -> int:
     # Horse-history candidate (2026-11-14): leak-free, NOT_PROMOTED, shadow only.
     # Reads Supabase history and writes data/horse_history_shadow/<date>.json.
     # Fail-soft by design: any error writes a FAILED status and the day continues.
+    # The lane is fail-soft by contract (exit 0, FAILED status in its dated artifact),
+    # so the wrapper probes the status file: an rc of 0 no longer means a green step.
     run("Step 9.1d: Horse-History Candidate Shadow",
-        [PY, "scripts/ops/run_horse_history_shadow.py", "--date", date], critical=False, results=results)
+        [PY, "scripts/ops/run_horse_history_shadow.py", "--date", date], critical=False, results=results,
+        status_probe=ROOT / "data" / "horse_history_shadow" / f"{date}.json")
     run("Step 9.2: Tri-Lane Stress Test",
         [PY, "scripts/ops/run_tri_lane_stress_test.py", "--date", date, "--ruleset", "v2"], critical=False, results=results)
     tri_lane_json = ROOT / "data" / "reports" / f"tri_lane_stress_test_{date.replace('-', '_')}_v2.json"
@@ -816,7 +864,13 @@ def main() -> int:
     n_ok = sum(1 for r in results if r["ok"])
     n_fail = sum(1 for r in results if not r["ok"])
     for r in results:
-        status = "PASS" if r["ok"] else ("FAIL(critical)" if r["critical"] else "FAIL(non-critical)")
+        if r["ok"]:
+            status = "PASS"
+        elif r["critical"]:
+            status = "FAIL(critical)"
+        else:
+            lane = r.get("lane_status")
+            status = f"FAIL(non-critical){' [' + lane + ']' if lane else ''}"
         print(f"  [{status:>18}] {r['step']}")
     print(f"\n  {n_ok} passed, {n_fail} failed out of {len(results)} steps.")
 

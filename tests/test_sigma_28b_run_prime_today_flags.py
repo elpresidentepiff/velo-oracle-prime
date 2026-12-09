@@ -110,7 +110,12 @@ def _find_write_runner_snapshots_call_guards(source: str) -> list[bool]:
             self.guard_stack.pop()
 
         def visit_Call(self, node: ast.Call):
-            if isinstance(node.func, ast.Name) and node.func.id == "_write_runner_snapshots":
+            # Match the writer under either the module alias or the stage's
+            # parameter name — the contract is about the call being guarded,
+            # not the local binding it happens to use.
+            if isinstance(node.func, ast.Name) and node.func.id in {
+                "_write_runner_snapshots", "write_runner_snapshots",
+            }:
                 guarded_flags.append(any(self.guard_stack))
             self.generic_visit(node)
 
@@ -119,7 +124,12 @@ def _find_write_runner_snapshots_call_guards(source: str) -> list[bool]:
 
 
 def test_write_runner_snapshots_call_is_guarded_not_just_client_muted():
-    source = inspect.getsource(run_prime_today)
+    # Since MAIN-01+02 the writer call site lives in stage_step6_backup
+    # (extracted from run_prime_today), so the guard contract is checked on
+    # the module that owns the call.
+    from scripts.ops.stages import stage_step6_backup
+
+    source = inspect.getsource(stage_step6_backup)
     guards = _find_write_runner_snapshots_call_guards(source)
     assert guards, "expected to find at least one _write_runner_snapshots call site"
     assert all(guards), (
