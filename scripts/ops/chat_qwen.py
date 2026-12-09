@@ -553,6 +553,44 @@ def execute_tool(name: str, arguments: dict[str, Any]) -> str:
 # Context loading
 # ---------------------------------------------------------------------------
 
+def load_agent_memory() -> str:
+    """Pull velo_agent_state, velo_agent_knowledge and velo_agent_goals from Supabase."""
+    url = os.getenv("SUPABASE_URL", "").rstrip("/")
+    key = (
+        os.getenv("SUPABASE_SERVICE_ROLE_KEY")
+        or os.getenv("SUPABASE_SERVICE_KEY")
+        or os.getenv("SUPABASE_KEY", "")
+    )
+    if not url or not key:
+        return ""
+
+    parts = []
+    queries = {
+        "CURRENT STATE": "SELECT * FROM velo_agent_state LIMIT 1",
+        "GOALS":         "SELECT priority, goal_description, current_value, target_value, status FROM velo_agent_goals ORDER BY priority",
+        "KNOWLEDGE":     "SELECT category, description, confidence_score, last_validated_at FROM velo_agent_knowledge ORDER BY id",
+    }
+    for label, sql in queries.items():
+        try:
+            resp = requests.post(
+                f"{url}/rest/v1/rpc/exec_sql",
+                headers={
+                    "apikey": key,
+                    "Authorization": f"Bearer {key}",
+                    "Content-Type": "application/json",
+                },
+                json={"query": sql},
+                timeout=10,
+            )
+            if resp.status_code == 200:
+                rows = resp.json()
+                if rows:
+                    parts.append(f"\n\n--- AGENT MEMORY: {label} ---\n{json.dumps(rows, indent=2, default=str)}")
+        except Exception:
+            pass
+    return "".join(parts)
+
+
 def load_context(project_root: Path) -> str:
     parts = []
     for rel in CONTEXT_FILES:
@@ -679,6 +717,13 @@ def main():
         if ctx:
             system_content += f"\n\nProject docs loaded for reference:{ctx}"
             print(f"\033[90m[Static context: {len(ctx):,} chars]\033[0m")
+
+    mem = load_agent_memory()
+    if mem:
+        system_content += mem
+        print(f"\033[90m[Agent memory loaded from Supabase: {len(mem):,} chars]\033[0m")
+    else:
+        print(f"\033[33m[Agent memory: not loaded (check SUPABASE_URL/KEY)]\033[0m")
 
     print(f"\033[90m[Tools: read_file, list_dir, run_script, query_supabase, get_formfav_meetings, get_formfav_prices, railway]\033[0m")
 
