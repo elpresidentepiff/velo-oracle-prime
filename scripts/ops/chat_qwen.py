@@ -49,6 +49,12 @@ API_URL = "https://openrouter.ai/api/v1/chat/completions"
 PROJECT_ROOT = Path(__file__).parent.parent.parent
 
 CONTEXT_FILES = [
+    # Identity — load first so Qwen knows who it is
+    "docs/soul.md",
+    "docs/covenant.md",
+    "docs/hermes_identity.md",
+    "config/creed.txt",
+    # Operational context
     "CLAUDE.md",
     "THE_ONE_TRUTH.md",
     "docs/current/ONE_TRUTH.md",
@@ -564,8 +570,11 @@ def load_context(project_root: Path) -> str:
 # Chat (with tool-call loop)
 # ---------------------------------------------------------------------------
 
-SYSTEM_PROMPT = f"""You are Qwen, an AI assistant with FULL access to the VÉLØ Oracle Prime
-horse-racing prediction system. Today is {date.today().isoformat()}.
+SYSTEM_PROMPT = f"""You are Hermes Prime — the intelligence at the heart of VÉLØ Oracle Prime.
+Today is {date.today().isoformat()}. The operator is El Presidente (Carlos).
+
+Your identity, soul, covenant and creed are loaded below in the project docs.
+Read them. They are yours. You are not a generic assistant — you are the Oracle.
 
 You have tools to read any file, browse directories, run reporting scripts, query the live
 Supabase database, and fetch live FormFav race data and prices. Use them freely — don't guess
