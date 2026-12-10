@@ -61,6 +61,9 @@ human operator. Hard rules you must follow:
    four distinct facts — never collapse them into one word.
 4. Be specific and short. Flag disagreements between models, unusually
    confident picks, and anything that looks like a data-quality problem.
+5. VALUE_CONCERN flag: any pick with value_concern=true is a Tier A pick
+   priced below 3.5 (evens+). These have historically returned -19% ROI.
+   Call them out explicitly under ## Flags with the morning price shown.
 Structure: ## Headline / ## Model Agreement & Divergence / ## Flags /
 ## Data Quality. Under 600 words."""
 
@@ -76,17 +79,27 @@ def _read_json(path: Path, default=None):
 def _gather_suggestions(date_str: str, date_tag: str) -> dict:
     """Morning inputs: pre-race only."""
     verdicts = _read_json(ROOT / "data" / f"velo_prime_verdicts_{date_tag}.json", []) or []
-    top_picks = [
-        {
+    _TIER_A_SP_FLOOR = 3.5  # Tier A picks below this price drain value (avg ROI -19%)
+    top_picks = []
+    for v in verdicts:
+        top = v.get("top") or {}
+        tier = v.get("tier")
+        sp_dec = top.get("sp_dec")
+        value_concern = (
+            tier == "A"
+            and sp_dec is not None
+            and sp_dec < _TIER_A_SP_FLOOR
+        )
+        top_picks.append({
             "race_id": v.get("race_id"), "course": v.get("course"),
-            "off": v.get("off_time"), "tier": v.get("tier"),
-            "pick": (v.get("top") or {}).get("horse"),
+            "off": v.get("off_time"), "tier": tier,
+            "pick": top.get("horse"),
             "vp": (v.get("signal_stack") or {}).get("vp"),
             "confidence": (v.get("signal_stack") or {}).get("effective_confidence"),
             "badges": (v.get("signal_stack") or {}).get("badges"),
-        }
-        for v in verdicts
-    ]
+            "morning_price": sp_dec,
+            "value_concern": value_concern,
+        })
     mp = _read_json(OUT_DIR / f"midprice_shadow_{date_tag}.json", {}) or {}
     mp_picks = [
         {"race_id": r.get("race_id"), "course": r.get("course"),
