@@ -57,6 +57,14 @@ Next safe action: <one concrete step that needs no re-investigation>
 
 ## Entries
 
+### 2026-11-29 (very late) — Claude Code — NARRATIVE-SHADOW-02 + agent to-do list
+Why:              Operator on PR #237: "wire narrative-shadow-02 next yes we need to back fill and move forward… also put in the list of things to do for other agents." The assessment also added a Pass 4 (continuous enforcement) and reordered priorities P0–P3.
+Branch / commit:  `feat/wire-narrative-disruption-shadow`. Not deployed.
+Changed:          new `src/velo/narrative_disruption_shadow.py` (mirrors MANIP-SHADOW-01), new migration `20261129200000_narrative_disruption_shadow.sql` **applied to production**, wired a second try/except into `app/services/velo_prime_service.py` after the manipulation shadow block, new `tests/test_narrative_disruption_shadow.py` (12 tests, all green), new `docs/current/AGENT_TODO_LIST.md` (17 missions P0–P3 with scope + acceptance + governance per row).
+Evidence:         26 tests pass against both shadow modules combined; `select count(*) from narrative_disruption_shadow` = 0 before first live run; the shadow block never touches `velo_prime_prob`, `decision_tier`, `assigned_product`, `confidence_level`, or `active_components` (test `test_attach_never_touches_any_scoring_field`).
+Open / broken:    First shadow row will land on tomorrow's 07:00 run. Dashboard not wired yet — intentional, data lands first. P0 governance missions (learning gate audit, doctrine ledger revive, April-22 postmortem) are in the to-do list but not started. The register (PR #237) will be updated with the narrative shadow row + agent to-do list link in the follow-up.
+Next safe action: Verify tomorrow's run writes rows to `narrative_disruption_shadow`, then pick up P0.1 (AUDIT-LEARNING-GATE-01) which is the highest-severity item from the operator's assessment.
+
 ### 2026-11-13 (early) — Claude Code — #189 US racecard integrity: one canonical race identity, wrong-race picks blocked
 Why:              Operator: Remington Park R4 (01:54 GMT, US racing date 12 Nov) showed FormFav Stone Cold Lover and World VÉLØ Woman's Intuition; neither ran.
 Cause:            `formfav_live_worker` queries meetings by UTC date and keyed each race with that date, but called /form, /predictions, /prices and

@@ -596,6 +596,29 @@ def score_race_velo_prime(
                 },
             )
 
+    # ── Narrative Disruption Shadow (wired 2026-11-29) ──────────────────────
+    # Runs app.intelligence.narrative_disruption.NarrativeDisruptionDetector against the race.
+    # Writes `narrative_disruption_shadow` onto each row and returns a race-level reading. Same
+    # guarantees as the manipulation shadow block above: never alters any scoring field, catches
+    # every failure, writes a stub if the detector throws. The detector itself has existed since
+    # the earliest intelligence modules and until this commit reached only /api/v1/predict.
+    try:
+        from src.velo.narrative_disruption_shadow import attach_to_scorecard_rows as _attach_narrative
+
+        narrative_race_reading = _attach_narrative(race, results)
+        if results:
+            results[0]["_narrative_disruption_shadow_race"] = narrative_race_reading
+    except Exception as _nd_exc:  # noqa: BLE001 - shadow lane must never stop scoring
+        log.warning(
+            "Narrative disruption shadow block failed for race %s: %s: %s — scoring continues",
+            race_id, type(_nd_exc).__name__, _nd_exc,
+        )
+        for row in results:
+            row.setdefault("narrative_disruption_shadow", {
+                "status": "ERROR", "story": None, "disruption_risk": 0.0,
+                "confidence": 0.0, "on_narrative": False, "contrarian_opportunity": False,
+            })
+
     if results:
         results[0]["verdict_explanation"] = generate_decision_explanation(results[0], race)
 
