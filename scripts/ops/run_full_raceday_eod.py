@@ -239,15 +239,25 @@ def main() -> int:
     )
 
     # ── Step 12: reconcile predictions vs results (sigma) ────────────────
+    # Exit code 2 = completeness gate blocked (partial results); diagnostic
+    # artifact is written but learning is skipped for that run. Treat as
+    # non-critical so Steps 13+ (learning, council, MC) still execute.
     sigma_command = [PY, "scripts/ops/run_results_sigma.py", "--date", date, "--source", "cache"]
     if args.no_notify:
         sigma_command.append("--no-notify")
-    if not run(
+    _sigma_ok = run(
         "Step 12: Results + sigma reconciliation",
         sigma_command,
-        critical=True, results=results,
-    ):
-        return 1
+        critical=False, results=results,
+    )
+    if not _sigma_ok:
+        # Check if it was a completeness-gate block (exit 2) vs a hard crash
+        _last = results[-1] if results else {}
+        if _last.get("returncode") == 2:
+            print("  [WARN] Sigma completeness gate blocked — diagnostic artifact written, learning skipped for today.")
+            print("  [WARN] Rerun manually when full results are available: scripts/ops/run_results_sigma.py --date", date)
+        else:
+            print("  [WARN] Sigma failed — continuing to learning steps. Investigate sigma logs.")
 
     # ── Step 12B: multi-model sigma (Old VELO / No-RPR / New Build / Champion) ──
     run(
