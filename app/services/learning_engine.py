@@ -293,6 +293,15 @@ class LearningEngine:
                 "race_context": race_context,
             }
 
+            # Per-event gate: outcome must be known, horse identity must be present
+            _outcome = sigma.get("outcome", "")
+            _learning_allowed = bool(_outcome and _outcome != "UNKNOWN" and horse_id)
+            _learning_block_reason: str | None = None
+            if not horse_id:
+                _learning_block_reason = "HORSE_IDENTITY_MISSING"
+            elif not _outcome or _outcome == "UNKNOWN":
+                _learning_block_reason = "OUTCOME_UNKNOWN"
+
             events.append(
                 {
                     "run_date": date,
@@ -304,8 +313,8 @@ class LearningEngine:
                     "consumption_id": consumption_id,
                     "prediction": prediction_blob,
                     "result": result_blob,
-                    "sidecars": sidecars_blob,
-                    "learning_allowed": True,  # shadow-eligible; consumed_live never set
+                    "sidecars": {**sidecars_blob, "learning_block_reason": _learning_block_reason},
+                    "learning_allowed": _learning_allowed,
                     "missing_hfs_context": missing_hfs,
                     "consumed_shadow": False,
                     "consumed_live": False,

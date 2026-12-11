@@ -329,6 +329,14 @@ class NightlyEODRunner:
                 "source_result": str(self.res_file)
             }
             
+            # Per-event gate: data quality checks
+            if outcome == "UNKNOWN":
+                event["learning_allowed"] = False
+                event["failure_reason"] = "OUTCOME_UNKNOWN"
+            elif not top_horse_id and not top_horse_name:
+                event["learning_allowed"] = False
+                event["failure_reason"] = "HORSE_IDENTITY_MISSING"
+
             # Strict HFS Block
             if "strictly_ordered_vector" in top_pick:
                  event["learning_allowed"] = False
