@@ -177,6 +177,7 @@ from scripts.ops.stages.stage_governed_card_summary import run_governed_card_sum
 from scripts.ops.stages.stage_step4_persist import run_step4_persist  # noqa: E402
 from scripts.ops.stages.stage_feature_degradation_gate import run_feature_degradation_gate  # noqa: E402
 from scripts.ops.stages.stage_official_handicap_ledger import run_official_handicap_ledger  # noqa: E402
+from scripts.ops.stages.stage_handicapper_agent import run_handicapper_agent  # noqa: E402
 from scripts.ops.stages.stage_rich_context_overlay import run_rich_context_overlay  # noqa: E402
 from scripts.ops.stages.stage_normalize_races import run_normalize_races  # noqa: E402
 from scripts.ops.stages.stage_prime_scoring_loop import run_prime_scoring_loop  # noqa: E402
@@ -356,6 +357,8 @@ def main():
 
         # ── Official Handicap Ledger (S27) ─────────────────────────────────────────
     run_official_handicap_ledger(normalized, date_str, commit_sha, racecard_source, persistence_enabled, db, ROOT)
+    # ── Handicapper Agent (S27b) ──────────────────────────────────────────────
+    run_handicapper_agent(scored, normalized, [], date_str, db)
     # ── Rich Context challenger scores (S28) ───────────────────────────────────
     run_rich_context_overlay(_rich_context_scores, _rich_context_artifact, commit_sha, persistence_enabled, db)
 

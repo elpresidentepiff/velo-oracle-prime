@@ -6,6 +6,40 @@ Extracts 61 features across 9 domains from race data.
 import numpy as np
 from typing import Dict, List, Any, Optional
 
+_FRONT_RUNNER_STYLES = frozenset({
+    "front_runner", "leader", "front", "f", "frh", "makes all", "made all",
+})
+_FRONT_RUN_KEYWORDS = ("led", "made all", "led after", "disputed lead", "set pace", "early leader")
+
+
+def _derive_front_runner_flag(runner: Dict[str, Any]) -> bool:
+    """
+    Determine if a runner is likely a front-runner.
+
+    Priority order:
+    1. Explicit field set by upstream enrichment (front_runner_flag=True)
+    2. running_style / pace_style field (e.g. from RP or FormFav)
+    3. RP in_running_comment pattern ("led", "made all", etc.)
+    4. SSM heuristic fallback: form string starts with 1 or 2
+    """
+    if runner.get("front_runner_flag") is True:
+        return True
+
+    style = str(runner.get("running_style") or runner.get("pace_style") or "").strip().lower()
+    if style in _FRONT_RUNNER_STYLES:
+        return True
+
+    irc = str(runner.get("in_running_comment") or runner.get("RP_in_running") or "").lower()
+    if irc and any(kw in irc for kw in _FRONT_RUN_KEYWORDS):
+        return True
+
+    # SSM heuristic: last form figure suggests front-running
+    form = str(runner.get("form") or "").strip()
+    if form and form[0] in ("1", "2"):
+        return True
+
+    return False
+
 
 class FeatureEngineer:
     """
@@ -174,7 +208,7 @@ class FeatureEngineer:
             runner.get('pace_geometry', 0.0),  # how pace profile fits race
             runner.get('pace_collapse_prob', 0.0),
             runner.get('closer_advantage', 0.0),
-            float(runner.get('front_runner_flag', False)),
+            float(_derive_front_runner_flag(runner)),
             race.get('pace_pressure_index', 0.0),  # field-level pace pressure
             runner.get('tactical_speed_score', 0.0),
         ]
