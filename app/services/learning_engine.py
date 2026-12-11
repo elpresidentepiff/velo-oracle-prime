@@ -177,7 +177,9 @@ class LearningEngine:
                 try:
                     return int(pos)
                 except (TypeError, ValueError):
-                    import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/services/learning_engine.py')
+                    import logging as _lg
+
+                    _lg.getLogger(__name__).debug("Swallowed exception in app/services/learning_engine.py")
                     pass
         return None
 

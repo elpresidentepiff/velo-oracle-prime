@@ -116,7 +116,9 @@ class V12FeatureEngineer:
                 return int(stones) * 14 + int(lbs)
             return float(w)
         except Exception:
-            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/ml/v12_feature_engineering.py')
+            import logging as _lg
+
+            _lg.getLogger(__name__).debug("Swallowed exception in app/ml/v12_feature_engineering.py")
             return np.nan
 
     def create_targets(self, df: pd.DataFrame) -> pd.DataFrame:

@@ -80,7 +80,9 @@ def load_runtime_overrides(db=None) -> dict[str, Any]:
                             log.debug("Override %s: effective_from %s not yet reached", row["override_key"], ef)
                             continue
                     except Exception:
-                        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/runtime/overrides.py')
+                        import logging as _lg
+
+                        _lg.getLogger(__name__).debug("Swallowed exception in app/runtime/overrides.py")
                         pass
                 if et:
                     try:
@@ -89,7 +91,9 @@ def load_runtime_overrides(db=None) -> dict[str, Any]:
                             log.debug("Override %s: effective_to %s expired", row["override_key"], et)
                             continue
                     except Exception:
-                        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/runtime/overrides.py')
+                        import logging as _lg
+
+                        _lg.getLogger(__name__).debug("Swallowed exception in app/runtime/overrides.py")
                         pass
 
                 val = row.get("value_json")

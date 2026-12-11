@@ -453,7 +453,9 @@ class FeatureEngineerV3:
                 parts = str(w).split("-")
                 return float(parts[0]) + float(parts[1]) / 14 if len(parts) == 2 else float(w)
             except Exception:
-                import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/services/feature_engineering_v3.py')
+                import logging as _lg
+
+                _lg.getLogger(__name__).debug("Swallowed exception in app/services/feature_engineering_v3.py")
                 return 0
 
         return weight_col.apply(parse)
@@ -473,7 +475,9 @@ class FeatureEngineerV3:
             else:
                 return float(odds_str)
         except Exception:
-            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/services/feature_engineering_v3.py')
+            import logging as _lg
+
+            _lg.getLogger(__name__).debug("Swallowed exception in app/services/feature_engineering_v3.py")
             return 10.0
 
     def get_feature_importance_groups(self) -> dict[str, list[str]]:

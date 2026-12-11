@@ -146,7 +146,9 @@ class SQPEv14Trainer:
         try:
             return roc_auc_score(y_true, y_pred)
         except Exception:
-            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/ml/trainers/train_sqpe_v14.py')
+            import logging as _lg
+
+            _lg.getLogger(__name__).debug("Swallowed exception in app/ml/trainers/train_sqpe_v14.py")
             return 0.5
 
     @staticmethod
@@ -157,7 +159,9 @@ class SQPEv14Trainer:
         try:
             return log_loss(y_true, y_pred)
         except Exception:
-            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/ml/trainers/train_sqpe_v14.py')
+            import logging as _lg
+
+            _lg.getLogger(__name__).debug("Swallowed exception in app/ml/trainers/train_sqpe_v14.py")
             return 1.0
 
 

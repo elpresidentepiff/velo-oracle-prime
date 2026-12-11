@@ -82,12 +82,12 @@ def fetch_history(names: list[str], since: str = "2017-01-01") -> pd.DataFrame:
                 for _attempt in range(3):
                     time.sleep(5 * (_attempt + 1))  # 5s, 10s, 15s — ease off while the server is struggling
                     if time.time() > deadline:
-                        raise TimeoutError(f"fetch_history deadline exceeded while retrying {b[:3]} (table={table})")
+                        raise TimeoutError(f"fetch_history deadline exceeded while retrying {b[:3]} (table={table})") from None
                     try:
                         return _get(table, make_params(b))
                     except Exception:
                         continue
-                raise RuntimeError(f"fetch_history: {table} kept failing for names {b[:3]} after retries")
+                raise RuntimeError(f"fetch_history: {table} kept failing for names {b[:3]} after retries") from None
 
         batch_rows: list[dict] = []
         for r in fetch("raceform", rf_params, batch):

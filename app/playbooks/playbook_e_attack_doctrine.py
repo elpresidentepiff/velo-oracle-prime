@@ -282,7 +282,9 @@ class AttackDoctrineEngine:
                         weight = emotion_penalties.get(key, 1.0)
                         satisfied_count += weight
                 except Exception:
-                    import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/playbooks/playbook_e_attack_doctrine.py')
+                    import logging as _lg
+
+                    _lg.getLogger(__name__).debug("Swallowed exception in app/playbooks/playbook_e_attack_doctrine.py")
                     pass
 
         threshold = self._get_doctrine_threshold()

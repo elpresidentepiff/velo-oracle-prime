@@ -16,7 +16,9 @@ def _coerce_timestamp(value: Any) -> datetime | None:
         try:
             return datetime.fromisoformat(candidate)
         except ValueError:
-            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/runtime/doctrine_sidecar_common.py')
+            import logging as _lg
+
+            _lg.getLogger(__name__).debug("Swallowed exception in app/runtime/doctrine_sidecar_common.py")
             return None
     return None
 
@@ -266,7 +268,9 @@ def sp_bucket(price: Any) -> str:
     try:
         value = float(price)
     except (TypeError, ValueError):
-        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/runtime/doctrine_sidecar_common.py')
+        import logging as _lg
+
+        _lg.getLogger(__name__).debug("Swallowed exception in app/runtime/doctrine_sidecar_common.py")
         return "unknown"
     if value <= 3.0:
         return "short_<=3.0"

@@ -359,7 +359,9 @@ class ExecutionSequencer:
         try:
             return trigger_func(oracle_data)
         except Exception:
-            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/playbooks/playbook_f_execution_sequencer.py')
+            import logging as _lg
+
+            _lg.getLogger(__name__).debug("Swallowed exception in app/playbooks/playbook_f_execution_sequencer.py")
             return False
 
     def _build_execution_output(

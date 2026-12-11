@@ -79,7 +79,9 @@ def load_traces(date: str | None = None) -> list[dict]:
                 try:
                     records.append(json.loads(line))
                 except json.JSONDecodeError:
-                    import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/engine/suppression_tracer.py')
+                    import logging as _lg
+
+                    _lg.getLogger(__name__).debug("Swallowed exception in app/engine/suppression_tracer.py")
                     pass
     return records
 

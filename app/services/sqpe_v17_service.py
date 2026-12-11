@@ -161,7 +161,9 @@ def _parse_sp(sp_str) -> float:
     try:
         return float(s) + 1.0
     except ValueError:
-        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/services/sqpe_v17_service.py')
+        import logging as _lg
+
+        _lg.getLogger(__name__).debug("Swallowed exception in app/services/sqpe_v17_service.py")
         return 10.0
 
 
@@ -231,7 +233,9 @@ def _parse_wgt(wgt_str) -> float:
     try:
         return float(s)
     except ValueError:
-        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/services/sqpe_v17_service.py')
+        import logging as _lg
+
+        _lg.getLogger(__name__).debug("Swallowed exception in app/services/sqpe_v17_service.py")
         return 126.0
 
 
@@ -240,7 +244,9 @@ def _parse_num(val) -> float:
         v = float(str(val).strip())
         return v if not math.isnan(v) else 0.0
     except (ValueError, TypeError):
-        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/services/sqpe_v17_service.py')
+        import logging as _lg
+
+        _lg.getLogger(__name__).debug("Swallowed exception in app/services/sqpe_v17_service.py")
         return 0.0
 
 
@@ -251,7 +257,9 @@ def _resolve_decimal_odds_or_none(runner: dict):
         try:
             return float(cached)
         except (TypeError, ValueError):
-            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/services/sqpe_v17_service.py')
+            import logging as _lg
+
+            _lg.getLogger(__name__).debug("Swallowed exception in app/services/sqpe_v17_service.py")
             pass
     bd = runner.get("best_odds_decimal")
     if bd is not None:
@@ -262,7 +270,9 @@ def _resolve_decimal_odds_or_none(runner: dict):
             if 0.005 < bd_f < 1.0:
                 return round(1.0 / bd_f, 2)
         except (TypeError, ValueError):
-            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/services/sqpe_v17_service.py')
+            import logging as _lg
+
+            _lg.getLogger(__name__).debug("Swallowed exception in app/services/sqpe_v17_service.py")
             pass
     sp_str = runner.get("sp")
     if sp_str:
@@ -290,7 +300,9 @@ def _resolve_decimal_odds(runner: dict) -> float:
         try:
             return float(cached)
         except (TypeError, ValueError):
-            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/services/sqpe_v17_service.py')
+            import logging as _lg
+
+            _lg.getLogger(__name__).debug("Swallowed exception in app/services/sqpe_v17_service.py")
             pass
 
     bd = runner.get("best_odds_decimal")
@@ -302,7 +314,9 @@ def _resolve_decimal_odds(runner: dict) -> float:
             if 0.005 < bd_f < 1.0:
                 return round(1.0 / bd_f, 2)  # probability → decimal
         except (TypeError, ValueError):
-            import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in app/services/sqpe_v17_service.py')
+            import logging as _lg
+
+            _lg.getLogger(__name__).debug("Swallowed exception in app/services/sqpe_v17_service.py")
             pass
 
     sp_str = runner.get("sp")

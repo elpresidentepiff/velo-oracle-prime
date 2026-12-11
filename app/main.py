@@ -3042,8 +3042,11 @@ async def governed_card(date: str = Query(default=None), allow_fallback: bool = 
     if not _needs_sync and _is_today and verdict_path.exists():
         try:
             import json as _json_check
+
             _sample = _json_check.loads(verdict_path.read_text(encoding="utf-8"))
-            _rows_sample = _sample if isinstance(_sample, list) else _sample.get("verdicts") or _sample.get("rows") or []
+            _rows_sample = (
+                _sample if isinstance(_sample, list) else _sample.get("verdicts") or _sample.get("rows") or []
+            )
             # Only re-sync if the existing file is flat Supabase format (no course/top fields).
             if _rows_sample and not any(r.get("course") or r.get("top") for r in _rows_sample[:3]):
                 _needs_sync = True
@@ -3491,6 +3494,7 @@ async def governed_card(date: str = Query(default=None), allow_fallback: bool = 
     def _build_verdict_explanation(top: dict, course: str, verdict_row: dict) -> str:
         try:
             from src.intelligence.explanation_generator import generate_decision_explanation as _gen
+
             race_ctx = {
                 "course": course,
                 "going": top.get("going") or verdict_row.get("going") or "",
