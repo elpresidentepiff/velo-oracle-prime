@@ -483,6 +483,8 @@ def _build_governed_card_from_two_lane_readiness(date_str: str) -> dict | None:
 
     shadow_map = _load_radical_shadow_for_date(date_str)
     deep_agent_map = _load_deep_race_agent_for_date(date_str)
+    tri_lane_map = _load_tri_lane_for_date(date_str)
+    course_master_map = _load_course_master_for_date(date_str)
     old_velo_map = _load_old_velo_for_date(date_str)
 
     verdicts = []
@@ -508,6 +510,10 @@ def _build_governed_card_from_two_lane_readiness(date_str: str) -> dict | None:
         da = deep_agent_map.get(horse_key, {})
         da_agent = da.get("agent") or {}
         da_evidence = da.get("evidence") or {}
+
+        tl = tri_lane_map.get(race_id, {})
+        course_key = (row.get("course") or "").lower().replace(" ", "").replace("-", "")
+        cm = course_master_map.get(course_key, {})
 
         ov = old_velo_map.get(horse_key, {})
 
@@ -559,6 +565,19 @@ def _build_governed_card_from_two_lane_readiness(date_str: str) -> dict | None:
             "deep_agent_support_tags": da.get("support_tags") or da_agent.get("support_tags") or [],
             "deep_agent_risk_tags": da.get("risk_tags") or da_agent.get("risk_tags") or [],
             "deep_agent_danger_horses": da.get("danger_horses") or [],
+            # Tri-Lane V2
+            "tri_lane_action": tl.get("final_action"),
+            "tri_lane_reasons": tl.get("reasons") or [],
+            "tri_lane_ruleset": tl.get("ruleset"),
+            "tri_lane_paper_only": tl.get("paper_only"),
+            "tri_lane_live_execution_allowed": tl.get("live_execution_allowed"),
+            "tri_review_priority": tl.get("review_priority"),
+            # Course Master
+            "course_master_action": cm.get("master_action"),
+            "course_master_confidence": cm.get("master_confidence"),
+            "course_master_score": cm.get("master_score"),
+            "course_master_warnings": cm.get("warnings") or [],
+            "course_master_reasons": cm.get("reasons") or [],
             # Old VÉLØ
             "old_velo_slots": ov.get("old_velo_slots") or [],
             "old_velo_vp": ov.get("old_velo_vp"),
@@ -621,6 +640,34 @@ def _load_radical_shadow_for_date(date_str: str) -> dict:
         return {}
     decisions = data.get("decisions", [])
     return {str(d["race_id"]): d for d in decisions if d.get("race_id")}
+
+
+def _load_tri_lane_for_date(date_str: str) -> dict:
+    """Load tri-lane stress test keyed by race_id → tri_lane sub-dict."""
+    date_tag = date_str.replace("-", "_")
+    path = ROOT / "data" / "reports" / f"tri_lane_stress_test_{date_tag}_v2.json"
+    data = _load_json(path, {})
+    if not data:
+        return {}
+    result: dict = {}
+    for row in data.get("races") or []:
+        rid = str(row.get("race_id") or "")
+        if not rid:
+            continue
+        tl = row.get("tri_lane") or {}
+        result[rid] = tl
+        result[rid.lstrip("rp_")] = tl
+    return result
+
+
+def _load_course_master_for_date(date_str: str) -> dict:
+    """Load course master keyed by normalised course name → master dict."""
+    date_tag = date_str.replace("-", "_")
+    path = ROOT / "data" / "reports" / f"course_master_{date_tag}.json"
+    data = _load_json(path, {})
+    if not data:
+        return {}
+    return {k: v for k, v in (data.get("today_courses") or {}).items()}
 
 
 def _build_no_rpr_race_map(rows: list[dict]) -> dict:
@@ -706,6 +753,8 @@ def _build_governed_card_from_live_snapshots(date_str: str) -> dict | None:
     no_rpr_map = _build_no_rpr_race_map(rows)
     shadow_map = _load_radical_shadow_for_date(date_str)
     deep_agent_map = _load_deep_race_agent_for_date(date_str)
+    tri_lane_map = _load_tri_lane_for_date(date_str)
+    course_master_map = _load_course_master_for_date(date_str)
     old_velo_map = _load_old_velo_for_date(date_str)
 
     # Load New Build two-lane Lane A top3 per race
@@ -764,6 +813,9 @@ def _build_governed_card_from_live_snapshots(date_str: str) -> dict | None:
         da_snap = deep_agent_map.get(horse_key_snap, {})
         da_agent_snap = da_snap.get("agent") or {}
         da_evidence_snap = da_snap.get("evidence") or {}
+        tl_snap = tri_lane_map.get(rid, {})
+        cm_course_key = (row.get("course") or "").lower().replace(" ", "").replace("-", "")
+        cm_snap = course_master_map.get(cm_course_key, {})
         ov_snap = old_velo_map.get(horse_key_snap, {})
 
         verdicts.append({
@@ -839,6 +891,19 @@ def _build_governed_card_from_live_snapshots(date_str: str) -> dict | None:
             "old_velo_slots": ov_snap.get("old_velo_slots") or [],
             "old_velo_vp": ov_snap.get("old_velo_vp"),
             "old_velo_tier": ov_snap.get("old_velo_tier"),
+            # Tri-Lane V2
+            "tri_lane_action": tl_snap.get("final_action"),
+            "tri_lane_reasons": tl_snap.get("reasons") or [],
+            "tri_lane_ruleset": tl_snap.get("ruleset"),
+            "tri_lane_paper_only": tl_snap.get("paper_only"),
+            "tri_lane_live_execution_allowed": tl_snap.get("live_execution_allowed"),
+            "tri_review_priority": tl_snap.get("review_priority"),
+            # Course Master
+            "course_master_action": cm_snap.get("master_action"),
+            "course_master_confidence": cm_snap.get("master_confidence"),
+            "course_master_score": cm_snap.get("master_score"),
+            "course_master_warnings": cm_snap.get("warnings") or [],
+            "course_master_reasons": cm_snap.get("reasons") or [],
         })
 
     verdicts.sort(key=lambda x: (x.get("off_time") or "", x.get("course") or "", x.get("rank") or 99))
