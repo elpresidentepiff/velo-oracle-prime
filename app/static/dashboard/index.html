@@ -4376,6 +4376,36 @@ function renderRaceCards(rows, toMin, ovVerdicts, threeOptData) {
     }
     html += '</div>'; // end NB Lane C
 
+    // Additional model lanes use only a race-id or unambiguous course/time
+    // match. Do not use the horse-name fallback: a horse alone is not a race
+    // identity and could display a stale or unrelated suggestion.
+    const strictRaceRows = canonicalModelsByRaceId.get(String(rid)) || [];
+    const strictCourseRows = canonicalModelsByCourseTime.get(
+      normalizeCourseKey(r0.course) + '::' + nbTimeKey(r0.off_time)
+    ) || [];
+    const courseRaceIds = new Set(strictCourseRows.map(row => String(row.race_id || '')).filter(Boolean));
+    const verifiedModelRows = strictRaceRows.length ? strictRaceRows :
+      (courseRaceIds.size === 1 ? strictCourseRows : []);
+    [
+      ['NEW_BUILD_LANE_B_MODEL', 'NEW BUILD · LANE B'],
+      ['MDS_HEAVY_SHADOW_V1', 'MDS HEAVY'],
+      ['MIDPRICE_SPECIALIST_SHADOW', 'MIDPRICE SPECIALIST'],
+    ].forEach(([model, label]) => {
+      const picks = verifiedModelRows
+        .filter(row => row.model_label === model && Number(row.rank) >= 1 && Number(row.rank) <= 3 && row.horse)
+        .sort((a, b) => Number(a.rank) - Number(b.rank));
+      html += '<div class="tl-lane">';
+      html += `<div class="tl-lane-header"><span class="tl-lane-label-nb">${label}</span><span class="rc-full-field-note">SHADOW · STORED RANKING</span></div>`;
+      if (!picks.length) {
+        html += '<div class="tl-lane-empty">No verified capture for this race and date</div>';
+      } else {
+        picks.forEach(pick => {
+          html += `<div class="rc-runner" style="margin-top:4px"><span class="rc-rank">#${esc(String(pick.rank))}</span><span style="color:var(--fg-primary);flex:1">${esc(pick.horse)}</span></div>`;
+        });
+      }
+      html += '</div>';
+    });
+
     // ── PRIME and Market Blind Core lanes ──────────────────────────
     // These are shown explicitly instead of making the operator infer Prime
     // from the legacy OLD VELO role.  A missing Market Blind packet is a real
