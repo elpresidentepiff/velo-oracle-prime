@@ -1,68 +1,80 @@
 {
-  "generated_at": "2026-08-02T19:47:14.845669Z",
+  "generated_at": "2026-12-11T09:15:51.099173Z",
   "status": "PASS",
   "queue_path": "/mnt/c/Users/puror/velo-oracle-prime/data/new_build/rp_scrape_queue/passport_queue_latest.jsonl",
   "next_batch_url_list": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_url_lists/passport_bank_next_batch_latest.txt",
-  "queued_horses": 22304,
-  "queued_for_capture": 4447,
-  "next_batch_limit": 500,
-  "next_batch_count": 500,
-  "captured_profiles": 8049,
-  "parsed_passports": 8049,
-  "total_passports_after_run": 8177,
+  "queued_horses": 31388,
+  "queued_for_capture": 70,
+  "next_batch_limit": 400,
+  "next_batch_count": 70,
+  "captured_profiles": 15963,
+  "parsed_passports": 15963,
+  "total_passports_after_run": 20050,
   "duplicates": 0,
   "failures": 0,
   "no_form_history_horses": 0,
-  "upcoming_race_coverage": 12471,
+  "upcoming_race_coverage": 14023,
   "big_race_entries_coverage": 0,
   "rpr_violations": 0,
   "status_counts": {
-    "PASSPORT_EXISTS": 8049,
-    "QUEUED_FOR_CAPTURE": 4447,
-    "NEEDS_SOURCE_REVIEW": 9808
+    "PASSPORT_EXISTS": 15963,
+    "QUEUED_FOR_CAPTURE": 70,
+    "NEEDS_SOURCE_REVIEW": 15355
   },
   "source_counts": {
-    "upcoming_racecard": 12471,
-    "current_racecard": 7,
-    "raw_profile_link_review": 9826
+    "racing_imminent": 493,
+    "upcoming_racecard": 13530,
+    "current_racecard": 14,
+    "recent_profile_capture": 1530,
+    "raw_profile_link_review": 15821
   },
   "source_member_counts": {
-    "current_racecard": 753,
-    "upcoming_racecard": 12471,
-    "raw_profile_link_review": 19151,
-    "recent_profile_capture": 1589
+    "raw_profile_link_review": 29684,
+    "racing_imminent": 493,
+    "upcoming_racecard": 14023,
+    "recent_profile_capture": 8574,
+    "current_racecard": 698
   },
   "priority_counts": {
-    "10": 12471,
-    "20": 7,
-    "80": 9826
+    "1": 493,
+    "10": 13530,
+    "20": 14,
+    "50": 1530,
+    "80": 15821
   },
   "top_reasons": {
-    "UPCOMING_RACECARD_RUNNER": 12274,
-    "RAW_PROFILE_LINK_NEEDS_RUNNER_SOURCE_REVIEW": 9826,
-    "UPCOMING_RACECARD_PROFILE": 197,
-    "CURRENT_RACECARD_RUNNER": 7
+    "RAW_PROFILE_LINK_NEEDS_RUNNER_SOURCE_REVIEW": 15821,
+    "UPCOMING_RACECARD_RUNNER": 13145,
+    "RECENT_PROFILE_CAPTURE_PROFILE": 1530,
+    "RACING_WITHIN_48H": 493,
+    "UPCOMING_RACECARD_PROFILE": 385,
+    "CURRENT_RACECARD_RUNNER": 14
   },
   "next_batch_sample": [
     {
-      "rp_uid": "7935067",
-      "name": "Abdulhamid",
-      "source": "upcoming_racecard",
+      "rp_uid": "10117434",
+      "name": "Al Leith Tornado",
+      "source": "racing_imminent",
       "sources": [
         {
           "source": "upcoming_racecard",
-          "date": "2026-07-19",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-07-19/racecard_injection.json"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-12-11/racecard_injection.json"
         },
         {
           "source": "raw_profile_link_review",
-          "date": "2026-07-19",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-07-19/003_racecards_440_hoppegarten_2026_07_19_925207_618f836f6507.html"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-12-11/004_racecards_1231_meydan_2026_12_11_935354_6616bb864a54.html"
+        },
+        {
+          "source": "racing_imminent",
+          "date": "2026-12-11",
+          "file": "racecard_MEYDAN_2026-12-11.json"
         }
       ],
-      "priority": 10,
-      "profile_url": "https://www.racingpost.com/profile/horse/7935067/abdulhamid/form",
-      "reason": "UPCOMING_RACECARD_RUNNER",
+      "priority": 1,
+      "profile_url": "https://www.racingpost.com/profile/horse/10117434/al-leith-tornado/form",
+      "reason": "RACING_WITHIN_48H",
       "status": "QUEUED_FOR_CAPTURE",
       "already_captured": false,
       "already_passported": false,
@@ -80,29 +92,29 @@
       "rpr_policy": "RPR_ARCHIVE_ONLY_EXCLUDED_FROM_VELO"
     },
     {
-      "rp_uid": "6238173",
-      "name": "Ablon",
-      "source": "upcoming_racecard",
+      "rp_uid": "9796158",
+      "name": "Amorcito",
+      "source": "racing_imminent",
       "sources": [
         {
           "source": "upcoming_racecard",
-          "date": "2026-07-18",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-07-18/racecard_injection.json"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-12-11/racecard_injection.json"
         },
         {
           "source": "raw_profile_link_review",
-          "date": "2026-07-18",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-07-18/044_racecards_40_nottingham_2026_07_18_924361_67ffe8db5cde.html"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-12-11/011_racecards_1138_dundalk_aw_2026_12_11_935254_1d28eae6ce67.html"
         },
         {
-          "source": "raw_profile_link_review",
-          "date": "rp-results-2026-07-18-final",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/rp-results-2026-07-18-final/047_results_40_nottingham_2026_07_18_924361_488587b20620.html"
+          "source": "racing_imminent",
+          "date": "2026-12-11",
+          "file": "racecard_DUN_2026-12-11.json"
         }
       ],
-      "priority": 10,
-      "profile_url": "https://www.racingpost.com/profile/horse/6238173/ablon/form",
-      "reason": "UPCOMING_RACECARD_RUNNER",
+      "priority": 1,
+      "profile_url": "https://www.racingpost.com/profile/horse/9796158/amorcito/form",
+      "reason": "RACING_WITHIN_48H",
       "status": "QUEUED_FOR_CAPTURE",
       "already_captured": false,
       "already_passported": false,
@@ -120,39 +132,34 @@
       "rpr_policy": "RPR_ARCHIVE_ONLY_EXCLUDED_FROM_VELO"
     },
     {
-      "rp_uid": "6220013",
-      "name": "Abu Shomran (Gb)",
-      "source": "upcoming_racecard",
+      "rp_uid": "5761795",
+      "name": "Anariza",
+      "source": "racing_imminent",
       "sources": [
         {
           "source": "upcoming_racecard",
-          "date": "2026-07-16",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-07-16/racecard_injection.json"
-        },
-        {
-          "source": "upcoming_racecard",
-          "date": "2026-07-16",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-07-16_merged/racecard_injection.json"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-12-11/racecard_injection.json"
         },
         {
           "source": "raw_profile_link_review",
-          "date": "2026-07-16",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-07-16/001_racecards_1322_chepstow_gb_2026_07_16_924778_67222212d495.html"
+          "date": "2026-11-01",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-11-01/017_racecards_26_huntingdon_2026_11_01_929414_071db85a6855.html"
         },
         {
           "source": "raw_profile_link_review",
-          "date": "2026-07-16_merged",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-07-16_merged/001_racecards_1322_chepstow_gb_2026_07_16_924778_67222212d495.html"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-12-11/034_racecards_4_bangor_on_dee_2026_12_11_932782_f3c97526f0b4.html"
         },
         {
-          "source": "raw_profile_link_review",
-          "date": "rp-results-2026-07-16",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/rp-results-2026-07-16/049_results_1322_chepstow_gb_2026_07_16_924778_d3f73eaf5e97.html"
+          "source": "racing_imminent",
+          "date": "2026-12-11",
+          "file": "racecard_BANGOR-ON-DEE_2026-12-11.json"
         }
       ],
-      "priority": 10,
-      "profile_url": "https://www.racingpost.com/profile/horse/6220013/abu-shomran-gb/form",
-      "reason": "UPCOMING_RACECARD_RUNNER",
+      "priority": 1,
+      "profile_url": "https://www.racingpost.com/profile/horse/5761795/anariza/form",
+      "reason": "RACING_WITHIN_48H",
       "status": "QUEUED_FOR_CAPTURE",
       "already_captured": false,
       "already_passported": false,
@@ -170,44 +177,29 @@
       "rpr_policy": "RPR_ARCHIVE_ONLY_EXCLUDED_FROM_VELO"
     },
     {
-      "rp_uid": "7280723",
-      "name": "Acanto",
-      "source": "upcoming_racecard",
+      "rp_uid": "9281129",
+      "name": "Anniespatient",
+      "source": "racing_imminent",
       "sources": [
         {
           "source": "upcoming_racecard",
-          "date": "2026-07-14",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-07-14/racecard_injection.json"
-        },
-        {
-          "source": "upcoming_racecard",
-          "date": "2026-07-31",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-07-31/racecard_injection.json"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-12-11/racecard_injection.json"
         },
         {
           "source": "raw_profile_link_review",
-          "date": "2026-07-14",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-07-14/014_racecards_185_killarney_2026_07_14_924638_4e91e1bf8943.html"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-12-11/037_racecards_4_bangor_on_dee_2026_12_11_935350_048cb6baf1c7.html"
         },
         {
-          "source": "raw_profile_link_review",
-          "date": "2026-07-31",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-07-31/025_racecards_183_galway_2026_07_31_925539_a901ba82558d.html"
-        },
-        {
-          "source": "raw_profile_link_review",
-          "date": "rp-results-2026-07-14",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/rp-results-2026-07-14/017_results_185_killarney_2026_07_14_924638_9267c38c515a.html"
-        },
-        {
-          "source": "raw_profile_link_review",
-          "date": "rp-results-2026-07-31",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/rp-results-2026-07-31/025_results_183_galway_2026_07_31_925539_c6cb82e4750a.html"
+          "source": "racing_imminent",
+          "date": "2026-12-11",
+          "file": "racecard_BANGOR-ON-DEE_2026-12-11.json"
         }
       ],
-      "priority": 10,
-      "profile_url": "https://www.racingpost.com/profile/horse/7280723/acanto/form",
-      "reason": "UPCOMING_RACECARD_RUNNER",
+      "priority": 1,
+      "profile_url": "https://www.racingpost.com/profile/horse/9281129/anniespatient/form",
+      "reason": "RACING_WITHIN_48H",
       "status": "QUEUED_FOR_CAPTURE",
       "already_captured": false,
       "already_passported": false,
@@ -225,24 +217,29 @@
       "rpr_policy": "RPR_ARCHIVE_ONLY_EXCLUDED_FROM_VELO"
     },
     {
-      "rp_uid": "9554516",
-      "name": "Activity",
-      "source": "upcoming_racecard",
+      "rp_uid": "7639437",
+      "name": "Arjwan",
+      "source": "racing_imminent",
       "sources": [
         {
           "source": "upcoming_racecard",
-          "date": "2026-07-23",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-07-23/racecard_injection.json"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-12-11/racecard_injection.json"
         },
         {
           "source": "raw_profile_link_review",
-          "date": "2026-07-23",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-07-23/013_racecards_187_leopardstown_2026_07_23_925217_c8ec339cca93.html"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-12-11/023_racecards_394_southwell_aw_2026_12_11_932974_dfdd47ffff78.html"
+        },
+        {
+          "source": "racing_imminent",
+          "date": "2026-12-11",
+          "file": "racecard_STH_2026-12-11.json"
         }
       ],
-      "priority": 10,
-      "profile_url": "https://www.racingpost.com/profile/horse/9554516/activity/form",
-      "reason": "UPCOMING_RACECARD_RUNNER",
+      "priority": 1,
+      "profile_url": "https://www.racingpost.com/profile/horse/7639437/arjwan/form",
+      "reason": "RACING_WITHIN_48H",
       "status": "QUEUED_FOR_CAPTURE",
       "already_captured": false,
       "already_passported": false,
@@ -260,39 +257,29 @@
       "rpr_policy": "RPR_ARCHIVE_ONLY_EXCLUDED_FROM_VELO"
     },
     {
-      "rp_uid": "9490320",
-      "name": "Ad Lib",
-      "source": "upcoming_racecard",
+      "rp_uid": "10115734",
+      "name": "Artemis Moon",
+      "source": "racing_imminent",
       "sources": [
         {
           "source": "upcoming_racecard",
-          "date": "2026-07-16",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-07-16/racecard_injection.json"
-        },
-        {
-          "source": "upcoming_racecard",
-          "date": "2026-07-16",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-07-16_merged/racecard_injection.json"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-12-11/racecard_injection.json"
         },
         {
           "source": "raw_profile_link_review",
-          "date": "2026-07-16",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-07-16/014_racecards_17_epsom_2026_07_16_923115_7286487519e9.html"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-12-11/032_racecards_4_bangor_on_dee_2026_12_11_932780_860e9d2f799b.html"
         },
         {
-          "source": "raw_profile_link_review",
-          "date": "2026-07-16_merged",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-07-16_merged/014_racecards_17_epsom_2026_07_16_923115_7286487519e9.html"
-        },
-        {
-          "source": "raw_profile_link_review",
-          "date": "rp-results-2026-07-16",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/rp-results-2026-07-16/014_results_17_epsom_2026_07_16_923115_c1bd1581b712.html"
+          "source": "racing_imminent",
+          "date": "2026-12-11",
+          "file": "racecard_BANGOR-ON-DEE_2026-12-11.json"
         }
       ],
-      "priority": 10,
-      "profile_url": "https://www.racingpost.com/profile/horse/9490320/ad-lib/form",
-      "reason": "UPCOMING_RACECARD_RUNNER",
+      "priority": 1,
+      "profile_url": "https://www.racingpost.com/profile/horse/10115734/artemis-moon/form",
+      "reason": "RACING_WITHIN_48H",
       "status": "QUEUED_FOR_CAPTURE",
       "already_captured": false,
       "already_passported": false,
@@ -310,29 +297,29 @@
       "rpr_policy": "RPR_ARCHIVE_ONLY_EXCLUDED_FROM_VELO"
     },
     {
-      "rp_uid": "5711170",
-      "name": "Addragoole",
-      "source": "upcoming_racecard",
+      "rp_uid": "3910353",
+      "name": "Assessment",
+      "source": "racing_imminent",
       "sources": [
         {
           "source": "upcoming_racecard",
-          "date": "2026-07-31",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-07-31/racecard_injection.json"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-12-11/racecard_injection.json"
         },
         {
           "source": "raw_profile_link_review",
-          "date": "2026-07-31",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-07-31/024_racecards_183_galway_2026_07_31_925538_7ffba4277cfb.html"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-12-11/027_racecards_394_southwell_aw_2026_12_11_932978_e04c1dc9738f.html"
         },
         {
-          "source": "raw_profile_link_review",
-          "date": "rp-results-2026-07-31",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/rp-results-2026-07-31/024_results_183_galway_2026_07_31_925538_595e4cfa37ae.html"
+          "source": "racing_imminent",
+          "date": "2026-12-11",
+          "file": "racecard_STH_2026-12-11.json"
         }
       ],
-      "priority": 10,
-      "profile_url": "https://www.racingpost.com/profile/horse/5711170/addragoole/form",
-      "reason": "UPCOMING_RACECARD_RUNNER",
+      "priority": 1,
+      "profile_url": "https://www.racingpost.com/profile/horse/3910353/assessment/form",
+      "reason": "RACING_WITHIN_48H",
       "status": "QUEUED_FOR_CAPTURE",
       "already_captured": false,
       "already_passported": false,
@@ -350,24 +337,29 @@
       "rpr_policy": "RPR_ARCHIVE_ONLY_EXCLUDED_FROM_VELO"
     },
     {
-      "rp_uid": "9531364",
-      "name": "Admired Beauty",
-      "source": "upcoming_racecard",
+      "rp_uid": "10116202",
+      "name": "Azayna",
+      "source": "racing_imminent",
       "sources": [
         {
           "source": "upcoming_racecard",
-          "date": "2026-07-19",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-07-19/racecard_injection.json"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-12-11/racecard_injection.json"
         },
         {
           "source": "raw_profile_link_review",
-          "date": "2026-07-19",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-07-19/005_racecards_178_curragh_2026_07_19_924774_d84f19235f27.html"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-12-11/022_racecards_394_southwell_aw_2026_12_11_932973_2f325f8e26dc.html"
+        },
+        {
+          "source": "racing_imminent",
+          "date": "2026-12-11",
+          "file": "racecard_STH_2026-12-11.json"
         }
       ],
-      "priority": 10,
-      "profile_url": "https://www.racingpost.com/profile/horse/9531364/admired-beauty/form",
-      "reason": "UPCOMING_RACECARD_RUNNER",
+      "priority": 1,
+      "profile_url": "https://www.racingpost.com/profile/horse/10116202/azayna/form",
+      "reason": "RACING_WITHIN_48H",
       "status": "QUEUED_FOR_CAPTURE",
       "already_captured": false,
       "already_passported": false,
@@ -385,29 +377,29 @@
       "rpr_policy": "RPR_ARCHIVE_ONLY_EXCLUDED_FROM_VELO"
     },
     {
-      "rp_uid": "9046199",
-      "name": "Adonius",
-      "source": "upcoming_racecard",
+      "rp_uid": "8821470",
+      "name": "Aztec Rose",
+      "source": "racing_imminent",
       "sources": [
         {
           "source": "upcoming_racecard",
-          "date": "2026-07-29",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/live-full-racepages-2026-07-29/racecard_injection.json"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-12-11/racecard_injection.json"
         },
         {
           "source": "raw_profile_link_review",
-          "date": "live-full-racepages-2026-07-29",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/live-full-racepages-2026-07-29/010_racecards_21_goodwood_2026_07_29_923933_aa2f63521838.html"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-12-11/003_racecards_1231_meydan_2026_12_11_935353_9039a9eb7108.html"
         },
         {
-          "source": "raw_profile_link_review",
-          "date": "rp-results-2026-07-29",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/rp-results-2026-07-29/010_results_21_goodwood_2026_07_29_923933_9ed6ebed8500.html"
+          "source": "racing_imminent",
+          "date": "2026-12-11",
+          "file": "racecard_MEYDAN_2026-12-11.json"
         }
       ],
-      "priority": 10,
-      "profile_url": "https://www.racingpost.com/profile/horse/9046199/adonius/form",
-      "reason": "UPCOMING_RACECARD_RUNNER",
+      "priority": 1,
+      "profile_url": "https://www.racingpost.com/profile/horse/8821470/aztec-rose/form",
+      "reason": "RACING_WITHIN_48H",
       "status": "QUEUED_FOR_CAPTURE",
       "already_captured": false,
       "already_passported": false,
@@ -425,29 +417,29 @@
       "rpr_policy": "RPR_ARCHIVE_ONLY_EXCLUDED_FROM_VELO"
     },
     {
-      "rp_uid": "8881261",
-      "name": "Agrippa",
-      "source": "upcoming_racecard",
+      "rp_uid": "10117208",
+      "name": "Beau Chastang",
+      "source": "racing_imminent",
       "sources": [
         {
           "source": "upcoming_racecard",
-          "date": "2026-07-18",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-07-18/racecard_injection.json"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-12-11/racecard_injection.json"
         },
         {
           "source": "raw_profile_link_review",
-          "date": "2026-07-18",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-07-18/042_racecards_36_newbury_2026_07_18_923177_d558f5bca4e1.html"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-12-11/016_racecards_15_doncaster_2026_12_11_932800_a8b73195820f.html"
         },
         {
-          "source": "raw_profile_link_review",
-          "date": "rp-results-2026-07-18-final",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/rp-results-2026-07-18-final/045_results_36_newbury_2026_07_18_923177_ce84ceaee167.html"
+          "source": "racing_imminent",
+          "date": "2026-12-11",
+          "file": "racecard_DON_2026-12-11.json"
         }
       ],
-      "priority": 10,
-      "profile_url": "https://www.racingpost.com/profile/horse/8881261/agrippa/form",
-      "reason": "UPCOMING_RACECARD_RUNNER",
+      "priority": 1,
+      "profile_url": "https://www.racingpost.com/profile/horse/10117208/beau-chastang/form",
+      "reason": "RACING_WITHIN_48H",
       "status": "QUEUED_FOR_CAPTURE",
       "already_captured": false,
       "already_passported": false,
@@ -465,29 +457,29 @@
       "rpr_policy": "RPR_ARCHIVE_ONLY_EXCLUDED_FROM_VELO"
     },
     {
-      "rp_uid": "9535726",
-      "name": "Aibar",
-      "source": "upcoming_racecard",
+      "rp_uid": "7378601",
+      "name": "Belaya River",
+      "source": "racing_imminent",
       "sources": [
         {
           "source": "upcoming_racecard",
-          "date": "2026-08-02",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-08-02/racecard_injection.json"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-12-11/racecard_injection.json"
         },
         {
           "source": "raw_profile_link_review",
-          "date": "2026-08-02",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-08-02/003_racecards_206_deauville_2026_08_02_926119_b59ad9eeafcd.html"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-12-11/019_racecards_15_doncaster_2026_12_11_932803_f5f3a1ef6378.html"
         },
         {
-          "source": "raw_profile_link_review",
-          "date": "rp-results-2026-07-12-final",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/rp-results-2026-07-12-final/022_results_2026_07_12_7866e1e182c9.html"
+          "source": "racing_imminent",
+          "date": "2026-12-11",
+          "file": "racecard_DON_2026-12-11.json"
         }
       ],
-      "priority": 10,
-      "profile_url": "https://www.racingpost.com/profile/horse/9535726/aibar/form",
-      "reason": "UPCOMING_RACECARD_RUNNER",
+      "priority": 1,
+      "profile_url": "https://www.racingpost.com/profile/horse/7378601/belaya-river/form",
+      "reason": "RACING_WITHIN_48H",
       "status": "QUEUED_FOR_CAPTURE",
       "already_captured": false,
       "already_passported": false,
@@ -505,29 +497,29 @@
       "rpr_policy": "RPR_ARCHIVE_ONLY_EXCLUDED_FROM_VELO"
     },
     {
-      "rp_uid": "6318960",
-      "name": "Akashaa",
-      "source": "upcoming_racecard",
+      "rp_uid": "10114468",
+      "name": "Beyond Debate",
+      "source": "racing_imminent",
       "sources": [
         {
           "source": "upcoming_racecard",
-          "date": "2026-07-22",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-07-22/racecard_injection.json"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-12-11/racecard_injection.json"
         },
         {
           "source": "raw_profile_link_review",
-          "date": "2026-07-22",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-07-22/014_racecards_192_naas_2026_07_22_925236_beda8a4ba7f3.html"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-12-11/008_racecards_1231_meydan_2026_12_11_935358_eb74fdc76373.html"
         },
         {
-          "source": "raw_profile_link_review",
-          "date": "rp-results-2026-07-12-dundalk",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/rp-results-2026-07-12-dundalk/004_results_1138_dundalk_aw_2026_07_12_924521_c10fc7756a0d.html"
+          "source": "racing_imminent",
+          "date": "2026-12-11",
+          "file": "racecard_MEYDAN_2026-12-11.json"
         }
       ],
-      "priority": 10,
-      "profile_url": "https://www.racingpost.com/profile/horse/6318960/akashaa/form",
-      "reason": "UPCOMING_RACECARD_RUNNER",
+      "priority": 1,
+      "profile_url": "https://www.racingpost.com/profile/horse/10114468/beyond-debate/form",
+      "reason": "RACING_WITHIN_48H",
       "status": "QUEUED_FOR_CAPTURE",
       "already_captured": false,
       "already_passported": false,
@@ -545,39 +537,29 @@
       "rpr_policy": "RPR_ARCHIVE_ONLY_EXCLUDED_FROM_VELO"
     },
     {
-      "rp_uid": "9544210",
-      "name": "Al Samsama",
-      "source": "upcoming_racecard",
+      "rp_uid": "4739611",
+      "name": "Big City Roller",
+      "source": "racing_imminent",
       "sources": [
         {
           "source": "upcoming_racecard",
-          "date": "2026-07-17",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-07-17/racecard_injection.json"
-        },
-        {
-          "source": "upcoming_racecard",
-          "date": "2026-07-17",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-07-17_merged/racecard_injection.json"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-12-11/racecard_injection.json"
         },
         {
           "source": "raw_profile_link_review",
-          "date": "2026-07-17",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-07-17/034_racecards_36_newbury_2026_07_17_923170_5429b8f53cb4.html"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-12-11/030_racecards_4_bangor_on_dee_2026_12_11_932778_5b43c7c99dea.html"
         },
         {
-          "source": "raw_profile_link_review",
-          "date": "2026-07-17_merged",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-07-17_merged/034_racecards_36_newbury_2026_07_17_923170_5429b8f53cb4.html"
-        },
-        {
-          "source": "raw_profile_link_review",
-          "date": "rp-results-2026-07-17-final",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/rp-results-2026-07-17-final/041_results_36_newbury_2026_07_17_923170_659f67d6dbe6.html"
+          "source": "racing_imminent",
+          "date": "2026-12-11",
+          "file": "racecard_BANGOR-ON-DEE_2026-12-11.json"
         }
       ],
-      "priority": 10,
-      "profile_url": "https://www.racingpost.com/profile/horse/9544210/al-samsama/form",
-      "reason": "UPCOMING_RACECARD_RUNNER",
+      "priority": 1,
+      "profile_url": "https://www.racingpost.com/profile/horse/4739611/big-city-roller/form",
+      "reason": "RACING_WITHIN_48H",
       "status": "QUEUED_FOR_CAPTURE",
       "already_captured": false,
       "already_passported": false,
@@ -595,39 +577,29 @@
       "rpr_policy": "RPR_ARCHIVE_ONLY_EXCLUDED_FROM_VELO"
     },
     {
-      "rp_uid": "4483044",
-      "name": "Al Sayah",
-      "source": "upcoming_racecard",
+      "rp_uid": "5017660",
+      "name": "Billy Webster",
+      "source": "racing_imminent",
       "sources": [
         {
           "source": "upcoming_racecard",
-          "date": "2026-07-17",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-07-17/racecard_injection.json"
-        },
-        {
-          "source": "upcoming_racecard",
-          "date": "2026-07-17",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-07-17_merged/racecard_injection.json"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-12-11/racecard_injection.json"
         },
         {
           "source": "raw_profile_link_review",
-          "date": "2026-07-17",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-07-17/036_racecards_40_nottingham_2026_07_17_923141_015d3d9f5eea.html"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-12-11/006_racecards_1231_meydan_2026_12_11_935356_93420b3bcc7b.html"
         },
         {
-          "source": "raw_profile_link_review",
-          "date": "2026-07-17_merged",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-07-17_merged/036_racecards_40_nottingham_2026_07_17_923141_015d3d9f5eea.html"
-        },
-        {
-          "source": "raw_profile_link_review",
-          "date": "rp-results-2026-07-17-final",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/rp-results-2026-07-17-final/043_results_40_nottingham_2026_07_17_923141_2acdfd726345.html"
+          "source": "racing_imminent",
+          "date": "2026-12-11",
+          "file": "racecard_MEYDAN_2026-12-11.json"
         }
       ],
-      "priority": 10,
-      "profile_url": "https://www.racingpost.com/profile/horse/4483044/al-sayah/form",
-      "reason": "UPCOMING_RACECARD_RUNNER",
+      "priority": 1,
+      "profile_url": "https://www.racingpost.com/profile/horse/5017660/billy-webster/form",
+      "reason": "RACING_WITHIN_48H",
       "status": "QUEUED_FOR_CAPTURE",
       "already_captured": false,
       "already_passported": false,
@@ -645,29 +617,29 @@
       "rpr_policy": "RPR_ARCHIVE_ONLY_EXCLUDED_FROM_VELO"
     },
     {
-      "rp_uid": "7947743",
-      "name": "Al Zanati",
-      "source": "upcoming_racecard",
+      "rp_uid": "5353797",
+      "name": "Billytherealbigred",
+      "source": "racing_imminent",
       "sources": [
         {
           "source": "upcoming_racecard",
-          "date": "2026-07-18",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-07-18/racecard_injection.json"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-12-11/racecard_injection.json"
         },
         {
           "source": "raw_profile_link_review",
-          "date": "2026-07-18",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-07-18/038_racecards_36_newbury_2026_07_18_923173_26e9bff5483c.html"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-12-11/031_racecards_4_bangor_on_dee_2026_12_11_932779_f17adb10d5a6.html"
         },
         {
-          "source": "raw_profile_link_review",
-          "date": "rp-results-2026-07-18-final",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/rp-results-2026-07-18-final/041_results_36_newbury_2026_07_18_923173_eed063d4f7b2.html"
+          "source": "racing_imminent",
+          "date": "2026-12-11",
+          "file": "racecard_BANGOR-ON-DEE_2026-12-11.json"
         }
       ],
-      "priority": 10,
-      "profile_url": "https://www.racingpost.com/profile/horse/7947743/al-zanati/form",
-      "reason": "UPCOMING_RACECARD_RUNNER",
+      "priority": 1,
+      "profile_url": "https://www.racingpost.com/profile/horse/5353797/billytherealbigred/form",
+      "reason": "RACING_WITHIN_48H",
       "status": "QUEUED_FOR_CAPTURE",
       "already_captured": false,
       "already_passported": false,
@@ -685,24 +657,29 @@
       "rpr_policy": "RPR_ARCHIVE_ONLY_EXCLUDED_FROM_VELO"
     },
     {
-      "rp_uid": "9490299",
-      "name": "Alfinthesea",
-      "source": "upcoming_racecard",
+      "rp_uid": "7200239",
+      "name": "Blue Sky Dreaming",
+      "source": "racing_imminent",
       "sources": [
         {
           "source": "upcoming_racecard",
-          "date": "2026-07-21",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-07-21/racecard_injection.json"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-12-11/racecard_injection.json"
         },
         {
           "source": "raw_profile_link_review",
-          "date": "2026-07-21",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-07-21/009_racecards_175_ballinrobe_2026_07_21_925226_6d5bcb6e2e6c.html"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-12-11/034_racecards_4_bangor_on_dee_2026_12_11_932782_f3c97526f0b4.html"
+        },
+        {
+          "source": "racing_imminent",
+          "date": "2026-12-11",
+          "file": "racecard_BANGOR-ON-DEE_2026-12-11.json"
         }
       ],
-      "priority": 10,
-      "profile_url": "https://www.racingpost.com/profile/horse/9490299/alfinthesea/form",
-      "reason": "UPCOMING_RACECARD_RUNNER",
+      "priority": 1,
+      "profile_url": "https://www.racingpost.com/profile/horse/7200239/blue-sky-dreaming/form",
+      "reason": "RACING_WITHIN_48H",
       "status": "QUEUED_FOR_CAPTURE",
       "already_captured": false,
       "already_passported": false,
@@ -720,24 +697,29 @@
       "rpr_policy": "RPR_ARCHIVE_ONLY_EXCLUDED_FROM_VELO"
     },
     {
-      "rp_uid": "5237856",
-      "name": "Align The Stars",
-      "source": "upcoming_racecard",
+      "rp_uid": "10117336",
+      "name": "Bright Eyed Bear",
+      "source": "racing_imminent",
       "sources": [
         {
           "source": "upcoming_racecard",
-          "date": "2026-08-01",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-08-01/racecard_injection.json"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-12-11/racecard_injection.json"
         },
         {
           "source": "raw_profile_link_review",
-          "date": "2026-08-01",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-08-01/026_racecards_21_goodwood_2026_08_01_923951_69a59d274534.html"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-12-11/008_racecards_1138_dundalk_aw_2026_12_11_935251_832b12d51bc3.html"
+        },
+        {
+          "source": "racing_imminent",
+          "date": "2026-12-11",
+          "file": "racecard_DUN_2026-12-11.json"
         }
       ],
-      "priority": 10,
-      "profile_url": "https://www.racingpost.com/profile/horse/5237856/align-the-stars/form",
-      "reason": "UPCOMING_RACECARD_RUNNER",
+      "priority": 1,
+      "profile_url": "https://www.racingpost.com/profile/horse/10117336/bright-eyed-bear/form",
+      "reason": "RACING_WITHIN_48H",
       "status": "QUEUED_FOR_CAPTURE",
       "already_captured": false,
       "already_passported": false,
@@ -755,24 +737,29 @@
       "rpr_policy": "RPR_ARCHIVE_ONLY_EXCLUDED_FROM_VELO"
     },
     {
-      "rp_uid": "8881392",
-      "name": "All Angels",
-      "source": "upcoming_racecard",
+      "rp_uid": "8922456",
+      "name": "Camesawconkered",
+      "source": "racing_imminent",
       "sources": [
         {
           "source": "upcoming_racecard",
-          "date": "2026-07-20",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-07-20/racecard_injection.json"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-12-11/racecard_injection.json"
         },
         {
           "source": "raw_profile_link_review",
-          "date": "2026-07-20",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-07-20/029_racecards_93_windsor_2026_07_20_923229_8a8e726c7998.html"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-12-11/023_racecards_394_southwell_aw_2026_12_11_932974_dfdd47ffff78.html"
+        },
+        {
+          "source": "racing_imminent",
+          "date": "2026-12-11",
+          "file": "racecard_STH_2026-12-11.json"
         }
       ],
-      "priority": 10,
-      "profile_url": "https://www.racingpost.com/profile/horse/8881392/all-angels/form",
-      "reason": "UPCOMING_RACECARD_RUNNER",
+      "priority": 1,
+      "profile_url": "https://www.racingpost.com/profile/horse/8922456/camesawconkered/form",
+      "reason": "RACING_WITHIN_48H",
       "status": "QUEUED_FOR_CAPTURE",
       "already_captured": false,
       "already_passported": false,
@@ -790,29 +777,29 @@
       "rpr_policy": "RPR_ARCHIVE_ONLY_EXCLUDED_FROM_VELO"
     },
     {
-      "rp_uid": "8432194",
-      "name": "All Moonshine",
-      "source": "upcoming_racecard",
+      "rp_uid": "10117339",
+      "name": "Cleasai",
+      "source": "racing_imminent",
       "sources": [
         {
           "source": "upcoming_racecard",
-          "date": "2026-07-18",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-07-18/racecard_injection.json"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-12-11/racecard_injection.json"
         },
         {
           "source": "raw_profile_link_review",
-          "date": "2026-07-18",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-07-18/041_racecards_36_newbury_2026_07_18_923176_72911a7b68aa.html"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-12-11/012_racecards_1138_dundalk_aw_2026_12_11_935255_d6f180380c57.html"
         },
         {
-          "source": "raw_profile_link_review",
-          "date": "rp-results-2026-07-18-final",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/rp-results-2026-07-18-final/044_results_36_newbury_2026_07_18_923176_f6d5f331fab5.html"
+          "source": "racing_imminent",
+          "date": "2026-12-11",
+          "file": "racecard_DUN_2026-12-11.json"
         }
       ],
-      "priority": 10,
-      "profile_url": "https://www.racingpost.com/profile/horse/8432194/all-moonshine/form",
-      "reason": "UPCOMING_RACECARD_RUNNER",
+      "priority": 1,
+      "profile_url": "https://www.racingpost.com/profile/horse/10117339/cleasai/form",
+      "reason": "RACING_WITHIN_48H",
       "status": "QUEUED_FOR_CAPTURE",
       "already_captured": false,
       "already_passported": false,
@@ -830,39 +817,29 @@
       "rpr_policy": "RPR_ARCHIVE_ONLY_EXCLUDED_FROM_VELO"
     },
     {
-      "rp_uid": "9531382",
-      "name": "All Of A Sudden",
-      "source": "upcoming_racecard",
+      "rp_uid": "10115088",
+      "name": "Come With Me Now",
+      "source": "racing_imminent",
       "sources": [
         {
           "source": "upcoming_racecard",
-          "date": "2026-07-16",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-07-16/racecard_injection.json"
-        },
-        {
-          "source": "upcoming_racecard",
-          "date": "2026-07-16",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-07-16_merged/racecard_injection.json"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_parsed/2026-12-11/racecard_injection.json"
         },
         {
           "source": "raw_profile_link_review",
-          "date": "2026-07-16",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-07-16/026_racecards_185_killarney_2026_07_16_924635_0b86c27c6b88.html"
+          "date": "2026-12-11",
+          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-12-11/036_racecards_4_bangor_on_dee_2026_12_11_932784_949bb9f59db8.html"
         },
         {
-          "source": "raw_profile_link_review",
-          "date": "2026-07-16_merged",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/2026-07-16_merged/026_racecards_185_killarney_2026_07_16_924635_0b86c27c6b88.html"
-        },
-        {
-          "source": "raw_profile_link_review",
-          "date": "rp-results-2026-07-16",
-          "file": "/mnt/c/Users/puror/velo-oracle-prime/data/racing_post_account_raw/rp-results-2026-07-16/026_results_185_killarney_2026_07_16_924635_229556a9a01f.html"
+          "source": "racing_imminent",
+          "date": "2026-12-11",
+          "file": "racecard_BANGOR-ON-DEE_2026-12-11.json"
         }
       ],
-      "priority": 10,
-      "profile_url": "https://www.racingpost.com/profile/horse/9531382/all-of-a-sudden/form",
-      "reason": "UPCOMING_RACECARD_RUNNER",
+      "priority": 1,
+      "profile_url": "https://www.racingpost.com/profile/horse/10115088/come-with-me-now/form",
+      "reason": "RACING_WITHIN_48H",
       "status": "QUEUED_FOR_CAPTURE",
       "already_captured": false,
       "already_passported": false,
@@ -882,70 +859,430 @@
   ],
   "capture_batches": [
     {
-      "batch": "passport-bank-2026-07-08-1",
-      "html_files": 500,
+      "batch": "passport-bank-2026-09-08",
+      "html_files": 0,
+      "sidecar_json_files": 497,
+      "manifest_present": true
+    },
+    {
+      "batch": "passport-bank-2026-09-11",
+      "html_files": 0,
+      "sidecar_json_files": 495,
+      "manifest_present": true
+    },
+    {
+      "batch": "passport-bank-2026-09-13",
+      "html_files": 0,
+      "sidecar_json_files": 480,
+      "manifest_present": true
+    },
+    {
+      "batch": "passport-bank-2026-09-15",
+      "html_files": 0,
+      "sidecar_json_files": 33,
+      "manifest_present": true
+    },
+    {
+      "batch": "passport-bank-2026-09-16",
+      "html_files": 0,
+      "sidecar_json_files": 28,
+      "manifest_present": true
+    },
+    {
+      "batch": "passport-bank-2026-09-17",
+      "html_files": 0,
+      "sidecar_json_files": 43,
+      "manifest_present": true
+    },
+    {
+      "batch": "passport-bank-2026-09-18",
+      "html_files": 0,
+      "sidecar_json_files": 20,
+      "manifest_present": true
+    },
+    {
+      "batch": "passport-bank-2026-09-20",
+      "html_files": 0,
+      "sidecar_json_files": 151,
+      "manifest_present": true
+    },
+    {
+      "batch": "passport-bank-2026-09-23",
+      "html_files": 0,
+      "sidecar_json_files": 263,
+      "manifest_present": true
+    },
+    {
+      "batch": "passport-bank-2026-09-24",
+      "html_files": 0,
+      "sidecar_json_files": 0,
+      "manifest_present": true
+    },
+    {
+      "batch": "passport-bank-2026-09-26",
+      "html_files": 0,
+      "sidecar_json_files": 32,
+      "manifest_present": true
+    },
+    {
+      "batch": "passport-bank-2026-09-27",
+      "html_files": 0,
+      "sidecar_json_files": 20,
+      "manifest_present": true
+    },
+    {
+      "batch": "passport-bank-2026-09-28",
+      "html_files": 0,
+      "sidecar_json_files": 1,
+      "manifest_present": true
+    },
+    {
+      "batch": "passport-bank-2026-10-05",
+      "html_files": 0,
+      "sidecar_json_files": 32,
+      "manifest_present": true
+    },
+    {
+      "batch": "passport-bank-2026-10-12",
+      "html_files": 0,
+      "sidecar_json_files": 23,
+      "manifest_present": true
+    },
+    {
+      "batch": "passport-bank-2026-10-13",
+      "html_files": 0,
+      "sidecar_json_files": 0,
+      "manifest_present": true
+    },
+    {
+      "batch": "passport-bank-2026-10-14",
+      "html_files": 0,
+      "sidecar_json_files": 22,
+      "manifest_present": true
+    },
+    {
+      "batch": "passport-bank-2026-10-15",
+      "html_files": 0,
+      "sidecar_json_files": 19,
+      "manifest_present": true
+    },
+    {
+      "batch": "passport-bank-2026-10-16",
+      "html_files": 0,
+      "sidecar_json_files": 391,
+      "manifest_present": true
+    },
+    {
+      "batch": "passport-bank-2026-10-17",
+      "html_files": 0,
+      "sidecar_json_files": 45,
+      "manifest_present": true
+    },
+    {
+      "batch": "passport-bank-2026-10-21",
+      "html_files": 0,
+      "sidecar_json_files": 495,
+      "manifest_present": true
+    },
+    {
+      "batch": "passport-bank-2026-10-22",
+      "html_files": 0,
+      "sidecar_json_files": 34,
+      "manifest_present": true
+    },
+    {
+      "batch": "passport-bank-2026-10-27",
+      "html_files": 0,
       "sidecar_json_files": 500,
       "manifest_present": true
     },
     {
-      "batch": "passport-bank-2026-07-08-2",
-      "html_files": 500,
+      "batch": "passport-bank-2026-10-30",
+      "html_files": 0,
+      "sidecar_json_files": 497,
+      "manifest_present": true
+    },
+    {
+      "batch": "passport-bank-2026-11-01",
+      "html_files": 0,
+      "sidecar_json_files": 490,
+      "manifest_present": true
+    },
+    {
+      "batch": "passport-bank-2026-11-20",
+      "html_files": 0,
       "sidecar_json_files": 500,
       "manifest_present": true
     },
     {
-      "batch": "passport-bank-2026-07-10-1",
-      "html_files": 244,
-      "sidecar_json_files": 244,
+      "batch": "passport-bank-2026-11-24",
+      "html_files": 0,
+      "sidecar_json_files": 498,
       "manifest_present": true
     },
     {
-      "batch": "passport-bank-2026-07-11-targeted",
-      "html_files": 214,
-      "sidecar_json_files": 214,
+      "batch": "passport-bank-2026-11-26",
+      "html_files": 0,
+      "sidecar_json_files": 500,
       "manifest_present": true
     },
     {
-      "batch": "passport-bank-2026-07-11-targeted-v2",
-      "html_files": 214,
-      "sidecar_json_files": 214,
+      "batch": "passport-bank-2026-12-01",
+      "html_files": 0,
+      "sidecar_json_files": 499,
       "manifest_present": true
     },
     {
-      "batch": "passport-bank-2026-08-02",
-      "html_files": 5,
-      "sidecar_json_files": 5,
+      "batch": "passport-bank-2026-12-03",
+      "html_files": 0,
+      "sidecar_json_files": 499,
+      "manifest_present": true
+    },
+    {
+      "batch": "passport-bank-2026-12-09",
+      "html_files": 0,
+      "sidecar_json_files": 500,
+      "manifest_present": true
+    },
+    {
+      "batch": "passport-bank-2026-12-10",
+      "html_files": 0,
+      "sidecar_json_files": 24,
       "manifest_present": true
     }
   ],
   "parsed_batches": [
     {
       "batch": "passport-bank-2026-07-08-1",
-      "horse_profiles": 500,
+      "horse_profiles": 0,
       "races": 0,
       "runners": 0
     },
     {
       "batch": "passport-bank-2026-07-08-2",
-      "horse_profiles": 500,
+      "horse_profiles": 0,
       "races": 0,
       "runners": 0
     },
     {
       "batch": "passport-bank-2026-07-10-1",
-      "horse_profiles": 244,
+      "horse_profiles": 0,
       "races": 0,
       "runners": 0
     },
     {
       "batch": "passport-bank-2026-07-11-targeted-v2",
-      "horse_profiles": 214,
+      "horse_profiles": 0,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-08-01",
+      "horse_profiles": 0,
       "races": 0,
       "runners": 0
     },
     {
       "batch": "passport-bank-2026-08-02",
-      "horse_profiles": 5,
+      "horse_profiles": 0,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-08-03",
+      "horse_profiles": 0,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-08-04",
+      "horse_profiles": 0,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-08-12",
+      "horse_profiles": 0,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-09-01",
+      "horse_profiles": 0,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-09-02",
+      "horse_profiles": 0,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-09-03",
+      "horse_profiles": 0,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-09-08",
+      "horse_profiles": 497,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-09-11",
+      "horse_profiles": 495,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-09-13",
+      "horse_profiles": 480,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-09-15",
+      "horse_profiles": 33,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-09-16",
+      "horse_profiles": 28,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-09-17",
+      "horse_profiles": 43,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-09-18",
+      "horse_profiles": 20,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-09-20",
+      "horse_profiles": 151,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-09-23",
+      "horse_profiles": 263,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-09-26",
+      "horse_profiles": 32,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-09-27",
+      "horse_profiles": 20,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-10-05",
+      "horse_profiles": 32,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-10-14",
+      "horse_profiles": 22,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-10-15",
+      "horse_profiles": 19,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-10-16",
+      "horse_profiles": 391,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-10-17",
+      "horse_profiles": 45,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-10-21",
+      "horse_profiles": 495,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-10-27",
+      "horse_profiles": 500,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-10-30",
+      "horse_profiles": 497,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-11-01",
+      "horse_profiles": 490,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-11-20",
+      "horse_profiles": 500,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-11-24",
+      "horse_profiles": 498,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-11-26",
+      "horse_profiles": 500,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-12-01",
+      "horse_profiles": 499,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-12-03",
+      "horse_profiles": 499,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-12-09",
+      "horse_profiles": 500,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-2026-12-10",
+      "horse_profiles": 24,
       "races": 0,
       "runners": 0
     },
@@ -969,6 +1306,12 @@
     },
     {
       "batch": "passport-bank-bulk-2026-05-30",
+      "horse_profiles": 0,
+      "races": 0,
+      "runners": 0
+    },
+    {
+      "batch": "passport-bank-e2e-2026-09-02",
       "horse_profiles": 0,
       "races": 0,
       "runners": 0

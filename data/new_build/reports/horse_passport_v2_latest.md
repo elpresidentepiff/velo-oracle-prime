@@ -1,28 +1,28 @@
 # Horse Passport V2
-Generated: 2026-12-03T18:59:01.320156+00:00
+Generated: 2026-12-11T09:19:25.481409+00:00
 
 ## Summary
-- **Total passports**: 17054
-- **Existing before run**: 1362
-- **Newly appended**: 0
-- **Source horses found (history + profiles)**: 15692
+- **Total passports**: 20092
+- **Existing before run**: 1476
+- **Newly appended**: 42
+- **Source horses found (history + profiles)**: 18616
 - **Build failures**: 0
 - **Existing duplicate rows skipped**: 0
-- **Cash-run candidates**: 211
-- **Setup-run candidates**: 5860
-- **Jockey anomaly candidates** (well-fancied failure rate >= 50%): 3941
+- **Cash-run candidates**: 268
+- **Setup-run candidates**: 7177
+- **Jockey anomaly candidates** (well-fancied failure rate >= 50%): 4784
 
 ## Field Coverage
 | Field | Coverage |
 |---|---|
-| last_run_date | 78.2% |
+| last_run_date | 81.5% |
 | win_rate_last3 | 100.0% |
-| beaten_margin_slope | 62.0% |
-| sp_trajectory | 56.7% |
-| avg_sp_last5 | 77.9% |
-| going_preference | 16.5% |
-| course_affinity | 9.2% |
-| current_or | 65.2% |
+| beaten_margin_slope | 62.9% |
+| sp_trajectory | 57.4% |
+| avg_sp_last5 | 81.1% |
+| going_preference | 16.2% |
+| course_affinity | 8.8% |
+| current_or | 63.7% |
 
 ## Top 10 Cash-Run Candidates
 | Horse | SP | WF Rate | WF Fail Rate | Last Run |
@@ -102,4 +102,4 @@ Generated: 2026-12-03T18:59:01.320156+00:00
 - **ts_last6_array**: [115.0, 105.0]
 - **recent_in_running_comments**: []
 - **recent_trainer_intent_tags**: []
-- **built_at**: 2026-12-03T18:58:57.102728Z
+- **built_at**: 2026-12-11T09:19:14.459507Z

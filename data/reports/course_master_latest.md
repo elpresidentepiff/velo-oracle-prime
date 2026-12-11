@@ -1,24 +1,24 @@
 # VÉLØ Course Master
-Generated: 2026-12-03T19:02:52.031612Z
+Generated: 2026-12-11T09:28:13.608555Z
 
-- Date: 2026-12-03
+- Date: 2026-12-11
 - Status: `COURSE_MASTER_PAPER_ONLY`
 - Racing API used: `False`
 - Ruleset: `COURSE_MASTER_V1_SIGMA_PLUS_DEEP_AGENT`
 
 ## Today
 - Courses: 6
-- Races: 39
-- Action counts: {"COURSE_BOOST": 2, "COURSE_NEUTRAL": 3, "COURSE_SUPPORT": 1}
+- Races: 47
+- Action counts: {"COURSE_NEUTRAL": 4, "COURSE_SUPPORT": 1, "COURSE_WARNING": 1}
 
 | Course | Races | Action | Score | Confidence | Sigma | Deep ROI | Deep N | Warnings |
 |---|---:|---|---:|---|---|---:|---:|---|
-| Chelmsford (AW) | 8 | COURSE_NEUTRAL | 0 | LOW | n/a n=0 | n/a | 0 | - |
-| Leicester | 4 | COURSE_BOOST | 3 | HIGH | OK n=33 | 1.3464 | 11 | - |
-| Market Rasen | 5 | COURSE_BOOST | 3 | MEDIUM | n/a n=0 | 0.5367 | 12 | - |
-| Southwell (AW) | 9 | COURSE_SUPPORT | 1 | MEDIUM | DOING_WELL n=15 | 1.0717 | 6 | - |
-| Thurles | 8 | COURSE_NEUTRAL | 0 | LOW | n/a n=0 | n/a | 0 | - |
-| Wincanton | 5 | COURSE_NEUTRAL | 0 | LOW | n/a n=0 | n/a | 0 | - |
+| Bangor-on-Dee | 8 | COURSE_NEUTRAL | 0 | LOW | n/a n=0 | n/a | 0 | - |
+| Cheltenham | 7 | COURSE_NEUTRAL | 0 | LOW | n/a n=0 | n/a | 0 | - |
+| Doncaster | 7 | COURSE_WARNING | -1 | HIGH | OK n=26 | -0.5642 | 19 | DEEP_DRAIN_ROI_-0.564_N19 |
+| Dundalk (AW) | 7 | COURSE_NEUTRAL | 0 | LOW | n/a n=0 | n/a | 0 | - |
+| Meydan | 10 | COURSE_NEUTRAL | 0 | LOW | n/a n=0 | n/a | 0 | - |
+| Southwell (AW) | 8 | COURSE_SUPPORT | 1 | MEDIUM | DOING_WELL n=15 | 1.0717 | 6 | - |
 
 ## Law
 - Course Master is paper-only context.
