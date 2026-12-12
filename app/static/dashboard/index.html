@@ -4670,6 +4670,20 @@ function renderRaceCards(rows, toMin, ovVerdicts, threeOptData) {
     }
 
     block.innerHTML = html;
+    // Hide lanes that contain only an empty-state placeholder (no real model data).
+    // These are lanes whose sole child is a .tl-lane-empty div — keep NEW BUILD and
+    // OLD VELO visible even when empty so the operator always has an anchor row.
+    block.querySelectorAll('.tl-lane').forEach(lane => {
+      const header = lane.querySelector('.tl-lane-header');
+      const label = header ? (header.textContent || '') : '';
+      const isAnchor = label.includes('NEW BUILD') || label.includes('OLD VELO');
+      if (isAnchor) return;
+      const children = Array.from(lane.children);
+      const hasOnlyEmpty = children.length > 0 && children.every(
+        c => c.classList.contains('tl-lane-header') || c.classList.contains('tl-lane-empty')
+      );
+      if (hasOnlyEmpty) lane.style.display = 'none';
+    });
     container.appendChild(block);
   });
 }
