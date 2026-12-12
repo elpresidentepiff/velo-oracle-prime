@@ -54,15 +54,16 @@ class SectionalSpeedMatrix:
         
         for horse in horses:
             pace_style = self._determine_pace_style(horse)
-            
+            horse_name = horse.get("name") or horse.get("horse_name", "Unknown")
+
             if pace_style == "FRONT_RUNNER":
-                front_runners.append(horse["name"])
+                front_runners.append(horse_name)
             elif pace_style == "PROMINENT":
-                prominent.append(horse["name"])
+                prominent.append(horse_name)
             elif pace_style == "MIDFIELD":
-                midfield.append(horse["name"])
+                midfield.append(horse_name)
             elif pace_style == "CLOSER":
-                closers.append(horse["name"])
+                closers.append(horse_name)
         
         # Determine pace scenario
         scenario = self._predict_pace_scenario(
@@ -89,19 +90,30 @@ class SectionalSpeedMatrix:
     def _determine_pace_style(self, horse: Dict) -> str:
         """
         Determine a horse's typical running style.
-        
+
         Args:
             horse: Horse data
-            
+
         Returns:
             Pace style category
         """
-        # TODO: Implement based on historical sectional data
-        # Placeholder logic based on form patterns
-        
+        # Use explicit front_runner_flag if set by feature engineering
+        if horse.get("front_runner_flag"):
+            return "FRONT_RUNNER"
+
+        # running_style field from RP or FormFav
+        style = str(horse.get("running_style") or horse.get("pace_style") or "").strip().lower()
+        if style in ("leader", "front runner", "makes all", "front_runner"):
+            return "FRONT_RUNNER"
+        if style in ("prominent", "close up", "stalker"):
+            return "PROMINENT"
+        if style in ("midfield", "mid-division"):
+            return "MIDFIELD"
+        if style in ("closer", "held up", "held_up", "rear"):
+            return "CLOSER"
+
+        # Fallback: form string heuristic (crude but better than nothing)
         form = horse.get("form", "")
-        
-        # Simple heuristic: horses with early wins tend to be front runners
         if form and form[0] in ["1", "2"]:
             return "FRONT_RUNNER"
         elif form and form[0] in ["3", "4"]:
@@ -195,7 +207,7 @@ class SectionalSpeedMatrix:
             suitability_score = 0.45
         
         return {
-            "horse_name": horse.get("name", "Unknown"),
+            "horse_name": horse.get("name") or horse.get("horse_name", "Unknown"),
             "running_style": horse_style,
             "pace_scenario": pace_analysis["pace_scenario"],
             "is_suited": is_suited,

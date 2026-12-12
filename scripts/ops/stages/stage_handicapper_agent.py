@@ -76,7 +76,7 @@ def run_handicapper_agent(
         try:
             resp = (
                 db.table("racing_horse_runs")
-                .select("horse_id,run_date,official_rating,position,race_class,jockey,going,distance_f,race_type,surface,is_win")
+                .select("horse_id,run_date,official_rating,position,race_class,jockey,going,distance_f,race_type,is_win")
                 .in_("horse_id", list(all_horse_ids))
                 .lt("run_date", date_str)
                 .order("run_date", desc=True)
@@ -107,7 +107,7 @@ def run_handicapper_agent(
             for r in runners:
                 from src.feature_engineering import _derive_front_runner_flag
                 ssm_runners.append({**r, "front_runner_flag": _derive_front_runner_flag(r)})
-            pace_result = _ssm.analyze_pace(ssm_runners, race)
+            pace_result = _ssm.analyze_race_pace(ssm_runners, race)
             scenario = pace_result.get("pace_scenario", "UNKNOWN")
             # Normalize to dashboard-friendly label
             label_map = {
