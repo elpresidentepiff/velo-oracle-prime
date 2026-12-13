@@ -166,6 +166,7 @@ def _load_v18_clean():
         return None
     try:
         import json
+
         _v18_clean_model = joblib.load(V18_CLEAN_MODEL_PATH)
         with open(V18_CLEAN_META_PATH) as f:
             _v18_clean_feature_names = json.load(f)["feature_contract"]
@@ -201,6 +202,7 @@ def _load_v18_sp():
         return None
     try:
         import json
+
         _v18_sp_model = joblib.load(V18_SP_MODEL_PATH)
         with open(V18_SP_META_PATH) as f:
             _v18_sp_feature_names = json.load(f)["feature_contract"]
