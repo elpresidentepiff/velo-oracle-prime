@@ -1,0 +1,965 @@
+{
+  "date": "2026-12-12",
+  "generated_at": "2026-12-12T10:23:29.202670+00:00",
+  "status": "OPERATOR_VISIBILITY_ONLY",
+  "thresholds": {
+    "vp30": 0.2979,
+    "mds_high": 0.1693,
+    "improve_high": 0.2892
+  },
+  "threshold_source": "place_signal_classifier.py",
+  "stacks": {
+    "ELITE_STACK": [
+      {
+        "race_id": "932798",
+        "horse": "Television",
+        "horse_id": "8949355",
+        "course": "Cheltenham",
+        "off_time": "12:05",
+        "race_name": "JCB Triumph Trial Juvenile Hurdle (Novices' Championship Hurdle Series Qualifier) (GBB Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.6001,
+        "market_deception_score": 0.3612,
+        "improvement_score": 0.1994,
+        "place_prob": 0.8868,
+        "stack_badges": [
+          "TIER_A",
+          "VP30",
+          "MDS_HIGH"
+        ],
+        "stacks": [
+          "ELITE_STACK",
+          "STRONG_STACK"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932814",
+        "horse": "Ferocimo",
+        "horse_id": "8779474",
+        "course": "Lingfield",
+        "off_time": "12:47",
+        "race_name": "Stak Scaffold EBF \"National Hunt\" Novices' Hurdle (Qualifier) (GBB Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.7411,
+        "market_deception_score": 0.494,
+        "improvement_score": 0.3391,
+        "place_prob": 0.9499,
+        "stack_badges": [
+          "TIER_A",
+          "VP30",
+          "MDS_HIGH",
+          "IMP_HIGH"
+        ],
+        "stacks": [
+          "ELITE_STACK",
+          "STRONG_STACK_PLUS"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932991",
+        "horse": "Miss Deeds",
+        "horse_id": "9991209",
+        "course": "Wolverhampton (AW)",
+        "off_time": "14:53",
+        "race_name": "All-Weather Championship Is Back EBF Novice Stakes (GBB Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.5555,
+        "market_deception_score": 0.2987,
+        "improvement_score": 0.2402,
+        "place_prob": 0.852,
+        "stack_badges": [
+          "TIER_A",
+          "VP30",
+          "MDS_HIGH"
+        ],
+        "stacks": [
+          "ELITE_STACK",
+          "STRONG_STACK"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932984",
+        "horse": "Virtuous Star",
+        "horse_id": "9258990",
+        "course": "Newcastle (AW)",
+        "off_time": "15:45",
+        "race_name": "AW Trials Day - Lingfield 2nd Jan 2027 Novice Stakes (GBB Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.7848,
+        "market_deception_score": 0.2985,
+        "improvement_score": 0.2607,
+        "place_prob": 0.8477,
+        "stack_badges": [
+          "TIER_A",
+          "VP30",
+          "MDS_HIGH"
+        ],
+        "stacks": [
+          "ELITE_STACK",
+          "STRONG_STACK"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932982",
+        "horse": "Rey De Vega",
+        "horse_id": "9693308",
+        "course": "Newcastle (AW)",
+        "off_time": "16:45",
+        "race_name": "All-Weather Championship Is Back EBF Novice Stakes (GBB/GBBPlus Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.5842,
+        "market_deception_score": 0.2722,
+        "improvement_score": 0.3257,
+        "place_prob": 0.8959,
+        "stack_badges": [
+          "TIER_A",
+          "VP30",
+          "MDS_HIGH",
+          "IMP_HIGH"
+        ],
+        "stacks": [
+          "ELITE_STACK",
+          "STRONG_STACK_PLUS"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932989",
+        "horse": "Velvet Vega",
+        "horse_id": "9153205",
+        "course": "Wolverhampton (AW)",
+        "off_time": "17:00",
+        "race_name": "AWC Finals Day At Newcastle 26th March Maiden Fillies' Stakes (GBB Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.7446,
+        "market_deception_score": 0.8334,
+        "improvement_score": 0.466,
+        "place_prob": 0.9987,
+        "stack_badges": [
+          "TIER_A",
+          "VP30",
+          "MDS_HIGH",
+          "IMP_HIGH"
+        ],
+        "stacks": [
+          "ELITE_STACK",
+          "STRONG_STACK_PLUS"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      }
+    ],
+    "STRONG_STACK_PLUS": [
+      {
+        "race_id": "932814",
+        "horse": "Ferocimo",
+        "horse_id": "8779474",
+        "course": "Lingfield",
+        "off_time": "12:47",
+        "race_name": "Stak Scaffold EBF \"National Hunt\" Novices' Hurdle (Qualifier) (GBB Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.7411,
+        "market_deception_score": 0.494,
+        "improvement_score": 0.3391,
+        "place_prob": 0.9499,
+        "stack_badges": [
+          "TIER_A",
+          "VP30",
+          "MDS_HIGH",
+          "IMP_HIGH"
+        ],
+        "stacks": [
+          "ELITE_STACK",
+          "STRONG_STACK_PLUS"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932982",
+        "horse": "Rey De Vega",
+        "horse_id": "9693308",
+        "course": "Newcastle (AW)",
+        "off_time": "16:45",
+        "race_name": "All-Weather Championship Is Back EBF Novice Stakes (GBB/GBBPlus Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.5842,
+        "market_deception_score": 0.2722,
+        "improvement_score": 0.3257,
+        "place_prob": 0.8959,
+        "stack_badges": [
+          "TIER_A",
+          "VP30",
+          "MDS_HIGH",
+          "IMP_HIGH"
+        ],
+        "stacks": [
+          "ELITE_STACK",
+          "STRONG_STACK_PLUS"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932989",
+        "horse": "Velvet Vega",
+        "horse_id": "9153205",
+        "course": "Wolverhampton (AW)",
+        "off_time": "17:00",
+        "race_name": "AWC Finals Day At Newcastle 26th March Maiden Fillies' Stakes (GBB Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.7446,
+        "market_deception_score": 0.8334,
+        "improvement_score": 0.466,
+        "place_prob": 0.9987,
+        "stack_badges": [
+          "TIER_A",
+          "VP30",
+          "MDS_HIGH",
+          "IMP_HIGH"
+        ],
+        "stacks": [
+          "ELITE_STACK",
+          "STRONG_STACK_PLUS"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      }
+    ],
+    "STRONG_STACK": [
+      {
+        "race_id": "932798",
+        "horse": "Television",
+        "horse_id": "8949355",
+        "course": "Cheltenham",
+        "off_time": "12:05",
+        "race_name": "JCB Triumph Trial Juvenile Hurdle (Novices' Championship Hurdle Series Qualifier) (GBB Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.6001,
+        "market_deception_score": 0.3612,
+        "improvement_score": 0.1994,
+        "place_prob": 0.8868,
+        "stack_badges": [
+          "TIER_A",
+          "VP30",
+          "MDS_HIGH"
+        ],
+        "stacks": [
+          "ELITE_STACK",
+          "STRONG_STACK"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932991",
+        "horse": "Miss Deeds",
+        "horse_id": "9991209",
+        "course": "Wolverhampton (AW)",
+        "off_time": "14:53",
+        "race_name": "All-Weather Championship Is Back EBF Novice Stakes (GBB Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.5555,
+        "market_deception_score": 0.2987,
+        "improvement_score": 0.2402,
+        "place_prob": 0.852,
+        "stack_badges": [
+          "TIER_A",
+          "VP30",
+          "MDS_HIGH"
+        ],
+        "stacks": [
+          "ELITE_STACK",
+          "STRONG_STACK"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932984",
+        "horse": "Virtuous Star",
+        "horse_id": "9258990",
+        "course": "Newcastle (AW)",
+        "off_time": "15:45",
+        "race_name": "AW Trials Day - Lingfield 2nd Jan 2027 Novice Stakes (GBB Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.7848,
+        "market_deception_score": 0.2985,
+        "improvement_score": 0.2607,
+        "place_prob": 0.8477,
+        "stack_badges": [
+          "TIER_A",
+          "VP30",
+          "MDS_HIGH"
+        ],
+        "stacks": [
+          "ELITE_STACK",
+          "STRONG_STACK"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      }
+    ],
+    "VP30_IMPROVE": [
+      {
+        "race_id": "935312",
+        "horse": "Glen Echo",
+        "horse_id": "9153313",
+        "course": "Fairyhouse",
+        "off_time": "12:30",
+        "race_name": "Sign Up To GavinLynchRacing.com 3-Y-O Maiden Hurdle",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.3897,
+        "market_deception_score": 0.1305,
+        "improvement_score": 0.4114,
+        "place_prob": 0.5387,
+        "stack_badges": [
+          "TIER_A",
+          "VP30",
+          "IMP_HIGH"
+        ],
+        "stacks": [
+          "VP30_IMPROVE"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      }
+    ],
+    "VP30_BASE": [
+      {
+        "race_id": "932817",
+        "horse": "Ronnies Reflection",
+        "horse_id": "5523891",
+        "course": "Lingfield",
+        "off_time": "11:40",
+        "race_name": "Sky Sports Racing Virgin 512 Conditional Jockeys' Handicap Chase",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "B",
+        "velo_prime_prob": 0.3091,
+        "market_deception_score": 0.0532,
+        "improvement_score": 0.0142,
+        "place_prob": 0.4576,
+        "stack_badges": [
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "935311",
+        "horse": "Port Authority",
+        "horse_id": "7204736",
+        "course": "Fairyhouse",
+        "off_time": "12:00",
+        "race_name": "Easter Festival Early Bird Rated Novice Chase",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "B",
+        "velo_prime_prob": 0.3564,
+        "market_deception_score": 0.0912,
+        "improvement_score": 0.0301,
+        "place_prob": 0.729,
+        "stack_badges": [
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932796",
+        "horse": "Call Me Legend",
+        "horse_id": "5806712",
+        "course": "Cheltenham",
+        "off_time": "12:40",
+        "race_name": "Michael Eakins Senior Novices' Limited Handicap Chase (GBB Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.4189,
+        "market_deception_score": 0.0294,
+        "improvement_score": 0.0787,
+        "place_prob": 0.6127,
+        "stack_badges": [
+          "TIER_A",
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932819",
+        "horse": "Winston's Oath",
+        "horse_id": "8481037",
+        "course": "Lingfield",
+        "off_time": "13:22",
+        "race_name": "Download The At The Races App Novices' Limited Handicap Hurdle",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "B",
+        "velo_prime_prob": 0.3687,
+        "market_deception_score": 0.0893,
+        "improvement_score": 0.1335,
+        "place_prob": 0.4661,
+        "stack_badges": [
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932792",
+        "horse": "Torneo",
+        "horse_id": "5017685",
+        "course": "Cheltenham",
+        "off_time": "13:50",
+        "race_name": "Ceres Estates December Gold Cup Handicap Chase (Premier Handicap) (GBB Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "C",
+        "velo_prime_prob": 0.3172,
+        "market_deception_score": 0.0217,
+        "improvement_score": 0.0763,
+        "place_prob": 0.4273,
+        "stack_badges": [
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932813",
+        "horse": "Icare Grandchamp",
+        "horse_id": "3855480",
+        "course": "Lingfield",
+        "off_time": "13:57",
+        "race_name": "Tenerife Weather Forum Handicap Chase (GBB Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.5017,
+        "market_deception_score": 0.0466,
+        "improvement_score": 0.1022,
+        "place_prob": 0.7535,
+        "stack_badges": [
+          "TIER_A",
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932794",
+        "horse": "We're Red And Blue",
+        "horse_id": "5686868",
+        "course": "Cheltenham",
+        "off_time": "14:25",
+        "race_name": "Read Meg Nicholls' Blog At betmgm.co.uk Handicap Chase (GBB Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.4343,
+        "market_deception_score": 0.1073,
+        "improvement_score": 0.0181,
+        "place_prob": 0.9008,
+        "stack_badges": [
+          "TIER_A",
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932816",
+        "horse": "Spike Jones",
+        "horse_id": "3779999",
+        "course": "Lingfield",
+        "off_time": "14:32",
+        "race_name": "Elevation Scaffold Group Handicap Hurdle (Challenger Stayers Hurdle Series Qualifier)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "B",
+        "velo_prime_prob": 0.3586,
+        "market_deception_score": 0.0317,
+        "improvement_score": 0.0265,
+        "place_prob": 0.3296,
+        "stack_badges": [
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932793",
+        "horse": "Hitintheheadlines",
+        "horse_id": "7082568",
+        "course": "Cheltenham",
+        "off_time": "15:00",
+        "race_name": "Albert Bartlett Novices' Hurdle (Registered As The Bristol Novices' Hurdle) (Grade 2) (GBB Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "C",
+        "velo_prime_prob": 0.3695,
+        "market_deception_score": 0.0559,
+        "improvement_score": 0.0162,
+        "place_prob": 0.3801,
+        "stack_badges": [
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932994",
+        "horse": "Coilltedudeisback",
+        "horse_id": "9526680",
+        "course": "Wolverhampton (AW)",
+        "off_time": "15:28",
+        "race_name": "Midnite It's Actually Pretty Good Handicap (Div I)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.5992,
+        "market_deception_score": 0.0765,
+        "improvement_score": 0.0798,
+        "place_prob": 0.9631,
+        "stack_badges": [
+          "TIER_A",
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "935413",
+        "horse": "Port Noir",
+        "horse_id": "2617709",
+        "course": "Wolverhampton (AW)",
+        "off_time": "16:00",
+        "race_name": "Midnite It's Actually Pretty Good Handicap (Div II)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.3888,
+        "market_deception_score": 0.0159,
+        "improvement_score": 0.0675,
+        "place_prob": 0.8048,
+        "stack_badges": [
+          "TIER_A",
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "934552",
+        "horse": "Time And Effort",
+        "horse_id": "9258988",
+        "course": "Newcastle (AW)",
+        "off_time": "16:15",
+        "race_name": "ARC \u00a31M Bonus Classified Selling Stakes",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.4896,
+        "market_deception_score": 0.0501,
+        "improvement_score": 0.0334,
+        "place_prob": 0.5914,
+        "stack_badges": [
+          "TIER_A",
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932990",
+        "horse": "Colonnade",
+        "horse_id": "9522224",
+        "course": "Wolverhampton (AW)",
+        "off_time": "16:30",
+        "race_name": "Midnite Built Different Handicap",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "B",
+        "velo_prime_prob": 0.3687,
+        "market_deception_score": 0.0563,
+        "improvement_score": 0.0121,
+        "place_prob": 0.6415,
+        "stack_badges": [
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932985",
+        "horse": "Lessay",
+        "horse_id": "5151721",
+        "course": "Newcastle (AW)",
+        "off_time": "17:15",
+        "race_name": "AWC Finals Day At Newcastle 26th March Handicap",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "B",
+        "velo_prime_prob": 0.3638,
+        "market_deception_score": 0.0187,
+        "improvement_score": 0.0121,
+        "place_prob": 0.4443,
+        "stack_badges": [
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932993",
+        "horse": "Lady Delila",
+        "horse_id": "4628805",
+        "course": "Wolverhampton (AW)",
+        "off_time": "17:30",
+        "race_name": "AWC Season 14 Has Begun Handicap",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.4106,
+        "market_deception_score": 0.0112,
+        "improvement_score": 0.0768,
+        "place_prob": 0.8851,
+        "stack_badges": [
+          "TIER_A",
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932981",
+        "horse": "Frankies Dream",
+        "horse_id": "6032308",
+        "course": "Newcastle (AW)",
+        "off_time": "17:45",
+        "race_name": "AWC Season 14 Has Begun Handicap",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "C",
+        "velo_prime_prob": 0.4503,
+        "market_deception_score": 0.13,
+        "improvement_score": 0.0369,
+        "place_prob": 0.9786,
+        "stack_badges": [
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932992",
+        "horse": "El Fox",
+        "horse_id": "6120968",
+        "course": "Wolverhampton (AW)",
+        "off_time": "18:00",
+        "race_name": "AW Trials Day - Lingfield 2nd Jan 2027 Handicap",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "C",
+        "velo_prime_prob": 0.3381,
+        "market_deception_score": 0.0514,
+        "improvement_score": 0.0121,
+        "place_prob": 0.6437,
+        "stack_badges": [
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932988",
+        "horse": "Justmyluck",
+        "horse_id": "7947732",
+        "course": "Newcastle (AW)",
+        "off_time": "18:15",
+        "race_name": "Midnite Built Different Handicap",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "B",
+        "velo_prime_prob": 0.3617,
+        "market_deception_score": 0.0272,
+        "improvement_score": 0.0369,
+        "place_prob": 0.4323,
+        "stack_badges": [
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932995",
+        "horse": "Akrivos",
+        "horse_id": "7816045",
+        "course": "Wolverhampton (AW)",
+        "off_time": "18:30",
+        "race_name": "ARC All Weather Bonus Is Back Handicap",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.4815,
+        "market_deception_score": 0.027,
+        "improvement_score": 0.0227,
+        "place_prob": 0.8086,
+        "stack_badges": [
+          "TIER_A",
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932983",
+        "horse": "Diligent Resdev",
+        "horse_id": "5385946",
+        "course": "Newcastle (AW)",
+        "off_time": "18:45",
+        "race_name": "Midnite: Built For 2026 Not 2006 Handicap",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "B",
+        "velo_prime_prob": 0.4152,
+        "market_deception_score": 0.018,
+        "improvement_score": 0.02,
+        "place_prob": 0.4407,
+        "stack_badges": [
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932987",
+        "horse": "Ardaddy",
+        "horse_id": "5884235",
+        "course": "Newcastle (AW)",
+        "off_time": "19:15",
+        "race_name": "AWC Finals Day At Newcastle \"Hands And Heels\" Apprentice Handicap (Racing Excellence Series)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.5159,
+        "market_deception_score": 0.0152,
+        "improvement_score": 0.0773,
+        "place_prob": 0.8051,
+        "stack_badges": [
+          "TIER_A",
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      }
+    ],
+    "SUPPRESS": [
+      {
+        "race_id": "935310",
+        "horse": "Arcadian Emperor",
+        "horse_id": "7303410",
+        "course": "Fairyhouse",
+        "off_time": "11:30",
+        "race_name": "Irish Stallion Farms EBF Beginners Chase",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "B",
+        "velo_prime_prob": 0.2842,
+        "market_deception_score": 0.0992,
+        "improvement_score": 0.2843,
+        "place_prob": 0.3744,
+        "stack_badges": [],
+        "stacks": [
+          "SUPPRESS"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "935313",
+        "horse": "Fay Og",
+        "horse_id": "9014949",
+        "course": "Fairyhouse",
+        "off_time": "13:05",
+        "race_name": "William Hill Challenge Series Handicap Hurdle",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "B",
+        "velo_prime_prob": 0.2677,
+        "market_deception_score": 0.0201,
+        "improvement_score": 0.1709,
+        "place_prob": 0.2357,
+        "stack_badges": [],
+        "stacks": [
+          "SUPPRESS"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932818",
+        "horse": "Monark Wood",
+        "horse_id": "8299930",
+        "course": "Lingfield",
+        "off_time": "15:05",
+        "race_name": "Free Tips On attheraces.com Handicap Chase",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "B",
+        "velo_prime_prob": 0.2948,
+        "market_deception_score": 0.0237,
+        "improvement_score": 0.035,
+        "place_prob": 0.3838,
+        "stack_badges": [],
+        "stacks": [
+          "SUPPRESS"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "935316",
+        "horse": "Inner Bloom",
+        "horse_id": "9014836",
+        "course": "Fairyhouse",
+        "off_time": "15:22",
+        "race_name": "Irish Stallion Farms EBF 4-Y-O Fillies INH Flat Race",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "B",
+        "velo_prime_prob": 0.2796,
+        "market_deception_score": 0.1277,
+        "improvement_score": 0.3701,
+        "place_prob": 0.4819,
+        "stack_badges": [
+          "IMP_HIGH"
+        ],
+        "stacks": [
+          "SUPPRESS"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      }
+    ]
+  },
+  "counts": {
+    "total_races": 40,
+    "metadata_complete_count": 40,
+    "metadata_missing_count": 0,
+    "metadata_coverage": 1.0,
+    "vp30_count": 28,
+    "elite_stack_count": 6,
+    "strong_stack_plus_count": 3,
+    "strong_stack_count": 3,
+    "vp30_improve_count": 1,
+    "vp30_base_count": 21,
+    "suppress_count": 4
+  },
+  "metadata_audit": {
+    "metadata_coverage": 1.0,
+    "metadata_complete_count": 40,
+    "metadata_missing_count": 0
+  },
+  "disclaimer": "OPERATOR VISIBILITY ONLY \u2014 These are sidecar stack signals. They do not change live scoring, do not trigger staking, and are not betting instructions."
+}

@@ -1,0 +1,76 @@
+{
+  "total_records": 6537,
+  "retrieval_eligible_records": 6450,
+  "outcome_counts": {
+    "FRAME": 1937,
+    "MISS": 3043,
+    "WIN": 1557
+  },
+  "regime_confidence_counts": {
+    "HIGH": 1100,
+    "LOW_REGIME_INFERRED": 5437
+  },
+  "retrieval_blocker_counts": {
+    "NONE": 6450,
+    "OUTCOME_OR_DATE_MISSING": 87
+  },
+  "regime_count": 40,
+  "top_regimes": [
+    [
+      "cfea4e2dd1c9",
+      2307
+    ],
+    [
+      "e895f31903a5",
+      2090
+    ],
+    [
+      "87024d85a8e7",
+      522
+    ],
+    [
+      "399339c19f59",
+      132
+    ],
+    [
+      "e5623e386fd8",
+      111
+    ],
+    [
+      "99eaf1ff8596",
+      109
+    ],
+    [
+      "4112ba030758",
+      82
+    ],
+    [
+      "8a0891b26b9f",
+      71
+    ],
+    [
+      "780e9f708338",
+      65
+    ],
+    [
+      "a56148362a70",
+      59
+    ]
+  ],
+  "date_min": "2026-01-09",
+  "date_max": "2026-12-12",
+  "date_count": 200,
+  "rpr_violations": 0,
+  "forbidden_model_field_violations": 0,
+  "classification": "SIGMA_RETRIEVAL_CORPUS_READY_SHADOW_ONLY",
+  "generated_at": "2026-12-12T22:29:36.535841+00:00",
+  "schema_version": "sigma_retrieval_corpus_v1",
+  "input_sigma_dump": "data/sigma_audits_dump.json",
+  "output_jsonl": "data/sigma_memory/sigma_retrieval_corpus_v1.jsonl",
+  "shadow_only": true,
+  "live_velo_impact": false,
+  "sp_enrichment_applied": 3575,
+  "sp_enrichment_source": "data/velo_innovation_protocol_1k_deduped.csv",
+  "required_through_date": "2026-12-12",
+  "freshness_gate_passed": true
+}

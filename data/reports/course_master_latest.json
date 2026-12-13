@@ -1,28 +1,26 @@
 {
-  "generated_at": "2026-12-11T09:28:13.608555Z",
-  "date": "2026-12-11",
+  "generated_at": "2026-12-13T07:44:40.869770Z",
+  "date": "2026-12-13",
   "status": "COURSE_MASTER_PAPER_ONLY",
   "racing_api_used": false,
   "ruleset": "COURSE_MASTER_V1_SIGMA_PLUS_DEEP_AGENT",
   "source_files": {
     "sigma_course_table": "data/reports/current_era_course_excellence_table.json",
     "deep_agent_eval": "data/reports/deep_race_agent_v1_eval_2026_06_01_to_2026_06_20_v2.json",
-    "today_racecards": "data/racecard_merged/*2026-12-11*.json"
+    "today_racecards": "data/racecard_merged/*2026-12-13*.json"
   },
   "summary": {
-    "course_profiles": 68,
+    "course_profiles": 67,
     "today_courses": 6,
-    "today_race_count": 47,
+    "today_race_count": 38,
     "today_action_counts": {
-      "COURSE_NEUTRAL": 4,
-      "COURSE_WARNING": 1,
-      "COURSE_SUPPORT": 1
+      "COURSE_NEUTRAL": 6
     }
   },
   "today_courses": {
-    "bangorondee": {
-      "course": "Bangor-on-Dee",
-      "key": "bangorondee",
+    "carlisle": {
+      "course": "Carlisle",
+      "key": "carlisle",
       "master_action": "COURSE_NEUTRAL",
       "master_score": 0,
       "master_confidence": "LOW",
@@ -32,168 +30,156 @@
         "available": false
       },
       "deep_agent": {
-        "available": false
-      },
-      "today": {
-        "course": "Bangor-on-Dee",
-        "venue": "Bangor-on-Dee",
-        "venue_code": "BANGOR-ON-DEE",
-        "race_count": 8,
-        "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_BANGOR-ON-DEE_2026-12-11.json"
-      }
-    },
-    "cheltenham": {
-      "course": "Cheltenham",
-      "key": "cheltenham",
-      "master_action": "COURSE_NEUTRAL",
-      "master_score": 0,
-      "master_confidence": "LOW",
-      "reasons": [],
-      "warnings": [],
-      "sigma": {
-        "available": false
-      },
-      "deep_agent": {
-        "available": false
-      },
-      "today": {
-        "course": "Cheltenham",
-        "venue": "Cheltenham",
-        "venue_code": "CHELTENHAM",
-        "race_count": 7,
-        "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_CHELTENHAM_2026-12-11.json"
-      }
-    },
-    "doncaster": {
-      "course": "Doncaster",
-      "key": "doncaster",
-      "master_action": "COURSE_WARNING",
-      "master_score": -1,
-      "master_confidence": "HIGH",
-      "reasons": [
-        "DEEP_FRAME_SUPPORT_0.842"
-      ],
-      "warnings": [
-        "DEEP_DRAIN_ROI_-0.564_N19"
-      ],
-      "sigma": {
-        "course": "Doncaster",
-        "source_section": "baseline",
-        "course_tier": "OK",
-        "n": 26,
-        "wins": 7,
-        "sr": 0.2692,
-        "avg_vp": 0.3562,
-        "vp40_n": 7,
-        "vp40_sr": 0.1429,
-        "sample_tier": "MEANINGFUL"
-      },
-      "deep_agent": {
-        "course": "Doncaster",
-        "n": 19,
-        "wins": 6,
-        "frames": 16,
-        "sr": 0.3158,
-        "frame_rate": 0.8421,
-        "profit": -107.2,
-        "roi": -0.5642,
-        "identity_misses": 14,
-        "missing_results": 0,
-        "sample_tier": "CAUTION"
-      },
-      "today": {
-        "course": "Doncaster",
-        "venue": "Doncaster",
-        "venue_code": "DON",
-        "race_count": 7,
-        "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_DON_2026-12-11.json"
-      }
-    },
-    "dundalkaw": {
-      "course": "Dundalk (AW)",
-      "key": "dundalkaw",
-      "master_action": "COURSE_NEUTRAL",
-      "master_score": 0,
-      "master_confidence": "LOW",
-      "reasons": [],
-      "warnings": [],
-      "sigma": {
-        "available": false
-      },
-      "deep_agent": {
-        "available": false
-      },
-      "today": {
-        "course": "Dundalk (AW)",
-        "venue": "Dundalk (AW)",
-        "venue_code": "DUN",
-        "race_count": 7,
-        "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_DUN_2026-12-11.json"
-      }
-    },
-    "meydan": {
-      "course": "Meydan",
-      "key": "meydan",
-      "master_action": "COURSE_NEUTRAL",
-      "master_score": 0,
-      "master_confidence": "LOW",
-      "reasons": [],
-      "warnings": [],
-      "sigma": {
-        "available": false
-      },
-      "deep_agent": {
-        "available": false
-      },
-      "today": {
-        "course": "Meydan",
-        "venue": "Meydan",
-        "venue_code": "MEYDAN",
-        "race_count": 10,
-        "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_MEYDAN_2026-12-11.json"
-      }
-    },
-    "southwellaw": {
-      "course": "Southwell (AW)",
-      "key": "southwellaw",
-      "master_action": "COURSE_SUPPORT",
-      "master_score": 1,
-      "master_confidence": "MEDIUM",
-      "reasons": [
-        "SIGMA_CAUTION_SAMPLE_DOING_WELL_N15"
-      ],
-      "warnings": [],
-      "sigma": {
-        "course": "Southwell (AW)",
-        "source_section": "doing_well",
-        "course_tier": "DOING_WELL",
-        "n": 15,
-        "wins": 5,
-        "sr": 0.3333,
-        "avg_vp": 0.4175,
-        "vp40_n": 7,
-        "vp40_sr": 0.2857,
-        "sample_tier": "CAUTION"
-      },
-      "deep_agent": {
-        "course": "Southwell (AW)",
-        "n": 6,
-        "wins": 4,
-        "frames": 5,
-        "sr": 0.6667,
-        "frame_rate": 0.8333,
-        "profit": 64.3,
-        "roi": 1.0717,
+        "course": "Carlisle",
+        "n": 7,
+        "wins": 1,
+        "frames": 4,
+        "sr": 0.1429,
+        "frame_rate": 0.5714,
+        "profit": -70.0,
+        "roi": -1.0,
         "identity_misses": 0,
         "missing_results": 0,
         "sample_tier": "OBSERVATION_ONLY"
       },
       "today": {
-        "course": "Southwell (AW)",
-        "venue": "Southwell (AW)",
+        "course": "Carlisle",
+        "venue": "Carlisle",
+        "venue_code": "CAR",
+        "race_count": 7,
+        "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_CAR_2026-12-13.json"
+      }
+    },
+    "hanshin": {
+      "course": "Hanshin",
+      "key": "hanshin",
+      "master_action": "COURSE_NEUTRAL",
+      "master_score": 0,
+      "master_confidence": "LOW",
+      "reasons": [],
+      "warnings": [],
+      "sigma": {
+        "available": false
+      },
+      "deep_agent": {
+        "available": false
+      },
+      "today": {
+        "course": "Hanshin",
+        "venue": "Hanshin",
+        "venue_code": "HANSHIN",
+        "race_count": 1,
+        "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_HANSHIN_2026-12-13.json"
+      }
+    },
+    "navan": {
+      "course": "Navan",
+      "key": "navan",
+      "master_action": "COURSE_NEUTRAL",
+      "master_score": 0,
+      "master_confidence": "LOW",
+      "reasons": [],
+      "warnings": [],
+      "sigma": {
+        "available": false
+      },
+      "deep_agent": {
+        "course": "Navan",
+        "n": 2,
+        "wins": 1,
+        "frames": 1,
+        "sr": 0.5,
+        "frame_rate": 0.5,
+        "profit": 3.8,
+        "roi": 0.19,
+        "identity_misses": 0,
+        "missing_results": 0,
+        "sample_tier": "OBSERVATION_ONLY"
+      },
+      "today": {
+        "course": "Navan",
+        "venue": "Navan",
+        "venue_code": "NAV",
+        "race_count": 7,
+        "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_NAV_2026-12-13.json"
+      }
+    },
+    "shatin": {
+      "course": "Sha Tin",
+      "key": "shatin",
+      "master_action": "COURSE_NEUTRAL",
+      "master_score": 0,
+      "master_confidence": "LOW",
+      "reasons": [],
+      "warnings": [],
+      "sigma": {
+        "available": false
+      },
+      "deep_agent": {
+        "available": false
+      },
+      "today": {
+        "course": "Sha Tin",
+        "venue": "Sha Tin",
+        "venue_code": "SHA_TIN",
+        "race_count": 10,
+        "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_SHA_TIN_2026-12-13.json"
+      }
+    },
+    "southwell": {
+      "course": "Southwell",
+      "key": "southwell",
+      "master_action": "COURSE_NEUTRAL",
+      "master_score": 0,
+      "master_confidence": "LOW",
+      "reasons": [],
+      "warnings": [
+        "IDENTITY_MISS_HEAVY_SAMPLE"
+      ],
+      "sigma": {
+        "available": false
+      },
+      "deep_agent": {
+        "course": "Southwell",
+        "n": 3,
+        "wins": 2,
+        "frames": 3,
+        "sr": 0.6667,
+        "frame_rate": 1.0,
+        "profit": 46.2,
+        "roi": 1.54,
+        "identity_misses": 11,
+        "missing_results": 0,
+        "sample_tier": "OBSERVATION_ONLY"
+      },
+      "today": {
+        "course": "Southwell",
+        "venue": "Southwell",
         "venue_code": "STH",
-        "race_count": 8,
-        "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_STH_2026-12-11.json"
+        "race_count": 7,
+        "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_STH_2026-12-13.json"
+      }
+    },
+    "wincanton": {
+      "course": "Wincanton",
+      "key": "wincanton",
+      "master_action": "COURSE_NEUTRAL",
+      "master_score": 0,
+      "master_confidence": "LOW",
+      "reasons": [],
+      "warnings": [],
+      "sigma": {
+        "available": false
+      },
+      "deep_agent": {
+        "available": false
+      },
+      "today": {
+        "course": "Wincanton",
+        "venue": "Wincanton",
+        "venue_code": "WIN",
+        "race_count": 6,
+        "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_WIN_2026-12-13.json"
       }
     }
   },
@@ -296,28 +282,6 @@
       "today": {
         "available": false,
         "race_count": 0
-      }
-    },
-    "bangorondee": {
-      "course": "Bangor-on-Dee",
-      "key": "bangorondee",
-      "master_action": "COURSE_NEUTRAL",
-      "master_score": 0,
-      "master_confidence": "LOW",
-      "reasons": [],
-      "warnings": [],
-      "sigma": {
-        "available": false
-      },
-      "deep_agent": {
-        "available": false
-      },
-      "today": {
-        "course": "Bangor-on-Dee",
-        "venue": "Bangor-on-Dee",
-        "venue_code": "BANGOR-ON-DEE",
-        "race_count": 8,
-        "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_BANGOR-ON-DEE_2026-12-11.json"
       }
     },
     "bath": {
@@ -454,8 +418,11 @@
         "sample_tier": "OBSERVATION_ONLY"
       },
       "today": {
-        "available": false,
-        "race_count": 0
+        "course": "Carlisle",
+        "venue": "Carlisle",
+        "venue_code": "CAR",
+        "race_count": 7,
+        "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_CAR_2026-12-13.json"
       }
     },
     "catterick": {
@@ -496,28 +463,6 @@
       "today": {
         "available": false,
         "race_count": 0
-      }
-    },
-    "cheltenham": {
-      "course": "Cheltenham",
-      "key": "cheltenham",
-      "master_action": "COURSE_NEUTRAL",
-      "master_score": 0,
-      "master_confidence": "LOW",
-      "reasons": [],
-      "warnings": [],
-      "sigma": {
-        "available": false
-      },
-      "deep_agent": {
-        "available": false
-      },
-      "today": {
-        "course": "Cheltenham",
-        "venue": "Cheltenham",
-        "venue_code": "CHELTENHAM",
-        "race_count": 7,
-        "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_CHELTENHAM_2026-12-11.json"
       }
     },
     "chepstow": {
@@ -740,11 +685,8 @@
         "sample_tier": "CAUTION"
       },
       "today": {
-        "course": "Doncaster",
-        "venue": "Doncaster",
-        "venue_code": "DON",
-        "race_count": 7,
-        "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_DON_2026-12-11.json"
+        "available": false,
+        "race_count": 0
       }
     },
     "downpatrick": {
@@ -809,28 +751,6 @@
       "today": {
         "available": false,
         "race_count": 0
-      }
-    },
-    "dundalkaw": {
-      "course": "Dundalk (AW)",
-      "key": "dundalkaw",
-      "master_action": "COURSE_NEUTRAL",
-      "master_score": 0,
-      "master_confidence": "LOW",
-      "reasons": [],
-      "warnings": [],
-      "sigma": {
-        "available": false
-      },
-      "deep_agent": {
-        "available": false
-      },
-      "today": {
-        "course": "Dundalk (AW)",
-        "venue": "Dundalk (AW)",
-        "venue_code": "DUN",
-        "race_count": 7,
-        "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_DUN_2026-12-11.json"
       }
     },
     "epsom": {
@@ -1066,6 +986,28 @@
       "today": {
         "available": false,
         "race_count": 0
+      }
+    },
+    "hanshin": {
+      "course": "Hanshin",
+      "key": "hanshin",
+      "master_action": "COURSE_NEUTRAL",
+      "master_score": 0,
+      "master_confidence": "LOW",
+      "reasons": [],
+      "warnings": [],
+      "sigma": {
+        "available": false
+      },
+      "deep_agent": {
+        "available": false
+      },
+      "today": {
+        "course": "Hanshin",
+        "venue": "Hanshin",
+        "venue_code": "HANSHIN",
+        "race_count": 1,
+        "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_HANSHIN_2026-12-13.json"
       }
     },
     "haydock": {
@@ -1448,28 +1390,6 @@
         "race_count": 0
       }
     },
-    "meydan": {
-      "course": "Meydan",
-      "key": "meydan",
-      "master_action": "COURSE_NEUTRAL",
-      "master_score": 0,
-      "master_confidence": "LOW",
-      "reasons": [],
-      "warnings": [],
-      "sigma": {
-        "available": false
-      },
-      "deep_agent": {
-        "available": false
-      },
-      "today": {
-        "course": "Meydan",
-        "venue": "Meydan",
-        "venue_code": "MEYDAN",
-        "race_count": 10,
-        "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_MEYDAN_2026-12-11.json"
-      }
-    },
     "musselburgh": {
       "course": "Musselburgh",
       "key": "musselburgh",
@@ -1537,8 +1457,11 @@
         "sample_tier": "OBSERVATION_ONLY"
       },
       "today": {
-        "available": false,
-        "race_count": 0
+        "course": "Navan",
+        "venue": "Navan",
+        "venue_code": "NAV",
+        "race_count": 7,
+        "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_NAV_2026-12-13.json"
       }
     },
     "newbury": {
@@ -2001,6 +1924,28 @@
         "race_count": 0
       }
     },
+    "shatin": {
+      "course": "Sha Tin",
+      "key": "shatin",
+      "master_action": "COURSE_NEUTRAL",
+      "master_score": 0,
+      "master_confidence": "LOW",
+      "reasons": [],
+      "warnings": [],
+      "sigma": {
+        "available": false
+      },
+      "deep_agent": {
+        "available": false
+      },
+      "today": {
+        "course": "Sha Tin",
+        "venue": "Sha Tin",
+        "venue_code": "SHA_TIN",
+        "race_count": 10,
+        "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_SHA_TIN_2026-12-13.json"
+      }
+    },
     "sligo": {
       "course": "SLIGO",
       "key": "sligo",
@@ -2057,8 +2002,11 @@
         "sample_tier": "OBSERVATION_ONLY"
       },
       "today": {
-        "available": false,
-        "race_count": 0
+        "course": "Southwell",
+        "venue": "Southwell",
+        "venue_code": "STH",
+        "race_count": 7,
+        "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_STH_2026-12-13.json"
       }
     },
     "southwellaw": {
@@ -2097,11 +2045,8 @@
         "sample_tier": "OBSERVATION_ONLY"
       },
       "today": {
-        "course": "Southwell (AW)",
-        "venue": "Southwell (AW)",
-        "venue_code": "STH",
-        "race_count": 8,
-        "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_STH_2026-12-11.json"
+        "available": false,
+        "race_count": 0
       }
     },
     "stratford": {
@@ -2275,6 +2220,28 @@
       "today": {
         "available": false,
         "race_count": 0
+      }
+    },
+    "wincanton": {
+      "course": "Wincanton",
+      "key": "wincanton",
+      "master_action": "COURSE_NEUTRAL",
+      "master_score": 0,
+      "master_confidence": "LOW",
+      "reasons": [],
+      "warnings": [],
+      "sigma": {
+        "available": false
+      },
+      "deep_agent": {
+        "available": false
+      },
+      "today": {
+        "course": "Wincanton",
+        "venue": "Wincanton",
+        "venue_code": "WIN",
+        "race_count": 6,
+        "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_WIN_2026-12-13.json"
       }
     },
     "windsor": {

@@ -1,24 +1,24 @@
 # VÉLØ Course Master
-Generated: 2026-12-11T09:28:13.608555Z
+Generated: 2026-12-13T07:44:40.869770Z
 
-- Date: 2026-12-11
+- Date: 2026-12-13
 - Status: `COURSE_MASTER_PAPER_ONLY`
 - Racing API used: `False`
 - Ruleset: `COURSE_MASTER_V1_SIGMA_PLUS_DEEP_AGENT`
 
 ## Today
 - Courses: 6
-- Races: 47
-- Action counts: {"COURSE_NEUTRAL": 4, "COURSE_SUPPORT": 1, "COURSE_WARNING": 1}
+- Races: 38
+- Action counts: {"COURSE_NEUTRAL": 6}
 
 | Course | Races | Action | Score | Confidence | Sigma | Deep ROI | Deep N | Warnings |
 |---|---:|---|---:|---|---|---:|---:|---|
-| Bangor-on-Dee | 8 | COURSE_NEUTRAL | 0 | LOW | n/a n=0 | n/a | 0 | - |
-| Cheltenham | 7 | COURSE_NEUTRAL | 0 | LOW | n/a n=0 | n/a | 0 | - |
-| Doncaster | 7 | COURSE_WARNING | -1 | HIGH | OK n=26 | -0.5642 | 19 | DEEP_DRAIN_ROI_-0.564_N19 |
-| Dundalk (AW) | 7 | COURSE_NEUTRAL | 0 | LOW | n/a n=0 | n/a | 0 | - |
-| Meydan | 10 | COURSE_NEUTRAL | 0 | LOW | n/a n=0 | n/a | 0 | - |
-| Southwell (AW) | 8 | COURSE_SUPPORT | 1 | MEDIUM | DOING_WELL n=15 | 1.0717 | 6 | - |
+| Carlisle | 7 | COURSE_NEUTRAL | 0 | LOW | n/a n=0 | -1.0 | 7 | - |
+| Hanshin | 1 | COURSE_NEUTRAL | 0 | LOW | n/a n=0 | n/a | 0 | - |
+| Navan | 7 | COURSE_NEUTRAL | 0 | LOW | n/a n=0 | 0.19 | 2 | - |
+| Sha Tin | 10 | COURSE_NEUTRAL | 0 | LOW | n/a n=0 | n/a | 0 | - |
+| Southwell | 7 | COURSE_NEUTRAL | 0 | LOW | n/a n=0 | 1.54 | 3 | IDENTITY_MISS_HEAVY_SAMPLE |
+| Wincanton | 6 | COURSE_NEUTRAL | 0 | LOW | n/a n=0 | n/a | 0 | - |
 
 ## Law
 - Course Master is paper-only context.

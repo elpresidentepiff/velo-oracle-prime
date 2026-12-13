@@ -1,0 +1,476 @@
+{
+  "date": "2026-12-12",
+  "commit_sha": "e7931f61c752f339f3de13d3b50c74ef88a417c1",
+  "source": "cache",
+  "total_runtime_sec": 89.9819,
+  "spotlight_runners_parsed": 418,
+  "pdf_intel_runners_attached": 0,
+  "stages": [
+    {
+      "stage": "preflight",
+      "duration_sec": 2.1151,
+      "races": 0,
+      "runners": 0,
+      "notes": ""
+    },
+    {
+      "stage": "racecard_load",
+      "duration_sec": 5.1251,
+      "races": 42,
+      "runners": 0,
+      "notes": ""
+    },
+    {
+      "stage": "normalize",
+      "duration_sec": 0.159,
+      "races": 42,
+      "runners": 448,
+      "notes": ""
+    },
+    {
+      "stage": "pdf_intel_preload",
+      "duration_sec": 2.903,
+      "races": 1,
+      "runners": 0,
+      "notes": "1/5 courses with RP-merged data"
+    },
+    {
+      "stage": "persist",
+      "duration_sec": 78.9437,
+      "races": 40,
+      "runners": 418,
+      "notes": ""
+    },
+    {
+      "stage": "telegram",
+      "duration_sec": 0.0121,
+      "races": 0,
+      "runners": 0,
+      "notes": ""
+    },
+    {
+      "stage": "local_backup",
+      "duration_sec": 0.0264,
+      "races": 0,
+      "runners": 0,
+      "notes": ""
+    },
+    {
+      "stage": "runner_snapshots",
+      "duration_sec": 0.6976,
+      "races": 40,
+      "runners": 418,
+      "notes": ""
+    }
+  ],
+  "race_timings": [
+    {
+      "race_id": "935310",
+      "course": "Fairyhouse",
+      "off_time": "11:30",
+      "runners": 17,
+      "score_race_velo_prime_sec": 2.4946,
+      "per_runner_avg_ms": 146.743,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 17
+    },
+    {
+      "race_id": "932817",
+      "course": "Lingfield",
+      "off_time": "11:40",
+      "runners": 9,
+      "score_race_velo_prime_sec": 0.6939,
+      "per_runner_avg_ms": 77.096,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 9
+    },
+    {
+      "race_id": "935311",
+      "course": "Fairyhouse",
+      "off_time": "12:00",
+      "runners": 5,
+      "score_race_velo_prime_sec": 0.3396,
+      "per_runner_avg_ms": 67.911,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 5
+    },
+    {
+      "race_id": "932798",
+      "course": "Cheltenham",
+      "off_time": "12:05",
+      "runners": 5,
+      "score_race_velo_prime_sec": 0.4189,
+      "per_runner_avg_ms": 83.789,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 5
+    },
+    {
+      "race_id": "932815",
+      "course": "Lingfield",
+      "off_time": "12:12",
+      "runners": 17,
+      "score_race_velo_prime_sec": 1.2116,
+      "per_runner_avg_ms": 71.269,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 17
+    },
+    {
+      "race_id": "935312",
+      "course": "Fairyhouse",
+      "off_time": "12:30",
+      "runners": 17,
+      "score_race_velo_prime_sec": 1.1966,
+      "per_runner_avg_ms": 70.389,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 17
+    },
+    {
+      "race_id": "932796",
+      "course": "Cheltenham",
+      "off_time": "12:40",
+      "runners": 7,
+      "score_race_velo_prime_sec": 0.4902,
+      "per_runner_avg_ms": 70.022,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 7
+    },
+    {
+      "race_id": "932814",
+      "course": "Lingfield",
+      "off_time": "12:47",
+      "runners": 10,
+      "score_race_velo_prime_sec": 0.6957,
+      "per_runner_avg_ms": 69.571,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 10
+    },
+    {
+      "race_id": "935313",
+      "course": "Fairyhouse",
+      "off_time": "13:05",
+      "runners": 19,
+      "score_race_velo_prime_sec": 1.4265,
+      "per_runner_avg_ms": 75.081,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 19
+    },
+    {
+      "race_id": "932797",
+      "course": "Cheltenham",
+      "off_time": "13:15",
+      "runners": 13,
+      "score_race_velo_prime_sec": 1.0219,
+      "per_runner_avg_ms": 78.61,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 13
+    },
+    {
+      "race_id": "932819",
+      "course": "Lingfield",
+      "off_time": "13:22",
+      "runners": 15,
+      "score_race_velo_prime_sec": 1.1418,
+      "per_runner_avg_ms": 76.121,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 15
+    },
+    {
+      "race_id": "935314",
+      "course": "Fairyhouse",
+      "off_time": "13:37",
+      "runners": 17,
+      "score_race_velo_prime_sec": 1.3898,
+      "per_runner_avg_ms": 81.753,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 17
+    },
+    {
+      "race_id": "932792",
+      "course": "Cheltenham",
+      "off_time": "13:50",
+      "runners": 11,
+      "score_race_velo_prime_sec": 0.8236,
+      "per_runner_avg_ms": 74.869,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 11
+    },
+    {
+      "race_id": "932813",
+      "course": "Lingfield",
+      "off_time": "13:57",
+      "runners": 8,
+      "score_race_velo_prime_sec": 0.5804,
+      "per_runner_avg_ms": 72.545,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 8
+    },
+    {
+      "race_id": "935315",
+      "course": "Fairyhouse",
+      "off_time": "14:10",
+      "runners": 19,
+      "score_race_velo_prime_sec": 1.3218,
+      "per_runner_avg_ms": 69.571,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 19
+    },
+    {
+      "race_id": "932996",
+      "course": "Wolverhampton (AW)",
+      "off_time": "14:18",
+      "runners": 11,
+      "score_race_velo_prime_sec": 0.7936,
+      "per_runner_avg_ms": 72.145,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 11
+    },
+    {
+      "race_id": "932794",
+      "course": "Cheltenham",
+      "off_time": "14:25",
+      "runners": 5,
+      "score_race_velo_prime_sec": 0.4244,
+      "per_runner_avg_ms": 84.88,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 5
+    },
+    {
+      "race_id": "932816",
+      "course": "Lingfield",
+      "off_time": "14:32",
+      "runners": 8,
+      "score_race_velo_prime_sec": 0.6748,
+      "per_runner_avg_ms": 84.352,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 8
+    },
+    {
+      "race_id": "935409",
+      "course": "Fairyhouse",
+      "off_time": "14:47",
+      "runners": 19,
+      "score_race_velo_prime_sec": 1.3517,
+      "per_runner_avg_ms": 71.145,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 19
+    },
+    {
+      "race_id": "932991",
+      "course": "Wolverhampton (AW)",
+      "off_time": "14:53",
+      "runners": 7,
+      "score_race_velo_prime_sec": 0.4868,
+      "per_runner_avg_ms": 69.541,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 7
+    },
+    {
+      "race_id": "932793",
+      "course": "Cheltenham",
+      "off_time": "15:00",
+      "runners": 7,
+      "score_race_velo_prime_sec": 0.5053,
+      "per_runner_avg_ms": 72.181,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 7
+    },
+    {
+      "race_id": "932818",
+      "course": "Lingfield",
+      "off_time": "15:05",
+      "runners": 10,
+      "score_race_velo_prime_sec": 0.6911,
+      "per_runner_avg_ms": 69.11,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 10
+    },
+    {
+      "race_id": "932986",
+      "course": "Newcastle (AW)",
+      "off_time": "15:10",
+      "runners": 14,
+      "score_race_velo_prime_sec": 0.9834,
+      "per_runner_avg_ms": 70.244,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 14
+    },
+    {
+      "race_id": "935316",
+      "course": "Fairyhouse",
+      "off_time": "15:22",
+      "runners": 19,
+      "score_race_velo_prime_sec": 1.3721,
+      "per_runner_avg_ms": 72.214,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 19
+    },
+    {
+      "race_id": "932994",
+      "course": "Wolverhampton (AW)",
+      "off_time": "15:28",
+      "runners": 8,
+      "score_race_velo_prime_sec": 0.5371,
+      "per_runner_avg_ms": 67.142,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 8
+    },
+    {
+      "race_id": "932795",
+      "course": "Cheltenham",
+      "off_time": "15:35",
+      "runners": 11,
+      "score_race_velo_prime_sec": 0.8092,
+      "per_runner_avg_ms": 73.561,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 11
+    },
+    {
+      "race_id": "932984",
+      "course": "Newcastle (AW)",
+      "off_time": "15:45",
+      "runners": 8,
+      "score_race_velo_prime_sec": 0.5898,
+      "per_runner_avg_ms": 73.724,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 8
+    },
+    {
+      "race_id": "935413",
+      "course": "Wolverhampton (AW)",
+      "off_time": "16:00",
+      "runners": 8,
+      "score_race_velo_prime_sec": 0.6173,
+      "per_runner_avg_ms": 77.159,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 8
+    },
+    {
+      "race_id": "934552",
+      "course": "Newcastle (AW)",
+      "off_time": "16:15",
+      "runners": 8,
+      "score_race_velo_prime_sec": 0.5637,
+      "per_runner_avg_ms": 70.459,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 8
+    },
+    {
+      "race_id": "932990",
+      "course": "Wolverhampton (AW)",
+      "off_time": "16:30",
+      "runners": 6,
+      "score_race_velo_prime_sec": 0.4233,
+      "per_runner_avg_ms": 70.556,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 6
+    },
+    {
+      "race_id": "932982",
+      "course": "Newcastle (AW)",
+      "off_time": "16:45",
+      "runners": 9,
+      "score_race_velo_prime_sec": 0.6136,
+      "per_runner_avg_ms": 68.18,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 9
+    },
+    {
+      "race_id": "932989",
+      "course": "Wolverhampton (AW)",
+      "off_time": "17:00",
+      "runners": 3,
+      "score_race_velo_prime_sec": 0.2149,
+      "per_runner_avg_ms": 71.619,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 3
+    },
+    {
+      "race_id": "932985",
+      "course": "Newcastle (AW)",
+      "off_time": "17:15",
+      "runners": 10,
+      "score_race_velo_prime_sec": 0.6872,
+      "per_runner_avg_ms": 68.717,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 10
+    },
+    {
+      "race_id": "932993",
+      "course": "Wolverhampton (AW)",
+      "off_time": "17:30",
+      "runners": 10,
+      "score_race_velo_prime_sec": 0.6841,
+      "per_runner_avg_ms": 68.41,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 10
+    },
+    {
+      "race_id": "932981",
+      "course": "Newcastle (AW)",
+      "off_time": "17:45",
+      "runners": 5,
+      "score_race_velo_prime_sec": 0.338,
+      "per_runner_avg_ms": 67.596,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 5
+    },
+    {
+      "race_id": "932992",
+      "course": "Wolverhampton (AW)",
+      "off_time": "18:00",
+      "runners": 7,
+      "score_race_velo_prime_sec": 0.4885,
+      "per_runner_avg_ms": 69.783,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 7
+    },
+    {
+      "race_id": "932988",
+      "course": "Newcastle (AW)",
+      "off_time": "18:15",
+      "runners": 9,
+      "score_race_velo_prime_sec": 0.6207,
+      "per_runner_avg_ms": 68.966,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 9
+    },
+    {
+      "race_id": "932995",
+      "course": "Wolverhampton (AW)",
+      "off_time": "18:30",
+      "runners": 9,
+      "score_race_velo_prime_sec": 0.6502,
+      "per_runner_avg_ms": 72.246,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 9
+    },
+    {
+      "race_id": "932983",
+      "course": "Newcastle (AW)",
+      "off_time": "18:45",
+      "runners": 9,
+      "score_race_velo_prime_sec": 0.6141,
+      "per_runner_avg_ms": 68.231,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 9
+    },
+    {
+      "race_id": "932987",
+      "course": "Newcastle (AW)",
+      "off_time": "19:15",
+      "runners": 9,
+      "score_race_velo_prime_sec": 0.6272,
+      "per_runner_avg_ms": 69.689,
+      "pdf_intel_attached_count": 0,
+      "spotlight_parsed_count": 9
+    }
+  ],
+  "flatline_summary": {
+    "flatline_count": 0,
+    "total_races": 40,
+    "flatline_pct": 0.0,
+    "fully_uniform_count": 0,
+    "majority_tied_count": 0,
+    "races": []
+  }
+}

@@ -1,20 +1,22 @@
 {
-  "generated_at": "2026-12-11T09:28:13.245692Z",
+  "generated_at": "2026-12-13T07:44:40.678851Z",
   "status": "DEEP_RACE_AGENT_V1_PAPER_ONLY",
   "live_writes": false,
   "racing_api_used": false,
-  "source_review": "/mnt/c/Users/puror/velo-oracle-prime/data/reports/tri_lane_agent_review_2026_12_11_v2.json",
-  "downloads": "/mnt/c/Users/puror/velo-oracle-prime/data/incoming_pdfs/2026-12-11",
+  "source_review": "/mnt/c/Users/puror/velo-oracle-prime/data/reports/tri_lane_agent_review_2026_12_13_v2.json",
+  "downloads": "/mnt/c/Users/puror/velo-oracle-prime/data/incoming_pdfs/2026-12-13",
   "summary": {
-    "cards": 37,
-    "raw_cards": 37,
+    "cards": 30,
+    "raw_cards": 30,
     "excluded_non_uk_ire_cards": 0,
     "excluded_non_uk_ire_courses": [],
     "agent_verdict_counts": {
-      "WATCH_ONLY": 37
+      "PASS_WITH_SUPPORT_REVIEW": 2,
+      "NO_BET": 28
     },
     "identity_confidence_counts": {
-      "NO_LOCAL_IDENTITY_EVIDENCE": 37
+      "LIVE_ONLY": 22,
+      "NO_LOCAL_IDENTITY_EVIDENCE": 8
     },
     "ratings_rows": 0,
     "performance_rows": 0,
@@ -22,8 +24,8 @@
     "race_pdf_files": 0,
     "race_pdf_sets": 0,
     "live_identity_files_loaded": 6,
-    "live_identity_runners_loaded": 500,
-    "live_identity_duplicates_removed": 7
+    "live_identity_runners_loaded": 443,
+    "live_identity_duplicates_removed": 1
   },
   "pdf_inventory": {
     "race_pdf_files": 0,
@@ -31,16 +33,1202 @@
   },
   "agent_cards": [
     {
-      "date": "2026-12-11",
-      "race_id": "932778",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
+      "date": "2026-12-13",
+      "race_id": "933678",
+      "off_time": "1.18",
+      "course": "Wincanton",
+      "race_name": "Chiropractic Heigh Pain, Neigh Gain Maiden Hurdle (GBB Race)",
+      "horse": "Graceful Glance",
+      "priority": "TIER_A_SIGNAL_REVIEW",
+      "tri_action": "TRI_PASS",
+      "agent": {
+        "agent_verdict": "PASS_WITH_SUPPORT_REVIEW",
+        "support_score": 7,
+        "risk_score": 4,
+        "support": [
+          "OLD_TIER_A",
+          "PLACE_FRAME:0.982",
+          "RPDC_RELEASE:2.80",
+          "RPD_TAG:H",
+          "PASSPORT_SUPPORT:2.95",
+          "OLD_CANDIDATE_LANE:ATTACK_LANE_MISS",
+          "LIVE_RACECARD_IDENTITY_ONLY"
+        ],
+        "risk": [
+          "MIDPRICE_SUPPRESS_TOP",
+          "FIELD_TRAP:FS_13_PLUS",
+          "OLD_NOT_IN_NEW_BUILD_TOP3"
+        ],
+        "questions": [],
+        "danger_horses": [
+          "Island Getaway",
+          "Unflappable",
+          "Posh Dude"
+        ],
+        "why_velo_may_be_wrong": [
+          "Old Velo horse is not supported by New Build top-three lanes.",
+          "Old Velo is confident but Shadow win gate is not strong.",
+          "Horse-state race fit is weak."
+        ],
+        "recommended_use": "do not bet; study contradiction after result",
+        "key_numbers": {
+          "vp": 0.4074,
+          "mds": 0.253,
+          "frame_gate": 0.0,
+          "win_gate": 0.0,
+          "passport_strength": 2.95,
+          "shadow_action": "PASS",
+          "tri_action": "TRI_PASS"
+        },
+        "identity_confidence": "LIVE_ONLY",
+        "identity_warnings": []
+      },
+      "evidence": {
+        "live_identity": {
+          "available": true,
+          "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_WIN_2026-12-13.json",
+          "date": "2026-12-13",
+          "course": "Wincanton",
+          "venue": "Wincanton",
+          "venue_code": "WIN",
+          "race_id": "933678",
+          "off_time": "1.18",
+          "horse": "Graceful Glance",
+          "horse_id": 8313808,
+          "age": 4,
+          "trainer": "Jane Williams",
+          "trainer_name": "Jane Williams",
+          "jockey": "Ciaran Gethings",
+          "jockey_name": "Ciaran Gethings",
+          "current_or": 101.0,
+          "rpr_master": 114.0,
+          "ts_master": 71.0,
+          "days_since_last_run": "48",
+          "form_figures": "228-2",
+          "spotlight_comment": "Runner-up on both hurdling starts, more recently in 12-runner Hereford novice (2m, good to firm) on seasonal debut in October; that form already gives her strong claims in this run-of-the-mill maiden, and she's open to improvement.",
+          "diomed_comment": "Second on both hurdling starts and has strong claims in this run-of-the-mill maiden",
+          "newspaper_tip_count": 7,
+          "postdata_score": 0.0,
+          "or_compression_score": 0.0,
+          "plot_conviction": 0.0
+        },
+        "rating": {
+          "available": false
+        },
+        "performance": {
+          "available": false
+        },
+        "history": {
+          "available": false
+        },
+        "identity": {
+          "horse": "Graceful Glance",
+          "overall_confidence": "LIVE_ONLY",
+          "source_confidence": {
+            "rating": "MISSING",
+            "performance": "MISSING",
+            "history": "MISSING"
+          },
+          "live_identity": {
+            "available": true,
+            "horse_id": 8313808,
+            "trainer": "Jane Williams",
+            "jockey": "Ciaran Gethings",
+            "age": 4,
+            "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_WIN_2026-12-13.json"
+          },
+          "corroborated_trainers": [],
+          "warnings": [],
+          "rule": "RP merged racecard identity is the live spine; local files must match trainer to become exact."
+        }
+      },
+      "new_build": {
+        "weak_data": false,
+        "passport_coverage": "13/13",
+        "passport_coverage_pct": 100.0,
+        "old_in_lane_a_top3": false,
+        "old_in_lane_b_top3": false,
+        "lane_a_top": "Island Getaway",
+        "lane_b_top": "Island Getaway",
+        "lane_a_top3": [
+          "Island Getaway",
+          "Unflappable",
+          "Posh Dude"
+        ],
+        "lane_b_top3": [
+          "Island Getaway",
+          "Unflappable",
+          "Sienna Earth"
+        ],
+        "lane_a_decision": "NO_EDGE",
+        "lane_b_decision": "NO_EDGE"
+      },
+      "horse_state": {
+        "readiness_state": "warming",
+        "release_state": "conditioning",
+        "rest_pattern": "fresh",
+        "class_move_state": "neutral",
+        "stable_heat": "cold",
+        "jockey_signal": "neutral",
+        "market_state": "obvious",
+        "race_fit_state": "weak",
+        "chaos_exposure": "low",
+        "state_evidence": [
+          "rest_pattern:days_since_run=14 (14-28 = deliberate rest)",
+          "readiness_state:score=3/5 (warming)",
+          "market_state:market favourite",
+          "race_fit_state:avg_fit=0.00"
+        ],
+        "live_signals": 4
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "race_id": "932828",
+      "off_time": "1.25",
+      "course": "Southwell",
+      "race_name": "New Years Family Race Day Mares' Maiden Hurdle (GBB Race)",
+      "horse": "Sapphos Word",
+      "priority": "TIER_A_SIGNAL_REVIEW",
+      "tri_action": "TRI_PASS",
+      "agent": {
+        "agent_verdict": "PASS_WITH_SUPPORT_REVIEW",
+        "support_score": 8,
+        "risk_score": 3,
+        "support": [
+          "OLD_TIER_A",
+          "VP_HIGH:0.545",
+          "PLACE_FRAME:0.719",
+          "SPOTLIGHT_POSITIVE:0.75",
+          "RPDC_RELEASE:2.80",
+          "RPD_TAG:H",
+          "PASSPORT_SUPPORT:3.58",
+          "LIVE_RACECARD_IDENTITY_ONLY"
+        ],
+        "risk": [
+          "MIDPRICE_SUPPRESS_TOP",
+          "FIELD_TRAP:FS_9_12"
+        ],
+        "questions": [],
+        "danger_horses": [
+          "Blue Skies Ahead",
+          "Ms Des Fois",
+          "Music Maker"
+        ],
+        "why_velo_may_be_wrong": [
+          "Old Velo is confident but Shadow win gate is not strong.",
+          "Horse-state race fit is weak."
+        ],
+        "recommended_use": "do not bet; study contradiction after result",
+        "key_numbers": {
+          "vp": 0.5453,
+          "mds": 0.2985,
+          "frame_gate": 0.0,
+          "win_gate": 0.0,
+          "passport_strength": 3.575,
+          "shadow_action": "PASS",
+          "tri_action": "TRI_PASS"
+        },
+        "identity_confidence": "LIVE_ONLY",
+        "identity_warnings": []
+      },
+      "evidence": {
+        "live_identity": {
+          "available": true,
+          "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_STH_2026-12-13.json",
+          "date": "2026-12-13",
+          "course": "Southwell",
+          "venue": "Southwell",
+          "venue_code": "STH",
+          "race_id": "932828",
+          "off_time": "1.25",
+          "horse": "Sapphos Word",
+          "horse_id": 7238155,
+          "age": 5,
+          "trainer": "Jamie Snowden",
+          "trainer_name": "Jamie Snowden",
+          "jockey": "Gavin Sheehan",
+          "jockey_name": "Gavin Sheehan",
+          "current_or": null,
+          "rpr_master": 110.0,
+          "ts_master": 87.0,
+          "days_since_last_run": "53",
+          "form_figures": "1/22-2",
+          "spotlight_comment": "Irish points winner who was runner-up on both her bumper starts; off ten months, shaped well when a clear second of ten in novice at Worcester (2m, good to soft) on her hurdles debut in October; has since had wind surgery; very much the one to beat.",
+          "diomed_comment": "Clear Worcester second on her hurdles debut; since had wind op; very much the one to beat.",
+          "newspaper_tip_count": 11,
+          "postdata_score": 0.0,
+          "or_compression_score": 0.0,
+          "plot_conviction": 0.0
+        },
+        "rating": {
+          "available": false
+        },
+        "performance": {
+          "available": false
+        },
+        "history": {
+          "available": false
+        },
+        "identity": {
+          "horse": "Sapphos Word",
+          "overall_confidence": "LIVE_ONLY",
+          "source_confidence": {
+            "rating": "MISSING",
+            "performance": "MISSING",
+            "history": "MISSING"
+          },
+          "live_identity": {
+            "available": true,
+            "horse_id": 7238155,
+            "trainer": "Jamie Snowden",
+            "jockey": "Gavin Sheehan",
+            "age": 5,
+            "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_STH_2026-12-13.json"
+          },
+          "corroborated_trainers": [],
+          "warnings": [],
+          "rule": "RP merged racecard identity is the live spine; local files must match trainer to become exact."
+        }
+      },
+      "new_build": {
+        "weak_data": false,
+        "passport_coverage": "10/10",
+        "passport_coverage_pct": 100.0,
+        "old_in_lane_a_top3": true,
+        "old_in_lane_b_top3": true,
+        "lane_a_top": "Sapphos Word",
+        "lane_b_top": "Sapphos Word",
+        "lane_a_top3": [
+          "Sapphos Word",
+          "Blue Skies Ahead",
+          "Ms Des Fois"
+        ],
+        "lane_b_top3": [
+          "Sapphos Word",
+          "Ms Des Fois",
+          "Music Maker"
+        ],
+        "lane_a_decision": "NO_EDGE",
+        "lane_b_decision": "NO_EDGE"
+      },
+      "horse_state": {
+        "readiness_state": "warming",
+        "release_state": "conditioning",
+        "rest_pattern": "fresh",
+        "class_move_state": "neutral",
+        "stable_heat": "cold",
+        "jockey_signal": "neutral",
+        "market_state": "obvious",
+        "race_fit_state": "weak",
+        "chaos_exposure": "low",
+        "state_evidence": [
+          "rest_pattern:days_since_run=14 (14-28 = deliberate rest)",
+          "readiness_state:score=3/5 (warming)",
+          "market_state:market favourite",
+          "race_fit_state:avg_fit=0.00"
+        ],
+        "live_signals": 4
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "race_id": "932823",
+      "off_time": "1.33",
+      "course": "Carlisle",
+      "race_name": "John Budden Memorial Handicap Chase (Go North One Man Series Qualifier) (GBB Rac",
+      "horse": "Cuzco Du Mathan",
+      "priority": "TIER_A_SIGNAL_REVIEW",
+      "tri_action": "TRI_WATCH_STRONG",
+      "agent": {
+        "agent_verdict": "NO_BET",
+        "support_score": 10,
+        "risk_score": 4,
+        "support": [
+          "OLD_TIER_A",
+          "VP_HIGH:0.605",
+          "PLACE_FRAME:0.803",
+          "SPOTLIGHT_POSITIVE:0.75",
+          "RPDC_CASH_WINDOW",
+          "RPDC_RELEASE:4.50",
+          "RPD_TAG:H",
+          "BHA_OR_DIFF:LOWERED:2",
+          "PASSPORT_SUPPORT:2.12",
+          "LIVE_RACECARD_IDENTITY_ONLY"
+        ],
+        "risk": [
+          "MDS_FLAT:0.039",
+          "ODDS_RISK:EIGHT_TO_FOURTEEN",
+          "OLD_NOT_IN_NEW_BUILD_TOP3"
+        ],
+        "questions": [],
+        "danger_horses": [
+          "Kazar Forez",
+          "Oh Clare",
+          "Great Pepper"
+        ],
+        "why_velo_may_be_wrong": [
+          "Old Velo horse is not supported by New Build top-three lanes.",
+          "MDS is low, so this may be obvious/flat rather than hidden value.",
+          "Old Velo is confident but Shadow win gate is not strong.",
+          "Horse-state race fit is weak."
+        ],
+        "recommended_use": "no bet / no acca",
+        "key_numbers": {
+          "vp": 0.6049,
+          "mds": 0.0386,
+          "frame_gate": 0.0,
+          "win_gate": 0.0,
+          "passport_strength": 2.125,
+          "shadow_action": "WATCHLIST_SHADOW",
+          "tri_action": "TRI_WATCH_STRONG"
+        },
+        "identity_confidence": "LIVE_ONLY",
+        "identity_warnings": []
+      },
+      "evidence": {
+        "live_identity": {
+          "available": true,
+          "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_CAR_2026-12-13.json",
+          "date": "2026-12-13",
+          "course": "Carlisle",
+          "venue": "Carlisle",
+          "venue_code": "CAR",
+          "race_id": "932823",
+          "off_time": "1.33",
+          "horse": "Cuzco Du Mathan",
+          "horse_id": 3466244,
+          "age": 8,
+          "trainer": "James Moffatt",
+          "trainer_name": "James Moffatt",
+          "jockey": "Danny McMenamin",
+          "jockey_name": "Danny McMenamin",
+          "current_or": 88.0,
+          "rpr_master": 121.0,
+          "ts_master": 113.0,
+          "days_since_last_run": "26",
+          "form_figures": "4-7833",
+          "spotlight_comment": "Has never won away from Cartmel and his third here a month ago was remote; probably best left alone until returning to his favourite patch.",
+          "diomed_comment": "Has never won away from Cartmel and his third here a month ago was remote",
+          "newspaper_tip_count": 4,
+          "postdata_score": 0.0,
+          "or_compression_score": 0.0,
+          "plot_conviction": 0.0
+        },
+        "rating": {
+          "available": false
+        },
+        "performance": {
+          "available": false
+        },
+        "history": {
+          "available": false
+        },
+        "identity": {
+          "horse": "Cuzco Du Mathan",
+          "overall_confidence": "LIVE_ONLY",
+          "source_confidence": {
+            "rating": "MISSING",
+            "performance": "MISSING",
+            "history": "MISSING"
+          },
+          "live_identity": {
+            "available": true,
+            "horse_id": 3466244,
+            "trainer": "James Moffatt",
+            "jockey": "Danny McMenamin",
+            "age": 8,
+            "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_CAR_2026-12-13.json"
+          },
+          "corroborated_trainers": [],
+          "warnings": [],
+          "rule": "RP merged racecard identity is the live spine; local files must match trainer to become exact."
+        }
+      },
+      "new_build": {
+        "weak_data": false,
+        "passport_coverage": "7/7",
+        "passport_coverage_pct": 100.0,
+        "old_in_lane_a_top3": false,
+        "old_in_lane_b_top3": false,
+        "lane_a_top": "Kazar Forez",
+        "lane_b_top": "Kazar Forez",
+        "lane_a_top3": [
+          "Kazar Forez",
+          "Oh Clare",
+          "Great Pepper"
+        ],
+        "lane_b_top3": [
+          "Kazar Forez",
+          "Oh Clare",
+          "Great Pepper"
+        ],
+        "lane_a_decision": "FRAME_TRUST",
+        "lane_b_decision": "FRAME_TRUST"
+      },
+      "horse_state": {
+        "readiness_state": "warming",
+        "release_state": "conditioning",
+        "rest_pattern": "fresh",
+        "class_move_state": "neutral",
+        "stable_heat": "cold",
+        "jockey_signal": "neutral",
+        "market_state": "ignored",
+        "race_fit_state": "weak",
+        "chaos_exposure": "low",
+        "state_evidence": [
+          "rest_pattern:days_since_run=14 (14-28 = deliberate rest)",
+          "readiness_state:score=3/5 (warming)",
+          "race_fit_state:avg_fit=0.00"
+        ],
+        "live_signals": 3
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "race_id": "932833",
+      "off_time": "1.59",
+      "course": "Southwell",
+      "race_name": "Book The Bistro In Sherwoods Restaurant Handicap Hurdle",
+      "horse": "Mc'flo",
+      "priority": "TIER_A_SIGNAL_REVIEW",
+      "tri_action": "TRI_PASS",
+      "agent": {
+        "agent_verdict": "NO_BET",
+        "support_score": 5,
+        "risk_score": 5,
+        "support": [
+          "OLD_TIER_A",
+          "PLACE_FRAME:0.758",
+          "RPDC_RELEASE:0.80",
+          "RPD_TAG:H",
+          "LIVE_RACECARD_IDENTITY_ONLY"
+        ],
+        "risk": [
+          "MIDPRICE_SUPPRESS_TOP",
+          "FIELD_TRAP:FS_9_12",
+          "ODDS_RISK:EIGHT_TO_FOURTEEN",
+          "OLD_NOT_IN_NEW_BUILD_TOP3"
+        ],
+        "questions": [],
+        "danger_horses": [
+          "Avatar Jet",
+          "Troy Story",
+          "Alba Crus"
+        ],
+        "why_velo_may_be_wrong": [
+          "Old Velo horse is not supported by New Build top-three lanes.",
+          "MDS is low, so this may be obvious/flat rather than hidden value.",
+          "Passport strength is weak or missing.",
+          "Horse-state race fit is weak."
+        ],
+        "recommended_use": "no bet / no acca",
+        "key_numbers": {
+          "vp": 0.3778,
+          "mds": 0.0504,
+          "frame_gate": 0.0,
+          "win_gate": 0.0,
+          "passport_strength": 0.5,
+          "shadow_action": "PASS",
+          "tri_action": "TRI_PASS"
+        },
+        "identity_confidence": "LIVE_ONLY",
+        "identity_warnings": []
+      },
+      "evidence": {
+        "live_identity": {
+          "available": true,
+          "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_STH_2026-12-13.json",
+          "date": "2026-12-13",
+          "course": "Southwell",
+          "venue": "Southwell",
+          "venue_code": "STH",
+          "race_id": "932833",
+          "off_time": "1.59",
+          "horse": "Mc'flo",
+          "horse_id": 7431617,
+          "age": 5,
+          "trainer": "Anthony Carson",
+          "trainer_name": "Anthony Carson",
+          "jockey": "Lewis Saunders",
+          "jockey_name": "Lewis Saunders",
+          "current_or": 76.0,
+          "rpr_master": 104.0,
+          "ts_master": 96.0,
+          "days_since_last_run": "10",
+          "form_figures": "P58423",
+          "spotlight_comment": "0-15 over hurdles, but has finished in the frame when dropped back in trip on her last three starts and could get a place here.",
+          "diomed_comment": "0-15; in the frame when dropped back in trip on last three starts; has an each-way chance",
+          "newspaper_tip_count": null,
+          "postdata_score": 0.0,
+          "or_compression_score": 0.0,
+          "plot_conviction": 0.0
+        },
+        "rating": {
+          "available": false
+        },
+        "performance": {
+          "available": false
+        },
+        "history": {
+          "available": false
+        },
+        "identity": {
+          "horse": "Mc'flo",
+          "overall_confidence": "LIVE_ONLY",
+          "source_confidence": {
+            "rating": "MISSING",
+            "performance": "MISSING",
+            "history": "MISSING"
+          },
+          "live_identity": {
+            "available": true,
+            "horse_id": 7431617,
+            "trainer": "Anthony Carson",
+            "jockey": "Lewis Saunders",
+            "age": 5,
+            "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_STH_2026-12-13.json"
+          },
+          "corroborated_trainers": [],
+          "warnings": [],
+          "rule": "RP merged racecard identity is the live spine; local files must match trainer to become exact."
+        }
+      },
+      "new_build": {
+        "weak_data": false,
+        "passport_coverage": "12/12",
+        "passport_coverage_pct": 100.0,
+        "old_in_lane_a_top3": false,
+        "old_in_lane_b_top3": false,
+        "lane_a_top": "Avatar Jet",
+        "lane_b_top": "Avatar Jet",
+        "lane_a_top3": [
+          "Avatar Jet",
+          "Troy Story",
+          "Alba Crus"
+        ],
+        "lane_b_top3": [
+          "Avatar Jet",
+          "Troy Story",
+          "Alba Crus"
+        ],
+        "lane_a_decision": "NO_EDGE",
+        "lane_b_decision": "NO_EDGE"
+      },
+      "horse_state": {
+        "readiness_state": "warming",
+        "release_state": "conditioning",
+        "rest_pattern": "fresh",
+        "class_move_state": "neutral",
+        "stable_heat": "cold",
+        "jockey_signal": "neutral",
+        "market_state": "ignored",
+        "race_fit_state": "weak",
+        "chaos_exposure": "low",
+        "state_evidence": [
+          "rest_pattern:days_since_run=14 (14-28 = deliberate rest)",
+          "readiness_state:score=3/5 (warming)",
+          "race_fit_state:avg_fit=0.00"
+        ],
+        "live_signals": 3
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "race_id": "932822",
+      "off_time": "12.02",
+      "course": "Carlisle",
+      "race_name": "PricedUp Bet Novices' Hurdle (Go North Night Nurse Series Qualifier) (GBB Race)",
+      "horse": "Rattlin Home",
+      "priority": "TIER_A_SIGNAL_REVIEW",
+      "tri_action": "TRI_WATCH_STRONG",
+      "agent": {
+        "agent_verdict": "NO_BET",
+        "support_score": 7,
+        "risk_score": 1,
+        "support": [
+          "OLD_TIER_A",
+          "MDS_GOLD:0.372",
+          "PLACE_FRAME:0.795",
+          "RPDC_RELEASE:2.00",
+          "RPD_TAG:H",
+          "PASSPORT_SUPPORT:3.90",
+          "LIVE_RACECARD_IDENTITY_ONLY"
+        ],
+        "risk": [],
+        "questions": [],
+        "danger_horses": [
+          "Onehellofalaugh",
+          "Black Aquila",
+          "Office Banter"
+        ],
+        "why_velo_may_be_wrong": [
+          "Old Velo is confident but Shadow win gate is not strong.",
+          "Horse-state race fit is weak."
+        ],
+        "recommended_use": "no bet / no acca",
+        "key_numbers": {
+          "vp": 0.442,
+          "mds": 0.3724,
+          "frame_gate": 0.0,
+          "win_gate": 0.0,
+          "passport_strength": 3.9,
+          "shadow_action": "PASS_OR_WATCH",
+          "tri_action": "TRI_WATCH_STRONG"
+        },
+        "identity_confidence": "LIVE_ONLY",
+        "identity_warnings": []
+      },
+      "evidence": {
+        "live_identity": {
+          "available": true,
+          "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_CAR_2026-12-13.json",
+          "date": "2026-12-13",
+          "course": "Carlisle",
+          "venue": "Carlisle",
+          "venue_code": "CAR",
+          "race_id": "932822",
+          "off_time": "12.02",
+          "horse": "Rattlin Home",
+          "horse_id": 8210017,
+          "age": 5,
+          "trainer": "Dan Skelton",
+          "trainer_name": "Dan Skelton",
+          "jockey": "Harry Skelton",
+          "jockey_name": "Harry Skelton",
+          "current_or": null,
+          "rpr_master": 126.0,
+          "ts_master": 89.0,
+          "days_since_last_run": "47",
+          "form_figures": "12-1",
+          "spotlight_comment": "Beat a notable rival (subsequent Champion Bumper winner) in Irish point, then posted a solid effort in bumper; scored easily at Bangor (2m, good) on the switch to hurdles and the runner-up has franked that form since; greatly respected even with 7lb penalty.",
+          "diomed_comment": "Scored easily at Bangor on the switch to hurdles; greatly respected even with 7lb penalty",
+          "newspaper_tip_count": 7,
+          "postdata_score": 0.0,
+          "or_compression_score": 0.0,
+          "plot_conviction": 0.0
+        },
+        "rating": {
+          "available": false
+        },
+        "performance": {
+          "available": false
+        },
+        "history": {
+          "available": false
+        },
+        "identity": {
+          "horse": "Rattlin Home",
+          "overall_confidence": "LIVE_ONLY",
+          "source_confidence": {
+            "rating": "MISSING",
+            "performance": "MISSING",
+            "history": "MISSING"
+          },
+          "live_identity": {
+            "available": true,
+            "horse_id": 8210017,
+            "trainer": "Dan Skelton",
+            "jockey": "Harry Skelton",
+            "age": 5,
+            "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_CAR_2026-12-13.json"
+          },
+          "corroborated_trainers": [],
+          "warnings": [],
+          "rule": "RP merged racecard identity is the live spine; local files must match trainer to become exact."
+        }
+      },
+      "new_build": {
+        "weak_data": false,
+        "passport_coverage": "12/12",
+        "passport_coverage_pct": 100.0,
+        "old_in_lane_a_top3": true,
+        "old_in_lane_b_top3": true,
+        "lane_a_top": "Rattlin Home",
+        "lane_b_top": "Rattlin Home",
+        "lane_a_top3": [
+          "Rattlin Home",
+          "Onehellofalaugh",
+          "Black Aquila"
+        ],
+        "lane_b_top3": [
+          "Rattlin Home",
+          "Onehellofalaugh",
+          "Office Banter"
+        ],
+        "lane_a_decision": "NO_EDGE",
+        "lane_b_decision": "NO_EDGE"
+      },
+      "horse_state": {
+        "readiness_state": "warming",
+        "release_state": "conditioning",
+        "rest_pattern": "fresh",
+        "class_move_state": "neutral",
+        "stable_heat": "cold",
+        "jockey_signal": "neutral",
+        "market_state": "drifting",
+        "race_fit_state": "weak",
+        "chaos_exposure": "low",
+        "state_evidence": [
+          "rest_pattern:days_since_run=14 (14-28 = deliberate rest)",
+          "readiness_state:score=3/5 (warming)",
+          "market_state:decoy_flag=False mkt_decep=0.37",
+          "race_fit_state:avg_fit=0.00"
+        ],
+        "live_signals": 4
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "race_id": "935191",
+      "off_time": "3.01",
+      "course": "Wincanton",
+      "race_name": "PricedUp Bet Mares' Handicap Hurdle",
+      "horse": "That Is Blue",
+      "priority": "TIER_A_SIGNAL_REVIEW",
+      "tri_action": "TRI_WATCH_STRONG",
+      "agent": {
+        "agent_verdict": "NO_BET",
+        "support_score": 7,
+        "risk_score": 1,
+        "support": [
+          "OLD_TIER_A",
+          "VP_HIGH:0.568",
+          "PLACE_FRAME:0.984",
+          "RPDC_RELEASE:2.70",
+          "RPD_TAG:H",
+          "OLD_CANDIDATE_LANE:CL4_STRUCTURE_VP0.57",
+          "LIVE_RACECARD_IDENTITY_ONLY"
+        ],
+        "risk": [],
+        "questions": [],
+        "danger_horses": [
+          "Clotilda",
+          "Lady Litigator",
+          "Basilette"
+        ],
+        "why_velo_may_be_wrong": [
+          "Old Velo is confident but Shadow win gate is not strong.",
+          "Passport strength is weak or missing.",
+          "Horse-state race fit is weak."
+        ],
+        "recommended_use": "no bet / no acca",
+        "key_numbers": {
+          "vp": 0.5682,
+          "mds": 0.1964,
+          "frame_gate": 0.0,
+          "win_gate": 0.0,
+          "passport_strength": 0.0,
+          "shadow_action": "WATCHLIST_SHADOW",
+          "tri_action": "TRI_WATCH_STRONG"
+        },
+        "identity_confidence": "LIVE_ONLY",
+        "identity_warnings": []
+      },
+      "evidence": {
+        "live_identity": {
+          "available": true,
+          "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_WIN_2026-12-13.json",
+          "date": "2026-12-13",
+          "course": "Wincanton",
+          "venue": "Wincanton",
+          "venue_code": "WIN",
+          "race_id": "935191",
+          "off_time": "3.01",
+          "horse": "That Is Blue",
+          "horse_id": 8697836,
+          "age": 5,
+          "trainer": "Henrietta C Knight",
+          "trainer_name": "Henrietta C Knight",
+          "jockey": "Charlie Bell",
+          "jockey_name": "Charlie Bell",
+          "current_or": 103.0,
+          "rpr_master": 121.0,
+          "ts_master": 112.0,
+          "days_since_last_run": "22",
+          "form_figures": "333-21",
+          "spotlight_comment": "Improving 5yo who won readily under today's 10lb claimer Charlie Bell when upped to 3m1f at Huntingdon (good) three weeks ago, her second handicap; 6lb higher here but makes obvious appeal.",
+          "diomed_comment": "Improving 5yo who won readily when upped to 3m1f last month; makes obvious appeal",
+          "newspaper_tip_count": 9,
+          "postdata_score": 0.0,
+          "or_compression_score": 0.0,
+          "plot_conviction": 0.0
+        },
+        "rating": {
+          "available": false
+        },
+        "performance": {
+          "available": false
+        },
+        "history": {
+          "available": false
+        },
+        "identity": {
+          "horse": "That Is Blue",
+          "overall_confidence": "LIVE_ONLY",
+          "source_confidence": {
+            "rating": "MISSING",
+            "performance": "MISSING",
+            "history": "MISSING"
+          },
+          "live_identity": {
+            "available": true,
+            "horse_id": 8697836,
+            "trainer": "Henrietta C Knight",
+            "jockey": "Charlie Bell",
+            "age": 5,
+            "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_WIN_2026-12-13.json"
+          },
+          "corroborated_trainers": [],
+          "warnings": [],
+          "rule": "RP merged racecard identity is the live spine; local files must match trainer to become exact."
+        }
+      },
+      "new_build": {
+        "weak_data": false,
+        "passport_coverage": "4/4",
+        "passport_coverage_pct": 100.0,
+        "old_in_lane_a_top3": false,
+        "old_in_lane_b_top3": true,
+        "lane_a_top": "Clotilda",
+        "lane_b_top": "Clotilda",
+        "lane_a_top3": [
+          "Clotilda",
+          "Lady Litigator",
+          "Basilette"
+        ],
+        "lane_b_top3": [
+          "Clotilda",
+          "Lady Litigator",
+          "That Is Blue"
+        ],
+        "lane_a_decision": "WIN_TRUST",
+        "lane_b_decision": "WIN_TRUST"
+      },
+      "horse_state": {
+        "readiness_state": "warming",
+        "release_state": "conditioning",
+        "rest_pattern": "fresh",
+        "class_move_state": "neutral",
+        "stable_heat": "cold",
+        "jockey_signal": "neutral",
+        "market_state": "ignored",
+        "race_fit_state": "weak",
+        "chaos_exposure": "low",
+        "state_evidence": [
+          "rest_pattern:days_since_run=14 (14-28 = deliberate rest)",
+          "readiness_state:score=3/5 (warming)",
+          "race_fit_state:avg_fit=0.00"
+        ],
+        "live_signals": 3
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "race_id": "935323",
+      "off_time": "3.27",
+      "course": "Navan",
+      "race_name": "Irish Stallion Farms EBF Future Champions INH Flat Race (Listed Race)",
+      "horse": "Ealu",
+      "priority": "TIER_A_SIGNAL_REVIEW",
+      "tri_action": "TRI_WATCH_STRONG",
+      "agent": {
+        "agent_verdict": "NO_BET",
+        "support_score": 7,
+        "risk_score": 2,
+        "support": [
+          "OLD_TIER_A",
+          "VP_HIGH:0.556",
+          "PLACE_FRAME:0.648",
+          "SPOTLIGHT_POSITIVE:0.75",
+          "RPDC_RELEASE:1.80",
+          "PASSPORT_SUPPORT:2.57",
+          "LIVE_RACECARD_IDENTITY_ONLY"
+        ],
+        "risk": [
+          "OLD_NOT_IN_NEW_BUILD_TOP3"
+        ],
+        "questions": [],
+        "danger_horses": [
+          "Heron Hill",
+          "Klassical Kid",
+          "Ballydonagh Girl"
+        ],
+        "why_velo_may_be_wrong": [
+          "Old Velo horse is not supported by New Build top-three lanes.",
+          "Old Velo is confident but Shadow win gate is not strong.",
+          "Horse-state race fit is weak."
+        ],
+        "recommended_use": "no bet / no acca",
+        "key_numbers": {
+          "vp": 0.5556,
+          "mds": 0.1504,
+          "frame_gate": 0.0,
+          "win_gate": 0.0,
+          "passport_strength": 2.5665,
+          "shadow_action": "WATCHLIST_SHADOW",
+          "tri_action": "TRI_WATCH_STRONG"
+        },
+        "identity_confidence": "LIVE_ONLY",
+        "identity_warnings": []
+      },
+      "evidence": {
+        "live_identity": {
+          "available": true,
+          "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_NAV_2026-12-13.json",
+          "date": "2026-12-13",
+          "course": "Navan",
+          "venue": "Navan",
+          "venue_code": "NAV",
+          "race_id": "935323",
+          "off_time": "3.27",
+          "horse": "Ealu",
+          "horse_id": 7365436,
+          "age": 5,
+          "trainer": "S Curling",
+          "trainer_name": "S Curling",
+          "jockey": "Mr J L Gleeson",
+          "jockey_name": "Mr J L Gleeson",
+          "current_or": null,
+          "rpr_master": 132.0,
+          "ts_master": 94.0,
+          "days_since_last_run": "285",
+          "form_figures": "F1-",
+          "spotlight_comment": "Still in contention when falling two out on sole point start (evens favourite); looked a good long-term prospect when a stylish 5l winner of a Leopardstown bumper in March with tongue-tie fitted; races without it this time.",
+          "diomed_comment": "Fell in a point, stylish winner of a Leopardstown in March, races without tongue-tie now",
+          "newspaper_tip_count": 1,
+          "postdata_score": 0.0,
+          "or_compression_score": 0.0,
+          "plot_conviction": 0.0
+        },
+        "rating": {
+          "available": false
+        },
+        "performance": {
+          "available": false
+        },
+        "history": {
+          "available": false
+        },
+        "identity": {
+          "horse": "Ealu",
+          "overall_confidence": "LIVE_ONLY",
+          "source_confidence": {
+            "rating": "MISSING",
+            "performance": "MISSING",
+            "history": "MISSING"
+          },
+          "live_identity": {
+            "available": true,
+            "horse_id": 7365436,
+            "trainer": "S Curling",
+            "jockey": "Mr J L Gleeson",
+            "age": 5,
+            "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_NAV_2026-12-13.json"
+          },
+          "corroborated_trainers": [],
+          "warnings": [],
+          "rule": "RP merged racecard identity is the live spine; local files must match trainer to become exact."
+        }
+      },
+      "new_build": {
+        "weak_data": false,
+        "passport_coverage": "7/7",
+        "passport_coverage_pct": 100.0,
+        "old_in_lane_a_top3": false,
+        "old_in_lane_b_top3": false,
+        "lane_a_top": "Heron Hill",
+        "lane_b_top": "Heron Hill",
+        "lane_a_top3": [
+          "Heron Hill",
+          "Klassical Kid",
+          "Ballydonagh Girl"
+        ],
+        "lane_b_top3": [
+          "Heron Hill",
+          "Klassical Kid",
+          "Nine Toes Tim"
+        ],
+        "lane_a_decision": "WIN_TRUST",
+        "lane_b_decision": "WIN_TRUST"
+      },
+      "horse_state": {
+        "readiness_state": "warming",
+        "release_state": "conditioning",
+        "rest_pattern": "fresh",
+        "class_move_state": "neutral",
+        "stable_heat": "cold",
+        "jockey_signal": "neutral",
+        "market_state": "ignored",
+        "race_fit_state": "weak",
+        "chaos_exposure": "low",
+        "state_evidence": [
+          "rest_pattern:days_since_run=14 (14-28 = deliberate rest)",
+          "readiness_state:score=3/5 (warming)",
+          "race_fit_state:avg_fit=0.00"
+        ],
+        "live_signals": 3
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "race_id": "935190",
+      "off_time": "3.36",
+      "course": "Wincanton",
+      "race_name": "PricedUp Now With Best Odds Guaranteed Handicap Hurdle",
+      "horse": "Watchoutitscookie",
+      "priority": "TIER_A_SIGNAL_REVIEW",
+      "tri_action": "TRI_WATCH_STRONG",
+      "agent": {
+        "agent_verdict": "NO_BET",
+        "support_score": 8,
+        "risk_score": 2,
+        "support": [
+          "OLD_TIER_A",
+          "VP_HIGH:0.733",
+          "PLACE_FRAME:0.988",
+          "RPDC_CASH_WINDOW",
+          "RPDC_RELEASE:3.50",
+          "RPD_TAG:H",
+          "PASSPORT_SUPPORT:1.95",
+          "LIVE_RACECARD_IDENTITY_ONLY"
+        ],
+        "risk": [
+          "ODDS_RISK:EIGHT_TO_FOURTEEN"
+        ],
+        "questions": [],
+        "danger_horses": [
+          "Victory Shout",
+          "Dublinofficecallin",
+          "Colonial Empire"
+        ],
+        "why_velo_may_be_wrong": [
+          "MDS is low, so this may be obvious/flat rather than hidden value.",
+          "Old Velo is confident but Shadow win gate is not strong.",
+          "Horse-state race fit is weak."
+        ],
+        "recommended_use": "no bet / no acca",
+        "key_numbers": {
+          "vp": 0.733,
+          "mds": 0.0781,
+          "frame_gate": 0.0,
+          "win_gate": 0.0,
+          "passport_strength": 1.95,
+          "shadow_action": "WATCHLIST_SHADOW",
+          "tri_action": "TRI_WATCH_STRONG"
+        },
+        "identity_confidence": "LIVE_ONLY",
+        "identity_warnings": []
+      },
+      "evidence": {
+        "live_identity": {
+          "available": true,
+          "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_WIN_2026-12-13.json",
+          "date": "2026-12-13",
+          "course": "Wincanton",
+          "venue": "Wincanton",
+          "venue_code": "WIN",
+          "race_id": "935190",
+          "off_time": "3.36",
+          "horse": "Watchoutitscookie",
+          "horse_id": 4211321,
+          "age": 8,
+          "trainer": "Nigel Hawke",
+          "trainer_name": "Nigel Hawke",
+          "jockey": "Isabelle Ryder",
+          "jockey_name": "Isabelle Ryder",
+          "current_or": 71.0,
+          "rpr_master": 101.0,
+          "ts_master": 76.0,
+          "days_since_last_run": "33",
+          "form_figures": "0337P3",
+          "spotlight_comment": "Ought to be suited by today's move back up in trip but was remote when third of five at Huntingdon (2m4f, good) last month and has modest 2-41 career strike-rate.",
+          "diomed_comment": "Has modest strike-rate and was remote when third of five on latest outing",
+          "newspaper_tip_count": 1,
+          "postdata_score": 0.0,
+          "or_compression_score": 0.0,
+          "plot_conviction": 0.0
+        },
+        "rating": {
+          "available": false
+        },
+        "performance": {
+          "available": false
+        },
+        "history": {
+          "available": false
+        },
+        "identity": {
+          "horse": "Watchoutitscookie",
+          "overall_confidence": "LIVE_ONLY",
+          "source_confidence": {
+            "rating": "MISSING",
+            "performance": "MISSING",
+            "history": "MISSING"
+          },
+          "live_identity": {
+            "available": true,
+            "horse_id": 4211321,
+            "trainer": "Nigel Hawke",
+            "jockey": "Isabelle Ryder",
+            "age": 8,
+            "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_WIN_2026-12-13.json"
+          },
+          "corroborated_trainers": [],
+          "warnings": [],
+          "rule": "RP merged racecard identity is the live spine; local files must match trainer to become exact."
+        }
+      },
+      "new_build": {
+        "weak_data": false,
+        "passport_coverage": "5/5",
+        "passport_coverage_pct": 100.0,
+        "old_in_lane_a_top3": true,
+        "old_in_lane_b_top3": false,
+        "lane_a_top": "Victory Shout",
+        "lane_b_top": "Victory Shout",
+        "lane_a_top3": [
+          "Victory Shout",
+          "Watchoutitscookie",
+          "Dublinofficecallin"
+        ],
+        "lane_b_top3": [
+          "Victory Shout",
+          "Dublinofficecallin",
+          "Colonial Empire"
+        ],
+        "lane_a_decision": "SUPPRESS",
+        "lane_b_decision": "SUPPRESS"
+      },
+      "horse_state": {
+        "readiness_state": "warming",
+        "release_state": "conditioning",
+        "rest_pattern": "fresh",
+        "class_move_state": "neutral",
+        "stable_heat": "cold",
+        "jockey_signal": "neutral",
+        "market_state": "ignored",
+        "race_fit_state": "weak",
+        "chaos_exposure": "low",
+        "state_evidence": [
+          "rest_pattern:days_since_run=14 (14-28 = deliberate rest)",
+          "readiness_state:score=3/5 (warming)",
+          "race_fit_state:avg_fit=0.00"
+        ],
+        "live_signals": 3
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "race_id": "935404",
+      "off_time": "2026-12-13T06:10:00",
+      "course": "Sha Tin",
+      "race_name": "The Longines Hong Kong Vase (Group 1) (Course A+3) (Turf)",
       "horse": "",
       "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
+      "tri_action": "TRI_INCOMPLETE",
       "agent": {
-        "agent_verdict": "WATCH_ONLY",
+        "agent_verdict": "NO_BET",
         "support_score": 0,
         "risk_score": 3,
         "support": [],
@@ -52,21 +1240,25 @@
         "questions": [
           "Spotlight missing: check RP parser coverage."
         ],
-        "danger_horses": [],
+        "danger_horses": [
+          "Benvenuto Cellini",
+          "Survie",
+          "Giavellotto"
+        ],
         "why_velo_may_be_wrong": [
           "Old Velo horse is not supported by New Build top-three lanes.",
           "MDS is low, so this may be obvious/flat rather than hidden value.",
           "Passport strength is weak or missing."
         ],
-        "recommended_use": "watch / learning only",
+        "recommended_use": "no bet / no acca",
         "key_numbers": {
           "vp": 0.0,
           "mds": 0.0,
           "frame_gate": 0.0,
           "win_gate": 0.0,
           "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
+          "shadow_action": null,
+          "tri_action": "TRI_INCOMPLETE"
         },
         "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
         "identity_warnings": []
@@ -101,57 +1293,71 @@
         }
       },
       "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
+        "weak_data": false,
+        "passport_coverage": "11/11",
+        "passport_coverage_pct": 100.0,
         "old_in_lane_a_top3": null,
         "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
+        "lane_a_top": "Benvenuto Cellini",
+        "lane_b_top": "Benvenuto Cellini",
+        "lane_a_top3": [
+          "Benvenuto Cellini",
+          "Survie",
+          "Giavellotto"
+        ],
+        "lane_b_top3": [
+          "Benvenuto Cellini",
+          "Survie",
+          "Nitoi"
+        ],
+        "lane_a_decision": "NO_EDGE",
+        "lane_b_decision": "NO_EDGE"
       },
       "horse_state": {}
     },
     {
-      "date": "2026-12-11",
-      "race_id": "932779",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
+      "date": "2026-12-13",
+      "race_id": "935449",
+      "off_time": "2026-12-13T06:40:00",
+      "course": "Hanshin",
+      "race_name": "Hanshin Juvenile Fillies (Grade 1) (2yo Fillies) (Turf)",
       "horse": "",
       "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
+      "tri_action": "TRI_INCOMPLETE",
       "agent": {
-        "agent_verdict": "WATCH_ONLY",
+        "agent_verdict": "NO_BET",
         "support_score": 0,
-        "risk_score": 3,
+        "risk_score": 5,
         "support": [],
         "risk": [
           "MDS_FLAT:0.000",
+          "NEW_BUILD_WEAK_DATA",
           "PASSPORT_NOT_AVAILABLE",
           "OLD_NOT_IN_NEW_BUILD_TOP3"
         ],
         "questions": [
           "Spotlight missing: check RP parser coverage."
         ],
-        "danger_horses": [],
+        "danger_horses": [
+          "G T Maika",
+          "Tanta Felicia",
+          "Lukewarm"
+        ],
         "why_velo_may_be_wrong": [
+          "New Build passport coverage is weak, so confirmation may be thin.",
           "Old Velo horse is not supported by New Build top-three lanes.",
           "MDS is low, so this may be obvious/flat rather than hidden value.",
           "Passport strength is weak or missing."
         ],
-        "recommended_use": "watch / learning only",
+        "recommended_use": "no bet / no acca",
         "key_numbers": {
           "vp": 0.0,
           "mds": 0.0,
           "frame_gate": 0.0,
           "win_gate": 0.0,
           "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
+          "shadow_action": null,
+          "tri_action": "TRI_INCOMPLETE"
         },
         "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
         "identity_warnings": []
@@ -186,31 +1392,39 @@
         }
       },
       "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
+        "weak_data": true,
+        "passport_coverage": "11/18",
+        "passport_coverage_pct": 61.1,
         "old_in_lane_a_top3": null,
         "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
+        "lane_a_top": "G T Maika",
+        "lane_b_top": "G T Maika",
+        "lane_a_top3": [
+          "G T Maika",
+          "Tanta Felicia",
+          "Lukewarm"
+        ],
+        "lane_b_top3": [
+          "G T Maika",
+          "Tanta Felicia",
+          "Lukewarm"
+        ],
+        "lane_a_decision": "NO_EDGE",
+        "lane_b_decision": "NO_EDGE"
       },
       "horse_state": {}
     },
     {
-      "date": "2026-12-11",
-      "race_id": "932780",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
+      "date": "2026-12-13",
+      "race_id": "935405",
+      "off_time": "2026-12-13T06:50:00",
+      "course": "Sha Tin",
+      "race_name": "The Longines Hong Kong Sprint (Group 1) (Course A+3) (Turf)",
       "horse": "",
       "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
+      "tri_action": "TRI_INCOMPLETE",
       "agent": {
-        "agent_verdict": "WATCH_ONLY",
+        "agent_verdict": "NO_BET",
         "support_score": 0,
         "risk_score": 3,
         "support": [],
@@ -222,21 +1436,25 @@
         "questions": [
           "Spotlight missing: check RP parser coverage."
         ],
-        "danger_horses": [],
+        "danger_horses": [
+          "Tuco Salamanca",
+          "Sound Moryana",
+          "Pair Pollux"
+        ],
         "why_velo_may_be_wrong": [
           "Old Velo horse is not supported by New Build top-three lanes.",
           "MDS is low, so this may be obvious/flat rather than hidden value.",
           "Passport strength is weak or missing."
         ],
-        "recommended_use": "watch / learning only",
+        "recommended_use": "no bet / no acca",
         "key_numbers": {
           "vp": 0.0,
           "mds": 0.0,
           "frame_gate": 0.0,
           "win_gate": 0.0,
           "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
+          "shadow_action": null,
+          "tri_action": "TRI_INCOMPLETE"
         },
         "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
         "identity_warnings": []
@@ -271,57 +1489,71 @@
         }
       },
       "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
+        "weak_data": false,
+        "passport_coverage": "9/9",
+        "passport_coverage_pct": 100.0,
         "old_in_lane_a_top3": null,
         "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
+        "lane_a_top": "Tuco Salamanca",
+        "lane_b_top": "Tuco Salamanca",
+        "lane_a_top3": [
+          "Tuco Salamanca",
+          "Sound Moryana",
+          "Pair Pollux"
+        ],
+        "lane_b_top3": [
+          "Tuco Salamanca",
+          "Sound Moryana",
+          "Puro Magic"
+        ],
+        "lane_a_decision": "NO_EDGE",
+        "lane_b_decision": "NO_EDGE"
       },
       "horse_state": {}
     },
     {
-      "date": "2026-12-11",
-      "race_id": "932781",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
+      "date": "2026-12-13",
+      "race_id": "935406",
+      "off_time": "2026-12-13T07:25:00",
+      "course": "Sha Tin",
+      "race_name": "Jim And Tonic Handicap (Class 3) (Handicap) (Course A+3) (Turf)",
       "horse": "",
       "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
+      "tri_action": "TRI_INCOMPLETE",
       "agent": {
-        "agent_verdict": "WATCH_ONLY",
+        "agent_verdict": "NO_BET",
         "support_score": 0,
-        "risk_score": 3,
+        "risk_score": 5,
         "support": [],
         "risk": [
           "MDS_FLAT:0.000",
+          "NEW_BUILD_WEAK_DATA",
           "PASSPORT_NOT_AVAILABLE",
           "OLD_NOT_IN_NEW_BUILD_TOP3"
         ],
         "questions": [
           "Spotlight missing: check RP parser coverage."
         ],
-        "danger_horses": [],
+        "danger_horses": [
+          "So You Imagine",
+          "Aesthetic Aura",
+          "Superb Spirit"
+        ],
         "why_velo_may_be_wrong": [
+          "New Build passport coverage is weak, so confirmation may be thin.",
           "Old Velo horse is not supported by New Build top-three lanes.",
           "MDS is low, so this may be obvious/flat rather than hidden value.",
           "Passport strength is weak or missing."
         ],
-        "recommended_use": "watch / learning only",
+        "recommended_use": "no bet / no acca",
         "key_numbers": {
           "vp": 0.0,
           "mds": 0.0,
           "frame_gate": 0.0,
           "win_gate": 0.0,
           "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
+          "shadow_action": null,
+          "tri_action": "TRI_INCOMPLETE"
         },
         "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
         "identity_warnings": []
@@ -356,31 +1588,39 @@
         }
       },
       "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
+        "weak_data": true,
+        "passport_coverage": "15/16",
+        "passport_coverage_pct": 93.8,
         "old_in_lane_a_top3": null,
         "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
+        "lane_a_top": "So You Imagine",
+        "lane_b_top": "So You Imagine",
+        "lane_a_top3": [
+          "So You Imagine",
+          "Aesthetic Aura",
+          "Superb Spirit"
+        ],
+        "lane_b_top3": [
+          "So You Imagine",
+          "Aesthetic Aura",
+          "Superb Spirit"
+        ],
+        "lane_a_decision": "SUPPRESS",
+        "lane_b_decision": "SUPPRESS"
       },
       "horse_state": {}
     },
     {
-      "date": "2026-12-11",
-      "race_id": "932782",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
+      "date": "2026-12-13",
+      "race_id": "935407",
+      "off_time": "2026-12-13T08:00:00",
+      "course": "Sha Tin",
+      "race_name": "The Longines Hong Kong Mile (Group 1) (Course A+3) (Turf)",
       "horse": "",
       "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
+      "tri_action": "TRI_INCOMPLETE",
       "agent": {
-        "agent_verdict": "WATCH_ONLY",
+        "agent_verdict": "NO_BET",
         "support_score": 0,
         "risk_score": 3,
         "support": [],
@@ -392,21 +1632,25 @@
         "questions": [
           "Spotlight missing: check RP parser coverage."
         ],
-        "danger_horses": [],
+        "danger_horses": [
+          "True Love",
+          "Never So Brave",
+          "My Wish"
+        ],
         "why_velo_may_be_wrong": [
           "Old Velo horse is not supported by New Build top-three lanes.",
           "MDS is low, so this may be obvious/flat rather than hidden value.",
           "Passport strength is weak or missing."
         ],
-        "recommended_use": "watch / learning only",
+        "recommended_use": "no bet / no acca",
         "key_numbers": {
           "vp": 0.0,
           "mds": 0.0,
           "frame_gate": 0.0,
           "win_gate": 0.0,
           "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
+          "shadow_action": null,
+          "tri_action": "TRI_INCOMPLETE"
         },
         "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
         "identity_warnings": []
@@ -441,31 +1685,39 @@
         }
       },
       "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
+        "weak_data": false,
+        "passport_coverage": "14/14",
+        "passport_coverage_pct": 100.0,
         "old_in_lane_a_top3": null,
         "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
+        "lane_a_top": "True Love",
+        "lane_b_top": "True Love",
+        "lane_a_top3": [
+          "True Love",
+          "Never So Brave",
+          "My Wish"
+        ],
+        "lane_b_top3": [
+          "True Love",
+          "Never So Brave",
+          "Star Anise"
+        ],
+        "lane_a_decision": "SUPPRESS",
+        "lane_b_decision": "SUPPRESS"
       },
       "horse_state": {}
     },
     {
-      "date": "2026-12-11",
-      "race_id": "932783",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
+      "date": "2026-12-13",
+      "race_id": "935408",
+      "off_time": "2026-12-13T08:50:00",
+      "course": "Sha Tin",
+      "race_name": "The Longines Hong Kong Cup (Group 1) (Course A+3) (Turf)",
       "horse": "",
       "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
+      "tri_action": "TRI_INCOMPLETE",
       "agent": {
-        "agent_verdict": "WATCH_ONLY",
+        "agent_verdict": "NO_BET",
         "support_score": 0,
         "risk_score": 3,
         "support": [],
@@ -477,21 +1729,25 @@
         "questions": [
           "Spotlight missing: check RP parser coverage."
         ],
-        "danger_horses": [],
+        "danger_horses": [
+          "Minnie Hauk",
+          "Almaqam",
+          "Map Of Stars"
+        ],
         "why_velo_may_be_wrong": [
           "Old Velo horse is not supported by New Build top-three lanes.",
           "MDS is low, so this may be obvious/flat rather than hidden value.",
           "Passport strength is weak or missing."
         ],
-        "recommended_use": "watch / learning only",
+        "recommended_use": "no bet / no acca",
         "key_numbers": {
           "vp": 0.0,
           "mds": 0.0,
           "frame_gate": 0.0,
           "win_gate": 0.0,
           "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
+          "shadow_action": null,
+          "tri_action": "TRI_INCOMPLETE"
         },
         "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
         "identity_warnings": []
@@ -526,31 +1782,39 @@
         }
       },
       "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
+        "weak_data": false,
+        "passport_coverage": "13/13",
+        "passport_coverage_pct": 100.0,
         "old_in_lane_a_top3": null,
         "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
+        "lane_a_top": "Minnie Hauk",
+        "lane_b_top": "Minnie Hauk",
+        "lane_a_top3": [
+          "Minnie Hauk",
+          "Almaqam",
+          "Map Of Stars"
+        ],
+        "lane_b_top3": [
+          "Minnie Hauk",
+          "Sir Delius",
+          "Zaydann"
+        ],
+        "lane_a_decision": "NO_EDGE",
+        "lane_b_decision": "NO_EDGE"
       },
       "horse_state": {}
     },
     {
-      "date": "2026-12-11",
-      "race_id": "932784",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
+      "date": "2026-12-13",
+      "race_id": "935411",
+      "off_time": "2026-12-13T09:30:00",
+      "course": "Sha Tin",
+      "race_name": "Snow Fairy Handicap (Class 3) (Handicap) (Course A+3) (Turf)",
       "horse": "",
       "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
+      "tri_action": "TRI_INCOMPLETE",
       "agent": {
-        "agent_verdict": "WATCH_ONLY",
+        "agent_verdict": "NO_BET",
         "support_score": 0,
         "risk_score": 3,
         "support": [],
@@ -562,21 +1826,25 @@
         "questions": [
           "Spotlight missing: check RP parser coverage."
         ],
-        "danger_horses": [],
+        "danger_horses": [
+          "Packing Smart",
+          "Papaya Brose",
+          "Invincible Steed"
+        ],
         "why_velo_may_be_wrong": [
           "Old Velo horse is not supported by New Build top-three lanes.",
           "MDS is low, so this may be obvious/flat rather than hidden value.",
           "Passport strength is weak or missing."
         ],
-        "recommended_use": "watch / learning only",
+        "recommended_use": "no bet / no acca",
         "key_numbers": {
           "vp": 0.0,
           "mds": 0.0,
           "frame_gate": 0.0,
           "win_gate": 0.0,
           "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
+          "shadow_action": null,
+          "tri_action": "TRI_INCOMPLETE"
         },
         "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
         "identity_warnings": []
@@ -611,31 +1879,39 @@
         }
       },
       "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
+        "weak_data": false,
+        "passport_coverage": "16/16",
+        "passport_coverage_pct": 100.0,
         "old_in_lane_a_top3": null,
         "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
+        "lane_a_top": "Packing Smart",
+        "lane_b_top": "Packing Smart",
+        "lane_a_top3": [
+          "Packing Smart",
+          "Papaya Brose",
+          "Invincible Steed"
+        ],
+        "lane_b_top3": [
+          "Packing Smart",
+          "Papaya Brose",
+          "Invincible Steed"
+        ],
+        "lane_a_decision": "SUPPRESS",
+        "lane_b_decision": "SUPPRESS"
       },
       "horse_state": {}
     },
     {
-      "date": "2026-12-11",
-      "race_id": "932785",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
+      "date": "2026-12-13",
+      "race_id": "935410",
+      "off_time": "2026-12-13T10:10:00",
+      "course": "Sha Tin",
+      "race_name": "Highland Reel Handicap (Class 2) (Handicap) (Course A+3) (Turf)",
       "horse": "",
       "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
+      "tri_action": "TRI_INCOMPLETE",
       "agent": {
-        "agent_verdict": "WATCH_ONLY",
+        "agent_verdict": "NO_BET",
         "support_score": 0,
         "risk_score": 3,
         "support": [],
@@ -647,21 +1923,25 @@
         "questions": [
           "Spotlight missing: check RP parser coverage."
         ],
-        "danger_horses": [],
+        "danger_horses": [
+          "Circuit Champion",
+          "Beauty Alliance",
+          "Hot Delight"
+        ],
         "why_velo_may_be_wrong": [
           "Old Velo horse is not supported by New Build top-three lanes.",
           "MDS is low, so this may be obvious/flat rather than hidden value.",
           "Passport strength is weak or missing."
         ],
-        "recommended_use": "watch / learning only",
+        "recommended_use": "no bet / no acca",
         "key_numbers": {
           "vp": 0.0,
           "mds": 0.0,
           "frame_gate": 0.0,
           "win_gate": 0.0,
           "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
+          "shadow_action": null,
+          "tri_action": "TRI_INCOMPLETE"
         },
         "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
         "identity_warnings": []
@@ -696,64 +1976,104 @@
         }
       },
       "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
+        "weak_data": false,
+        "passport_coverage": "16/16",
+        "passport_coverage_pct": 100.0,
         "old_in_lane_a_top3": null,
         "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
+        "lane_a_top": "Circuit Champion",
+        "lane_b_top": "Circuit Champion",
+        "lane_a_top3": [
+          "Circuit Champion",
+          "Beauty Alliance",
+          "Hot Delight"
+        ],
+        "lane_b_top3": [
+          "Circuit Champion",
+          "Beauty Alliance",
+          "Hot Delight"
+        ],
+        "lane_a_decision": "SUPPRESS",
+        "lane_b_decision": "SUPPRESS"
       },
       "horse_state": {}
     },
     {
-      "date": "2026-12-11",
-      "race_id": "932786",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
-      "horse": "",
-      "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
+      "date": "2026-12-13",
+      "race_id": "932820",
+      "off_time": "1.02",
+      "course": "Carlisle",
+      "race_name": "Pertemps Network Handicap Hurdle (Pertemps Hurdle Series Qualifier) (GBB Race)",
+      "horse": "Sanilam",
+      "priority": "PASS_WITH_SUPPORT_REVIEW",
+      "tri_action": "TRI_PASS",
       "agent": {
-        "agent_verdict": "WATCH_ONLY",
-        "support_score": 0,
-        "risk_score": 3,
-        "support": [],
+        "agent_verdict": "NO_BET",
+        "support_score": 5,
+        "risk_score": 4,
+        "support": [
+          "RPDC_CASH_WINDOW",
+          "RPDC_RELEASE:3.50",
+          "RPD_TAG:H",
+          "PASSPORT_SUPPORT:2.40",
+          "LIVE_RACECARD_IDENTITY_ONLY"
+        ],
         "risk": [
-          "MDS_FLAT:0.000",
-          "PASSPORT_NOT_AVAILABLE",
-          "OLD_NOT_IN_NEW_BUILD_TOP3"
+          "MDS_FLAT:0.025",
+          "MIDPRICE_NO_EDGE",
+          "FIELD_TRAP:FS_9_12"
         ],
-        "questions": [
-          "Spotlight missing: check RP parser coverage."
+        "questions": [],
+        "danger_horses": [
+          "Iroko",
+          "Knomorediamonds",
+          "Smugglers Haven"
         ],
-        "danger_horses": [],
         "why_velo_may_be_wrong": [
-          "Old Velo horse is not supported by New Build top-three lanes.",
           "MDS is low, so this may be obvious/flat rather than hidden value.",
-          "Passport strength is weak or missing."
+          "Horse-state race fit is weak."
         ],
-        "recommended_use": "watch / learning only",
+        "recommended_use": "no bet / no acca",
         "key_numbers": {
-          "vp": 0.0,
-          "mds": 0.0,
+          "vp": 0.214,
+          "mds": 0.0248,
           "frame_gate": 0.0,
           "win_gate": 0.0,
-          "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
+          "passport_strength": 2.4,
+          "shadow_action": "PASS_OR_WATCH",
+          "tri_action": "TRI_PASS"
         },
-        "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
+        "identity_confidence": "LIVE_ONLY",
         "identity_warnings": []
       },
       "evidence": {
         "live_identity": {
-          "available": false
+          "available": true,
+          "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_CAR_2026-12-13.json",
+          "date": "2026-12-13",
+          "course": "Carlisle",
+          "venue": "Carlisle",
+          "venue_code": "CAR",
+          "race_id": "932820",
+          "off_time": "1.02",
+          "horse": "Sanilam",
+          "horse_id": 7227187,
+          "age": 6,
+          "trainer": "Sandy Thomson",
+          "trainer_name": "Sandy Thomson",
+          "jockey": "Brian Hughes",
+          "jockey_name": "Brian Hughes",
+          "current_or": 126.0,
+          "rpr_master": 154.0,
+          "ts_master": 117.0,
+          "days_since_last_run": "42",
+          "form_figures": "411P-4",
+          "spotlight_comment": "Scored three times as a novice hurdler last term and ran respectably at Carlisle (2m4f) on reappearance; had wind surgery (his second) since; may still have further progress in him; interesting contender, assuming he stays this new trip.",
+          "diomed_comment": "Ran respectably at Carlisle on reappearance; may still have further progress in him",
+          "newspaper_tip_count": 2,
+          "postdata_score": 0.0,
+          "or_compression_score": 0.0,
+          "plot_conviction": 0.0
         },
         "rating": {
           "available": false
@@ -765,80 +2085,140 @@
           "available": false
         },
         "identity": {
-          "horse": "",
-          "overall_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
+          "horse": "Sanilam",
+          "overall_confidence": "LIVE_ONLY",
           "source_confidence": {
             "rating": "MISSING",
             "performance": "MISSING",
             "history": "MISSING"
           },
           "live_identity": {
-            "available": false
+            "available": true,
+            "horse_id": 7227187,
+            "trainer": "Sandy Thomson",
+            "jockey": "Brian Hughes",
+            "age": 6,
+            "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_CAR_2026-12-13.json"
           },
           "corroborated_trainers": [],
           "warnings": [],
-          "rule": "No exact identity unless live card carries trainer/age/sire/horse_id into agent card."
+          "rule": "RP merged racecard identity is the live spine; local files must match trainer to become exact."
         }
       },
       "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
-        "old_in_lane_a_top3": null,
-        "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
+        "weak_data": false,
+        "passport_coverage": "10/10",
+        "passport_coverage_pct": 100.0,
+        "old_in_lane_a_top3": true,
+        "old_in_lane_b_top3": false,
+        "lane_a_top": "Iroko",
+        "lane_b_top": "Iroko",
+        "lane_a_top3": [
+          "Iroko",
+          "Knomorediamonds",
+          "Sanilam"
+        ],
+        "lane_b_top3": [
+          "Iroko",
+          "Smugglers Haven",
+          "Gillane"
+        ],
+        "lane_a_decision": "SUPPRESS",
+        "lane_b_decision": "SUPPRESS"
       },
-      "horse_state": {}
+      "horse_state": {
+        "readiness_state": "warming",
+        "release_state": "conditioning",
+        "rest_pattern": "fresh",
+        "class_move_state": "neutral",
+        "stable_heat": "cold",
+        "jockey_signal": "neutral",
+        "market_state": "ignored",
+        "race_fit_state": "weak",
+        "chaos_exposure": "low",
+        "state_evidence": [
+          "rest_pattern:days_since_run=14 (14-28 = deliberate rest)",
+          "readiness_state:score=3/5 (warming)",
+          "race_fit_state:avg_fit=0.00"
+        ],
+        "live_signals": 3
+      }
     },
     {
-      "date": "2026-12-11",
-      "race_id": "932788",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
-      "horse": "",
-      "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
+      "date": "2026-12-13",
+      "race_id": "935319",
+      "off_time": "1.10",
+      "course": "Navan",
+      "race_name": "Irish Stallion Farms EBF Handicap Hurdle",
+      "horse": "Spellacy's Cross",
+      "priority": "PASS_WITH_SUPPORT_REVIEW",
+      "tri_action": "TRI_PASS",
       "agent": {
-        "agent_verdict": "WATCH_ONLY",
-        "support_score": 0,
-        "risk_score": 3,
-        "support": [],
+        "agent_verdict": "NO_BET",
+        "support_score": 4,
+        "risk_score": 4,
+        "support": [
+          "RPDC_RELEASE:2.00",
+          "RPD_TAG:H",
+          "PASSPORT_SUPPORT:1.40",
+          "LIVE_RACECARD_IDENTITY_ONLY"
+        ],
         "risk": [
-          "MDS_FLAT:0.000",
-          "PASSPORT_NOT_AVAILABLE",
-          "OLD_NOT_IN_NEW_BUILD_TOP3"
+          "MDS_FLAT:0.027",
+          "MIDPRICE_NO_EDGE",
+          "FIELD_TRAP:FS_13_PLUS"
         ],
-        "questions": [
-          "Spotlight missing: check RP parser coverage."
+        "questions": [],
+        "danger_horses": [
+          "The Rebel Fox",
+          "Cool Native",
+          "Bergamasquo"
         ],
-        "danger_horses": [],
         "why_velo_may_be_wrong": [
-          "Old Velo horse is not supported by New Build top-three lanes.",
           "MDS is low, so this may be obvious/flat rather than hidden value.",
-          "Passport strength is weak or missing."
+          "Horse-state race fit is weak."
         ],
-        "recommended_use": "watch / learning only",
+        "recommended_use": "no bet / no acca",
         "key_numbers": {
-          "vp": 0.0,
-          "mds": 0.0,
+          "vp": 0.2852,
+          "mds": 0.0272,
           "frame_gate": 0.0,
           "win_gate": 0.0,
-          "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
+          "passport_strength": 1.4,
+          "shadow_action": "PASS_OR_WATCH",
+          "tri_action": "TRI_PASS"
         },
-        "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
+        "identity_confidence": "LIVE_ONLY",
         "identity_warnings": []
       },
       "evidence": {
         "live_identity": {
-          "available": false
+          "available": true,
+          "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_NAV_2026-12-13.json",
+          "date": "2026-12-13",
+          "course": "Navan",
+          "venue": "Navan",
+          "venue_code": "NAV",
+          "race_id": "935319",
+          "off_time": "1.10",
+          "horse": "Spellacy's Cross",
+          "horse_id": 4938766,
+          "age": 7,
+          "trainer": "James M Barcoe",
+          "trainer_name": "James M Barcoe",
+          "jockey": "Daniel King",
+          "jockey_name": "Daniel King",
+          "current_or": 92.0,
+          "rpr_master": 119.0,
+          "ts_master": 79.0,
+          "days_since_last_run": "12",
+          "form_figures": "347310",
+          "spotlight_comment": "Better chaser than hurdler; took advantage of lower hurdling mark at Limerick on penultimate start; never looked like making an impression over a shorter trip at Clonmel; should be seen to better effect in this stamina test.",
+          "diomed_comment": "Never looked like making an impression at Clonmel, return to longer trip should help",
+          "newspaper_tip_count": null,
+          "postdata_score": 0.0,
+          "or_compression_score": 0.0,
+          "plot_conviction": 0.0
         },
         "rating": {
           "available": false
@@ -850,80 +2230,142 @@
           "available": false
         },
         "identity": {
-          "horse": "",
-          "overall_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
+          "horse": "Spellacy's Cross",
+          "overall_confidence": "LIVE_ONLY",
           "source_confidence": {
             "rating": "MISSING",
             "performance": "MISSING",
             "history": "MISSING"
           },
           "live_identity": {
-            "available": false
+            "available": true,
+            "horse_id": 4938766,
+            "trainer": "James M Barcoe",
+            "jockey": "Daniel King",
+            "age": 7,
+            "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_NAV_2026-12-13.json"
           },
           "corroborated_trainers": [],
           "warnings": [],
-          "rule": "No exact identity unless live card carries trainer/age/sire/horse_id into agent card."
+          "rule": "RP merged racecard identity is the live spine; local files must match trainer to become exact."
         }
       },
       "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
-        "old_in_lane_a_top3": null,
-        "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
+        "weak_data": false,
+        "passport_coverage": "14/14",
+        "passport_coverage_pct": 100.0,
+        "old_in_lane_a_top3": true,
+        "old_in_lane_b_top3": false,
+        "lane_a_top": "The Rebel Fox",
+        "lane_b_top": "The Rebel Fox",
+        "lane_a_top3": [
+          "The Rebel Fox",
+          "Cool Native",
+          "Spellacy's Cross"
+        ],
+        "lane_b_top3": [
+          "The Rebel Fox",
+          "Cool Native",
+          "Bergamasquo"
+        ],
+        "lane_a_decision": "SUPPRESS",
+        "lane_b_decision": "SUPPRESS"
       },
-      "horse_state": {}
+      "horse_state": {
+        "readiness_state": "warming",
+        "release_state": "conditioning",
+        "rest_pattern": "fresh",
+        "class_move_state": "neutral",
+        "stable_heat": "cold",
+        "jockey_signal": "neutral",
+        "market_state": "ignored",
+        "race_fit_state": "weak",
+        "chaos_exposure": "low",
+        "state_evidence": [
+          "rest_pattern:days_since_run=14 (14-28 = deliberate rest)",
+          "readiness_state:score=3/5 (warming)",
+          "race_fit_state:avg_fit=0.00"
+        ],
+        "live_signals": 3
+      }
     },
     {
-      "date": "2026-12-11",
-      "race_id": "932789",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
-      "horse": "",
-      "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
+      "date": "2026-12-13",
+      "race_id": "935320",
+      "off_time": "1.42",
+      "course": "Navan",
+      "race_name": "Irish Stallion Farms EBF Handicap Chase",
+      "horse": "Stoneyford Lady",
+      "priority": "PASS_WITH_SUPPORT_REVIEW",
+      "tri_action": "TRI_PASS",
       "agent": {
-        "agent_verdict": "WATCH_ONLY",
-        "support_score": 0,
-        "risk_score": 3,
-        "support": [],
+        "agent_verdict": "NO_BET",
+        "support_score": 6,
+        "risk_score": 4,
+        "support": [
+          "SPOTLIGHT_POSITIVE:0.75",
+          "RPDC_RELEASE:2.80",
+          "RPD_TAG:H",
+          "PASSPORT_SUPPORT:2.50",
+          "OLD_CANDIDATE_LANE:ATTACK_LANE_MISS",
+          "LIVE_RACECARD_IDENTITY_ONLY"
+        ],
         "risk": [
-          "MDS_FLAT:0.000",
-          "PASSPORT_NOT_AVAILABLE",
-          "OLD_NOT_IN_NEW_BUILD_TOP3"
+          "MDS_FLAT:0.024",
+          "MIDPRICE_NO_EDGE",
+          "FIELD_TRAP:FS_9_12"
         ],
-        "questions": [
-          "Spotlight missing: check RP parser coverage."
+        "questions": [],
+        "danger_horses": [
+          "Champagne Jury",
+          "Piccolo Player",
+          "Kotkito Bello"
         ],
-        "danger_horses": [],
         "why_velo_may_be_wrong": [
-          "Old Velo horse is not supported by New Build top-three lanes.",
           "MDS is low, so this may be obvious/flat rather than hidden value.",
-          "Passport strength is weak or missing."
+          "Horse-state race fit is weak."
         ],
-        "recommended_use": "watch / learning only",
+        "recommended_use": "no bet / no acca",
         "key_numbers": {
-          "vp": 0.0,
-          "mds": 0.0,
+          "vp": 0.2571,
+          "mds": 0.0242,
           "frame_gate": 0.0,
           "win_gate": 0.0,
-          "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
+          "passport_strength": 2.5,
+          "shadow_action": "PASS_OR_WATCH",
+          "tri_action": "TRI_PASS"
         },
-        "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
+        "identity_confidence": "LIVE_ONLY",
         "identity_warnings": []
       },
       "evidence": {
         "live_identity": {
-          "available": false
+          "available": true,
+          "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_NAV_2026-12-13.json",
+          "date": "2026-12-13",
+          "course": "Navan",
+          "venue": "Navan",
+          "venue_code": "NAV",
+          "race_id": "935320",
+          "off_time": "1.42",
+          "horse": "Stoneyford Lady",
+          "horse_id": 5521391,
+          "age": 7,
+          "trainer": "Henry De Bromhead",
+          "trainer_name": "Henry De Bromhead",
+          "jockey": "Jordan Gainford",
+          "jockey_name": "Jordan Gainford",
+          "current_or": 109.0,
+          "rpr_master": 125.0,
+          "ts_master": 115.0,
+          "days_since_last_run": "31",
+          "form_figures": "534F21",
+          "spotlight_comment": "Back to winning ways at Thurles (2m2f, good) last month after a close second at Killarney (2m1f, good to yielding); has winning chase form on yielding ground too and should remain competitive despite a 6lb rise and the drop to 2m.",
+          "diomed_comment": "Recent Thurles chase winner, 6lb rise looks manageable",
+          "newspaper_tip_count": 3,
+          "postdata_score": 0.0,
+          "or_compression_score": 0.0,
+          "plot_conviction": 0.0
         },
         "rating": {
           "available": false
@@ -935,80 +2377,141 @@
           "available": false
         },
         "identity": {
-          "horse": "",
-          "overall_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
+          "horse": "Stoneyford Lady",
+          "overall_confidence": "LIVE_ONLY",
           "source_confidence": {
             "rating": "MISSING",
             "performance": "MISSING",
             "history": "MISSING"
           },
           "live_identity": {
-            "available": false
+            "available": true,
+            "horse_id": 5521391,
+            "trainer": "Henry De Bromhead",
+            "jockey": "Jordan Gainford",
+            "age": 7,
+            "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_NAV_2026-12-13.json"
           },
           "corroborated_trainers": [],
           "warnings": [],
-          "rule": "No exact identity unless live card carries trainer/age/sire/horse_id into agent card."
+          "rule": "RP merged racecard identity is the live spine; local files must match trainer to become exact."
         }
       },
       "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
-        "old_in_lane_a_top3": null,
-        "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
+        "weak_data": false,
+        "passport_coverage": "10/10",
+        "passport_coverage_pct": 100.0,
+        "old_in_lane_a_top3": true,
+        "old_in_lane_b_top3": true,
+        "lane_a_top": "Champagne Jury",
+        "lane_b_top": "Champagne Jury",
+        "lane_a_top3": [
+          "Champagne Jury",
+          "Stoneyford Lady",
+          "Piccolo Player"
+        ],
+        "lane_b_top3": [
+          "Champagne Jury",
+          "Stoneyford Lady",
+          "Kotkito Bello"
+        ],
+        "lane_a_decision": "SUPPRESS",
+        "lane_b_decision": "SUPPRESS"
       },
-      "horse_state": {}
+      "horse_state": {
+        "readiness_state": "warming",
+        "release_state": "conditioning",
+        "rest_pattern": "fresh",
+        "class_move_state": "neutral",
+        "stable_heat": "cold",
+        "jockey_signal": "neutral",
+        "market_state": "obvious",
+        "race_fit_state": "weak",
+        "chaos_exposure": "low",
+        "state_evidence": [
+          "rest_pattern:days_since_run=14 (14-28 = deliberate rest)",
+          "readiness_state:score=2/5 (warming)",
+          "market_state:is_fav with low deception = public trap candidate",
+          "race_fit_state:avg_fit=0.00"
+        ],
+        "live_signals": 4
+      }
     },
     {
-      "date": "2026-12-11",
-      "race_id": "932790",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
-      "horse": "",
-      "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
+      "date": "2026-12-13",
+      "race_id": "933680",
+      "off_time": "1.51",
+      "course": "Wincanton",
+      "race_name": "Thatchers Gold Handicap Hurdle",
+      "horse": "Taritino",
+      "priority": "PASS_WITH_SUPPORT_REVIEW",
+      "tri_action": "TRI_PASS",
       "agent": {
-        "agent_verdict": "WATCH_ONLY",
-        "support_score": 0,
-        "risk_score": 3,
-        "support": [],
+        "agent_verdict": "NO_BET",
+        "support_score": 4,
+        "risk_score": 4,
+        "support": [
+          "SPOTLIGHT_POSITIVE:0.75",
+          "RPD_TAG:H",
+          "PASSPORT_SUPPORT:3.45",
+          "LIVE_RACECARD_IDENTITY_ONLY"
+        ],
         "risk": [
-          "MDS_FLAT:0.000",
-          "PASSPORT_NOT_AVAILABLE",
-          "OLD_NOT_IN_NEW_BUILD_TOP3"
+          "MDS_FLAT:0.033",
+          "MIDPRICE_SUPPRESS_TOP",
+          "ODDS_RISK:EIGHT_TO_FOURTEEN"
         ],
-        "questions": [
-          "Spotlight missing: check RP parser coverage."
+        "questions": [],
+        "danger_horses": [
+          "Snatch A Glance",
+          "Ellerton",
+          "Kilnew Supreme"
         ],
-        "danger_horses": [],
         "why_velo_may_be_wrong": [
-          "Old Velo horse is not supported by New Build top-three lanes.",
           "MDS is low, so this may be obvious/flat rather than hidden value.",
-          "Passport strength is weak or missing."
+          "Horse-state race fit is weak."
         ],
-        "recommended_use": "watch / learning only",
+        "recommended_use": "no bet / no acca",
         "key_numbers": {
-          "vp": 0.0,
-          "mds": 0.0,
+          "vp": 0.3065,
+          "mds": 0.0334,
           "frame_gate": 0.0,
           "win_gate": 0.0,
-          "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
+          "passport_strength": 3.45,
+          "shadow_action": "PASS",
+          "tri_action": "TRI_PASS"
         },
-        "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
+        "identity_confidence": "LIVE_ONLY",
         "identity_warnings": []
       },
       "evidence": {
         "live_identity": {
-          "available": false
+          "available": true,
+          "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_WIN_2026-12-13.json",
+          "date": "2026-12-13",
+          "course": "Wincanton",
+          "venue": "Wincanton",
+          "venue_code": "WIN",
+          "race_id": "933680",
+          "off_time": "1.51",
+          "horse": "Taritino",
+          "horse_id": 4274094,
+          "age": 6,
+          "trainer": "Joe Tickle",
+          "trainer_name": "Joe Tickle",
+          "jockey": "Callum Pritchard",
+          "jockey_name": "Callum Pritchard",
+          "current_or": 98.0,
+          "rpr_master": 113.0,
+          "ts_master": 97.0,
+          "days_since_last_run": "17",
+          "form_figures": "21-634",
+          "spotlight_comment": "Three-time hurdle winner who will be suited by the forecast fast ground here; just a respectable fourth at Taunton (2m3f, good to firm) last month but his current mark is workable and he probably won't be far away.",
+          "diomed_comment": "Three-time hurdle winner who is suited by fast ground; probably won't be far away",
+          "newspaper_tip_count": null,
+          "postdata_score": 0.0,
+          "or_compression_score": 0.0,
+          "plot_conviction": 0.0
         },
         "rating": {
           "available": false
@@ -1020,80 +2523,140 @@
           "available": false
         },
         "identity": {
-          "horse": "",
-          "overall_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
+          "horse": "Taritino",
+          "overall_confidence": "LIVE_ONLY",
           "source_confidence": {
             "rating": "MISSING",
             "performance": "MISSING",
             "history": "MISSING"
           },
           "live_identity": {
-            "available": false
+            "available": true,
+            "horse_id": 4274094,
+            "trainer": "Joe Tickle",
+            "jockey": "Callum Pritchard",
+            "age": 6,
+            "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_WIN_2026-12-13.json"
           },
           "corroborated_trainers": [],
           "warnings": [],
-          "rule": "No exact identity unless live card carries trainer/age/sire/horse_id into agent card."
+          "rule": "RP merged racecard identity is the live spine; local files must match trainer to become exact."
         }
       },
       "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
-        "old_in_lane_a_top3": null,
-        "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
+        "weak_data": false,
+        "passport_coverage": "7/7",
+        "passport_coverage_pct": 100.0,
+        "old_in_lane_a_top3": true,
+        "old_in_lane_b_top3": true,
+        "lane_a_top": "Snatch A Glance",
+        "lane_b_top": "Snatch A Glance",
+        "lane_a_top3": [
+          "Snatch A Glance",
+          "Taritino",
+          "Ellerton"
+        ],
+        "lane_b_top3": [
+          "Snatch A Glance",
+          "Taritino",
+          "Kilnew Supreme"
+        ],
+        "lane_a_decision": "NO_EDGE",
+        "lane_b_decision": "NO_EDGE"
       },
-      "horse_state": {}
+      "horse_state": {
+        "readiness_state": "warming",
+        "release_state": "conditioning",
+        "rest_pattern": "fresh",
+        "class_move_state": "neutral",
+        "stable_heat": "cold",
+        "jockey_signal": "neutral",
+        "market_state": "ignored",
+        "race_fit_state": "weak",
+        "chaos_exposure": "low",
+        "state_evidence": [
+          "rest_pattern:days_since_run=14 (14-28 = deliberate rest)",
+          "readiness_state:score=3/5 (warming)",
+          "race_fit_state:avg_fit=0.00"
+        ],
+        "live_signals": 3
+      }
     },
     {
-      "date": "2026-12-11",
-      "race_id": "932791",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
-      "horse": "",
-      "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
+      "date": "2026-12-13",
+      "race_id": "932827",
+      "off_time": "11.55",
+      "course": "Southwell",
+      "race_name": "Merry Christmas From Southwell Racecourse Handicap Chase (GBB Race)",
+      "horse": "It's A Breeze",
+      "priority": "PASS_WITH_SUPPORT_REVIEW",
+      "tri_action": "TRI_PASS",
       "agent": {
-        "agent_verdict": "WATCH_ONLY",
-        "support_score": 0,
+        "agent_verdict": "NO_BET",
+        "support_score": 5,
         "risk_score": 3,
-        "support": [],
+        "support": [
+          "SPOTLIGHT_POSITIVE:0.75",
+          "RPDC_RELEASE:1.00",
+          "RPD_TAG:H",
+          "OLD_CANDIDATE_LANE:CL4_STRUCTURE_VP0.35",
+          "LIVE_RACECARD_IDENTITY_ONLY"
+        ],
         "risk": [
-          "MDS_FLAT:0.000",
-          "PASSPORT_NOT_AVAILABLE",
-          "OLD_NOT_IN_NEW_BUILD_TOP3"
+          "MDS_FLAT:0.047",
+          "MIDPRICE_SUPPRESS_TOP"
         ],
-        "questions": [
-          "Spotlight missing: check RP parser coverage."
+        "questions": [],
+        "danger_horses": [
+          "Zamek",
+          "Park Annonciade"
         ],
-        "danger_horses": [],
         "why_velo_may_be_wrong": [
-          "Old Velo horse is not supported by New Build top-three lanes.",
           "MDS is low, so this may be obvious/flat rather than hidden value.",
-          "Passport strength is weak or missing."
+          "Passport strength is weak or missing.",
+          "Horse-state race fit is weak."
         ],
-        "recommended_use": "watch / learning only",
+        "recommended_use": "no bet / no acca",
         "key_numbers": {
-          "vp": 0.0,
-          "mds": 0.0,
+          "vp": 0.3469,
+          "mds": 0.0468,
           "frame_gate": 0.0,
           "win_gate": 0.0,
-          "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
+          "passport_strength": 0.9,
+          "shadow_action": "PASS",
+          "tri_action": "TRI_PASS"
         },
-        "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
+        "identity_confidence": "LIVE_ONLY",
         "identity_warnings": []
       },
       "evidence": {
         "live_identity": {
-          "available": false
+          "available": true,
+          "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_STH_2026-12-13.json",
+          "date": "2026-12-13",
+          "course": "Southwell",
+          "venue": "Southwell",
+          "venue_code": "STH",
+          "race_id": "932827",
+          "off_time": "11.55",
+          "horse": "It's A Breeze",
+          "horse_id": 5424979,
+          "age": 7,
+          "trainer": "Paul Nicholls",
+          "trainer_name": "Paul Nicholls",
+          "jockey": "Jay Tidball",
+          "jockey_name": "Jay Tidball",
+          "current_or": 108.0,
+          "rpr_master": 122.0,
+          "ts_master": 109.0,
+          "days_since_last_run": "21",
+          "form_figures": "11232U",
+          "spotlight_comment": "Won twice on fast ground at Newton Abbot in the summer (2m5f) and sound run when runner-up over same C&D in October (good to soft); should go well again.",
+          "diomed_comment": "Two wins over 2m5f at Newton Abbot in the summer; good second there two runs back; chance.",
+          "newspaper_tip_count": 5,
+          "postdata_score": 0.0,
+          "or_compression_score": 0.0,
+          "plot_conviction": 0.0
         },
         "rating": {
           "available": false
@@ -1105,80 +2668,143 @@
           "available": false
         },
         "identity": {
-          "horse": "",
-          "overall_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
+          "horse": "It's A Breeze",
+          "overall_confidence": "LIVE_ONLY",
           "source_confidence": {
             "rating": "MISSING",
             "performance": "MISSING",
             "history": "MISSING"
           },
           "live_identity": {
-            "available": false
+            "available": true,
+            "horse_id": 5424979,
+            "trainer": "Paul Nicholls",
+            "jockey": "Jay Tidball",
+            "age": 7,
+            "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_STH_2026-12-13.json"
           },
           "corroborated_trainers": [],
           "warnings": [],
-          "rule": "No exact identity unless live card carries trainer/age/sire/horse_id into agent card."
+          "rule": "RP merged racecard identity is the live spine; local files must match trainer to become exact."
         }
       },
       "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
-        "old_in_lane_a_top3": null,
-        "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
+        "weak_data": false,
+        "passport_coverage": "6/6",
+        "passport_coverage_pct": 100.0,
+        "old_in_lane_a_top3": true,
+        "old_in_lane_b_top3": true,
+        "lane_a_top": "Zamek",
+        "lane_b_top": "Zamek",
+        "lane_a_top3": [
+          "Zamek",
+          "Park Annonciade",
+          "It's A Breeze"
+        ],
+        "lane_b_top3": [
+          "Zamek",
+          "Park Annonciade",
+          "It's A Breeze"
+        ],
+        "lane_a_decision": "FRAME_TRUST",
+        "lane_b_decision": "FRAME_TRUST"
       },
-      "horse_state": {}
+      "horse_state": {
+        "readiness_state": "warming",
+        "release_state": "conditioning",
+        "rest_pattern": "fresh",
+        "class_move_state": "neutral",
+        "stable_heat": "cold",
+        "jockey_signal": "neutral",
+        "market_state": "ignored",
+        "race_fit_state": "weak",
+        "chaos_exposure": "low",
+        "state_evidence": [
+          "rest_pattern:days_since_run=14 (14-28 = deliberate rest)",
+          "readiness_state:score=3/5 (warming)",
+          "race_fit_state:avg_fit=0.00"
+        ],
+        "live_signals": 3
+      }
     },
     {
-      "date": "2026-12-11",
-      "race_id": "932799",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
-      "horse": "",
-      "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
+      "date": "2026-12-13",
+      "race_id": "935317",
+      "off_time": "12.10",
+      "course": "Navan",
+      "race_name": "Irish Stallion Farms EBF Handicap Hurdle",
+      "horse": "Papagei",
+      "priority": "PASS_WITH_SUPPORT_REVIEW",
+      "tri_action": "TRI_PASS",
       "agent": {
-        "agent_verdict": "WATCH_ONLY",
-        "support_score": 0,
-        "risk_score": 3,
-        "support": [],
+        "agent_verdict": "NO_BET",
+        "support_score": 4,
+        "risk_score": 5,
+        "support": [
+          "RPDC_CASH_WINDOW",
+          "RPDC_RELEASE:3.60",
+          "RPD_TAG:H",
+          "LIVE_RACECARD_IDENTITY_ONLY"
+        ],
         "risk": [
-          "MDS_FLAT:0.000",
-          "PASSPORT_NOT_AVAILABLE",
+          "MDS_FLAT:0.017",
+          "MIDPRICE_SUPPRESS_TOP",
+          "FIELD_TRAP:FS_13_PLUS",
           "OLD_NOT_IN_NEW_BUILD_TOP3"
         ],
-        "questions": [
-          "Spotlight missing: check RP parser coverage."
+        "questions": [],
+        "danger_horses": [
+          "Radiator Springs",
+          "Combs",
+          "Dschingis Dragon"
         ],
-        "danger_horses": [],
         "why_velo_may_be_wrong": [
           "Old Velo horse is not supported by New Build top-three lanes.",
           "MDS is low, so this may be obvious/flat rather than hidden value.",
-          "Passport strength is weak or missing."
+          "Passport strength is weak or missing.",
+          "Horse-state race fit is weak."
         ],
-        "recommended_use": "watch / learning only",
+        "recommended_use": "no bet / no acca",
         "key_numbers": {
-          "vp": 0.0,
-          "mds": 0.0,
+          "vp": 0.3222,
+          "mds": 0.0169,
           "frame_gate": 0.0,
           "win_gate": 0.0,
-          "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
+          "passport_strength": 0.55,
+          "shadow_action": "PASS",
+          "tri_action": "TRI_PASS"
         },
-        "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
+        "identity_confidence": "LIVE_ONLY",
         "identity_warnings": []
       },
       "evidence": {
         "live_identity": {
-          "available": false
+          "available": true,
+          "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_NAV_2026-12-13.json",
+          "date": "2026-12-13",
+          "course": "Navan",
+          "venue": "Navan",
+          "venue_code": "NAV",
+          "race_id": "935317",
+          "off_time": "12.10",
+          "horse": "Papagei",
+          "horse_id": 5230706,
+          "age": 5,
+          "trainer": "Thomas Gibney",
+          "trainer_name": "Thomas Gibney",
+          "jockey": "Dylan Kidd",
+          "jockey_name": "Dylan Kidd",
+          "current_or": 95.0,
+          "rpr_master": 125.0,
+          "ts_master": 110.0,
+          "days_since_last_run": "36",
+          "form_figures": "-45422",
+          "spotlight_comment": "Still a maiden over hurdles but has been knocking on the door, finishing fourth of 16 here (2m3f, good) in September before narrow seconds at Downpatrick (2m1f, good) and Gowran (2m, good to yielding); only 1lb higher and Dylan Kidd takes off 7lb; solid each-way claims.",
+          "diomed_comment": "Runner-up on last two starts, 7lb claim helps and should go well again",
+          "newspaper_tip_count": null,
+          "postdata_score": 0.0,
+          "or_compression_score": 0.0,
+          "plot_conviction": 0.0
         },
         "rating": {
           "available": false
@@ -1190,80 +2816,142 @@
           "available": false
         },
         "identity": {
-          "horse": "",
-          "overall_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
+          "horse": "Papagei",
+          "overall_confidence": "LIVE_ONLY",
           "source_confidence": {
             "rating": "MISSING",
             "performance": "MISSING",
             "history": "MISSING"
           },
           "live_identity": {
-            "available": false
+            "available": true,
+            "horse_id": 5230706,
+            "trainer": "Thomas Gibney",
+            "jockey": "Dylan Kidd",
+            "age": 5,
+            "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_NAV_2026-12-13.json"
           },
           "corroborated_trainers": [],
           "warnings": [],
-          "rule": "No exact identity unless live card carries trainer/age/sire/horse_id into agent card."
+          "rule": "RP merged racecard identity is the live spine; local files must match trainer to become exact."
         }
       },
       "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
-        "old_in_lane_a_top3": null,
-        "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
+        "weak_data": false,
+        "passport_coverage": "18/18",
+        "passport_coverage_pct": 100.0,
+        "old_in_lane_a_top3": false,
+        "old_in_lane_b_top3": false,
+        "lane_a_top": "Radiator Springs",
+        "lane_b_top": "Radiator Springs",
+        "lane_a_top3": [
+          "Radiator Springs",
+          "Combs",
+          "Dschingis Dragon"
+        ],
+        "lane_b_top3": [
+          "Radiator Springs",
+          "Combs",
+          "Sopelana"
+        ],
+        "lane_a_decision": "SUPPRESS",
+        "lane_b_decision": "SUPPRESS"
       },
-      "horse_state": {}
+      "horse_state": {
+        "readiness_state": "warming",
+        "release_state": "conditioning",
+        "rest_pattern": "fresh",
+        "class_move_state": "neutral",
+        "stable_heat": "cold",
+        "jockey_signal": "neutral",
+        "market_state": "ignored",
+        "race_fit_state": "weak",
+        "chaos_exposure": "low",
+        "state_evidence": [
+          "rest_pattern:days_since_run=14 (14-28 = deliberate rest)",
+          "readiness_state:score=3/5 (warming)",
+          "race_fit_state:avg_fit=0.00"
+        ],
+        "live_signals": 3
+      }
     },
     {
-      "date": "2026-12-11",
-      "race_id": "932800",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
-      "horse": "",
-      "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
+      "date": "2026-12-13",
+      "race_id": "932831",
+      "off_time": "12.25",
+      "course": "Southwell",
+      "race_name": "Festive Fixtures At Southwell Racecourse Mares' Handicap Chase",
+      "horse": "Voleur De Terres",
+      "priority": "PASS_WITH_SUPPORT_REVIEW",
+      "tri_action": "TRI_PASS",
       "agent": {
-        "agent_verdict": "WATCH_ONLY",
-        "support_score": 0,
+        "agent_verdict": "NO_BET",
+        "support_score": 7,
         "risk_score": 3,
-        "support": [],
+        "support": [
+          "PLACE_FRAME:0.937",
+          "SPOTLIGHT_POSITIVE:0.75",
+          "RPDC_RELEASE:0.80",
+          "RPD_TAG:H",
+          "PASSPORT_SUPPORT:1.85",
+          "OLD_CANDIDATE_LANE:ATTACK_LANE_MISS",
+          "LIVE_RACECARD_IDENTITY_ONLY"
+        ],
         "risk": [
-          "MDS_FLAT:0.000",
-          "PASSPORT_NOT_AVAILABLE",
+          "MIDPRICE_SUPPRESS_TOP",
           "OLD_NOT_IN_NEW_BUILD_TOP3"
         ],
-        "questions": [
-          "Spotlight missing: check RP parser coverage."
+        "questions": [],
+        "danger_horses": [
+          "Miss Kassiopi",
+          "Seasmoke",
+          "Gata Ban"
         ],
-        "danger_horses": [],
         "why_velo_may_be_wrong": [
           "Old Velo horse is not supported by New Build top-three lanes.",
-          "MDS is low, so this may be obvious/flat rather than hidden value.",
-          "Passport strength is weak or missing."
+          "Horse-state race fit is weak."
         ],
-        "recommended_use": "watch / learning only",
+        "recommended_use": "no bet / no acca",
         "key_numbers": {
-          "vp": 0.0,
-          "mds": 0.0,
+          "vp": 0.3601,
+          "mds": 0.082,
           "frame_gate": 0.0,
           "win_gate": 0.0,
-          "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
+          "passport_strength": 1.8499,
+          "shadow_action": "PASS",
+          "tri_action": "TRI_PASS"
         },
-        "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
+        "identity_confidence": "LIVE_ONLY",
         "identity_warnings": []
       },
       "evidence": {
         "live_identity": {
-          "available": false
+          "available": true,
+          "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_STH_2026-12-13.json",
+          "date": "2026-12-13",
+          "course": "Southwell",
+          "venue": "Southwell",
+          "venue_code": "STH",
+          "race_id": "932831",
+          "off_time": "12.25",
+          "horse": "Voleur De Terres",
+          "horse_id": 4994524,
+          "age": 8,
+          "trainer": "Claire Dyson",
+          "trainer_name": "Claire Dyson",
+          "jockey": "Lee Edwards",
+          "jockey_name": "Lee Edwards",
+          "current_or": 78.0,
+          "rpr_master": 104.0,
+          "ts_master": 68.0,
+          "days_since_last_run": "296",
+          "form_figures": "P6411-",
+          "spotlight_comment": "In good form when last seen out in February, winning handicap chases at Leicester (2m4f, heavy) and Warwick (3m, soft); could go well, but lacks a recent run.",
+          "diomed_comment": "Won two handicap chases on soft/heavy in February but hasn't been out since; could go well",
+          "newspaper_tip_count": 1,
+          "postdata_score": 0.0,
+          "or_compression_score": 0.0,
+          "plot_conviction": 0.0
         },
         "rating": {
           "available": false
@@ -1275,80 +2963,139 @@
           "available": false
         },
         "identity": {
-          "horse": "",
-          "overall_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
+          "horse": "Voleur De Terres",
+          "overall_confidence": "LIVE_ONLY",
           "source_confidence": {
             "rating": "MISSING",
             "performance": "MISSING",
             "history": "MISSING"
           },
           "live_identity": {
-            "available": false
+            "available": true,
+            "horse_id": 4994524,
+            "trainer": "Claire Dyson",
+            "jockey": "Lee Edwards",
+            "age": 8,
+            "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_STH_2026-12-13.json"
           },
           "corroborated_trainers": [],
           "warnings": [],
-          "rule": "No exact identity unless live card carries trainer/age/sire/horse_id into agent card."
+          "rule": "RP merged racecard identity is the live spine; local files must match trainer to become exact."
         }
       },
       "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
-        "old_in_lane_a_top3": null,
-        "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
+        "weak_data": false,
+        "passport_coverage": "6/6",
+        "passport_coverage_pct": 100.0,
+        "old_in_lane_a_top3": false,
+        "old_in_lane_b_top3": false,
+        "lane_a_top": "Miss Kassiopi",
+        "lane_b_top": "Miss Kassiopi",
+        "lane_a_top3": [
+          "Miss Kassiopi",
+          "Seasmoke",
+          "Gata Ban"
+        ],
+        "lane_b_top3": [
+          "Miss Kassiopi",
+          "Seasmoke",
+          "Gata Ban"
+        ],
+        "lane_a_decision": "FRAME_TRUST",
+        "lane_b_decision": "FRAME_TRUST"
       },
-      "horse_state": {}
+      "horse_state": {
+        "readiness_state": "warming",
+        "release_state": "conditioning",
+        "rest_pattern": "fresh",
+        "class_move_state": "neutral",
+        "stable_heat": "cold",
+        "jockey_signal": "neutral",
+        "market_state": "ignored",
+        "race_fit_state": "weak",
+        "chaos_exposure": "low",
+        "state_evidence": [
+          "rest_pattern:days_since_run=14 (14-28 = deliberate rest)",
+          "readiness_state:score=3/5 (warming)",
+          "race_fit_state:avg_fit=0.00"
+        ],
+        "live_signals": 3
+      }
     },
     {
-      "date": "2026-12-11",
-      "race_id": "932801",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
-      "horse": "",
-      "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
+      "date": "2026-12-13",
+      "race_id": "932821",
+      "off_time": "12.32",
+      "course": "Carlisle",
+      "race_name": "PricedUp Now With Best Odds Guaranteed Handicap Chase (GBB Race)",
+      "horse": "Kings Champion",
+      "priority": "PASS_WITH_SUPPORT_REVIEW",
+      "tri_action": "TRI_PASS",
       "agent": {
-        "agent_verdict": "WATCH_ONLY",
-        "support_score": 0,
-        "risk_score": 3,
-        "support": [],
+        "agent_verdict": "NO_BET",
+        "support_score": 6,
+        "risk_score": 2,
+        "support": [
+          "RPDC_CASH_WINDOW",
+          "RPDC_RELEASE:4.30",
+          "RPD_TAG:H",
+          "PASSPORT_SUPPORT:3.80",
+          "OLD_CANDIDATE_LANE:ATTACK_LANE_MISS",
+          "LIVE_RACECARD_IDENTITY_ONLY"
+        ],
         "risk": [
-          "MDS_FLAT:0.000",
-          "PASSPORT_NOT_AVAILABLE",
-          "OLD_NOT_IN_NEW_BUILD_TOP3"
+          "MIDPRICE_SUPPRESS_TOP"
         ],
-        "questions": [
-          "Spotlight missing: check RP parser coverage."
+        "questions": [],
+        "danger_horses": [
+          "Gamesters Guy",
+          "Iron Bridge"
         ],
-        "danger_horses": [],
         "why_velo_may_be_wrong": [
-          "Old Velo horse is not supported by New Build top-three lanes.",
           "MDS is low, so this may be obvious/flat rather than hidden value.",
-          "Passport strength is weak or missing."
+          "Horse-state race fit is weak."
         ],
-        "recommended_use": "watch / learning only",
+        "recommended_use": "no bet / no acca",
         "key_numbers": {
-          "vp": 0.0,
-          "mds": 0.0,
+          "vp": 0.3052,
+          "mds": 0.0519,
           "frame_gate": 0.0,
           "win_gate": 0.0,
-          "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
+          "passport_strength": 3.8,
+          "shadow_action": "PASS",
+          "tri_action": "TRI_PASS"
         },
-        "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
+        "identity_confidence": "LIVE_ONLY",
         "identity_warnings": []
       },
       "evidence": {
         "live_identity": {
-          "available": false
+          "available": true,
+          "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_CAR_2026-12-13.json",
+          "date": "2026-12-13",
+          "course": "Carlisle",
+          "venue": "Carlisle",
+          "venue_code": "CAR",
+          "race_id": "932821",
+          "off_time": "12.32",
+          "horse": "Kings Champion",
+          "horse_id": 7117374,
+          "age": 6,
+          "trainer": "Olly Murphy",
+          "trainer_name": "Olly Murphy",
+          "jockey": "Harry Cobden",
+          "jockey_name": "Harry Cobden",
+          "current_or": 124.0,
+          "rpr_master": 145.0,
+          "ts_master": 127.0,
+          "days_since_last_run": "42",
+          "form_figures": "3123-3",
+          "spotlight_comment": "Low-mileage 6yo who is building up a solid record and whose form has substance; hurdles winner; beaten favourite but wasn't disgraced at Worcester (2m4f) on seasonal/chase debut and is likely to build on that effort; remains of interest.",
+          "diomed_comment": "Low-mileage 6yo; likely to build on Worcester reappearance effort; remains of interest",
+          "newspaper_tip_count": 5,
+          "postdata_score": 0.0,
+          "or_compression_score": 0.0,
+          "plot_conviction": 0.0
         },
         "rating": {
           "available": false
@@ -1360,80 +3107,143 @@
           "available": false
         },
         "identity": {
-          "horse": "",
-          "overall_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
+          "horse": "Kings Champion",
+          "overall_confidence": "LIVE_ONLY",
           "source_confidence": {
             "rating": "MISSING",
             "performance": "MISSING",
             "history": "MISSING"
           },
           "live_identity": {
-            "available": false
+            "available": true,
+            "horse_id": 7117374,
+            "trainer": "Olly Murphy",
+            "jockey": "Harry Cobden",
+            "age": 6,
+            "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_CAR_2026-12-13.json"
           },
           "corroborated_trainers": [],
           "warnings": [],
-          "rule": "No exact identity unless live card carries trainer/age/sire/horse_id into agent card."
+          "rule": "RP merged racecard identity is the live spine; local files must match trainer to become exact."
         }
       },
       "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
-        "old_in_lane_a_top3": null,
-        "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
+        "weak_data": false,
+        "passport_coverage": "7/7",
+        "passport_coverage_pct": 100.0,
+        "old_in_lane_a_top3": true,
+        "old_in_lane_b_top3": true,
+        "lane_a_top": "Kings Champion",
+        "lane_b_top": "Kings Champion",
+        "lane_a_top3": [
+          "Kings Champion",
+          "Gamesters Guy",
+          "Iron Bridge"
+        ],
+        "lane_b_top3": [
+          "Kings Champion",
+          "Gamesters Guy",
+          "Iron Bridge"
+        ],
+        "lane_a_decision": "NO_EDGE",
+        "lane_b_decision": "NO_EDGE"
       },
-      "horse_state": {}
+      "horse_state": {
+        "readiness_state": "warming",
+        "release_state": "conditioning",
+        "rest_pattern": "fresh",
+        "class_move_state": "neutral",
+        "stable_heat": "cold",
+        "jockey_signal": "neutral",
+        "market_state": "obvious",
+        "race_fit_state": "weak",
+        "chaos_exposure": "low",
+        "state_evidence": [
+          "rest_pattern:days_since_run=14 (14-28 = deliberate rest)",
+          "readiness_state:score=3/5 (warming)",
+          "market_state:is_fav with low deception = public trap candidate",
+          "race_fit_state:avg_fit=0.00"
+        ],
+        "live_signals": 4
+      }
     },
     {
-      "date": "2026-12-11",
-      "race_id": "932802",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
-      "horse": "",
-      "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
+      "date": "2026-12-13",
+      "race_id": "932825",
+      "off_time": "2.08",
+      "course": "Carlisle",
+      "race_name": "PricedUp Boosted Prices Daily Handicap Hurdle (Go North Cab On Target Series Qua",
+      "horse": "Knockeranna Rose",
+      "priority": "PASS_WITH_SUPPORT_REVIEW",
+      "tri_action": "TRI_PASS",
       "agent": {
-        "agent_verdict": "WATCH_ONLY",
-        "support_score": 0,
-        "risk_score": 3,
-        "support": [],
+        "agent_verdict": "NO_BET",
+        "support_score": 6,
+        "risk_score": 4,
+        "support": [
+          "PLACE_FRAME:0.649",
+          "RPDC_CASH_WINDOW",
+          "RPDC_RELEASE:3.60",
+          "RPD_TAG:H",
+          "PASSPORT_SUPPORT:1.80",
+          "LIVE_RACECARD_IDENTITY_ONLY"
+        ],
         "risk": [
-          "MDS_FLAT:0.000",
-          "PASSPORT_NOT_AVAILABLE",
-          "OLD_NOT_IN_NEW_BUILD_TOP3"
+          "MDS_FLAT:0.025",
+          "MIDPRICE_NO_EDGE",
+          "FIELD_TRAP:FS_9_12"
         ],
-        "questions": [
-          "Spotlight missing: check RP parser coverage."
+        "questions": [],
+        "danger_horses": [
+          "Loopy Mag",
+          "Funny Hunny",
+          "Matching Energy"
         ],
-        "danger_horses": [],
         "why_velo_may_be_wrong": [
-          "Old Velo horse is not supported by New Build top-three lanes.",
           "MDS is low, so this may be obvious/flat rather than hidden value.",
-          "Passport strength is weak or missing."
+          "Horse-state race fit is weak."
         ],
-        "recommended_use": "watch / learning only",
+        "recommended_use": "no bet / no acca",
         "key_numbers": {
-          "vp": 0.0,
-          "mds": 0.0,
+          "vp": 0.2932,
+          "mds": 0.0252,
           "frame_gate": 0.0,
           "win_gate": 0.0,
-          "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
+          "passport_strength": 1.8,
+          "shadow_action": "PASS",
+          "tri_action": "TRI_PASS"
         },
-        "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
+        "identity_confidence": "LIVE_ONLY",
         "identity_warnings": []
       },
       "evidence": {
         "live_identity": {
-          "available": false
+          "available": true,
+          "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_CAR_2026-12-13.json",
+          "date": "2026-12-13",
+          "course": "Carlisle",
+          "venue": "Carlisle",
+          "venue_code": "CAR",
+          "race_id": "932825",
+          "off_time": "2.08",
+          "horse": "Knockeranna Rose",
+          "horse_id": 7400059,
+          "age": 6,
+          "trainer": "Susan Corbett",
+          "trainer_name": "Susan Corbett",
+          "jockey": "Conor Rabbitt",
+          "jockey_name": "Conor Rabbitt",
+          "current_or": 80.0,
+          "rpr_master": 107.0,
+          "ts_master": 77.0,
+          "days_since_last_run": "26",
+          "form_figures": "-40233",
+          "spotlight_comment": "Still a maiden but running well from 2m1f to 2m4f; doesn't look that well handicapped but entitled to have some say in the finish; the cheekpieces are new.",
+          "diomed_comment": "Still a maiden but running well from 2m1f to 2m4f; the cheekpieces are new",
+          "newspaper_tip_count": null,
+          "postdata_score": 0.0,
+          "or_compression_score": 0.0,
+          "plot_conviction": 0.0
         },
         "rating": {
           "available": false
@@ -1445,80 +3255,142 @@
           "available": false
         },
         "identity": {
-          "horse": "",
-          "overall_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
+          "horse": "Knockeranna Rose",
+          "overall_confidence": "LIVE_ONLY",
           "source_confidence": {
             "rating": "MISSING",
             "performance": "MISSING",
             "history": "MISSING"
           },
           "live_identity": {
-            "available": false
+            "available": true,
+            "horse_id": 7400059,
+            "trainer": "Susan Corbett",
+            "jockey": "Conor Rabbitt",
+            "age": 6,
+            "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_CAR_2026-12-13.json"
           },
           "corroborated_trainers": [],
           "warnings": [],
-          "rule": "No exact identity unless live card carries trainer/age/sire/horse_id into agent card."
+          "rule": "RP merged racecard identity is the live spine; local files must match trainer to become exact."
         }
       },
       "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
-        "old_in_lane_a_top3": null,
-        "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
+        "weak_data": false,
+        "passport_coverage": "12/12",
+        "passport_coverage_pct": 100.0,
+        "old_in_lane_a_top3": true,
+        "old_in_lane_b_top3": false,
+        "lane_a_top": "Loopy Mag",
+        "lane_b_top": "Loopy Mag",
+        "lane_a_top3": [
+          "Loopy Mag",
+          "Funny Hunny",
+          "Knockeranna Rose"
+        ],
+        "lane_b_top3": [
+          "Loopy Mag",
+          "Funny Hunny",
+          "Matching Energy"
+        ],
+        "lane_a_decision": "NO_EDGE",
+        "lane_b_decision": "NO_EDGE"
       },
-      "horse_state": {}
+      "horse_state": {
+        "readiness_state": "warming",
+        "release_state": "conditioning",
+        "rest_pattern": "fresh",
+        "class_move_state": "neutral",
+        "stable_heat": "cold",
+        "jockey_signal": "neutral",
+        "market_state": "ignored",
+        "race_fit_state": "weak",
+        "chaos_exposure": "low",
+        "state_evidence": [
+          "rest_pattern:days_since_run=14 (14-28 = deliberate rest)",
+          "readiness_state:score=3/5 (warming)",
+          "race_fit_state:avg_fit=0.00"
+        ],
+        "live_signals": 3
+      }
     },
     {
-      "date": "2026-12-11",
-      "race_id": "932803",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
-      "horse": "",
-      "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
+      "date": "2026-12-13",
+      "race_id": "933681",
+      "off_time": "2.26",
+      "course": "Wincanton",
+      "race_name": "South West Tyres Bruton Cup Handicap Hurdle (Challenger Two Mile Hurdle Series Q",
+      "horse": "Secret Sniper",
+      "priority": "PASS_WITH_SUPPORT_REVIEW",
+      "tri_action": "TRI_PASS",
       "agent": {
-        "agent_verdict": "WATCH_ONLY",
-        "support_score": 0,
-        "risk_score": 3,
-        "support": [],
+        "agent_verdict": "NO_BET",
+        "support_score": 5,
+        "risk_score": 4,
+        "support": [
+          "RPDC_RELEASE:2.00",
+          "RPD_TAG:H",
+          "PASSPORT_SUPPORT:1.45",
+          "OLD_CANDIDATE_LANE:CL4_STRUCTURE_VP0.37",
+          "LIVE_RACECARD_IDENTITY_ONLY"
+        ],
         "risk": [
-          "MDS_FLAT:0.000",
-          "PASSPORT_NOT_AVAILABLE",
+          "MDS_FLAT:0.048",
+          "MIDPRICE_SUPPRESS_TOP",
           "OLD_NOT_IN_NEW_BUILD_TOP3"
         ],
-        "questions": [
-          "Spotlight missing: check RP parser coverage."
+        "questions": [],
+        "danger_horses": [
+          "Courageous Strike",
+          "Saucats",
+          "Poet Laureate"
         ],
-        "danger_horses": [],
         "why_velo_may_be_wrong": [
           "Old Velo horse is not supported by New Build top-three lanes.",
           "MDS is low, so this may be obvious/flat rather than hidden value.",
-          "Passport strength is weak or missing."
+          "Horse-state race fit is weak."
         ],
-        "recommended_use": "watch / learning only",
+        "recommended_use": "no bet / no acca",
         "key_numbers": {
-          "vp": 0.0,
-          "mds": 0.0,
+          "vp": 0.3746,
+          "mds": 0.0484,
           "frame_gate": 0.0,
           "win_gate": 0.0,
-          "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
+          "passport_strength": 1.45,
+          "shadow_action": "PASS",
+          "tri_action": "TRI_PASS"
         },
-        "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
+        "identity_confidence": "LIVE_ONLY",
         "identity_warnings": []
       },
       "evidence": {
         "live_identity": {
-          "available": false
+          "available": true,
+          "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_WIN_2026-12-13.json",
+          "date": "2026-12-13",
+          "course": "Wincanton",
+          "venue": "Wincanton",
+          "venue_code": "WIN",
+          "race_id": "933681",
+          "off_time": "2.26",
+          "horse": "Secret Sniper",
+          "horse_id": 6609358,
+          "age": 5,
+          "trainer": "Hughie Morrison",
+          "trainer_name": "Hughie Morrison",
+          "jockey": "Jonathan Burke",
+          "jockey_name": "Jonathan Burke",
+          "current_or": 107.0,
+          "rpr_master": 122.0,
+          "ts_master": 109.0,
+          "days_since_last_run": "10",
+          "form_figures": "229-52",
+          "spotlight_comment": "0-6 over hurdles but shaped well before fading into fifth on seasonal debut at Ascot (2m3f, good to firm) in October and was beaten under 1l when second of four over C&D (good to firm) ten days ago; considered.",
+          "diomed_comment": "0-6 over hurdles but beaten under 1l when second of four over C&D ten days ago",
+          "newspaper_tip_count": 4,
+          "postdata_score": 0.0,
+          "or_compression_score": 0.0,
+          "plot_conviction": 0.0
         },
         "rating": {
           "available": false
@@ -1530,80 +3402,139 @@
           "available": false
         },
         "identity": {
-          "horse": "",
-          "overall_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
+          "horse": "Secret Sniper",
+          "overall_confidence": "LIVE_ONLY",
           "source_confidence": {
             "rating": "MISSING",
             "performance": "MISSING",
             "history": "MISSING"
           },
           "live_identity": {
-            "available": false
+            "available": true,
+            "horse_id": 6609358,
+            "trainer": "Hughie Morrison",
+            "jockey": "Jonathan Burke",
+            "age": 5,
+            "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_WIN_2026-12-13.json"
           },
           "corroborated_trainers": [],
           "warnings": [],
-          "rule": "No exact identity unless live card carries trainer/age/sire/horse_id into agent card."
+          "rule": "RP merged racecard identity is the live spine; local files must match trainer to become exact."
         }
       },
       "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
-        "old_in_lane_a_top3": null,
-        "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
+        "weak_data": false,
+        "passport_coverage": "7/7",
+        "passport_coverage_pct": 100.0,
+        "old_in_lane_a_top3": false,
+        "old_in_lane_b_top3": false,
+        "lane_a_top": "Courageous Strike",
+        "lane_b_top": "Courageous Strike",
+        "lane_a_top3": [
+          "Courageous Strike",
+          "Saucats",
+          "Poet Laureate"
+        ],
+        "lane_b_top3": [
+          "Courageous Strike",
+          "Poet Laureate",
+          "Non Stop"
+        ],
+        "lane_a_decision": "NO_EDGE",
+        "lane_b_decision": "NO_EDGE"
       },
-      "horse_state": {}
+      "horse_state": {
+        "readiness_state": "warming",
+        "release_state": "conditioning",
+        "rest_pattern": "fresh",
+        "class_move_state": "neutral",
+        "stable_heat": "cold",
+        "jockey_signal": "neutral",
+        "market_state": "obvious",
+        "race_fit_state": "weak",
+        "chaos_exposure": "low",
+        "state_evidence": [
+          "rest_pattern:days_since_run=14 (14-28 = deliberate rest)",
+          "readiness_state:score=3/5 (warming)",
+          "market_state:is_fav with low deception = public trap candidate",
+          "race_fit_state:avg_fit=0.00"
+        ],
+        "live_signals": 4
+      }
     },
     {
-      "date": "2026-12-11",
-      "race_id": "932804",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
-      "horse": "",
-      "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
+      "date": "2026-12-13",
+      "race_id": "932832",
+      "off_time": "2.34",
+      "course": "Southwell",
+      "race_name": "Southwell Racecourse Hospitality And Sponsorship Novices' Limited Handicap Hurdl",
+      "horse": "Smart Bucks",
+      "priority": "PASS_WITH_SUPPORT_REVIEW",
+      "tri_action": "TRI_PASS",
       "agent": {
-        "agent_verdict": "WATCH_ONLY",
-        "support_score": 0,
+        "agent_verdict": "NO_BET",
+        "support_score": 4,
         "risk_score": 3,
-        "support": [],
+        "support": [
+          "RPDC_RELEASE:2.00",
+          "RPD_TAG:H",
+          "PASSPORT_SUPPORT:1.15",
+          "LIVE_RACECARD_IDENTITY_ONLY"
+        ],
         "risk": [
-          "MDS_FLAT:0.000",
-          "PASSPORT_NOT_AVAILABLE",
-          "OLD_NOT_IN_NEW_BUILD_TOP3"
+          "MDS_FLAT:0.033",
+          "MIDPRICE_NO_EDGE"
         ],
-        "questions": [
-          "Spotlight missing: check RP parser coverage."
+        "questions": [],
+        "danger_horses": [
+          "Ballela Blaze",
+          "I Love You Sivola"
         ],
-        "danger_horses": [],
         "why_velo_may_be_wrong": [
-          "Old Velo horse is not supported by New Build top-three lanes.",
           "MDS is low, so this may be obvious/flat rather than hidden value.",
-          "Passport strength is weak or missing."
+          "Horse-state race fit is weak."
         ],
-        "recommended_use": "watch / learning only",
+        "recommended_use": "no bet / no acca",
         "key_numbers": {
-          "vp": 0.0,
-          "mds": 0.0,
+          "vp": 0.2602,
+          "mds": 0.0327,
           "frame_gate": 0.0,
           "win_gate": 0.0,
-          "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
+          "passport_strength": 1.15,
+          "shadow_action": "PASS_OR_WATCH",
+          "tri_action": "TRI_PASS"
         },
-        "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
+        "identity_confidence": "LIVE_ONLY",
         "identity_warnings": []
       },
       "evidence": {
         "live_identity": {
-          "available": false
+          "available": true,
+          "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_STH_2026-12-13.json",
+          "date": "2026-12-13",
+          "course": "Southwell",
+          "venue": "Southwell",
+          "venue_code": "STH",
+          "race_id": "932832",
+          "off_time": "2.34",
+          "horse": "Smart Bucks",
+          "horse_id": 6692977,
+          "age": 6,
+          "trainer": "Philip Kirby",
+          "trainer_name": "Philip Kirby",
+          "jockey": "Miss Natasha Cookson",
+          "jockey_name": "Miss Natasha Cookson",
+          "current_or": 69.0,
+          "rpr_master": 93.0,
+          "ts_master": 90.0,
+          "days_since_last_run": "18",
+          "form_figures": "2674-8",
+          "spotlight_comment": "Still to get his head in front but he resumed from eight months off with a creditable eighth of 12 in 3m Wetherby handicap hurdle 18 days ago; 5lb out of the handicap there so not discounted back off his proper mark.",
+          "diomed_comment": "Resumed from eight months off with creditable Wetherby eighth 18 days ago; not discounted.",
+          "newspaper_tip_count": 1,
+          "postdata_score": 0.0,
+          "or_compression_score": 0.0,
+          "plot_conviction": 0.0
         },
         "rating": {
           "available": false
@@ -1615,80 +3546,143 @@
           "available": false
         },
         "identity": {
-          "horse": "",
-          "overall_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
+          "horse": "Smart Bucks",
+          "overall_confidence": "LIVE_ONLY",
           "source_confidence": {
             "rating": "MISSING",
             "performance": "MISSING",
             "history": "MISSING"
           },
           "live_identity": {
-            "available": false
+            "available": true,
+            "horse_id": 6692977,
+            "trainer": "Philip Kirby",
+            "jockey": "Miss Natasha Cookson",
+            "age": 6,
+            "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_STH_2026-12-13.json"
           },
           "corroborated_trainers": [],
           "warnings": [],
-          "rule": "No exact identity unless live card carries trainer/age/sire/horse_id into agent card."
+          "rule": "RP merged racecard identity is the live spine; local files must match trainer to become exact."
         }
       },
       "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
-        "old_in_lane_a_top3": null,
-        "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
+        "weak_data": false,
+        "passport_coverage": "7/7",
+        "passport_coverage_pct": 100.0,
+        "old_in_lane_a_top3": true,
+        "old_in_lane_b_top3": true,
+        "lane_a_top": "Ballela Blaze",
+        "lane_b_top": "Ballela Blaze",
+        "lane_a_top3": [
+          "Ballela Blaze",
+          "I Love You Sivola",
+          "Smart Bucks"
+        ],
+        "lane_b_top3": [
+          "Ballela Blaze",
+          "I Love You Sivola",
+          "Smart Bucks"
+        ],
+        "lane_a_decision": "NO_EDGE",
+        "lane_b_decision": "NO_EDGE"
       },
-      "horse_state": {}
+      "horse_state": {
+        "readiness_state": "warming",
+        "release_state": "conditioning",
+        "rest_pattern": "fresh",
+        "class_move_state": "neutral",
+        "stable_heat": "cold",
+        "jockey_signal": "neutral",
+        "market_state": "ignored",
+        "race_fit_state": "weak",
+        "chaos_exposure": "low",
+        "state_evidence": [
+          "rest_pattern:days_since_run=14 (14-28 = deliberate rest)",
+          "readiness_state:score=3/5 (warming)",
+          "race_fit_state:avg_fit=0.00"
+        ],
+        "live_signals": 3
+      }
     },
     {
-      "date": "2026-12-11",
-      "race_id": "932805",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
-      "horse": "",
-      "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
+      "date": "2026-12-13",
+      "race_id": "932824",
+      "off_time": "2.43",
+      "course": "Carlisle",
+      "race_name": "PricedUp Bog From 10am Handicap Chase (Go North Red Rum Series Qualifier)",
+      "horse": "I See The Sea",
+      "priority": "PASS_WITH_SUPPORT_REVIEW",
+      "tri_action": "TRI_PASS",
       "agent": {
-        "agent_verdict": "WATCH_ONLY",
-        "support_score": 0,
-        "risk_score": 3,
-        "support": [],
+        "agent_verdict": "NO_BET",
+        "support_score": 4,
+        "risk_score": 5,
+        "support": [
+          "SPOTLIGHT_POSITIVE:0.75",
+          "RPDC_RELEASE:2.50",
+          "RPD_TAG:H",
+          "LIVE_RACECARD_IDENTITY_ONLY"
+        ],
         "risk": [
-          "MDS_FLAT:0.000",
-          "PASSPORT_NOT_AVAILABLE",
+          "MDS_FLAT:0.022",
+          "MIDPRICE_NO_EDGE",
+          "FIELD_TRAP:FS_9_12",
           "OLD_NOT_IN_NEW_BUILD_TOP3"
         ],
-        "questions": [
-          "Spotlight missing: check RP parser coverage."
+        "questions": [],
+        "danger_horses": [
+          "Ballin Bay",
+          "Unspeakable",
+          "Cave Hill"
         ],
-        "danger_horses": [],
         "why_velo_may_be_wrong": [
           "Old Velo horse is not supported by New Build top-three lanes.",
           "MDS is low, so this may be obvious/flat rather than hidden value.",
-          "Passport strength is weak or missing."
+          "Passport strength is weak or missing.",
+          "Horse-state race fit is weak."
         ],
-        "recommended_use": "watch / learning only",
+        "recommended_use": "no bet / no acca",
         "key_numbers": {
-          "vp": 0.0,
-          "mds": 0.0,
+          "vp": 0.2133,
+          "mds": 0.022,
           "frame_gate": 0.0,
           "win_gate": 0.0,
-          "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
+          "passport_strength": 0.65,
+          "shadow_action": "PASS",
+          "tri_action": "TRI_PASS"
         },
-        "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
+        "identity_confidence": "LIVE_ONLY",
         "identity_warnings": []
       },
       "evidence": {
         "live_identity": {
-          "available": false
+          "available": true,
+          "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_CAR_2026-12-13.json",
+          "date": "2026-12-13",
+          "course": "Carlisle",
+          "venue": "Carlisle",
+          "venue_code": "CAR",
+          "race_id": "932824",
+          "off_time": "2.43",
+          "horse": "I See The Sea",
+          "horse_id": 5048013,
+          "age": 7,
+          "trainer": "Christopher Kellett",
+          "trainer_name": "Christopher Kellett",
+          "jockey": "Ryan Mania",
+          "jockey_name": "Ryan Mania",
+          "current_or": 92.0,
+          "rpr_master": 116.0,
+          "ts_master": 92.0,
+          "days_since_last_run": "23",
+          "form_figures": "P375-4",
+          "spotlight_comment": "Exposed dual chase winner; only faded late on at Catterick in a race he won the previous season and, unlike the year before, he didn't have the benefit of a race under his belt; should go well.",
+          "diomed_comment": "Smacked as though the race would bring him on when fading late on at Catterick",
+          "newspaper_tip_count": 2,
+          "postdata_score": 0.0,
+          "or_compression_score": 0.0,
+          "plot_conviction": 0.0
         },
         "rating": {
           "available": false
@@ -1700,80 +3694,143 @@
           "available": false
         },
         "identity": {
-          "horse": "",
-          "overall_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
+          "horse": "I See The Sea",
+          "overall_confidence": "LIVE_ONLY",
           "source_confidence": {
             "rating": "MISSING",
             "performance": "MISSING",
             "history": "MISSING"
           },
           "live_identity": {
-            "available": false
+            "available": true,
+            "horse_id": 5048013,
+            "trainer": "Christopher Kellett",
+            "jockey": "Ryan Mania",
+            "age": 7,
+            "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_CAR_2026-12-13.json"
           },
           "corroborated_trainers": [],
           "warnings": [],
-          "rule": "No exact identity unless live card carries trainer/age/sire/horse_id into agent card."
+          "rule": "RP merged racecard identity is the live spine; local files must match trainer to become exact."
         }
       },
       "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
-        "old_in_lane_a_top3": null,
-        "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
+        "weak_data": false,
+        "passport_coverage": "12/12",
+        "passport_coverage_pct": 100.0,
+        "old_in_lane_a_top3": false,
+        "old_in_lane_b_top3": false,
+        "lane_a_top": "Ballin Bay",
+        "lane_b_top": "Unspeakable",
+        "lane_a_top3": [
+          "Ballin Bay",
+          "Unspeakable",
+          "Cave Hill"
+        ],
+        "lane_b_top3": [
+          "Unspeakable",
+          "Cave Hill",
+          "No Regrets"
+        ],
+        "lane_a_decision": "SUPPRESS",
+        "lane_b_decision": "SUPPRESS"
       },
-      "horse_state": {}
+      "horse_state": {
+        "readiness_state": "warming",
+        "release_state": "conditioning",
+        "rest_pattern": "fresh",
+        "class_move_state": "neutral",
+        "stable_heat": "cold",
+        "jockey_signal": "neutral",
+        "market_state": "ignored",
+        "race_fit_state": "weak",
+        "chaos_exposure": "low",
+        "state_evidence": [
+          "rest_pattern:days_since_run=14 (14-28 = deliberate rest)",
+          "readiness_state:score=2/5 (warming)",
+          "race_fit_state:avg_fit=0.00"
+        ],
+        "live_signals": 3
+      }
     },
     {
-      "date": "2026-12-11",
-      "race_id": "932973",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
-      "horse": "",
-      "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
+      "date": "2026-12-13",
+      "race_id": "932830",
+      "off_time": "3.09",
+      "course": "Southwell",
+      "race_name": "Golf And Gallop At Southwell Golf Club Conditional Jockeys' Handicap Hurdle",
+      "horse": "Getaway With You",
+      "priority": "PASS_WITH_SUPPORT_REVIEW",
+      "tri_action": "TRI_PASS",
       "agent": {
-        "agent_verdict": "WATCH_ONLY",
-        "support_score": 0,
-        "risk_score": 3,
-        "support": [],
+        "agent_verdict": "NO_BET",
+        "support_score": 4,
+        "risk_score": 6,
+        "support": [
+          "RPDC_RELEASE:2.80",
+          "RPD_TAG:H",
+          "PASSPORT_SUPPORT:1.38",
+          "LIVE_RACECARD_IDENTITY_ONLY"
+        ],
         "risk": [
-          "MDS_FLAT:0.000",
-          "PASSPORT_NOT_AVAILABLE",
+          "MDS_FLAT:0.019",
+          "MIDPRICE_SUPPRESS_TOP",
+          "FIELD_TRAP:FS_9_12",
+          "ODDS_RISK:EIGHT_TO_FOURTEEN",
           "OLD_NOT_IN_NEW_BUILD_TOP3"
         ],
-        "questions": [
-          "Spotlight missing: check RP parser coverage."
+        "questions": [],
+        "danger_horses": [
+          "Eton Mes",
+          "The Boss Bear",
+          "Eustace Grenier"
         ],
-        "danger_horses": [],
         "why_velo_may_be_wrong": [
           "Old Velo horse is not supported by New Build top-three lanes.",
           "MDS is low, so this may be obvious/flat rather than hidden value.",
-          "Passport strength is weak or missing."
+          "Horse-state race fit is weak."
         ],
-        "recommended_use": "watch / learning only",
+        "recommended_use": "no bet / no acca",
         "key_numbers": {
-          "vp": 0.0,
-          "mds": 0.0,
+          "vp": 0.3612,
+          "mds": 0.0191,
           "frame_gate": 0.0,
           "win_gate": 0.0,
-          "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
+          "passport_strength": 1.3834,
+          "shadow_action": "PASS",
+          "tri_action": "TRI_PASS"
         },
-        "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
+        "identity_confidence": "LIVE_ONLY",
         "identity_warnings": []
       },
       "evidence": {
         "live_identity": {
-          "available": false
+          "available": true,
+          "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_STH_2026-12-13.json",
+          "date": "2026-12-13",
+          "course": "Southwell",
+          "venue": "Southwell",
+          "venue_code": "STH",
+          "race_id": "932830",
+          "off_time": "3.09",
+          "horse": "Getaway With You",
+          "horse_id": 4221800,
+          "age": 8,
+          "trainer": "David Killahena & Graeme McPherson",
+          "trainer_name": "David Killahena & Graeme McPherson",
+          "jockey": "Nick Slatter",
+          "jockey_name": "Nick Slatter",
+          "current_or": 89.0,
+          "rpr_master": 114.0,
+          "ts_master": 103.0,
+          "days_since_last_run": "29",
+          "form_figures": "-77724",
+          "spotlight_comment": "A four-time winner (at around 2m4f) in 2025/26; yet to add to it this season but back in good form, refitted with cheekpieces when fourth of eight in 2m4f Uttoxeter handicap last time; not out of things.",
+          "diomed_comment": "Back in good form, fourth of eight in 2m4f Uttoxeter handicap last time; not out of things",
+          "newspaper_tip_count": 1,
+          "postdata_score": 0.0,
+          "or_compression_score": 0.0,
+          "plot_conviction": 0.0
         },
         "rating": {
           "available": false
@@ -1785,80 +3842,138 @@
           "available": false
         },
         "identity": {
-          "horse": "",
-          "overall_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
+          "horse": "Getaway With You",
+          "overall_confidence": "LIVE_ONLY",
           "source_confidence": {
             "rating": "MISSING",
             "performance": "MISSING",
             "history": "MISSING"
           },
           "live_identity": {
-            "available": false
+            "available": true,
+            "horse_id": 4221800,
+            "trainer": "David Killahena & Graeme McPherson",
+            "jockey": "Nick Slatter",
+            "age": 8,
+            "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_STH_2026-12-13.json"
           },
           "corroborated_trainers": [],
           "warnings": [],
-          "rule": "No exact identity unless live card carries trainer/age/sire/horse_id into agent card."
+          "rule": "RP merged racecard identity is the live spine; local files must match trainer to become exact."
         }
       },
       "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
-        "old_in_lane_a_top3": null,
-        "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
+        "weak_data": false,
+        "passport_coverage": "11/11",
+        "passport_coverage_pct": 100.0,
+        "old_in_lane_a_top3": false,
+        "old_in_lane_b_top3": false,
+        "lane_a_top": "Eton Mes",
+        "lane_b_top": "Eton Mes",
+        "lane_a_top3": [
+          "Eton Mes",
+          "The Boss Bear",
+          "Eustace Grenier"
+        ],
+        "lane_b_top3": [
+          "Eton Mes",
+          "The Boss Bear",
+          "Eustace Grenier"
+        ],
+        "lane_a_decision": "NO_EDGE",
+        "lane_b_decision": "NO_EDGE"
       },
-      "horse_state": {}
+      "horse_state": {
+        "readiness_state": "warming",
+        "release_state": "conditioning",
+        "rest_pattern": "fresh",
+        "class_move_state": "neutral",
+        "stable_heat": "cold",
+        "jockey_signal": "neutral",
+        "market_state": "ignored",
+        "race_fit_state": "weak",
+        "chaos_exposure": "medium",
+        "state_evidence": [
+          "rest_pattern:days_since_run=14 (14-28 = deliberate rest)",
+          "readiness_state:score=3/5 (warming)",
+          "race_fit_state:avg_fit=0.00",
+          "chaos_exposure:field=11 sp_rank=8"
+        ],
+        "live_signals": 3
+      }
     },
     {
-      "date": "2026-12-11",
-      "race_id": "932974",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
-      "horse": "",
-      "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
+      "date": "2026-12-13",
+      "race_id": "932826",
+      "off_time": "3.18",
+      "course": "Carlisle",
+      "race_name": "Merry Christmas Mares' Open National Hunt Flat Race (Category 1 Elimination) (GB",
+      "horse": "Jezebel Eyes",
+      "priority": "PASS_WITH_SUPPORT_REVIEW",
+      "tri_action": "TRI_PASS",
       "agent": {
-        "agent_verdict": "WATCH_ONLY",
-        "support_score": 0,
+        "agent_verdict": "NO_BET",
+        "support_score": 4,
         "risk_score": 3,
-        "support": [],
+        "support": [
+          "RPDC_RELEASE:0.80",
+          "PASSPORT_SUPPORT:4.55",
+          "OLD_CANDIDATE_LANE:ATTACK_LANE_MISS",
+          "LIVE_RACECARD_IDENTITY_ONLY"
+        ],
         "risk": [
-          "MDS_FLAT:0.000",
-          "PASSPORT_NOT_AVAILABLE",
-          "OLD_NOT_IN_NEW_BUILD_TOP3"
+          "NEW_BUILD_WEAK_DATA"
         ],
-        "questions": [
-          "Spotlight missing: check RP parser coverage."
+        "questions": [],
+        "danger_horses": [
+          "Ilians Way",
+          "Orderoferyn"
         ],
-        "danger_horses": [],
         "why_velo_may_be_wrong": [
-          "Old Velo horse is not supported by New Build top-three lanes.",
-          "MDS is low, so this may be obvious/flat rather than hidden value.",
-          "Passport strength is weak or missing."
+          "New Build passport coverage is weak, so confirmation may be thin.",
+          "Horse-state race fit is weak."
         ],
-        "recommended_use": "watch / learning only",
+        "recommended_use": "no bet / no acca",
         "key_numbers": {
-          "vp": 0.0,
-          "mds": 0.0,
+          "vp": 0.2729,
+          "mds": 0.134,
           "frame_gate": 0.0,
           "win_gate": 0.0,
-          "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
+          "passport_strength": 4.55,
+          "shadow_action": "PASS",
+          "tri_action": "TRI_PASS"
         },
-        "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
+        "identity_confidence": "LIVE_ONLY",
         "identity_warnings": []
       },
       "evidence": {
         "live_identity": {
-          "available": false
+          "available": true,
+          "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_CAR_2026-12-13.json",
+          "date": "2026-12-13",
+          "course": "Carlisle",
+          "venue": "Carlisle",
+          "venue_code": "CAR",
+          "race_id": "932826",
+          "off_time": "3.18",
+          "horse": "Jezebel Eyes",
+          "horse_id": 8844484,
+          "age": 4,
+          "trainer": "Sam Thomas",
+          "trainer_name": "Sam Thomas",
+          "jockey": "Dylan Johnston",
+          "jockey_name": "Dylan Johnston",
+          "current_or": null,
+          "rpr_master": null,
+          "ts_master": null,
+          "days_since_last_run": "(287P)",
+          "form_figures": "1-",
+          "spotlight_comment": "Has a French pedigree (mixture of Flat and jumps); prevailed by over 2l in soft-ground Irish point; sold for £400,000 later in March; interesting rules debutante.",
+          "diomed_comment": "Prevailed by over 2l in Irish point; subsequently sold for £400,000; interesting",
+          "newspaper_tip_count": 6,
+          "postdata_score": 0.0,
+          "or_compression_score": 0.0,
+          "plot_conviction": 0.0
         },
         "rating": {
           "available": false
@@ -1870,1310 +3985,65 @@
           "available": false
         },
         "identity": {
-          "horse": "",
-          "overall_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
+          "horse": "Jezebel Eyes",
+          "overall_confidence": "LIVE_ONLY",
           "source_confidence": {
             "rating": "MISSING",
             "performance": "MISSING",
             "history": "MISSING"
           },
           "live_identity": {
-            "available": false
+            "available": true,
+            "horse_id": 8844484,
+            "trainer": "Sam Thomas",
+            "jockey": "Dylan Johnston",
+            "age": 4,
+            "source_file": "/mnt/c/Users/puror/velo-oracle-prime/data/racecard_merged/racecard_CAR_2026-12-13.json"
           },
           "corroborated_trainers": [],
           "warnings": [],
-          "rule": "No exact identity unless live card carries trainer/age/sire/horse_id into agent card."
+          "rule": "RP merged racecard identity is the live spine; local files must match trainer to become exact."
         }
       },
       "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
-        "old_in_lane_a_top3": null,
-        "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
-      },
-      "horse_state": {}
-    },
-    {
-      "date": "2026-12-11",
-      "race_id": "932975",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
-      "horse": "",
-      "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
-      "agent": {
-        "agent_verdict": "WATCH_ONLY",
-        "support_score": 0,
-        "risk_score": 3,
-        "support": [],
-        "risk": [
-          "MDS_FLAT:0.000",
-          "PASSPORT_NOT_AVAILABLE",
-          "OLD_NOT_IN_NEW_BUILD_TOP3"
+        "weak_data": true,
+        "passport_coverage": "6/11",
+        "passport_coverage_pct": 54.5,
+        "old_in_lane_a_top3": true,
+        "old_in_lane_b_top3": true,
+        "lane_a_top": "Jezebel Eyes",
+        "lane_b_top": "Jezebel Eyes",
+        "lane_a_top3": [
+          "Jezebel Eyes",
+          "Ilians Way",
+          "Orderoferyn"
         ],
-        "questions": [
-          "Spotlight missing: check RP parser coverage."
+        "lane_b_top3": [
+          "Jezebel Eyes",
+          "Ilians Way",
+          "Orderoferyn"
         ],
-        "danger_horses": [],
-        "why_velo_may_be_wrong": [
-          "Old Velo horse is not supported by New Build top-three lanes.",
-          "MDS is low, so this may be obvious/flat rather than hidden value.",
-          "Passport strength is weak or missing."
+        "lane_a_decision": "NO_EDGE",
+        "lane_b_decision": "NO_EDGE"
+      },
+      "horse_state": {
+        "readiness_state": "warming",
+        "release_state": "conditioning",
+        "rest_pattern": "fresh",
+        "class_move_state": "neutral",
+        "stable_heat": "cold",
+        "jockey_signal": "neutral",
+        "market_state": "obvious",
+        "race_fit_state": "weak",
+        "chaos_exposure": "low",
+        "state_evidence": [
+          "rest_pattern:days_since_run=14 (14-28 = deliberate rest)",
+          "readiness_state:score=2/5 (warming)",
+          "market_state:market favourite",
+          "race_fit_state:avg_fit=0.00"
         ],
-        "recommended_use": "watch / learning only",
-        "key_numbers": {
-          "vp": 0.0,
-          "mds": 0.0,
-          "frame_gate": 0.0,
-          "win_gate": 0.0,
-          "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
-        },
-        "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
-        "identity_warnings": []
-      },
-      "evidence": {
-        "live_identity": {
-          "available": false
-        },
-        "rating": {
-          "available": false
-        },
-        "performance": {
-          "available": false
-        },
-        "history": {
-          "available": false
-        },
-        "identity": {
-          "horse": "",
-          "overall_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
-          "source_confidence": {
-            "rating": "MISSING",
-            "performance": "MISSING",
-            "history": "MISSING"
-          },
-          "live_identity": {
-            "available": false
-          },
-          "corroborated_trainers": [],
-          "warnings": [],
-          "rule": "No exact identity unless live card carries trainer/age/sire/horse_id into agent card."
-        }
-      },
-      "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
-        "old_in_lane_a_top3": null,
-        "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
-      },
-      "horse_state": {}
-    },
-    {
-      "date": "2026-12-11",
-      "race_id": "932976",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
-      "horse": "",
-      "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
-      "agent": {
-        "agent_verdict": "WATCH_ONLY",
-        "support_score": 0,
-        "risk_score": 3,
-        "support": [],
-        "risk": [
-          "MDS_FLAT:0.000",
-          "PASSPORT_NOT_AVAILABLE",
-          "OLD_NOT_IN_NEW_BUILD_TOP3"
-        ],
-        "questions": [
-          "Spotlight missing: check RP parser coverage."
-        ],
-        "danger_horses": [],
-        "why_velo_may_be_wrong": [
-          "Old Velo horse is not supported by New Build top-three lanes.",
-          "MDS is low, so this may be obvious/flat rather than hidden value.",
-          "Passport strength is weak or missing."
-        ],
-        "recommended_use": "watch / learning only",
-        "key_numbers": {
-          "vp": 0.0,
-          "mds": 0.0,
-          "frame_gate": 0.0,
-          "win_gate": 0.0,
-          "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
-        },
-        "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
-        "identity_warnings": []
-      },
-      "evidence": {
-        "live_identity": {
-          "available": false
-        },
-        "rating": {
-          "available": false
-        },
-        "performance": {
-          "available": false
-        },
-        "history": {
-          "available": false
-        },
-        "identity": {
-          "horse": "",
-          "overall_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
-          "source_confidence": {
-            "rating": "MISSING",
-            "performance": "MISSING",
-            "history": "MISSING"
-          },
-          "live_identity": {
-            "available": false
-          },
-          "corroborated_trainers": [],
-          "warnings": [],
-          "rule": "No exact identity unless live card carries trainer/age/sire/horse_id into agent card."
-        }
-      },
-      "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
-        "old_in_lane_a_top3": null,
-        "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
-      },
-      "horse_state": {}
-    },
-    {
-      "date": "2026-12-11",
-      "race_id": "932977",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
-      "horse": "",
-      "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
-      "agent": {
-        "agent_verdict": "WATCH_ONLY",
-        "support_score": 0,
-        "risk_score": 3,
-        "support": [],
-        "risk": [
-          "MDS_FLAT:0.000",
-          "PASSPORT_NOT_AVAILABLE",
-          "OLD_NOT_IN_NEW_BUILD_TOP3"
-        ],
-        "questions": [
-          "Spotlight missing: check RP parser coverage."
-        ],
-        "danger_horses": [],
-        "why_velo_may_be_wrong": [
-          "Old Velo horse is not supported by New Build top-three lanes.",
-          "MDS is low, so this may be obvious/flat rather than hidden value.",
-          "Passport strength is weak or missing."
-        ],
-        "recommended_use": "watch / learning only",
-        "key_numbers": {
-          "vp": 0.0,
-          "mds": 0.0,
-          "frame_gate": 0.0,
-          "win_gate": 0.0,
-          "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
-        },
-        "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
-        "identity_warnings": []
-      },
-      "evidence": {
-        "live_identity": {
-          "available": false
-        },
-        "rating": {
-          "available": false
-        },
-        "performance": {
-          "available": false
-        },
-        "history": {
-          "available": false
-        },
-        "identity": {
-          "horse": "",
-          "overall_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
-          "source_confidence": {
-            "rating": "MISSING",
-            "performance": "MISSING",
-            "history": "MISSING"
-          },
-          "live_identity": {
-            "available": false
-          },
-          "corroborated_trainers": [],
-          "warnings": [],
-          "rule": "No exact identity unless live card carries trainer/age/sire/horse_id into agent card."
-        }
-      },
-      "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
-        "old_in_lane_a_top3": null,
-        "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
-      },
-      "horse_state": {}
-    },
-    {
-      "date": "2026-12-11",
-      "race_id": "932978",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
-      "horse": "",
-      "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
-      "agent": {
-        "agent_verdict": "WATCH_ONLY",
-        "support_score": 0,
-        "risk_score": 3,
-        "support": [],
-        "risk": [
-          "MDS_FLAT:0.000",
-          "PASSPORT_NOT_AVAILABLE",
-          "OLD_NOT_IN_NEW_BUILD_TOP3"
-        ],
-        "questions": [
-          "Spotlight missing: check RP parser coverage."
-        ],
-        "danger_horses": [],
-        "why_velo_may_be_wrong": [
-          "Old Velo horse is not supported by New Build top-three lanes.",
-          "MDS is low, so this may be obvious/flat rather than hidden value.",
-          "Passport strength is weak or missing."
-        ],
-        "recommended_use": "watch / learning only",
-        "key_numbers": {
-          "vp": 0.0,
-          "mds": 0.0,
-          "frame_gate": 0.0,
-          "win_gate": 0.0,
-          "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
-        },
-        "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
-        "identity_warnings": []
-      },
-      "evidence": {
-        "live_identity": {
-          "available": false
-        },
-        "rating": {
-          "available": false
-        },
-        "performance": {
-          "available": false
-        },
-        "history": {
-          "available": false
-        },
-        "identity": {
-          "horse": "",
-          "overall_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
-          "source_confidence": {
-            "rating": "MISSING",
-            "performance": "MISSING",
-            "history": "MISSING"
-          },
-          "live_identity": {
-            "available": false
-          },
-          "corroborated_trainers": [],
-          "warnings": [],
-          "rule": "No exact identity unless live card carries trainer/age/sire/horse_id into agent card."
-        }
-      },
-      "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
-        "old_in_lane_a_top3": null,
-        "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
-      },
-      "horse_state": {}
-    },
-    {
-      "date": "2026-12-11",
-      "race_id": "932979",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
-      "horse": "",
-      "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
-      "agent": {
-        "agent_verdict": "WATCH_ONLY",
-        "support_score": 0,
-        "risk_score": 3,
-        "support": [],
-        "risk": [
-          "MDS_FLAT:0.000",
-          "PASSPORT_NOT_AVAILABLE",
-          "OLD_NOT_IN_NEW_BUILD_TOP3"
-        ],
-        "questions": [
-          "Spotlight missing: check RP parser coverage."
-        ],
-        "danger_horses": [],
-        "why_velo_may_be_wrong": [
-          "Old Velo horse is not supported by New Build top-three lanes.",
-          "MDS is low, so this may be obvious/flat rather than hidden value.",
-          "Passport strength is weak or missing."
-        ],
-        "recommended_use": "watch / learning only",
-        "key_numbers": {
-          "vp": 0.0,
-          "mds": 0.0,
-          "frame_gate": 0.0,
-          "win_gate": 0.0,
-          "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
-        },
-        "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
-        "identity_warnings": []
-      },
-      "evidence": {
-        "live_identity": {
-          "available": false
-        },
-        "rating": {
-          "available": false
-        },
-        "performance": {
-          "available": false
-        },
-        "history": {
-          "available": false
-        },
-        "identity": {
-          "horse": "",
-          "overall_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
-          "source_confidence": {
-            "rating": "MISSING",
-            "performance": "MISSING",
-            "history": "MISSING"
-          },
-          "live_identity": {
-            "available": false
-          },
-          "corroborated_trainers": [],
-          "warnings": [],
-          "rule": "No exact identity unless live card carries trainer/age/sire/horse_id into agent card."
-        }
-      },
-      "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
-        "old_in_lane_a_top3": null,
-        "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
-      },
-      "horse_state": {}
-    },
-    {
-      "date": "2026-12-11",
-      "race_id": "932980",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
-      "horse": "",
-      "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
-      "agent": {
-        "agent_verdict": "WATCH_ONLY",
-        "support_score": 0,
-        "risk_score": 3,
-        "support": [],
-        "risk": [
-          "MDS_FLAT:0.000",
-          "PASSPORT_NOT_AVAILABLE",
-          "OLD_NOT_IN_NEW_BUILD_TOP3"
-        ],
-        "questions": [
-          "Spotlight missing: check RP parser coverage."
-        ],
-        "danger_horses": [],
-        "why_velo_may_be_wrong": [
-          "Old Velo horse is not supported by New Build top-three lanes.",
-          "MDS is low, so this may be obvious/flat rather than hidden value.",
-          "Passport strength is weak or missing."
-        ],
-        "recommended_use": "watch / learning only",
-        "key_numbers": {
-          "vp": 0.0,
-          "mds": 0.0,
-          "frame_gate": 0.0,
-          "win_gate": 0.0,
-          "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
-        },
-        "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
-        "identity_warnings": []
-      },
-      "evidence": {
-        "live_identity": {
-          "available": false
-        },
-        "rating": {
-          "available": false
-        },
-        "performance": {
-          "available": false
-        },
-        "history": {
-          "available": false
-        },
-        "identity": {
-          "horse": "",
-          "overall_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
-          "source_confidence": {
-            "rating": "MISSING",
-            "performance": "MISSING",
-            "history": "MISSING"
-          },
-          "live_identity": {
-            "available": false
-          },
-          "corroborated_trainers": [],
-          "warnings": [],
-          "rule": "No exact identity unless live card carries trainer/age/sire/horse_id into agent card."
-        }
-      },
-      "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
-        "old_in_lane_a_top3": null,
-        "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
-      },
-      "horse_state": {}
-    },
-    {
-      "date": "2026-12-11",
-      "race_id": "934695",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
-      "horse": "",
-      "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
-      "agent": {
-        "agent_verdict": "WATCH_ONLY",
-        "support_score": 0,
-        "risk_score": 3,
-        "support": [],
-        "risk": [
-          "MDS_FLAT:0.000",
-          "PASSPORT_NOT_AVAILABLE",
-          "OLD_NOT_IN_NEW_BUILD_TOP3"
-        ],
-        "questions": [
-          "Spotlight missing: check RP parser coverage."
-        ],
-        "danger_horses": [],
-        "why_velo_may_be_wrong": [
-          "Old Velo horse is not supported by New Build top-three lanes.",
-          "MDS is low, so this may be obvious/flat rather than hidden value.",
-          "Passport strength is weak or missing."
-        ],
-        "recommended_use": "watch / learning only",
-        "key_numbers": {
-          "vp": 0.0,
-          "mds": 0.0,
-          "frame_gate": 0.0,
-          "win_gate": 0.0,
-          "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
-        },
-        "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
-        "identity_warnings": []
-      },
-      "evidence": {
-        "live_identity": {
-          "available": false
-        },
-        "rating": {
-          "available": false
-        },
-        "performance": {
-          "available": false
-        },
-        "history": {
-          "available": false
-        },
-        "identity": {
-          "horse": "",
-          "overall_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
-          "source_confidence": {
-            "rating": "MISSING",
-            "performance": "MISSING",
-            "history": "MISSING"
-          },
-          "live_identity": {
-            "available": false
-          },
-          "corroborated_trainers": [],
-          "warnings": [],
-          "rule": "No exact identity unless live card carries trainer/age/sire/horse_id into agent card."
-        }
-      },
-      "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
-        "old_in_lane_a_top3": null,
-        "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
-      },
-      "horse_state": {}
-    },
-    {
-      "date": "2026-12-11",
-      "race_id": "935251",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
-      "horse": "",
-      "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
-      "agent": {
-        "agent_verdict": "WATCH_ONLY",
-        "support_score": 0,
-        "risk_score": 3,
-        "support": [],
-        "risk": [
-          "MDS_FLAT:0.000",
-          "PASSPORT_NOT_AVAILABLE",
-          "OLD_NOT_IN_NEW_BUILD_TOP3"
-        ],
-        "questions": [
-          "Spotlight missing: check RP parser coverage."
-        ],
-        "danger_horses": [],
-        "why_velo_may_be_wrong": [
-          "Old Velo horse is not supported by New Build top-three lanes.",
-          "MDS is low, so this may be obvious/flat rather than hidden value.",
-          "Passport strength is weak or missing."
-        ],
-        "recommended_use": "watch / learning only",
-        "key_numbers": {
-          "vp": 0.0,
-          "mds": 0.0,
-          "frame_gate": 0.0,
-          "win_gate": 0.0,
-          "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
-        },
-        "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
-        "identity_warnings": []
-      },
-      "evidence": {
-        "live_identity": {
-          "available": false
-        },
-        "rating": {
-          "available": false
-        },
-        "performance": {
-          "available": false
-        },
-        "history": {
-          "available": false
-        },
-        "identity": {
-          "horse": "",
-          "overall_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
-          "source_confidence": {
-            "rating": "MISSING",
-            "performance": "MISSING",
-            "history": "MISSING"
-          },
-          "live_identity": {
-            "available": false
-          },
-          "corroborated_trainers": [],
-          "warnings": [],
-          "rule": "No exact identity unless live card carries trainer/age/sire/horse_id into agent card."
-        }
-      },
-      "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
-        "old_in_lane_a_top3": null,
-        "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
-      },
-      "horse_state": {}
-    },
-    {
-      "date": "2026-12-11",
-      "race_id": "935252",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
-      "horse": "",
-      "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
-      "agent": {
-        "agent_verdict": "WATCH_ONLY",
-        "support_score": 0,
-        "risk_score": 3,
-        "support": [],
-        "risk": [
-          "MDS_FLAT:0.000",
-          "PASSPORT_NOT_AVAILABLE",
-          "OLD_NOT_IN_NEW_BUILD_TOP3"
-        ],
-        "questions": [
-          "Spotlight missing: check RP parser coverage."
-        ],
-        "danger_horses": [],
-        "why_velo_may_be_wrong": [
-          "Old Velo horse is not supported by New Build top-three lanes.",
-          "MDS is low, so this may be obvious/flat rather than hidden value.",
-          "Passport strength is weak or missing."
-        ],
-        "recommended_use": "watch / learning only",
-        "key_numbers": {
-          "vp": 0.0,
-          "mds": 0.0,
-          "frame_gate": 0.0,
-          "win_gate": 0.0,
-          "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
-        },
-        "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
-        "identity_warnings": []
-      },
-      "evidence": {
-        "live_identity": {
-          "available": false
-        },
-        "rating": {
-          "available": false
-        },
-        "performance": {
-          "available": false
-        },
-        "history": {
-          "available": false
-        },
-        "identity": {
-          "horse": "",
-          "overall_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
-          "source_confidence": {
-            "rating": "MISSING",
-            "performance": "MISSING",
-            "history": "MISSING"
-          },
-          "live_identity": {
-            "available": false
-          },
-          "corroborated_trainers": [],
-          "warnings": [],
-          "rule": "No exact identity unless live card carries trainer/age/sire/horse_id into agent card."
-        }
-      },
-      "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
-        "old_in_lane_a_top3": null,
-        "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
-      },
-      "horse_state": {}
-    },
-    {
-      "date": "2026-12-11",
-      "race_id": "935253",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
-      "horse": "",
-      "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
-      "agent": {
-        "agent_verdict": "WATCH_ONLY",
-        "support_score": 0,
-        "risk_score": 3,
-        "support": [],
-        "risk": [
-          "MDS_FLAT:0.000",
-          "PASSPORT_NOT_AVAILABLE",
-          "OLD_NOT_IN_NEW_BUILD_TOP3"
-        ],
-        "questions": [
-          "Spotlight missing: check RP parser coverage."
-        ],
-        "danger_horses": [],
-        "why_velo_may_be_wrong": [
-          "Old Velo horse is not supported by New Build top-three lanes.",
-          "MDS is low, so this may be obvious/flat rather than hidden value.",
-          "Passport strength is weak or missing."
-        ],
-        "recommended_use": "watch / learning only",
-        "key_numbers": {
-          "vp": 0.0,
-          "mds": 0.0,
-          "frame_gate": 0.0,
-          "win_gate": 0.0,
-          "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
-        },
-        "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
-        "identity_warnings": []
-      },
-      "evidence": {
-        "live_identity": {
-          "available": false
-        },
-        "rating": {
-          "available": false
-        },
-        "performance": {
-          "available": false
-        },
-        "history": {
-          "available": false
-        },
-        "identity": {
-          "horse": "",
-          "overall_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
-          "source_confidence": {
-            "rating": "MISSING",
-            "performance": "MISSING",
-            "history": "MISSING"
-          },
-          "live_identity": {
-            "available": false
-          },
-          "corroborated_trainers": [],
-          "warnings": [],
-          "rule": "No exact identity unless live card carries trainer/age/sire/horse_id into agent card."
-        }
-      },
-      "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
-        "old_in_lane_a_top3": null,
-        "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
-      },
-      "horse_state": {}
-    },
-    {
-      "date": "2026-12-11",
-      "race_id": "935254",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
-      "horse": "",
-      "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
-      "agent": {
-        "agent_verdict": "WATCH_ONLY",
-        "support_score": 0,
-        "risk_score": 3,
-        "support": [],
-        "risk": [
-          "MDS_FLAT:0.000",
-          "PASSPORT_NOT_AVAILABLE",
-          "OLD_NOT_IN_NEW_BUILD_TOP3"
-        ],
-        "questions": [
-          "Spotlight missing: check RP parser coverage."
-        ],
-        "danger_horses": [],
-        "why_velo_may_be_wrong": [
-          "Old Velo horse is not supported by New Build top-three lanes.",
-          "MDS is low, so this may be obvious/flat rather than hidden value.",
-          "Passport strength is weak or missing."
-        ],
-        "recommended_use": "watch / learning only",
-        "key_numbers": {
-          "vp": 0.0,
-          "mds": 0.0,
-          "frame_gate": 0.0,
-          "win_gate": 0.0,
-          "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
-        },
-        "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
-        "identity_warnings": []
-      },
-      "evidence": {
-        "live_identity": {
-          "available": false
-        },
-        "rating": {
-          "available": false
-        },
-        "performance": {
-          "available": false
-        },
-        "history": {
-          "available": false
-        },
-        "identity": {
-          "horse": "",
-          "overall_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
-          "source_confidence": {
-            "rating": "MISSING",
-            "performance": "MISSING",
-            "history": "MISSING"
-          },
-          "live_identity": {
-            "available": false
-          },
-          "corroborated_trainers": [],
-          "warnings": [],
-          "rule": "No exact identity unless live card carries trainer/age/sire/horse_id into agent card."
-        }
-      },
-      "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
-        "old_in_lane_a_top3": null,
-        "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
-      },
-      "horse_state": {}
-    },
-    {
-      "date": "2026-12-11",
-      "race_id": "935255",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
-      "horse": "",
-      "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
-      "agent": {
-        "agent_verdict": "WATCH_ONLY",
-        "support_score": 0,
-        "risk_score": 3,
-        "support": [],
-        "risk": [
-          "MDS_FLAT:0.000",
-          "PASSPORT_NOT_AVAILABLE",
-          "OLD_NOT_IN_NEW_BUILD_TOP3"
-        ],
-        "questions": [
-          "Spotlight missing: check RP parser coverage."
-        ],
-        "danger_horses": [],
-        "why_velo_may_be_wrong": [
-          "Old Velo horse is not supported by New Build top-three lanes.",
-          "MDS is low, so this may be obvious/flat rather than hidden value.",
-          "Passport strength is weak or missing."
-        ],
-        "recommended_use": "watch / learning only",
-        "key_numbers": {
-          "vp": 0.0,
-          "mds": 0.0,
-          "frame_gate": 0.0,
-          "win_gate": 0.0,
-          "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
-        },
-        "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
-        "identity_warnings": []
-      },
-      "evidence": {
-        "live_identity": {
-          "available": false
-        },
-        "rating": {
-          "available": false
-        },
-        "performance": {
-          "available": false
-        },
-        "history": {
-          "available": false
-        },
-        "identity": {
-          "horse": "",
-          "overall_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
-          "source_confidence": {
-            "rating": "MISSING",
-            "performance": "MISSING",
-            "history": "MISSING"
-          },
-          "live_identity": {
-            "available": false
-          },
-          "corroborated_trainers": [],
-          "warnings": [],
-          "rule": "No exact identity unless live card carries trainer/age/sire/horse_id into agent card."
-        }
-      },
-      "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
-        "old_in_lane_a_top3": null,
-        "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
-      },
-      "horse_state": {}
-    },
-    {
-      "date": "2026-12-11",
-      "race_id": "935256",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
-      "horse": "",
-      "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
-      "agent": {
-        "agent_verdict": "WATCH_ONLY",
-        "support_score": 0,
-        "risk_score": 3,
-        "support": [],
-        "risk": [
-          "MDS_FLAT:0.000",
-          "PASSPORT_NOT_AVAILABLE",
-          "OLD_NOT_IN_NEW_BUILD_TOP3"
-        ],
-        "questions": [
-          "Spotlight missing: check RP parser coverage."
-        ],
-        "danger_horses": [],
-        "why_velo_may_be_wrong": [
-          "Old Velo horse is not supported by New Build top-three lanes.",
-          "MDS is low, so this may be obvious/flat rather than hidden value.",
-          "Passport strength is weak or missing."
-        ],
-        "recommended_use": "watch / learning only",
-        "key_numbers": {
-          "vp": 0.0,
-          "mds": 0.0,
-          "frame_gate": 0.0,
-          "win_gate": 0.0,
-          "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
-        },
-        "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
-        "identity_warnings": []
-      },
-      "evidence": {
-        "live_identity": {
-          "available": false
-        },
-        "rating": {
-          "available": false
-        },
-        "performance": {
-          "available": false
-        },
-        "history": {
-          "available": false
-        },
-        "identity": {
-          "horse": "",
-          "overall_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
-          "source_confidence": {
-            "rating": "MISSING",
-            "performance": "MISSING",
-            "history": "MISSING"
-          },
-          "live_identity": {
-            "available": false
-          },
-          "corroborated_trainers": [],
-          "warnings": [],
-          "rule": "No exact identity unless live card carries trainer/age/sire/horse_id into agent card."
-        }
-      },
-      "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
-        "old_in_lane_a_top3": null,
-        "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
-      },
-      "horse_state": {}
-    },
-    {
-      "date": "2026-12-11",
-      "race_id": "935257",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
-      "horse": "",
-      "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
-      "agent": {
-        "agent_verdict": "WATCH_ONLY",
-        "support_score": 0,
-        "risk_score": 3,
-        "support": [],
-        "risk": [
-          "MDS_FLAT:0.000",
-          "PASSPORT_NOT_AVAILABLE",
-          "OLD_NOT_IN_NEW_BUILD_TOP3"
-        ],
-        "questions": [
-          "Spotlight missing: check RP parser coverage."
-        ],
-        "danger_horses": [],
-        "why_velo_may_be_wrong": [
-          "Old Velo horse is not supported by New Build top-three lanes.",
-          "MDS is low, so this may be obvious/flat rather than hidden value.",
-          "Passport strength is weak or missing."
-        ],
-        "recommended_use": "watch / learning only",
-        "key_numbers": {
-          "vp": 0.0,
-          "mds": 0.0,
-          "frame_gate": 0.0,
-          "win_gate": 0.0,
-          "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
-        },
-        "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
-        "identity_warnings": []
-      },
-      "evidence": {
-        "live_identity": {
-          "available": false
-        },
-        "rating": {
-          "available": false
-        },
-        "performance": {
-          "available": false
-        },
-        "history": {
-          "available": false
-        },
-        "identity": {
-          "horse": "",
-          "overall_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
-          "source_confidence": {
-            "rating": "MISSING",
-            "performance": "MISSING",
-            "history": "MISSING"
-          },
-          "live_identity": {
-            "available": false
-          },
-          "corroborated_trainers": [],
-          "warnings": [],
-          "rule": "No exact identity unless live card carries trainer/age/sire/horse_id into agent card."
-        }
-      },
-      "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
-        "old_in_lane_a_top3": null,
-        "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
-      },
-      "horse_state": {}
-    },
-    {
-      "date": "2026-12-11",
-      "race_id": "935350",
-      "off_time": "",
-      "course": "",
-      "race_name": "",
-      "horse": "",
-      "priority": "CONFLICT_REVIEW",
-      "tri_action": "TRI_WATCH",
-      "agent": {
-        "agent_verdict": "WATCH_ONLY",
-        "support_score": 0,
-        "risk_score": 3,
-        "support": [],
-        "risk": [
-          "MDS_FLAT:0.000",
-          "PASSPORT_NOT_AVAILABLE",
-          "OLD_NOT_IN_NEW_BUILD_TOP3"
-        ],
-        "questions": [
-          "Spotlight missing: check RP parser coverage."
-        ],
-        "danger_horses": [],
-        "why_velo_may_be_wrong": [
-          "Old Velo horse is not supported by New Build top-three lanes.",
-          "MDS is low, so this may be obvious/flat rather than hidden value.",
-          "Passport strength is weak or missing."
-        ],
-        "recommended_use": "watch / learning only",
-        "key_numbers": {
-          "vp": 0.0,
-          "mds": 0.0,
-          "frame_gate": 0.0,
-          "win_gate": 0.0,
-          "passport_strength": 0.0,
-          "shadow_action": "NO_BET_SHADOW",
-          "tri_action": "TRI_WATCH"
-        },
-        "identity_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
-        "identity_warnings": []
-      },
-      "evidence": {
-        "live_identity": {
-          "available": false
-        },
-        "rating": {
-          "available": false
-        },
-        "performance": {
-          "available": false
-        },
-        "history": {
-          "available": false
-        },
-        "identity": {
-          "horse": "",
-          "overall_confidence": "NO_LOCAL_IDENTITY_EVIDENCE",
-          "source_confidence": {
-            "rating": "MISSING",
-            "performance": "MISSING",
-            "history": "MISSING"
-          },
-          "live_identity": {
-            "available": false
-          },
-          "corroborated_trainers": [],
-          "warnings": [],
-          "rule": "No exact identity unless live card carries trainer/age/sire/horse_id into agent card."
-        }
-      },
-      "new_build": {
-        "weak_data": null,
-        "passport_coverage": null,
-        "passport_coverage_pct": null,
-        "old_in_lane_a_top3": null,
-        "old_in_lane_b_top3": null,
-        "lane_a_top": null,
-        "lane_b_top": null,
-        "lane_a_top3": [],
-        "lane_b_top3": [],
-        "lane_a_decision": null,
-        "lane_b_decision": null
-      },
-      "horse_state": {}
+        "live_signals": 4
+      }
     }
   ]
 }

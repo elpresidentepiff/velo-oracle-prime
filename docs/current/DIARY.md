@@ -11,6 +11,31 @@ select * from world_status_summary;                          -- one row: where W
 select * from world_status_register order by race_date desc; -- day x country coverage / settlement
 ```
 
+## Entries
+
+### 2026-12-13 03:45 UTC — Claude (operator session) — 5-8 SP band deep-dive + FormFav odds wire-in
+
+Branch / commit:  main @ 3c8e1d9b (pushed? local only — not pushed to origin this session)
+Changed:
+  - `scripts/ops/stages/stage_prime_scoring_loop.py` — promotes FormFav best_win into best_odds_decimal when runner has no RP price; stores _odds_source + _odds_captured_at for provenance
+  - `app/services/velo_prime_service.py` — forwards sp_dec_source + sp_dec_captured_at through ensemble_inputs into prediction result row (stored in full_analysis)
+  - `scripts/ops/build_canonical_model_scorecard.py` — MAIN_VELO_PRIME _add_row now writes captured_odds_dec / odds_capture_ts / price_source / odds_timestamp_before_off using explicit sp_dec_source signal (not 10.0 guard); uses FormFav captured_at as timestamp with generated_at fallback; also fetches generated_at from velo_verdicts
+  - Supabase: new table `velo_analysis_findings` (create_velo_analysis_findings migration) — 55+ rows of session findings across 12 categories; RLS enabled (enable_rls_velo_analysis_findings migration)
+Evidence:
+  - git log: 374745de (initial wire), 3c8e1d9b (provenance fix)
+  - `SELECT count(*), category FROM velo_analysis_findings GROUP BY category` → 12 categories, 55+ rows
+  - Quarterly ROI from canonical_model_scorecards confirmed: Q2=-6.3% (n=585), Q3=-11.2% (n=1423), Q4=-18.0% (n=675) — drift confirmed
+  - Flat drift by race_type: Flat -10.7%→-13.2%→-24.0% (drift driver). Hurdle STABLE: -9.6%→-5.7%→-8.4%
+  - FormFav vs SP (n=310 matched, 6.9% coverage): avg price diff +0.153, ROI -25.3% at FF vs -28.3% at SP — no meaningful CLV edge
+  - VELO hurdle pick completion (both-missed 5-8 SP, n=69): 56 finished and lost (2nd most common, avg SP 3.3), 7 non-completions. Not a falling-horse problem — wrong horse picked.
+Open / broken:
+  - captured_odds_dec: will start populating from NEXT pipeline run. Verified capture = price_source='FORMFAV_BEST_WIN' AND odds_timestamp_before_off=true. Need ~1 week before SP-band gate is usable.
+  - Flat quarterly drift is unexplained: -10.7% Q2 → -24.0% Q4. Next investigation: sub-band × course type × going × season within flat.
+  - FormFav snapshot join coverage only 6.9% (310/4464 picks). Most picks lack pre-off snapshot — may be a timing/naming mismatch to investigate.
+  - Hurdle filter: shadow-only until verified captures accumulate. No live gate yet.
+  - 37 RLS-enabled tables with no policies (server-only — intentional but unreviewed). One mutable search_path function. Password-security disabled.
+Next safe action: Fresh session → `claude-mem:make-plan` to scope flat drift investigation (sub-band × course-type × going × AW/turf split). All findings in Supabase velo_analysis_findings ready to query.
+
 ## Entry format
 
 ```

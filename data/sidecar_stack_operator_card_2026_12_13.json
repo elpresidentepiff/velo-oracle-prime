@@ -1,0 +1,680 @@
+{
+  "date": "2026-12-13",
+  "generated_at": "2026-12-13T07:45:52.808219+00:00",
+  "status": "OPERATOR_VISIBILITY_ONLY",
+  "thresholds": {
+    "vp30": 0.2979,
+    "mds_high": 0.1693,
+    "improve_high": 0.2892
+  },
+  "threshold_source": "place_signal_classifier.py",
+  "stacks": {
+    "ELITE_STACK": [
+      {
+        "race_id": "932822",
+        "horse": "Rattlin Home",
+        "horse_id": "8210017",
+        "course": "Carlisle",
+        "off_time": "12:02",
+        "race_name": "PricedUp Bet Novices' Hurdle (Go North Night Nurse Series Qualifier) (GBB Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.442,
+        "market_deception_score": 0.3724,
+        "improvement_score": 0.2523,
+        "place_prob": 0.7948,
+        "stack_badges": [
+          "TIER_A",
+          "VP30",
+          "MDS_HIGH"
+        ],
+        "stacks": [
+          "ELITE_STACK",
+          "STRONG_STACK"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "933678",
+        "horse": "Graceful Glance",
+        "horse_id": "8313808",
+        "course": "Wincanton",
+        "off_time": "13:18",
+        "race_name": "Chiropractic Heigh Pain, Neigh Gain Maiden Hurdle (GBB Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.4074,
+        "market_deception_score": 0.253,
+        "improvement_score": 0.2456,
+        "place_prob": 0.9816,
+        "stack_badges": [
+          "TIER_A",
+          "VP30",
+          "MDS_HIGH"
+        ],
+        "stacks": [
+          "ELITE_STACK",
+          "STRONG_STACK"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932828",
+        "horse": "Sapphos Word",
+        "horse_id": "7238155",
+        "course": "Southwell",
+        "off_time": "13:25",
+        "race_name": "New Years Family Race Day Mares' Maiden Hurdle (GBB Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.5453,
+        "market_deception_score": 0.2985,
+        "improvement_score": 0.2145,
+        "place_prob": 0.7193,
+        "stack_badges": [
+          "TIER_A",
+          "VP30",
+          "MDS_HIGH"
+        ],
+        "stacks": [
+          "ELITE_STACK",
+          "STRONG_STACK"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "935191",
+        "horse": "That Is Blue",
+        "horse_id": "8697836",
+        "course": "Wincanton",
+        "off_time": "15:01",
+        "race_name": "PricedUp Bet Mares' Handicap Hurdle",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.5682,
+        "market_deception_score": 0.1964,
+        "improvement_score": 0.0617,
+        "place_prob": 0.9836,
+        "stack_badges": [
+          "TIER_A",
+          "VP30",
+          "MDS_HIGH"
+        ],
+        "stacks": [
+          "ELITE_STACK",
+          "STRONG_STACK"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      }
+    ],
+    "STRONG_STACK_PLUS": [],
+    "STRONG_STACK": [
+      {
+        "race_id": "932822",
+        "horse": "Rattlin Home",
+        "horse_id": "8210017",
+        "course": "Carlisle",
+        "off_time": "12:02",
+        "race_name": "PricedUp Bet Novices' Hurdle (Go North Night Nurse Series Qualifier) (GBB Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.442,
+        "market_deception_score": 0.3724,
+        "improvement_score": 0.2523,
+        "place_prob": 0.7948,
+        "stack_badges": [
+          "TIER_A",
+          "VP30",
+          "MDS_HIGH"
+        ],
+        "stacks": [
+          "ELITE_STACK",
+          "STRONG_STACK"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "933678",
+        "horse": "Graceful Glance",
+        "horse_id": "8313808",
+        "course": "Wincanton",
+        "off_time": "13:18",
+        "race_name": "Chiropractic Heigh Pain, Neigh Gain Maiden Hurdle (GBB Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.4074,
+        "market_deception_score": 0.253,
+        "improvement_score": 0.2456,
+        "place_prob": 0.9816,
+        "stack_badges": [
+          "TIER_A",
+          "VP30",
+          "MDS_HIGH"
+        ],
+        "stacks": [
+          "ELITE_STACK",
+          "STRONG_STACK"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932828",
+        "horse": "Sapphos Word",
+        "horse_id": "7238155",
+        "course": "Southwell",
+        "off_time": "13:25",
+        "race_name": "New Years Family Race Day Mares' Maiden Hurdle (GBB Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.5453,
+        "market_deception_score": 0.2985,
+        "improvement_score": 0.2145,
+        "place_prob": 0.7193,
+        "stack_badges": [
+          "TIER_A",
+          "VP30",
+          "MDS_HIGH"
+        ],
+        "stacks": [
+          "ELITE_STACK",
+          "STRONG_STACK"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "935191",
+        "horse": "That Is Blue",
+        "horse_id": "8697836",
+        "course": "Wincanton",
+        "off_time": "15:01",
+        "race_name": "PricedUp Bet Mares' Handicap Hurdle",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.5682,
+        "market_deception_score": 0.1964,
+        "improvement_score": 0.0617,
+        "place_prob": 0.9836,
+        "stack_badges": [
+          "TIER_A",
+          "VP30",
+          "MDS_HIGH"
+        ],
+        "stacks": [
+          "ELITE_STACK",
+          "STRONG_STACK"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      }
+    ],
+    "VP30_IMPROVE": [],
+    "VP30_BASE": [
+      {
+        "race_id": "932827",
+        "horse": "It's A Breeze",
+        "horse_id": "5424979",
+        "course": "Southwell",
+        "off_time": "11:55",
+        "race_name": "Merry Christmas From Southwell Racecourse Handicap Chase (GBB Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "B",
+        "velo_prime_prob": 0.3469,
+        "market_deception_score": 0.0468,
+        "improvement_score": 0.0121,
+        "place_prob": 0.5097,
+        "stack_badges": [
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "935317",
+        "horse": "Papagei",
+        "horse_id": "5230706",
+        "course": "Navan",
+        "off_time": "12:10",
+        "race_name": "Irish Stallion Farms EBF Handicap Hurdle",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "B",
+        "velo_prime_prob": 0.3222,
+        "market_deception_score": 0.0169,
+        "improvement_score": 0.0743,
+        "place_prob": 0.4299,
+        "stack_badges": [
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932831",
+        "horse": "Voleur De Terres",
+        "horse_id": "4994524",
+        "course": "Southwell",
+        "off_time": "12:25",
+        "race_name": "Festive Fixtures At Southwell Racecourse Mares' Handicap Chase",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "B",
+        "velo_prime_prob": 0.3601,
+        "market_deception_score": 0.082,
+        "improvement_score": 0.071,
+        "place_prob": 0.937,
+        "stack_badges": [
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932821",
+        "horse": "Kings Champion",
+        "horse_id": "7117374",
+        "course": "Carlisle",
+        "off_time": "12:32",
+        "race_name": "PricedUp Now With Best Odds Guaranteed Handicap Chase (GBB Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "C",
+        "velo_prime_prob": 0.3052,
+        "market_deception_score": 0.0519,
+        "improvement_score": 0.0123,
+        "place_prob": 0.6167,
+        "stack_badges": [
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "933677",
+        "horse": "Premiere Ligne",
+        "horse_id": "4277808",
+        "course": "Wincanton",
+        "off_time": "12:48",
+        "race_name": "High Sheriff Novices' Hurdle (GBB Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.4196,
+        "market_deception_score": 0.1233,
+        "improvement_score": 0.0298,
+        "place_prob": 0.5602,
+        "stack_badges": [
+          "TIER_A",
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932823",
+        "horse": "Cuzco Du Mathan",
+        "horse_id": "3466244",
+        "course": "Carlisle",
+        "off_time": "13:33",
+        "race_name": "John Budden Memorial Handicap Chase (Go North One Man Series Qualifier) (GBB Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.6049,
+        "market_deception_score": 0.0386,
+        "improvement_score": 0.1004,
+        "place_prob": 0.8033,
+        "stack_badges": [
+          "TIER_A",
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "933680",
+        "horse": "Taritino",
+        "horse_id": "4274094",
+        "course": "Wincanton",
+        "off_time": "13:51",
+        "race_name": "Thatchers Gold Handicap Hurdle",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "B",
+        "velo_prime_prob": 0.3065,
+        "market_deception_score": 0.0334,
+        "improvement_score": 0.0589,
+        "place_prob": 0.4418,
+        "stack_badges": [
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932833",
+        "horse": "Mc'flo",
+        "horse_id": "7431617",
+        "course": "Southwell",
+        "off_time": "13:59",
+        "race_name": "Book The Bistro In Sherwoods Restaurant Handicap Hurdle",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.3778,
+        "market_deception_score": 0.0504,
+        "improvement_score": 0.118,
+        "place_prob": 0.7584,
+        "stack_badges": [
+          "TIER_A",
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "933681",
+        "horse": "Secret Sniper",
+        "horse_id": "6609358",
+        "course": "Wincanton",
+        "off_time": "14:26",
+        "race_name": "South West Tyres Bruton Cup Handicap Hurdle (Challenger Two Mile Hurdle Series Qualifier)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "C",
+        "velo_prime_prob": 0.3746,
+        "market_deception_score": 0.0484,
+        "improvement_score": 0.0121,
+        "place_prob": 0.343,
+        "stack_badges": [
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "935322",
+        "horse": "Leni's Law",
+        "horse_id": "8565922",
+        "course": "Navan",
+        "off_time": "14:52",
+        "race_name": "Irish Stallion Farms EBF Handicap Chase",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "B",
+        "velo_prime_prob": 0.3186,
+        "market_deception_score": 0.0154,
+        "improvement_score": 0.0773,
+        "place_prob": 0.3791,
+        "stack_badges": [
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932830",
+        "horse": "Getaway With You",
+        "horse_id": "4221800",
+        "course": "Southwell",
+        "off_time": "15:09",
+        "race_name": "Golf And Gallop At Southwell Golf Club Conditional Jockeys' Handicap Hurdle",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "B",
+        "velo_prime_prob": 0.3612,
+        "market_deception_score": 0.0191,
+        "improvement_score": 0.0934,
+        "place_prob": 0.3825,
+        "stack_badges": [
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "935323",
+        "horse": "Ealu",
+        "horse_id": "7365436",
+        "course": "Navan",
+        "off_time": "15:27",
+        "race_name": "Irish Stallion Farms EBF Future Champions INH Flat Race (Listed Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.5556,
+        "market_deception_score": 0.1504,
+        "improvement_score": 0.1323,
+        "place_prob": 0.6478,
+        "stack_badges": [
+          "TIER_A",
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "935190",
+        "horse": "Watchoutitscookie",
+        "horse_id": "4211321",
+        "course": "Wincanton",
+        "off_time": "15:36",
+        "race_name": "PricedUp Now With Best Odds Guaranteed Handicap Hurdle",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "A",
+        "velo_prime_prob": 0.733,
+        "market_deception_score": 0.0781,
+        "improvement_score": 0.1004,
+        "place_prob": 0.9875,
+        "stack_badges": [
+          "TIER_A",
+          "VP30"
+        ],
+        "stacks": [
+          "VP30_BASE"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      }
+    ],
+    "SUPPRESS": [
+      {
+        "race_id": "935318",
+        "horse": "Coolboy Christy",
+        "horse_id": "7272324",
+        "course": "Navan",
+        "off_time": "12:40",
+        "race_name": "Irish Stallion Farms EBF Handicap Hurdle",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "B",
+        "velo_prime_prob": 0.1727,
+        "market_deception_score": 0.0054,
+        "improvement_score": 0.0743,
+        "place_prob": 0.2289,
+        "stack_badges": [],
+        "stacks": [
+          "SUPPRESS"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "935319",
+        "horse": "Spellacy's Cross",
+        "horse_id": "4938766",
+        "course": "Navan",
+        "off_time": "13:10",
+        "race_name": "Irish Stallion Farms EBF Handicap Hurdle",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "B",
+        "velo_prime_prob": 0.2852,
+        "market_deception_score": 0.0272,
+        "improvement_score": 0.0832,
+        "place_prob": 0.4678,
+        "stack_badges": [],
+        "stacks": [
+          "SUPPRESS"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932825",
+        "horse": "Knockeranna Rose",
+        "horse_id": "7400059",
+        "course": "Carlisle",
+        "off_time": "14:08",
+        "race_name": "PricedUp Boosted Prices Daily Handicap Hurdle (Go North Cab On Target Series Qualifier)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "B",
+        "velo_prime_prob": 0.2932,
+        "market_deception_score": 0.0252,
+        "improvement_score": 0.0768,
+        "place_prob": 0.649,
+        "stack_badges": [],
+        "stacks": [
+          "SUPPRESS"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "935321",
+        "horse": "Prince Palace",
+        "horse_id": "4908760",
+        "course": "Navan",
+        "off_time": "14:17",
+        "race_name": "Irish Stallion Farms EBF Handicap Chase",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "B",
+        "velo_prime_prob": 0.2507,
+        "market_deception_score": 0.0191,
+        "improvement_score": 0.0955,
+        "place_prob": 0.4046,
+        "stack_badges": [],
+        "stacks": [
+          "SUPPRESS"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932832",
+        "horse": "Smart Bucks",
+        "horse_id": "6692977",
+        "course": "Southwell",
+        "off_time": "14:34",
+        "race_name": "Southwell Racecourse Hospitality And Sponsorship Novices' Limited Handicap Hurdle",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "B",
+        "velo_prime_prob": 0.2602,
+        "market_deception_score": 0.0327,
+        "improvement_score": 0.0227,
+        "place_prob": 0.5682,
+        "stack_badges": [],
+        "stacks": [
+          "SUPPRESS"
+        ],
+        "candidate_execution_allowed": true,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      },
+      {
+        "race_id": "932826",
+        "horse": "Jezebel Eyes",
+        "horse_id": "8844484",
+        "course": "Carlisle",
+        "off_time": "15:18",
+        "race_name": "Merry Christmas Mares' Open National Hunt Flat Race (Category 1 Elimination) (GBB Race)",
+        "metadata_complete": true,
+        "missing_metadata": false,
+        "tier": "B",
+        "velo_prime_prob": 0.2729,
+        "market_deception_score": 0.134,
+        "improvement_score": 0.0837,
+        "place_prob": 0.1506,
+        "stack_badges": [],
+        "stacks": [
+          "SUPPRESS"
+        ],
+        "candidate_execution_allowed": false,
+        "status": "OPERATOR_VISIBILITY_ONLY"
+      }
+    ]
+  },
+  "counts": {
+    "total_races": 27,
+    "metadata_complete_count": 27,
+    "metadata_missing_count": 0,
+    "metadata_coverage": 1.0,
+    "vp30_count": 17,
+    "elite_stack_count": 4,
+    "strong_stack_plus_count": 0,
+    "strong_stack_count": 4,
+    "vp30_improve_count": 0,
+    "vp30_base_count": 13,
+    "suppress_count": 6
+  },
+  "metadata_audit": {
+    "metadata_coverage": 1.0,
+    "metadata_complete_count": 27,
+    "metadata_missing_count": 0
+  },
+  "disclaimer": "OPERATOR VISIBILITY ONLY \u2014 These are sidecar stack signals. They do not change live scoring, do not trigger staking, and are not betting instructions."
+}

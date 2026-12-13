@@ -1,52 +1,52 @@
 {
-  "date": "2026-12-03",
-  "generated_at": "2026-12-03T21:36:02.410275+00:00",
-  "source_truth": "RP_MERGED_CLEAN",
+  "date": "2026-12-12",
+  "generated_at": "2026-12-12T22:29:51.437975+00:00",
+  "source_truth": "UNKNOWN",
   "run_ids_seen": [
-    "b3d4025e"
+    "59163d5e"
   ],
   "flatline_count": 0,
   "fully_uniform_count": 0,
   "fully_uniform_races": [],
   "majority_tied_count": 0,
   "identity_failure_count": 0,
-  "runners_snapshotted": 343,
-  "council_verdict": "PASS_TO_LEARNING",
-  "learning_gate_status": "OPEN",
+  "runners_snapshotted": 476,
+  "council_verdict": "WATCH_ONLY",
+  "learning_gate_status": "BLOCKED",
   "promotion_gate_status": "BLOCKED",
   "gate_reasons": [
-    "GATE_PIPELINE_TRUTH_MANUAL_RECOVERY_ONLY"
+    "GATE_SOURCE_UNKNOWN",
+    "GATE_COUNCIL_WATCH_ONLY",
+    "GATE_INTEGRITY_INTEGRITY_BLOCKED",
+    "GATE_PIPELINE_TRUTH_MISSING"
   ],
   "sigma_artifact": {
     "status": "PRESENT",
-    "path": "data/sigma_results/sigma_results_2026_12_03.json",
-    "sr": 0.2564,
-    "wins": 10,
-    "evaluated_count": 39,
+    "path": "data/sigma_results/sigma_results_2026_12_12.json",
+    "sr": 0.25,
+    "wins": 9,
+    "evaluated_count": 36,
     "sigma_status": "PASS",
     "completeness_gate": null,
     "learning_blocked": null,
-    "expected_predictions": 39,
+    "expected_predictions": 40,
     "result_races_available": null,
     "matched": null,
     "coverage_ratio": null,
     "no_result_count": 0
   },
   "run_truth": {
-    "status": "MANUAL_RECOVERY_ONLY",
-    "path": "data/velo_daily_run_truth_2026_12_03.json",
+    "status": "MISSING",
+    "path": null,
     "alert_required": true,
     "issues": [
-      "MANUAL_RUN_ONLY"
-    ],
-    "cron_truth_status": "FAIL_OR_UNPROVEN",
-    "deploy_truth_status": "UNKNOWN_UNLESS_RAILWAY_COMMIT_EXPOSED",
-    "pipeline_run_count": 1
+      "DAILY_RUN_TRUTH_MISSING"
+    ]
   },
   "council_artifact_visibility": {
     "council_run": "PRESENT",
     "council_packet": "PRESENT",
-    "council_report": "PRESENT"
+    "council_report": "MISSING"
   },
   "runner_calibration_gate_status": "REVIEW_THRESHOLD_MET",
   "runner_calibration_gate_runners": 786,

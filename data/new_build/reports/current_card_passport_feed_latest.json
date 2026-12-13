@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T09:28:43.866979Z",
+  "generated_at": "2026-12-13T07:45:12.774974Z",
   "status": "PASS",
   "classification": "CURRENT_CARD_FEED_READY",
   "feature_matrix_validation": {
@@ -34,1249 +34,307 @@
     "rpr_violations": 0,
     "rpr_violation_keys": []
   },
-  "races_processed": 47,
-  "runners_processed": 500,
+  "races_processed": 38,
+  "runners_processed": 443,
   "passport_coverage": {
-    "found": 472,
-    "total": 500,
-    "coverage_pct": 94.4
+    "found": 412,
+    "total": 443,
+    "coverage_pct": 93.0
   },
   "champion_feature_coverage": {
-    "found": 99,
-    "total": 500,
-    "coverage_pct": 19.8
+    "found": 66,
+    "total": 443,
+    "coverage_pct": 14.9
   },
   "intent_feature_coverage": {
     "found": 0,
-    "total": 500,
+    "total": 443,
     "coverage_pct": 0.0
   },
   "missing_horses": [
     {
-      "race_date": "2026-12-11",
-      "course": "Bangor-on-Dee",
-      "horse": "Artemis Moon",
-      "rp_uid": "10115734",
-      "trainer": "Tom Gretton",
+      "race_date": "2026-12-13",
+      "course": "Sha Tin",
+      "horse": "Little Gut",
+      "rp_uid": "10114503",
+      "trainer": "W K Mo",
       "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Bangor-on-Dee",
-      "horse": "Julienas",
-      "rp_uid": "10117201",
-      "trainer": "Venetia Williams",
+      "race_date": "2026-12-13",
+      "course": "Sha Tin",
+      "horse": "Full Monty",
+      "rp_uid": "10117582",
+      "trainer": "A S Cruz",
       "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Meydan",
-      "horse": "Sanadak",
-      "rp_uid": "10117431",
-      "trainer": "Ed Crisford",
+      "race_date": "2026-12-13",
+      "course": "Sha Tin",
+      "horse": "Robot Star",
+      "rp_uid": "8401578",
+      "trainer": "D J Hall",
       "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Meydan",
-      "horse": "Al Leith Tornado",
-      "rp_uid": "10117434",
-      "trainer": "Doug Watson",
+      "race_date": "2026-12-13",
+      "course": "Sha Tin",
+      "horse": "Health Turbo",
+      "rp_uid": "10117583",
+      "trainer": "F C Lor",
       "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Meydan",
-      "horse": "Quequen",
-      "rp_uid": "10117432",
-      "trainer": "Antonio Cintra & Julio Olascoaga",
+      "race_date": "2026-12-13",
+      "course": "Sha Tin",
+      "horse": "Fast Top Search",
+      "rp_uid": "10115492",
+      "trainer": "C H Yip",
       "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Meydan",
-      "horse": "Gopal",
-      "rp_uid": "10117436",
-      "trainer": "A bin Harmash",
+      "race_date": "2026-12-13",
+      "course": "Sha Tin",
+      "horse": "Amazing Brothers",
+      "rp_uid": "10117581",
+      "trainer": "P C Ng",
       "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Bangor-on-Dee",
-      "horse": "Marcus Vitruvius",
-      "rp_uid": "10117204",
-      "trainer": "Alan King",
+      "race_date": "2026-12-13",
+      "course": "Sha Tin",
+      "horse": "Victory Momentum",
+      "rp_uid": "10117580",
+      "trainer": "Jimmy Ting",
       "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Bangor-on-Dee",
-      "horse": "Naxos Allen",
-      "rp_uid": "10117202",
-      "trainer": "Jane Williams",
+      "race_date": "2026-12-13",
+      "course": "Sha Tin",
+      "horse": "My Day My Say",
+      "rp_uid": "10115024",
+      "trainer": "C S Shum",
       "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Bangor-on-Dee",
-      "horse": "Cove Road",
-      "rp_uid": "10117207",
-      "trainer": "Gary Hanmer",
+      "race_date": "2026-12-13",
+      "course": "Sha Tin",
+      "horse": "Camelot Knight",
+      "rp_uid": "10115490",
+      "trainer": "Mark Newnham",
       "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Bangor-on-Dee",
-      "horse": "Noble Dab",
-      "rp_uid": "10117206",
-      "trainer": "Sheila Lewis",
+      "race_date": "2026-12-13",
+      "course": "Sha Tin",
+      "horse": "Golden Triumph",
+      "rp_uid": "8463779",
+      "trainer": "David Eustace",
       "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Bangor-on-Dee",
-      "horse": "Come With Me Now",
-      "rp_uid": "10115088",
-      "trainer": "Syd Hosie",
+      "race_date": "2026-12-13",
+      "course": "Sha Tin",
+      "horse": "Top Talent",
+      "rp_uid": "10116336",
+      "trainer": "David A Hayes",
       "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Bangor-on-Dee",
-      "horse": "Pau Brasa",
-      "rp_uid": "10115869",
-      "trainer": "Mel Rowley",
+      "race_date": "2026-12-13",
+      "course": "Sha Tin",
+      "horse": "Lucky Gibs",
+      "rp_uid": "8807026",
+      "trainer": "K L Man",
       "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Bangor-on-Dee",
-      "horse": "Grandads Gift",
-      "rp_uid": "10117203",
-      "trainer": "Emma-Jane Bishop",
+      "race_date": "2026-12-13",
+      "course": "Sha Tin",
+      "horse": "Willie Oppa",
+      "rp_uid": "5839957",
+      "trainer": "K W Lui",
       "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Bangor-on-Dee",
-      "horse": "Night Dream",
-      "rp_uid": "10117205",
-      "trainer": "Christian Williams",
+      "race_date": "2026-12-13",
+      "course": "Sha Tin",
+      "horse": "Enthusium",
+      "rp_uid": "6478016",
+      "trainer": "J Size",
       "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Dundalk (AW)",
-      "horse": "Bright Eyed Bear",
-      "rp_uid": "10117336",
-      "trainer": "Diego Dias",
+      "race_date": "2026-12-13",
+      "course": "Sha Tin",
+      "horse": "Mondial",
+      "rp_uid": "5719027",
+      "trainer": "Jimmy Ting",
       "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Meydan",
-      "horse": "Olympiad Texas",
-      "rp_uid": "10117440",
-      "trainer": "A bin Harmash",
+      "race_date": "2026-12-13",
+      "course": "Sha Tin",
+      "horse": "Gallant Dream",
+      "rp_uid": "8651535",
+      "trainer": "David Eustace",
       "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Southwell (AW)",
-      "horse": "Camesawconkered",
-      "rp_uid": "8922456",
-      "trainer": "Jane Chapple-Hyam",
+      "race_date": "2026-12-13",
+      "course": "Hanshin",
+      "horse": "Rapturous",
+      "rp_uid": "10117658",
+      "trainer": "Shota Nishizono",
       "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Southwell (AW)",
-      "horse": "Reset",
-      "rp_uid": "10088805",
-      "trainer": "Edward Smyth-Osbourne",
+      "race_date": "2026-12-13",
+      "course": "Hanshin",
+      "horse": "Ray Queen",
+      "rp_uid": "10117659",
+      "trainer": "Naoya Nakamura",
       "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Dundalk (AW)",
-      "horse": "Amorcito",
-      "rp_uid": "9796158",
-      "trainer": "Gavin Cromwell",
+      "race_date": "2026-12-13",
+      "course": "Hanshin",
+      "horse": "Risanautr",
+      "rp_uid": "10117660",
+      "trainer": "Yoichi Kuroiwa",
       "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Dundalk (AW)",
-      "horse": "Recanati",
-      "rp_uid": "10117338",
-      "trainer": "Miss Natalia Lupini",
+      "race_date": "2026-12-13",
+      "course": "Hanshin",
+      "horse": "Silver Will",
+      "rp_uid": "10117661",
+      "trainer": "Mikio Matsunaga",
       "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Dundalk (AW)",
-      "horse": "Court Date",
-      "rp_uid": "10117337",
-      "trainer": "Andrew Slattery",
+      "race_date": "2026-12-13",
+      "course": "Hanshin",
+      "horse": "Vip Venus",
+      "rp_uid": "10117662",
+      "trainer": "Toshiaki Tajima",
       "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Dundalk (AW)",
-      "horse": "Liverpool Girl",
-      "rp_uid": "9946363",
-      "trainer": "Derek McCormack",
+      "race_date": "2026-12-13",
+      "course": "Hanshin",
+      "horse": "Wonderful World",
+      "rp_uid": "10117663",
+      "trainer": "Makoto Saito",
       "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Southwell (AW)",
-      "horse": "Lady Franklin",
-      "rp_uid": "10117152",
-      "trainer": "Roger Varian",
+      "race_date": "2026-12-13",
+      "course": "Hanshin",
+      "horse": "Ramla Bay",
+      "rp_uid": "10117664",
+      "trainer": "Akishi Higashida",
       "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Southwell (AW)",
-      "horse": "Azayna",
-      "rp_uid": "10116202",
-      "trainer": "Owen Burrows",
+      "race_date": "2026-12-13",
+      "course": "Sha Tin",
+      "horse": "Emperor's Talent",
+      "rp_uid": "10117584",
+      "trainer": "C H Yip",
       "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Southwell (AW)",
-      "horse": "Florist",
-      "rp_uid": "10116810",
-      "trainer": "Ed Walker",
+      "race_date": "2026-12-13",
+      "course": "Southwell",
+      "horse": "Mamucka",
+      "rp_uid": "10117351",
+      "trainer": "Olly Murphy",
       "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Southwell (AW)",
-      "horse": "Monk Fryston",
-      "rp_uid": "10116960",
-      "trainer": "Ivan Furtado",
+      "race_date": "2026-12-13",
+      "course": "Southwell",
+      "horse": "Shimla",
+      "rp_uid": "10117350",
+      "trainer": "T Ellis",
       "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Dundalk (AW)",
-      "horse": "Cleasai",
-      "rp_uid": "10117339",
-      "trainer": "Richard John O'Brien",
+      "race_date": "2026-12-13",
+      "course": "Carlisle",
+      "horse": "Watch Me Dance",
+      "rp_uid": "10117348",
+      "trainer": "Lucinda Hughes",
       "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Dundalk (AW)",
-      "horse": "Inishmot Duke",
-      "rp_uid": "10117340",
-      "trainer": "T G McCourt",
+      "race_date": "2026-12-13",
+      "course": "Carlisle",
+      "horse": "Braw Lass",
+      "rp_uid": "10117344",
+      "trainer": "N W Alexander",
+      "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
+    },
+    {
+      "race_date": "2026-12-13",
+      "course": "Carlisle",
+      "horse": "Coulter's Candy",
+      "rp_uid": "10117345",
+      "trainer": "N W Alexander",
+      "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
+    },
+    {
+      "race_date": "2026-12-13",
+      "course": "Carlisle",
+      "horse": "Sogann's Secret",
+      "rp_uid": "10117347",
+      "trainer": "John Dawson",
+      "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
+    },
+    {
+      "race_date": "2026-12-13",
+      "course": "Carlisle",
+      "horse": "Lady Dynamo",
+      "rp_uid": "10117346",
+      "trainer": "Daragh Bourke",
       "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
     }
   ],
-  "missing_horse_count": 28,
-  "unraced_new_horse_count": 28,
+  "missing_horse_count": 31,
+  "unraced_new_horse_count": 31,
   "rpr_violations": 0,
   "rpr_violation_keys": [],
   "race_reports": [
     {
-      "race_date": "2026-12-11",
-      "course": "Bangor-on-Dee",
-      "off_time": "2026-12-11T11:20:00",
-      "race_id": "932783",
-      "race_title": "Atlantic Partners And Hyperloop Recruitment \"Hands And Heels\" Handicap Hurdle (Cond/Am) (RE Series)",
-      "runner_count": 10,
-      "passport_coverage": 10,
-      "champion_feature_coverage": 0,
-      "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [],
-      "strongest_passport_horse": {
-        "horse": "Diamond White",
-        "rp_uid": "7238151",
-        "trainer": "Jonjo & A J O'Neill",
-        "passport_strength_score": 3.4501,
-        "reason_codes": [
-          "SETUP_RUN_CANDIDATE",
-          "STRONG_PLACE_PROFILE",
-          "HISTORICAL_MARKET_RESPECT",
-          "OR_RISING"
-        ],
-        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
-      },
-      "strongest_intent_candidate": null,
-      "missing_data_warnings": [
-        "No current-race intent feature rows available"
-      ],
-      "unraced_new_horse_warnings": []
-    },
-    {
-      "race_date": "2026-12-11",
-      "course": "Doncaster",
-      "off_time": "2026-12-11T11:40:00",
-      "race_id": "932800",
-      "race_title": "Download The At The Races App Juvenile Maiden Hurdle (GBB Race)",
-      "runner_count": 8,
-      "passport_coverage": 8,
-      "champion_feature_coverage": 3,
-      "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [
-        {
-          "horse": "Diligo",
-          "rp_uid": "9060368",
-          "trainer": "Max Comley",
-          "passport_strength_score": 2.35,
-          "reason_codes": [
-            "JOCKEY_CONTINUITY",
-            "STRONG_PLACE_PROFILE",
-            "HISTORICAL_MARKET_RESPECT",
-            "OR_FALLING"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        },
-        {
-          "horse": "Kelly Burn",
-          "rp_uid": "8326149",
-          "trainer": "Dan Skelton",
-          "passport_strength_score": 2.1,
-          "reason_codes": [
-            "CASH_RUN_CANDIDATE",
-            "STRONG_PLACE_PROFILE"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        },
-        {
-          "horse": "Adel",
-          "rp_uid": "7865997",
-          "trainer": "Charlie Longsdon",
-          "passport_strength_score": 1.2,
-          "reason_codes": [
-            "OR_RISING"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        }
-      ],
-      "strongest_passport_horse": {
-        "horse": "Diligo",
-        "rp_uid": "9060368",
-        "trainer": "Max Comley",
-        "passport_strength_score": 2.35,
-        "reason_codes": [
-          "JOCKEY_CONTINUITY",
-          "STRONG_PLACE_PROFILE",
-          "HISTORICAL_MARKET_RESPECT",
-          "OR_FALLING"
-        ],
-        "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-      },
-      "strongest_intent_candidate": null,
-      "missing_data_warnings": [
-        "No current-race intent feature rows available"
-      ],
-      "unraced_new_horse_warnings": []
-    },
-    {
-      "race_date": "2026-12-11",
-      "course": "Bangor-on-Dee",
-      "off_time": "2026-12-11T11:50:00",
-      "race_id": "932780",
-      "race_title": "Alfa Aggregates Products Golden Spurs Novices' Hurdle (GBB Race) (Div I)",
-      "runner_count": 12,
-      "passport_coverage": 11,
-      "champion_feature_coverage": 0,
-      "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [],
-      "strongest_passport_horse": {
-        "horse": "Turbocharged",
-        "rp_uid": "8313794",
-        "trainer": "Dan Skelton",
-        "passport_strength_score": 2.95,
-        "reason_codes": [
-          "STRONG_PLACE_PROFILE"
-        ],
-        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
-      },
-      "strongest_intent_candidate": null,
-      "missing_data_warnings": [
-        "1 missing/unraced passport rows",
-        "No current-race intent feature rows available"
-      ],
-      "unraced_new_horse_warnings": [
-        {
-          "horse": "Artemis Moon",
-          "rp_uid": "10115734",
-          "trainer": "Tom Gretton",
-          "passport_strength_score": -1.0,
-          "reason_codes": [
-            "MISSING_PASSPORT"
-          ],
-          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
-        }
-      ]
-    },
-    {
-      "race_date": "2026-12-11",
-      "course": "Cheltenham",
-      "off_time": "2026-12-11T12:05:00",
-      "race_id": "932791",
-      "race_title": "British EBF \"National Hunt\" Novices' Hurdle (Qualifier) (GBB Race)",
-      "runner_count": 6,
-      "passport_coverage": 6,
-      "champion_feature_coverage": 0,
-      "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [],
-      "strongest_passport_horse": {
-        "horse": "Roccontier",
-        "rp_uid": "8940296",
-        "trainer": "Nicky Henderson",
-        "passport_strength_score": 4.8,
-        "reason_codes": [
-          "UNEXPOSED_PROFILE",
-          "SETUP_RUN_CANDIDATE",
-          "STRONG_PLACE_PROFILE",
-          "HISTORICAL_MARKET_RESPECT"
-        ],
-        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
-      },
-      "strongest_intent_candidate": null,
-      "missing_data_warnings": [
-        "No current-race intent feature rows available"
-      ],
-      "unraced_new_horse_warnings": []
-    },
-    {
-      "race_date": "2026-12-11",
-      "course": "Doncaster",
-      "off_time": "2026-12-11T12:15:00",
-      "race_id": "932805",
-      "race_title": "Doncaster 2027 Annual Membership Novices' Handicap Hurdle",
-      "runner_count": 8,
-      "passport_coverage": 8,
-      "champion_feature_coverage": 2,
-      "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [
-        {
-          "horse": "Moi Mon Vieux",
-          "rp_uid": "9231638",
-          "trainer": "Richard Hobson",
-          "passport_strength_score": 2.55,
-          "reason_codes": [
-            "UNEXPOSED_PROFILE",
-            "STRONG_PLACE_PROFILE"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        },
-        {
-          "horse": "Bouboule",
-          "rp_uid": "6957210",
-          "trainer": "Gillian Boanas",
-          "passport_strength_score": 1.15,
-          "reason_codes": [
-            "SETUP_RUN_CANDIDATE",
-            "OR_RISING",
-            "HIDDEN_SPEED_VALUE"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        }
-      ],
-      "strongest_passport_horse": {
-        "horse": "Gone Country",
-        "rp_uid": "6640438",
-        "trainer": "Nick Gifford",
-        "passport_strength_score": 3.1,
-        "reason_codes": [
-          "STRONG_PLACE_PROFILE",
-          "OR_RISING"
-        ],
-        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
-      },
-      "strongest_intent_candidate": null,
-      "missing_data_warnings": [
-        "No current-race intent feature rows available"
-      ],
-      "unraced_new_horse_warnings": []
-    },
-    {
-      "race_date": "2026-12-11",
-      "course": "Bangor-on-Dee",
-      "off_time": "2026-12-11T12:25:00",
-      "race_id": "935350",
-      "race_title": "Alfa Aggregates Products Golden Spurs Novices' Hurdle (GBB Race) (Div II)",
-      "runner_count": 11,
-      "passport_coverage": 10,
-      "champion_feature_coverage": 1,
-      "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [
-        {
-          "horse": "Ja Klipdrift",
-          "rp_uid": "9217570",
-          "trainer": "Tom Gretton",
-          "passport_strength_score": 0.0,
-          "reason_codes": [
-            "UNEXPOSED_PROFILE"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        }
-      ],
-      "strongest_passport_horse": {
-        "horse": "City Of London",
-        "rp_uid": "6568896",
-        "trainer": "Kerry Lee",
-        "passport_strength_score": 3.1,
-        "reason_codes": [
-          "JOCKEY_CONTINUITY",
-          "SETUP_RUN_CANDIDATE",
-          "STRONG_PLACE_PROFILE"
-        ],
-        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
-      },
-      "strongest_intent_candidate": null,
-      "missing_data_warnings": [
-        "1 missing/unraced passport rows",
-        "No current-race intent feature rows available"
-      ],
-      "unraced_new_horse_warnings": [
-        {
-          "horse": "Julienas",
-          "rp_uid": "10117201",
-          "trainer": "Venetia Williams",
-          "passport_strength_score": -1.0,
-          "reason_codes": [
-            "MISSING_PASSPORT"
-          ],
-          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
-        }
-      ]
-    },
-    {
-      "race_date": "2026-12-11",
-      "course": "Cheltenham",
-      "off_time": "2026-12-11T12:40:00",
-      "race_id": "932788",
-      "race_title": "Hotham Hall Estate \"Chasing Excellence\" Novices' Chase (GBB Race)",
-      "runner_count": 4,
-      "passport_coverage": 4,
-      "champion_feature_coverage": 0,
-      "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [],
-      "strongest_passport_horse": {
-        "horse": "Bossman Jack",
-        "rp_uid": "6425001",
-        "trainer": "Dan Skelton",
-        "passport_strength_score": 4.05,
-        "reason_codes": [
-          "JOCKEY_CONTINUITY",
-          "STRONG_PLACE_PROFILE",
-          "OR_RISING"
-        ],
-        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
-      },
-      "strongest_intent_candidate": null,
-      "missing_data_warnings": [
-        "No current-race intent feature rows available"
-      ],
-      "unraced_new_horse_warnings": []
-    },
-    {
-      "race_date": "2026-12-11",
-      "course": "Doncaster",
-      "off_time": "2026-12-11T12:50:00",
-      "race_id": "932801",
-      "race_title": "Alfa Site Services Novices' Handicap Chase (Go North Forgive 'N Forget Series Qualifier) (GBB Race)",
-      "runner_count": 6,
-      "passport_coverage": 6,
-      "champion_feature_coverage": 1,
-      "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [
-        {
-          "horse": "Breezethroughlife",
-          "rp_uid": "7303393",
-          "trainer": "Neil King",
-          "passport_strength_score": 1.55,
-          "reason_codes": [
-            "JOCKEY_CONTINUITY",
-            "SETUP_RUN_CANDIDATE",
-            "OR_FALLING"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        }
-      ],
-      "strongest_passport_horse": {
-        "horse": "Firm But Fair",
-        "rp_uid": "7404539",
-        "trainer": "Harry Derham",
-        "passport_strength_score": 2.4666,
-        "reason_codes": [
-          "STRONG_PLACE_PROFILE",
-          "OR_FALLING"
-        ],
-        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
-      },
-      "strongest_intent_candidate": null,
-      "missing_data_warnings": [
-        "No current-race intent feature rows available"
-      ],
-      "unraced_new_horse_warnings": []
-    },
-    {
-      "race_date": "2026-12-11",
-      "course": "Bangor-on-Dee",
-      "off_time": "2026-12-11T13:00:00",
-      "race_id": "932782",
-      "race_title": "Neo Business Finance Handicap Chase",
-      "runner_count": 10,
-      "passport_coverage": 10,
-      "champion_feature_coverage": 0,
-      "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [],
-      "strongest_passport_horse": {
-        "horse": "Fay Ce Que Voudras",
-        "rp_uid": "3241296",
-        "trainer": "Kerry Lee",
-        "passport_strength_score": 3.35,
-        "reason_codes": [
-          "JOCKEY_CONTINUITY",
-          "STRONG_PLACE_PROFILE",
-          "HISTORICAL_MARKET_RESPECT",
-          "OR_RISING"
-        ],
-        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
-      },
-      "strongest_intent_candidate": null,
-      "missing_data_warnings": [
-        "No current-race intent feature rows available"
-      ],
-      "unraced_new_horse_warnings": []
-    },
-    {
-      "race_date": "2026-12-11",
-      "course": "Cheltenham",
-      "off_time": "2026-12-11T13:15:00",
-      "race_id": "932790",
-      "race_title": "Catesby Estates Handicap Hurdle",
-      "runner_count": 6,
-      "passport_coverage": 6,
-      "champion_feature_coverage": 1,
-      "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [
-        {
-          "horse": "Continuance",
-          "rp_uid": "5216544",
-          "trainer": "Martin Keighley",
-          "passport_strength_score": 1.45,
-          "reason_codes": [
-            "STRONG_PLACE_PROFILE",
-            "OR_FALLING"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        }
-      ],
-      "strongest_passport_horse": {
-        "horse": "Without Burlington",
-        "rp_uid": "6564382",
-        "trainer": "Jonjo & A J O'Neill",
-        "passport_strength_score": 2.6001,
-        "reason_codes": [
-          "OR_RISING"
-        ],
-        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
-      },
-      "strongest_intent_candidate": null,
-      "missing_data_warnings": [
-        "No current-race intent feature rows available"
-      ],
-      "unraced_new_horse_warnings": []
-    },
-    {
-      "race_date": "2026-12-11",
-      "course": "Doncaster",
-      "off_time": "2026-12-11T13:25:00",
-      "race_id": "932802",
-      "race_title": "Skill Step Group Handicap Chase (Go North One Man Series Qualifier) (GBB Race)",
-      "runner_count": 6,
-      "passport_coverage": 6,
-      "champion_feature_coverage": 3,
-      "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [
-        {
-          "horse": "Granny Hawkins",
-          "rp_uid": "5073237",
-          "trainer": "Dr Richard Newland",
-          "passport_strength_score": 3.75,
-          "reason_codes": [
-            "JOCKEY_CONTINUITY",
-            "STRONG_PLACE_PROFILE",
-            "OR_RISING"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        },
-        {
-          "horse": "Midnight View",
-          "rp_uid": "6974136",
-          "trainer": "Matt Sheppard",
-          "passport_strength_score": 2.5,
-          "reason_codes": [
-            "JOCKEY_CONTINUITY",
-            "SETUP_RUN_CANDIDATE",
-            "STRONG_PLACE_PROFILE",
-            "OR_RISING"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        },
-        {
-          "horse": "Yes Indeed",
-          "rp_uid": "3055325",
-          "trainer": "Jonjo & A J O'Neill",
-          "passport_strength_score": 1.3,
-          "reason_codes": [
-            "SETUP_RUN_CANDIDATE",
-            "OR_FALLING"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        }
-      ],
-      "strongest_passport_horse": {
-        "horse": "Granny Hawkins",
-        "rp_uid": "5073237",
-        "trainer": "Dr Richard Newland",
-        "passport_strength_score": 3.75,
-        "reason_codes": [
-          "JOCKEY_CONTINUITY",
-          "STRONG_PLACE_PROFILE",
-          "OR_RISING"
-        ],
-        "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-      },
-      "strongest_intent_candidate": null,
-      "missing_data_warnings": [
-        "No current-race intent feature rows available"
-      ],
-      "unraced_new_horse_warnings": []
-    },
-    {
-      "race_date": "2026-12-11",
-      "course": "Meydan",
-      "off_time": "2026-12-11T13:30:00",
-      "race_id": "935351",
-      "race_title": "DP World GCC (Conditions) (Turf)",
-      "runner_count": 11,
-      "passport_coverage": 11,
-      "champion_feature_coverage": 2,
-      "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [
-        {
-          "horse": "Asmen Warrior",
-          "rp_uid": "6482618",
-          "trainer": "James Owen",
-          "passport_strength_score": 2.8083,
-          "reason_codes": [
-            "SETUP_RUN_CANDIDATE",
-            "STRONG_PLACE_PROFILE",
-            "OR_FALLING"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        },
-        {
-          "horse": "Wiki",
-          "rp_uid": "8973279",
-          "trainer": "George Scott",
-          "passport_strength_score": 0.0,
-          "reason_codes": [
-            "UNEXPOSED_PROFILE"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        }
-      ],
-      "strongest_passport_horse": {
-        "horse": "Raammee",
-        "rp_uid": "7926362",
-        "trainer": "Ed Crisford",
-        "passport_strength_score": 3.7,
-        "reason_codes": [
-          "STRONG_PLACE_PROFILE",
-          "HISTORICAL_MARKET_RESPECT",
-          "OR_RISING"
-        ],
-        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
-      },
-      "strongest_intent_candidate": null,
-      "missing_data_warnings": [
-        "No current-race intent feature rows available"
-      ],
-      "unraced_new_horse_warnings": []
-    },
-    {
-      "race_date": "2026-12-11",
-      "course": "Bangor-on-Dee",
-      "off_time": "2026-12-11T13:35:00",
-      "race_id": "932778",
-      "race_title": "Virgin Bet A Good Bet Handicap Chase (GBB Race)",
-      "runner_count": 8,
-      "passport_coverage": 8,
-      "champion_feature_coverage": 1,
-      "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [
-        {
-          "horse": "In The Trenches",
-          "rp_uid": "4175302",
-          "trainer": "Jennie Candlish",
-          "passport_strength_score": 1.15,
-          "reason_codes": [
-            "JOCKEY_CONTINUITY",
-            "SETUP_RUN_CANDIDATE",
-            "OR_FALLING"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        }
-      ],
-      "strongest_passport_horse": {
-        "horse": "Quay Item",
-        "rp_uid": "5864604",
-        "trainer": "Nicky Henderson",
-        "passport_strength_score": 3.4667,
-        "reason_codes": [
-          "SETUP_RUN_CANDIDATE",
-          "STRONG_PLACE_PROFILE",
-          "HISTORICAL_MARKET_RESPECT"
-        ],
-        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
-      },
-      "strongest_intent_candidate": null,
-      "missing_data_warnings": [
-        "No current-race intent feature rows available"
-      ],
-      "unraced_new_horse_warnings": []
-    },
-    {
-      "race_date": "2026-12-11",
-      "course": "Cheltenham",
-      "off_time": "2026-12-11T13:50:00",
-      "race_id": "934695",
-      "race_title": "DPD Novices' Limited Handicap Chase (GBB Race)",
-      "runner_count": 6,
-      "passport_coverage": 6,
-      "champion_feature_coverage": 0,
-      "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [],
-      "strongest_passport_horse": {
-        "horse": "Doctors Hill",
-        "rp_uid": "6833909",
-        "trainer": "Philip Hobbs & Johnson White",
-        "passport_strength_score": 2.6,
-        "reason_codes": [
-          "SETUP_RUN_CANDIDATE",
-          "HISTORICAL_MARKET_RESPECT",
-          "OR_FALLING"
-        ],
-        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
-      },
-      "strongest_intent_candidate": null,
-      "missing_data_warnings": [
-        "No current-race intent feature rows available"
-      ],
-      "unraced_new_horse_warnings": []
-    },
-    {
-      "race_date": "2026-12-11",
-      "course": "Doncaster",
-      "off_time": "2026-12-11T14:00:00",
-      "race_id": "932799",
-      "race_title": "M&D Foundations Nationwide Piling Contractors Handicap Hurdle",
-      "runner_count": 7,
-      "passport_coverage": 7,
-      "champion_feature_coverage": 0,
-      "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [],
-      "strongest_passport_horse": {
-        "horse": "Cuban Court",
-        "rp_uid": "4227573",
-        "trainer": "Neil King",
-        "passport_strength_score": 2.8834,
-        "reason_codes": [
-          "JOCKEY_CONTINUITY",
-          "STRONG_PLACE_PROFILE",
-          "OR_FALLING"
-        ],
-        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
-      },
-      "strongest_intent_candidate": null,
-      "missing_data_warnings": [
-        "No current-race intent feature rows available"
-      ],
-      "unraced_new_horse_warnings": []
-    },
-    {
-      "race_date": "2026-12-11",
-      "course": "Meydan",
-      "off_time": "2026-12-11T14:05:00",
-      "race_id": "935352",
-      "race_title": "Dubai Food District (Division 1) (Handicap) (Turf)",
-      "runner_count": 19,
-      "passport_coverage": 19,
-      "champion_feature_coverage": 4,
-      "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [
-        {
-          "horse": "Malachy's Wish",
-          "rp_uid": "7887300",
-          "trainer": "Jamie Osborne",
-          "passport_strength_score": 2.2,
-          "reason_codes": [
-            "SETUP_RUN_CANDIDATE",
-            "STRONG_PLACE_PROFILE",
-            "OR_FALLING",
-            "HIDDEN_SPEED_VALUE"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        },
-        {
-          "horse": "Primo Lara",
-          "rp_uid": "5315434",
-          "trainer": "Jane Chapple-Hyam",
-          "passport_strength_score": 0.5,
-          "reason_codes": [
-            "OR_RISING"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        },
-        {
-          "horse": "Twisting Physics",
-          "rp_uid": "6256656",
-          "trainer": "Oliver Cole",
-          "passport_strength_score": 0.0,
-          "reason_codes": [
-            "UNEXPOSED_PROFILE"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        }
-      ],
-      "strongest_passport_horse": {
-        "horse": "Dangerman",
-        "rp_uid": "7390857",
-        "trainer": "Simon Crisford",
-        "passport_strength_score": 2.95,
-        "reason_codes": [
-          "JOCKEY_CONTINUITY",
-          "STRONG_PLACE_PROFILE",
-          "HISTORICAL_MARKET_RESPECT",
-          "OR_RISING"
-        ],
-        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
-      },
-      "strongest_intent_candidate": null,
-      "missing_data_warnings": [
-        "No current-race intent feature rows available"
-      ],
-      "unraced_new_horse_warnings": []
-    },
-    {
-      "race_date": "2026-12-11",
-      "course": "Bangor-on-Dee",
-      "off_time": "2026-12-11T14:10:00",
-      "race_id": "932779",
-      "race_title": "Virgin Bet Handicap Chase (GBB Race)",
-      "runner_count": 11,
-      "passport_coverage": 11,
-      "champion_feature_coverage": 1,
-      "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [
-        {
-          "horse": "Gunsight Ridge",
-          "rp_uid": "2673617",
-          "trainer": "Mike Sowersby",
-          "passport_strength_score": 0.0,
-          "reason_codes": [
-            "UNEXPOSED_PROFILE"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        }
-      ],
-      "strongest_passport_horse": {
-        "horse": "He's Bresilian",
-        "rp_uid": "5649674",
-        "trainer": "Jedd O'Keeffe",
-        "passport_strength_score": 4.4,
-        "reason_codes": [
-          "STRONG_PLACE_PROFILE",
-          "HISTORICAL_MARKET_RESPECT",
-          "OR_RISING"
-        ],
-        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
-      },
-      "strongest_intent_candidate": null,
-      "missing_data_warnings": [
-        "No current-race intent feature rows available"
-      ],
-      "unraced_new_horse_warnings": []
-    },
-    {
-      "race_date": "2026-12-11",
-      "course": "Cheltenham",
-      "off_time": "2026-12-11T14:25:00",
-      "race_id": "932785",
-      "race_title": "Angry Birds Movie 3 Coming Soon Handicap Chase (Premier Handicap) (R'd As The George Stevens) (GBB)",
-      "runner_count": 6,
-      "passport_coverage": 6,
-      "champion_feature_coverage": 0,
-      "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [],
-      "strongest_passport_horse": {
-        "horse": "The Changing Man",
-        "rp_uid": "3290485",
-        "trainer": "Joe Tizzard",
-        "passport_strength_score": 3.55,
-        "reason_codes": [
-          "JOCKEY_CONTINUITY",
-          "STRONG_PLACE_PROFILE",
-          "OR_RISING"
-        ],
-        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
-      },
-      "strongest_intent_candidate": null,
-      "missing_data_warnings": [
-        "No current-race intent feature rows available"
-      ],
-      "unraced_new_horse_warnings": []
-    },
-    {
-      "race_date": "2026-12-11",
-      "course": "Doncaster",
-      "off_time": "2026-12-11T14:35:00",
-      "race_id": "932803",
-      "race_title": "Polypipe Building Products Handicap Hurdle (Go North Sea Pigeon Series Qualifier)",
-      "runner_count": 5,
-      "passport_coverage": 5,
-      "champion_feature_coverage": 0,
-      "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [],
-      "strongest_passport_horse": {
-        "horse": "Ez Tiger",
-        "rp_uid": "3448752",
-        "trainer": "Alex Hales",
-        "passport_strength_score": 3.6883,
-        "reason_codes": [
-          "CASH_RUN_CANDIDATE",
-          "OR_RISING"
-        ],
-        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
-      },
-      "strongest_intent_candidate": null,
-      "missing_data_warnings": [
-        "No current-race intent feature rows available"
-      ],
-      "unraced_new_horse_warnings": []
-    },
-    {
-      "race_date": "2026-12-11",
-      "course": "Meydan",
-      "off_time": "2026-12-11T14:40:00",
-      "race_id": "935353",
-      "race_title": "Jafza Logistics Park (Maiden) (Dirt)",
+      "race_date": "2026-12-13",
+      "course": "Sha Tin",
+      "off_time": "2026-12-13T04:25:00",
+      "race_id": "935401",
+      "race_title": "Golden Sixty Handicap (Class 4) (Handicap) (Course A+3) (Turf)",
       "runner_count": 16,
-      "passport_coverage": 15,
-      "champion_feature_coverage": 0,
-      "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [],
-      "strongest_passport_horse": {
-        "horse": "Casino Bay",
-        "rp_uid": "7020665",
-        "trainer": "Bhupat Seemar",
-        "passport_strength_score": 2.05,
-        "reason_codes": [
-          "SETUP_RUN_CANDIDATE",
-          "STRONG_PLACE_PROFILE",
-          "HISTORICAL_MARKET_RESPECT"
-        ],
-        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
-      },
-      "strongest_intent_candidate": null,
-      "missing_data_warnings": [
-        "1 missing/unraced passport rows",
-        "No current-race intent feature rows available"
-      ],
-      "unraced_new_horse_warnings": [
-        {
-          "horse": "Sanadak",
-          "rp_uid": "10117431",
-          "trainer": "Ed Crisford",
-          "passport_strength_score": -1.0,
-          "reason_codes": [
-            "MISSING_PASSPORT"
-          ],
-          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
-        }
-      ]
-    },
-    {
-      "race_date": "2026-12-11",
-      "course": "Bangor-on-Dee",
-      "off_time": "2026-12-11T14:45:00",
-      "race_id": "932781",
-      "race_title": "At Green Electrical Contractors Handicap Hurdle",
-      "runner_count": 10,
-      "passport_coverage": 10,
-      "champion_feature_coverage": 0,
-      "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [],
-      "strongest_passport_horse": {
-        "horse": "Eddie My Eagle",
-        "rp_uid": "7400037",
-        "trainer": "Dan Horsford",
-        "passport_strength_score": 3.3,
-        "reason_codes": [
-          "JOCKEY_CONTINUITY",
-          "SETUP_RUN_CANDIDATE",
-          "STRONG_PLACE_PROFILE",
-          "OR_RISING"
-        ],
-        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
-      },
-      "strongest_intent_candidate": null,
-      "missing_data_warnings": [
-        "No current-race intent feature rows available"
-      ],
-      "unraced_new_horse_warnings": []
-    },
-    {
-      "race_date": "2026-12-11",
-      "course": "Cheltenham",
-      "off_time": "2026-12-11T15:00:00",
-      "race_id": "932786",
-      "race_title": "Unibet Middle Distance Veterans' Chase Series Handicap Chase (Qualifier)",
-      "runner_count": 8,
       "passport_coverage": 8,
-      "champion_feature_coverage": 0,
+      "champion_feature_coverage": 1,
       "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [],
-      "strongest_passport_horse": {
-        "horse": "Copperhead",
-        "rp_uid": "1732494",
-        "trainer": "Joe Tizzard",
-        "passport_strength_score": 2.1,
-        "reason_codes": [
-          "JOCKEY_CONTINUITY",
-          "SETUP_RUN_CANDIDATE",
-          "OR_RISING"
-        ],
-        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
-      },
-      "strongest_intent_candidate": null,
-      "missing_data_warnings": [
-        "No current-race intent feature rows available"
-      ],
-      "unraced_new_horse_warnings": []
-    },
-    {
-      "race_date": "2026-12-11",
-      "course": "Doncaster",
-      "off_time": "2026-12-11T15:10:00",
-      "race_id": "932804",
-      "race_title": "Winter Family Raceday 29th December Mares' Handicap Hurdle",
-      "runner_count": 9,
-      "passport_coverage": 9,
-      "champion_feature_coverage": 0,
-      "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [],
-      "strongest_passport_horse": {
-        "horse": "Crystal Spring",
-        "rp_uid": "6649596",
-        "trainer": "Stuart Edmunds",
-        "passport_strength_score": 2.7167,
-        "reason_codes": [
-          "JOCKEY_CONTINUITY",
-          "SETUP_RUN_CANDIDATE",
-          "HISTORICAL_MARKET_RESPECT"
-        ],
-        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
-      },
-      "strongest_intent_candidate": null,
-      "missing_data_warnings": [
-        "No current-race intent feature rows available"
-      ],
-      "unraced_new_horse_warnings": []
-    },
-    {
-      "race_date": "2026-12-11",
-      "course": "Meydan",
-      "off_time": "2026-12-11T15:15:00",
-      "race_id": "935354",
-      "race_title": "Dubai Maritime City (Maiden) (Turf)",
-      "runner_count": 12,
-      "passport_coverage": 9,
-      "champion_feature_coverage": 0,
-      "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [],
-      "strongest_passport_horse": {
-        "horse": "Full Life Tarif",
-        "rp_uid": "10117435",
-        "trainer": "Miroslav Nieslanik",
-        "passport_strength_score": 2.05,
-        "reason_codes": [
-          "UNEXPOSED_PROFILE",
-          "STRONG_PLACE_PROFILE"
-        ],
-        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
-      },
-      "strongest_intent_candidate": null,
-      "missing_data_warnings": [
-        "3 missing/unraced passport rows",
-        "No current-race intent feature rows available"
-      ],
-      "unraced_new_horse_warnings": [
+      "top_3_by_champion_read_availability": [
         {
-          "horse": "Al Leith Tornado",
-          "rp_uid": "10117434",
-          "trainer": "Doug Watson",
-          "passport_strength_score": -1.0,
+          "horse": "Let's Have Fun",
+          "rp_uid": "8530016",
+          "trainer": "David A Hayes",
+          "passport_strength_score": 0.0,
           "reason_codes": [
-            "MISSING_PASSPORT"
+            "UNEXPOSED_PROFILE"
           ],
-          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
-        },
-        {
-          "horse": "Quequen",
-          "rp_uid": "10117432",
-          "trainer": "Antonio Cintra & Julio Olascoaga",
-          "passport_strength_score": -1.0,
-          "reason_codes": [
-            "MISSING_PASSPORT"
-          ],
-          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
-        },
-        {
-          "horse": "Gopal",
-          "rp_uid": "10117436",
-          "trainer": "A bin Harmash",
-          "passport_strength_score": -1.0,
-          "reason_codes": [
-            "MISSING_PASSPORT"
-          ],
-          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
         }
-      ]
-    },
-    {
-      "race_date": "2026-12-11",
-      "course": "Bangor-on-Dee",
-      "off_time": "2026-12-11T15:20:00",
-      "race_id": "932784",
-      "race_title": "Xenon Workplace \"Junior\" National Hunt Flat Race (GBB Race)",
-      "runner_count": 11,
-      "passport_coverage": 3,
-      "champion_feature_coverage": 0,
-      "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [],
+      ],
       "strongest_passport_horse": {
-        "horse": "Sunshine Sheila",
-        "rp_uid": "10084207",
-        "trainer": "Donald McCain",
-        "passport_strength_score": 4.05,
+        "horse": "Call Me Sparkle",
+        "rp_uid": "8758108",
+        "trainer": "K W Lui",
+        "passport_strength_score": 1.55,
         "reason_codes": [
-          "UNEXPOSED_PROFILE",
-          "STRONG_PLACE_PROFILE",
-          "HISTORICAL_MARKET_RESPECT"
+          "OR_FALLING"
         ],
         "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
       },
@@ -1287,9 +345,9 @@
       ],
       "unraced_new_horse_warnings": [
         {
-          "horse": "Marcus Vitruvius",
-          "rp_uid": "10117204",
-          "trainer": "Alan King",
+          "horse": "Little Gut",
+          "rp_uid": "10114503",
+          "trainer": "W K Mo",
           "passport_strength_score": -1.0,
           "reason_codes": [
             "MISSING_PASSPORT"
@@ -1297,9 +355,9 @@
           "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
         },
         {
-          "horse": "Naxos Allen",
-          "rp_uid": "10117202",
-          "trainer": "Jane Williams",
+          "horse": "Full Monty",
+          "rp_uid": "10117582",
+          "trainer": "A S Cruz",
           "passport_strength_score": -1.0,
           "reason_codes": [
             "MISSING_PASSPORT"
@@ -1307,9 +365,9 @@
           "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
         },
         {
-          "horse": "Cove Road",
-          "rp_uid": "10117207",
-          "trainer": "Gary Hanmer",
+          "horse": "Robot Star",
+          "rp_uid": "8401578",
+          "trainer": "D J Hall",
           "passport_strength_score": -1.0,
           "reason_codes": [
             "MISSING_PASSPORT"
@@ -1317,9 +375,9 @@
           "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
         },
         {
-          "horse": "Noble Dab",
-          "rp_uid": "10117206",
-          "trainer": "Sheila Lewis",
+          "horse": "Health Turbo",
+          "rp_uid": "10117583",
+          "trainer": "F C Lor",
           "passport_strength_score": -1.0,
           "reason_codes": [
             "MISSING_PASSPORT"
@@ -1327,9 +385,9 @@
           "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
         },
         {
-          "horse": "Come With Me Now",
-          "rp_uid": "10115088",
-          "trainer": "Syd Hosie",
+          "horse": "Fast Top Search",
+          "rp_uid": "10115492",
+          "trainer": "C H Yip",
           "passport_strength_score": -1.0,
           "reason_codes": [
             "MISSING_PASSPORT"
@@ -1339,258 +397,353 @@
       ]
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Cheltenham",
-      "off_time": "2026-12-11T15:35:00",
-      "race_id": "932789",
-      "race_title": "Citipost Handicap Hurdle (GBB Race)",
-      "runner_count": 11,
-      "passport_coverage": 11,
+      "race_date": "2026-12-13",
+      "course": "Sha Tin",
+      "off_time": "2026-12-13T04:55:00",
+      "race_id": "935402",
+      "race_title": "Vengeance Of Rain Handicap (Class 4) (Handicap) (Course A+3) (Turf)",
+      "runner_count": 16,
+      "passport_coverage": 12,
       "champion_feature_coverage": 1,
       "intent_feature_coverage": 0,
       "top_3_by_champion_read_availability": [
         {
-          "horse": "Sir Galahad",
-          "rp_uid": "5315425",
-          "trainer": "Olly Murphy",
-          "passport_strength_score": 0.0,
+          "horse": "Forerunner",
+          "rp_uid": "4785142",
+          "trainer": "W K Mo",
+          "passport_strength_score": 1.3,
           "reason_codes": [
-            "UNEXPOSED_PROFILE"
+            "JOCKEY_CONTINUITY"
           ],
           "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
         }
       ],
       "strongest_passport_horse": {
-        "horse": "Grand Conqueror",
-        "rp_uid": "7436541",
-        "trainer": "Neil Mulholland",
-        "passport_strength_score": 3.6334,
+        "horse": "Good Luck Babe",
+        "rp_uid": "5761761",
+        "trainer": "A S Cruz",
+        "passport_strength_score": 2.0816,
         "reason_codes": [
-          "JOCKEY_CONTINUITY",
-          "SETUP_RUN_CANDIDATE",
-          "STRONG_PLACE_PROFILE",
-          "HISTORICAL_MARKET_RESPECT",
           "OR_RISING"
         ],
         "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
       },
       "strongest_intent_candidate": null,
       "missing_data_warnings": [
+        "4 missing/unraced passport rows",
         "No current-race intent feature rows available"
       ],
-      "unraced_new_horse_warnings": []
-    },
-    {
-      "race_date": "2026-12-11",
-      "course": "Meydan",
-      "off_time": "2026-12-11T15:50:00",
-      "race_id": "935355",
-      "race_title": "Jafza (Handicap) (Dirt)",
-      "runner_count": 10,
-      "passport_coverage": 10,
-      "champion_feature_coverage": 1,
-      "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [
+      "unraced_new_horse_warnings": [
         {
-          "horse": "Eternal Force",
-          "rp_uid": "6613674",
-          "trainer": "Simon Crisford",
-          "passport_strength_score": 3.5,
+          "horse": "Camelot Knight",
+          "rp_uid": "10115490",
+          "trainer": "Mark Newnham",
+          "passport_strength_score": -1.0,
           "reason_codes": [
-            "STRONG_PLACE_PROFILE",
-            "HISTORICAL_MARKET_RESPECT",
-            "OR_RISING"
+            "MISSING_PASSPORT"
           ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        }
-      ],
-      "strongest_passport_horse": {
-        "horse": "Eternal Force",
-        "rp_uid": "6613674",
-        "trainer": "Simon Crisford",
-        "passport_strength_score": 3.5,
-        "reason_codes": [
-          "STRONG_PLACE_PROFILE",
-          "HISTORICAL_MARKET_RESPECT",
-          "OR_RISING"
-        ],
-        "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-      },
-      "strongest_intent_candidate": null,
-      "missing_data_warnings": [
-        "No current-race intent feature rows available"
-      ],
-      "unraced_new_horse_warnings": []
-    },
-    {
-      "race_date": "2026-12-11",
-      "course": "Meydan",
-      "off_time": "2026-12-11T16:25:00",
-      "race_id": "935356",
-      "race_title": "DP World Logistics (Handicap) (Dirt)",
-      "runner_count": 11,
-      "passport_coverage": 11,
-      "champion_feature_coverage": 2,
-      "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [
-        {
-          "horse": "Ten Carat Harry",
-          "rp_uid": "8058101",
-          "trainer": "Jamie Osborne",
-          "passport_strength_score": 2.95,
-          "reason_codes": [
-            "JOCKEY_CONTINUITY",
-            "STRONG_PLACE_PROFILE",
-            "OR_RISING"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
         },
         {
-          "horse": "Mesaafi",
-          "rp_uid": "5172487",
-          "trainer": "Ross Burdon",
-          "passport_strength_score": 0.0,
+          "horse": "Golden Triumph",
+          "rp_uid": "8463779",
+          "trainer": "David Eustace",
+          "passport_strength_score": -1.0,
           "reason_codes": [
-            "UNEXPOSED_PROFILE"
+            "MISSING_PASSPORT"
           ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
+        },
+        {
+          "horse": "Top Talent",
+          "rp_uid": "10116336",
+          "trainer": "David A Hayes",
+          "passport_strength_score": -1.0,
+          "reason_codes": [
+            "MISSING_PASSPORT"
+          ],
+          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
+        },
+        {
+          "horse": "Lucky Gibs",
+          "rp_uid": "8807026",
+          "trainer": "K L Man",
+          "passport_strength_score": -1.0,
+          "reason_codes": [
+            "MISSING_PASSPORT"
+          ],
+          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
         }
-      ],
-      "strongest_passport_horse": {
-        "horse": "Ten Carat Harry",
-        "rp_uid": "8058101",
-        "trainer": "Jamie Osborne",
-        "passport_strength_score": 2.95,
-        "reason_codes": [
-          "JOCKEY_CONTINUITY",
-          "STRONG_PLACE_PROFILE",
-          "OR_RISING"
-        ],
-        "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-      },
-      "strongest_intent_candidate": null,
-      "missing_data_warnings": [
-        "No current-race intent feature rows available"
-      ],
-      "unraced_new_horse_warnings": []
+      ]
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Meydan",
-      "off_time": "2026-12-11T17:00:00",
-      "race_id": "935357",
-      "race_title": "Dubai Auto Market (Division 1) (Handicap) (Turf)",
-      "runner_count": 20,
-      "passport_coverage": 20,
-      "champion_feature_coverage": 3,
+      "race_date": "2026-12-13",
+      "course": "Sha Tin",
+      "off_time": "2026-12-13T05:35:00",
+      "race_id": "935403",
+      "race_title": "Romantic Warrior Handicap (Class 3) (Handicap) (Course A+3) (Turf)",
+      "runner_count": 16,
+      "passport_coverage": 12,
+      "champion_feature_coverage": 4,
       "intent_feature_coverage": 0,
       "top_3_by_champion_read_availability": [
         {
-          "horse": "Golden Long",
-          "rp_uid": "5502233",
-          "trainer": "Lemos De Souza",
-          "passport_strength_score": 3.25,
-          "reason_codes": [
-            "JOCKEY_CONTINUITY",
-            "STRONG_PLACE_PROFILE",
-            "HISTORICAL_MARKET_RESPECT",
-            "OR_RISING"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        },
-        {
-          "horse": "Postmodern",
-          "rp_uid": "7551823",
-          "trainer": "Hamad Al Jehani",
+          "horse": "Smart Avenue",
+          "rp_uid": "7015842",
+          "trainer": "C H Yip",
           "passport_strength_score": 2.5,
           "reason_codes": [
             "STRONG_PLACE_PROFILE",
+            "HISTORICAL_MARKET_RESPECT",
             "OR_RISING"
           ],
           "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
         },
         {
-          "horse": "Dyonisos",
-          "rp_uid": "5937879",
-          "trainer": "Ian Williams",
-          "passport_strength_score": 1.7,
+          "horse": "Jolly Brilliant",
+          "rp_uid": "8401571",
+          "trainer": "P F Yiu",
+          "passport_strength_score": 0.0,
           "reason_codes": [
-            "STRONG_PLACE_PROFILE",
-            "OR_RISING"
+            "UNEXPOSED_PROFILE"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        },
+        {
+          "horse": "Big Return",
+          "rp_uid": "7409351",
+          "trainer": "Jamie Richards",
+          "passport_strength_score": 0.0,
+          "reason_codes": [
+            "UNEXPOSED_PROFILE"
           ],
           "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
         }
       ],
       "strongest_passport_horse": {
-        "horse": "Marcellinus",
-        "rp_uid": "7713431",
-        "trainer": "Bhupat Seemar",
-        "passport_strength_score": 3.7,
+        "horse": "Joyful Joy",
+        "rp_uid": "9326651",
+        "trainer": "Mark Newnham",
+        "passport_strength_score": 3.35,
         "reason_codes": [
+          "JOCKEY_CONTINUITY",
           "STRONG_PLACE_PROFILE",
-          "HISTORICAL_MARKET_RESPECT",
           "OR_RISING"
         ],
         "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
       },
       "strongest_intent_candidate": null,
       "missing_data_warnings": [
+        "4 missing/unraced passport rows",
         "No current-race intent feature rows available"
       ],
-      "unraced_new_horse_warnings": []
+      "unraced_new_horse_warnings": [
+        {
+          "horse": "Willie Oppa",
+          "rp_uid": "5839957",
+          "trainer": "K W Lui",
+          "passport_strength_score": -1.0,
+          "reason_codes": [
+            "MISSING_PASSPORT"
+          ],
+          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
+        },
+        {
+          "horse": "Enthusium",
+          "rp_uid": "6478016",
+          "trainer": "J Size",
+          "passport_strength_score": -1.0,
+          "reason_codes": [
+            "MISSING_PASSPORT"
+          ],
+          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
+        },
+        {
+          "horse": "Mondial",
+          "rp_uid": "5719027",
+          "trainer": "Jimmy Ting",
+          "passport_strength_score": -1.0,
+          "reason_codes": [
+            "MISSING_PASSPORT"
+          ],
+          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
+        },
+        {
+          "horse": "Gallant Dream",
+          "rp_uid": "8651535",
+          "trainer": "David Eustace",
+          "passport_strength_score": -1.0,
+          "reason_codes": [
+            "MISSING_PASSPORT"
+          ],
+          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
+        }
+      ]
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Southwell (AW)",
-      "off_time": "2026-12-11T17:00:00",
-      "race_id": "932979",
-      "race_title": "Midnite A Next Generation Betting App Handicap",
-      "runner_count": 12,
-      "passport_coverage": 12,
-      "champion_feature_coverage": 6,
+      "race_date": "2026-12-13",
+      "course": "Sha Tin",
+      "off_time": "2026-12-13T06:10:00",
+      "race_id": "935404",
+      "race_title": "The Longines Hong Kong Vase (Group 1) (Course A+3) (Turf)",
+      "runner_count": 11,
+      "passport_coverage": 11,
+      "champion_feature_coverage": 4,
       "intent_feature_coverage": 0,
       "top_3_by_champion_read_availability": [
         {
-          "horse": "Starsong",
-          "rp_uid": "3705544",
-          "trainer": "Michael Appleby",
-          "passport_strength_score": 1.3,
+          "horse": "Benvenuto Cellini",
+          "rp_uid": "7643439",
+          "trainer": "A P O'Brien",
+          "passport_strength_score": 4.4,
           "reason_codes": [
+            "STRONG_PLACE_PROFILE",
+            "HISTORICAL_MARKET_RESPECT",
             "OR_RISING"
           ],
           "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
         },
         {
-          "horse": "Until Dawn",
-          "rp_uid": "6064556",
-          "trainer": "Alan Brown",
-          "passport_strength_score": 1.15,
+          "horse": "Survie",
+          "rp_uid": "5439077",
+          "trainer": "George Boughey",
+          "passport_strength_score": 3.2333,
           "reason_codes": [
-            "JOCKEY_CONTINUITY",
             "SETUP_RUN_CANDIDATE",
+            "STRONG_PLACE_PROFILE",
+            "HISTORICAL_MARKET_RESPECT",
             "OR_FALLING"
           ],
           "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
         },
         {
-          "horse": "Solid Bond",
-          "rp_uid": "5826596",
-          "trainer": "Tony Carroll",
-          "passport_strength_score": 0.75,
+          "horse": "Numbers",
+          "rp_uid": "6657492",
+          "trainer": "F C Lor",
+          "passport_strength_score": 0.0,
           "reason_codes": [
-            "JOCKEY_CONTINUITY",
-            "OR_RISING",
-            "HIDDEN_SPEED_VALUE"
+            "UNEXPOSED_PROFILE"
           ],
           "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
         }
       ],
       "strongest_passport_horse": {
-        "horse": "Express Train",
-        "rp_uid": "7001834",
-        "trainer": "Richard Phillips",
-        "passport_strength_score": 1.5,
+        "horse": "Benvenuto Cellini",
+        "rp_uid": "7643439",
+        "trainer": "A P O'Brien",
+        "passport_strength_score": 4.4,
         "reason_codes": [
+          "STRONG_PLACE_PROFILE",
+          "HISTORICAL_MARKET_RESPECT",
+          "OR_RISING"
+        ],
+        "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+      },
+      "strongest_intent_candidate": null,
+      "missing_data_warnings": [
+        "No current-race intent feature rows available"
+      ],
+      "unraced_new_horse_warnings": []
+    },
+    {
+      "race_date": "2026-12-13",
+      "course": "Hanshin",
+      "off_time": "2026-12-13T06:40:00",
+      "race_id": "935449",
+      "race_title": "Hanshin Juvenile Fillies (Grade 1) (2yo Fillies) (Turf)",
+      "runner_count": 18,
+      "passport_coverage": 11,
+      "champion_feature_coverage": 0,
+      "intent_feature_coverage": 0,
+      "top_3_by_champion_read_availability": [],
+      "strongest_passport_horse": {
+        "horse": "Lukewarm",
+        "rp_uid": "9424871",
+        "trainer": "Takahisa Tezuka",
+        "passport_strength_score": 4.85,
+        "reason_codes": [
+          "JOCKEY_CONTINUITY",
+          "STRONG_PLACE_PROFILE",
+          "HISTORICAL_MARKET_RESPECT"
+        ],
+        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
+      },
+      "strongest_intent_candidate": null,
+      "missing_data_warnings": [
+        "7 missing/unraced passport rows",
+        "No current-race intent feature rows available"
+      ],
+      "unraced_new_horse_warnings": [
+        {
+          "horse": "Rapturous",
+          "rp_uid": "10117658",
+          "trainer": "Shota Nishizono",
+          "passport_strength_score": -1.0,
+          "reason_codes": [
+            "MISSING_PASSPORT"
+          ],
+          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
+        },
+        {
+          "horse": "Ray Queen",
+          "rp_uid": "10117659",
+          "trainer": "Naoya Nakamura",
+          "passport_strength_score": -1.0,
+          "reason_codes": [
+            "MISSING_PASSPORT"
+          ],
+          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
+        },
+        {
+          "horse": "Risanautr",
+          "rp_uid": "10117660",
+          "trainer": "Yoichi Kuroiwa",
+          "passport_strength_score": -1.0,
+          "reason_codes": [
+            "MISSING_PASSPORT"
+          ],
+          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
+        },
+        {
+          "horse": "Silver Will",
+          "rp_uid": "10117661",
+          "trainer": "Mikio Matsunaga",
+          "passport_strength_score": -1.0,
+          "reason_codes": [
+            "MISSING_PASSPORT"
+          ],
+          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
+        },
+        {
+          "horse": "Vip Venus",
+          "rp_uid": "10117662",
+          "trainer": "Toshiaki Tajima",
+          "passport_strength_score": -1.0,
+          "reason_codes": [
+            "MISSING_PASSPORT"
+          ],
+          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
+        }
+      ]
+    },
+    {
+      "race_date": "2026-12-13",
+      "course": "Sha Tin",
+      "off_time": "2026-12-13T06:50:00",
+      "race_id": "935405",
+      "race_title": "The Longines Hong Kong Sprint (Group 1) (Course A+3) (Turf)",
+      "runner_count": 9,
+      "passport_coverage": 9,
+      "champion_feature_coverage": 0,
+      "intent_feature_coverage": 0,
+      "top_3_by_champion_read_availability": [],
+      "strongest_passport_horse": {
+        "horse": "Tuco Salamanca",
+        "rp_uid": "6278712",
+        "trainer": "Ollie Sangster",
+        "passport_strength_score": 2.8,
+        "reason_codes": [
+          "STRONG_PLACE_PROFILE",
           "OR_RISING"
         ],
         "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
@@ -1602,43 +755,41 @@
       "unraced_new_horse_warnings": []
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Dundalk (AW)",
-      "off_time": "2026-12-11T17:15:00",
-      "race_id": "935251",
-      "race_title": "Irish Stallion Farms EBF Race",
-      "runner_count": 8,
-      "passport_coverage": 7,
+      "race_date": "2026-12-13",
+      "course": "Sha Tin",
+      "off_time": "2026-12-13T07:25:00",
+      "race_id": "935406",
+      "race_title": "Jim And Tonic Handicap (Class 3) (Handicap) (Course A+3) (Turf)",
+      "runner_count": 16,
+      "passport_coverage": 15,
       "champion_feature_coverage": 3,
       "intent_feature_coverage": 0,
       "top_3_by_champion_read_availability": [
         {
-          "horse": "Matriarchal",
-          "rp_uid": "9046185",
-          "trainer": "Josh Halley",
-          "passport_strength_score": 2.2333,
+          "horse": "Monarch County",
+          "rp_uid": "6613652",
+          "trainer": "C Fownes",
+          "passport_strength_score": 0.0,
           "reason_codes": [
-            "STRONG_PLACE_PROFILE",
-            "OR_RISING"
+            "UNEXPOSED_PROFILE"
           ],
           "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
         },
         {
-          "horse": "Controlla",
-          "rp_uid": "9254437",
-          "trainer": "Robson De Aguiar",
-          "passport_strength_score": 2.05,
+          "horse": "The Red Hare",
+          "rp_uid": "7582994",
+          "trainer": "F C Lor",
+          "passport_strength_score": 0.0,
           "reason_codes": [
-            "UNEXPOSED_PROFILE",
-            "STRONG_PLACE_PROFILE"
+            "UNEXPOSED_PROFILE"
           ],
           "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
         },
         {
-          "horse": "I Ready",
-          "rp_uid": "9263837",
-          "trainer": "Paul W Flynn",
-          "passport_strength_score": 0.05,
+          "horse": "Come Fast Fay Fay",
+          "rp_uid": "7409341",
+          "trainer": "Jimmy Ting",
+          "passport_strength_score": 0.0,
           "reason_codes": [
             "UNEXPOSED_PROFILE"
           ],
@@ -1646,15 +797,15 @@
         }
       ],
       "strongest_passport_horse": {
-        "horse": "Matriarchal",
-        "rp_uid": "9046185",
-        "trainer": "Josh Halley",
-        "passport_strength_score": 2.2333,
+        "horse": "So You Imagine",
+        "rp_uid": "10115494",
+        "trainer": "Mark Newnham",
+        "passport_strength_score": 4.05,
         "reason_codes": [
-          "STRONG_PLACE_PROFILE",
-          "OR_RISING"
+          "UNEXPOSED_PROFILE",
+          "STRONG_PLACE_PROFILE"
         ],
-        "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
       },
       "strongest_intent_candidate": null,
       "missing_data_warnings": [
@@ -1663,9 +814,9 @@
       ],
       "unraced_new_horse_warnings": [
         {
-          "horse": "Bright Eyed Bear",
-          "rp_uid": "10117336",
-          "trainer": "Diego Dias",
+          "horse": "Emperor's Talent",
+          "rp_uid": "10117584",
+          "trainer": "C H Yip",
           "passport_strength_score": -1.0,
           "reason_codes": [
             "MISSING_PASSPORT"
@@ -1675,39 +826,172 @@
       ]
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Southwell (AW)",
-      "off_time": "2026-12-11T17:30:00",
-      "race_id": "932975",
-      "race_title": "Midnite Its Actually Pretty Good Handicap (GBBPlus Race)",
-      "runner_count": 6,
-      "passport_coverage": 6,
-      "champion_feature_coverage": 1,
+      "race_date": "2026-12-13",
+      "course": "Sha Tin",
+      "off_time": "2026-12-13T08:00:00",
+      "race_id": "935407",
+      "race_title": "The Longines Hong Kong Mile (Group 1) (Course A+3) (Turf)",
+      "runner_count": 14,
+      "passport_coverage": 14,
+      "champion_feature_coverage": 4,
       "intent_feature_coverage": 0,
       "top_3_by_champion_read_availability": [
         {
-          "horse": "Skipper",
-          "rp_uid": "5176358",
-          "trainer": "Barry Brennan",
-          "passport_strength_score": 2.8857,
+          "horse": "True Love",
+          "rp_uid": "7466846",
+          "trainer": "A P O'Brien",
+          "passport_strength_score": 4.575,
           "reason_codes": [
-            "SETUP_RUN_CANDIDATE",
+            "STRONG_PLACE_PROFILE",
             "HISTORICAL_MARKET_RESPECT",
-            "OR_FALLING",
-            "HIDDEN_SPEED_VALUE"
+            "OR_RISING"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        },
+        {
+          "horse": "Never So Brave",
+          "rp_uid": "5089384",
+          "trainer": "Andrew Balding",
+          "passport_strength_score": 3.35,
+          "reason_codes": [
+            "JOCKEY_CONTINUITY",
+            "SETUP_RUN_CANDIDATE",
+            "STRONG_PLACE_PROFILE",
+            "OR_FALLING"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        },
+        {
+          "horse": "Lake Forest",
+          "rp_uid": "5118319",
+          "trainer": "William Haggas",
+          "passport_strength_score": 2.9,
+          "reason_codes": [
+            "STRONG_PLACE_PROFILE",
+            "OR_RISING"
           ],
           "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
         }
       ],
       "strongest_passport_horse": {
-        "horse": "Wonder",
-        "rp_uid": "5237875",
-        "trainer": "James Fanshawe",
-        "passport_strength_score": 3.4501,
+        "horse": "True Love",
+        "rp_uid": "7466846",
+        "trainer": "A P O'Brien",
+        "passport_strength_score": 4.575,
         "reason_codes": [
           "STRONG_PLACE_PROFILE",
           "HISTORICAL_MARKET_RESPECT",
+          "OR_RISING"
+        ],
+        "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+      },
+      "strongest_intent_candidate": null,
+      "missing_data_warnings": [
+        "No current-race intent feature rows available"
+      ],
+      "unraced_new_horse_warnings": []
+    },
+    {
+      "race_date": "2026-12-13",
+      "course": "Sha Tin",
+      "off_time": "2026-12-13T08:50:00",
+      "race_id": "935408",
+      "race_title": "The Longines Hong Kong Cup (Group 1) (Course A+3) (Turf)",
+      "runner_count": 13,
+      "passport_coverage": 13,
+      "champion_feature_coverage": 4,
+      "intent_feature_coverage": 0,
+      "top_3_by_champion_read_availability": [
+        {
+          "horse": "Minnie Hauk",
+          "rp_uid": "6238183",
+          "trainer": "A P O'Brien",
+          "passport_strength_score": 4.3334,
+          "reason_codes": [
+            "JOCKEY_CONTINUITY",
+            "CASH_RUN_CANDIDATE",
+            "SETUP_RUN_CANDIDATE",
+            "STRONG_PLACE_PROFILE",
+            "HISTORICAL_MARKET_RESPECT",
+            "OR_FALLING"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        },
+        {
+          "horse": "Almaqam",
+          "rp_uid": "5390051",
+          "trainer": "Ed Walker",
+          "passport_strength_score": 3.45,
+          "reason_codes": [
+            "JOCKEY_CONTINUITY",
+            "STRONG_PLACE_PROFILE",
+            "OR_RISING"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        },
+        {
+          "horse": "Silvery Breeze",
+          "rp_uid": "5295434",
+          "trainer": "David Eustace",
+          "passport_strength_score": 2.1,
+          "reason_codes": [
+            "HISTORICAL_MARKET_RESPECT",
+            "OR_RISING"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        }
+      ],
+      "strongest_passport_horse": {
+        "horse": "Minnie Hauk",
+        "rp_uid": "6238183",
+        "trainer": "A P O'Brien",
+        "passport_strength_score": 4.3334,
+        "reason_codes": [
+          "JOCKEY_CONTINUITY",
+          "CASH_RUN_CANDIDATE",
+          "SETUP_RUN_CANDIDATE",
+          "STRONG_PLACE_PROFILE",
+          "HISTORICAL_MARKET_RESPECT",
           "OR_FALLING"
+        ],
+        "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+      },
+      "strongest_intent_candidate": null,
+      "missing_data_warnings": [
+        "No current-race intent feature rows available"
+      ],
+      "unraced_new_horse_warnings": []
+    },
+    {
+      "race_date": "2026-12-13",
+      "course": "Sha Tin",
+      "off_time": "2026-12-13T09:30:00",
+      "race_id": "935411",
+      "race_title": "Snow Fairy Handicap (Class 3) (Handicap) (Course A+3) (Turf)",
+      "runner_count": 16,
+      "passport_coverage": 16,
+      "champion_feature_coverage": 1,
+      "intent_feature_coverage": 0,
+      "top_3_by_champion_read_availability": [
+        {
+          "horse": "Young Arrow",
+          "rp_uid": "6027904",
+          "trainer": "Douglas Whyte",
+          "passport_strength_score": 1.3,
+          "reason_codes": [
+            "OR_RISING"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        }
+      ],
+      "strongest_passport_horse": {
+        "horse": "Ka Ying Lightning",
+        "rp_uid": "9326648",
+        "trainer": "D J Hall",
+        "passport_strength_score": 3.55,
+        "reason_codes": [
+          "UNEXPOSED_PROFILE",
+          "STRONG_PLACE_PROFILE"
         ],
         "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
       },
@@ -1718,20 +1002,145 @@
       "unraced_new_horse_warnings": []
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Meydan",
-      "off_time": "2026-12-11T17:35:00",
-      "race_id": "935358",
-      "race_title": "National Industries Park (Conditions) (Dirt)",
-      "runner_count": 11,
-      "passport_coverage": 10,
-      "champion_feature_coverage": 0,
+      "race_date": "2026-12-13",
+      "course": "Sha Tin",
+      "off_time": "2026-12-13T10:10:00",
+      "race_id": "935410",
+      "race_title": "Highland Reel Handicap (Class 2) (Handicap) (Course A+3) (Turf)",
+      "runner_count": 16,
+      "passport_coverage": 16,
+      "champion_feature_coverage": 4,
       "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [],
+      "top_3_by_champion_read_availability": [
+        {
+          "horse": "Beauty Alliance",
+          "rp_uid": "5867558",
+          "trainer": "J Size",
+          "passport_strength_score": 2.9,
+          "reason_codes": [
+            "STRONG_PLACE_PROFILE",
+            "OR_RISING"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        },
+        {
+          "horse": "Dandy Lion",
+          "rp_uid": "7436355",
+          "trainer": "Douglas Whyte",
+          "passport_strength_score": 2.6,
+          "reason_codes": [
+            "STRONG_PLACE_PROFILE",
+            "OR_RISING"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        },
+        {
+          "horse": "Beauty Bolt",
+          "rp_uid": "7046495",
+          "trainer": "A S Cruz",
+          "passport_strength_score": 0.0,
+          "reason_codes": [
+            "UNEXPOSED_PROFILE"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        }
+      ],
       "strongest_passport_horse": {
-        "horse": "Discobolus",
-        "rp_uid": "10117439",
-        "trainer": "Miroslav Nieslanik",
+        "horse": "Hot Delight",
+        "rp_uid": "8693203",
+        "trainer": "K W Lui",
+        "passport_strength_score": 3.95,
+        "reason_codes": [
+          "JOCKEY_CONTINUITY",
+          "STRONG_PLACE_PROFILE",
+          "HISTORICAL_MARKET_RESPECT",
+          "OR_RISING"
+        ],
+        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
+      },
+      "strongest_intent_candidate": null,
+      "missing_data_warnings": [
+        "No current-race intent feature rows available"
+      ],
+      "unraced_new_horse_warnings": []
+    },
+    {
+      "race_date": "2026-12-13",
+      "course": "Southwell",
+      "off_time": "2026-12-13T11:55:00",
+      "race_id": "932827",
+      "race_title": "Merry Christmas From Southwell Racecourse Handicap Chase (GBB Race)",
+      "runner_count": 6,
+      "passport_coverage": 6,
+      "champion_feature_coverage": 1,
+      "intent_feature_coverage": 0,
+      "top_3_by_champion_read_availability": [
+        {
+          "horse": "It's A Breeze",
+          "rp_uid": "5424979",
+          "trainer": "Paul Nicholls",
+          "passport_strength_score": 0.9,
+          "reason_codes": [
+            "SETUP_RUN_CANDIDATE",
+            "OR_FALLING"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        }
+      ],
+      "strongest_passport_horse": {
+        "horse": "Zamek",
+        "rp_uid": "7395217",
+        "trainer": "Olly Murphy",
+        "passport_strength_score": 2.1166,
+        "reason_codes": [
+          "HISTORICAL_MARKET_RESPECT"
+        ],
+        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
+      },
+      "strongest_intent_candidate": null,
+      "missing_data_warnings": [
+        "No current-race intent feature rows available"
+      ],
+      "unraced_new_horse_warnings": []
+    },
+    {
+      "race_date": "2026-12-13",
+      "course": "Carlisle",
+      "off_time": "2026-12-13T12:02:00",
+      "race_id": "932822",
+      "race_title": "PricedUp Bet Novices' Hurdle (Go North Night Nurse Series Qualifier) (GBB Race)",
+      "runner_count": 12,
+      "passport_coverage": 12,
+      "champion_feature_coverage": 2,
+      "intent_feature_coverage": 0,
+      "top_3_by_champion_read_availability": [
+        {
+          "horse": "Wicklow Way",
+          "rp_uid": "7457901",
+          "trainer": "Mark Walford",
+          "passport_strength_score": 1.2,
+          "reason_codes": [
+            "SETUP_RUN_CANDIDATE",
+            "OR_FALLING"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        },
+        {
+          "horse": "Eroico",
+          "rp_uid": "5911351",
+          "trainer": "Martin Todhunter",
+          "passport_strength_score": 0.8834,
+          "reason_codes": [
+            "SETUP_RUN_CANDIDATE",
+            "OR_FALLING"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        }
+      ],
+      "strongest_passport_horse": {
+        "horse": "Onehellofalaugh",
+        "rp_uid": "8779467",
+        "trainer": "Oliver Greenall & Josh Guerriero",
         "passport_strength_score": 4.55,
         "reason_codes": [
           "UNEXPOSED_PROFILE",
@@ -1742,80 +1151,64 @@
       },
       "strongest_intent_candidate": null,
       "missing_data_warnings": [
-        "1 missing/unraced passport rows",
         "No current-race intent feature rows available"
       ],
-      "unraced_new_horse_warnings": [
-        {
-          "horse": "Olympiad Texas",
-          "rp_uid": "10117440",
-          "trainer": "A bin Harmash",
-          "passport_strength_score": -1.0,
-          "reason_codes": [
-            "MISSING_PASSPORT"
-          ],
-          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
-        }
-      ]
+      "unraced_new_horse_warnings": []
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Dundalk (AW)",
-      "off_time": "2026-12-11T17:45:00",
-      "race_id": "935252",
-      "race_title": "BAR 1 Betting Festive Season Handicap",
-      "runner_count": 15,
-      "passport_coverage": 15,
-      "champion_feature_coverage": 8,
+      "race_date": "2026-12-13",
+      "course": "Navan",
+      "off_time": "2026-12-13T12:10:00",
+      "race_id": "935317",
+      "race_title": "Irish Stallion Farms EBF Handicap Hurdle",
+      "runner_count": 18,
+      "passport_coverage": 18,
+      "champion_feature_coverage": 3,
       "intent_feature_coverage": 0,
       "top_3_by_champion_read_availability": [
         {
-          "horse": "Fox In Flight",
-          "rp_uid": "8179297",
-          "trainer": "David Marnane",
-          "passport_strength_score": 2.9,
+          "horse": "Theanniversary Man",
+          "rp_uid": "5063767",
+          "trainer": "James M Barcoe",
+          "passport_strength_score": 2.4,
           "reason_codes": [
-            "SETUP_RUN_CANDIDATE",
-            "STRONG_PLACE_PROFILE",
-            "OR_FALLING"
+            "OR_RISING"
           ],
           "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
         },
         {
-          "horse": "Firewalker",
-          "rp_uid": "8187983",
-          "trainer": "Robson De Aguiar",
-          "passport_strength_score": 1.95,
+          "horse": "Mo Ghille Mar",
+          "rp_uid": "5147922",
+          "trainer": "John Joseph Hanlon",
+          "passport_strength_score": 0.0,
           "reason_codes": [
-            "SETUP_RUN_CANDIDATE",
-            "HISTORICAL_MARKET_RESPECT",
-            "OR_FALLING"
+            "UNEXPOSED_PROFILE"
           ],
           "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
         },
         {
-          "horse": "Clonmacash",
-          "rp_uid": "5073314",
-          "trainer": "Adrian McGuinness",
-          "passport_strength_score": 1.6,
+          "horse": "Cappucino",
+          "rp_uid": "4808606",
+          "trainer": "Liz Doyle",
+          "passport_strength_score": 0.0,
           "reason_codes": [
-            "SETUP_RUN_CANDIDATE",
-            "OR_FALLING"
+            "UNEXPOSED_PROFILE"
           ],
           "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
         }
       ],
       "strongest_passport_horse": {
-        "horse": "Fox In Flight",
-        "rp_uid": "8179297",
-        "trainer": "David Marnane",
-        "passport_strength_score": 2.9,
+        "horse": "Verbal Sparring",
+        "rp_uid": "3593817",
+        "trainer": "Tom Dreaper",
+        "passport_strength_score": 2.5,
         "reason_codes": [
+          "JOCKEY_CONTINUITY",
           "SETUP_RUN_CANDIDATE",
           "STRONG_PLACE_PROFILE",
-          "OR_FALLING"
+          "OR_RISING"
         ],
-        "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
       },
       "strongest_intent_candidate": null,
       "missing_data_warnings": [
@@ -1824,107 +1217,34 @@
       "unraced_new_horse_warnings": []
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Southwell (AW)",
-      "off_time": "2026-12-11T18:00:00",
-      "race_id": "932974",
-      "race_title": "Make The Move To Midnite Maiden Stakes (GBB/GBBPlus Race)",
-      "runner_count": 7,
-      "passport_coverage": 5,
+      "race_date": "2026-12-13",
+      "course": "Southwell",
+      "off_time": "2026-12-13T12:25:00",
+      "race_id": "932831",
+      "race_title": "Festive Fixtures At Southwell Racecourse Mares' Handicap Chase",
+      "runner_count": 6,
+      "passport_coverage": 6,
       "champion_feature_coverage": 1,
       "intent_feature_coverage": 0,
       "top_3_by_champion_read_availability": [
         {
-          "horse": "Super Crown",
-          "rp_uid": "8330899",
-          "trainer": "William Haggas",
-          "passport_strength_score": 0.55,
+          "horse": "Gata Ban",
+          "rp_uid": "4231705",
+          "trainer": "Neil Mulholland",
+          "passport_strength_score": 1.3,
           "reason_codes": [
-            "UNEXPOSED_PROFILE"
+            "OR_RISING"
           ],
           "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
         }
       ],
       "strongest_passport_horse": {
-        "horse": "Arjwan",
-        "rp_uid": "7639437",
-        "trainer": "Mark Loughnane",
-        "passport_strength_score": 1.1,
+        "horse": "Miss Kassiopi",
+        "rp_uid": "5447233",
+        "trainer": "Max Young",
+        "passport_strength_score": 3.25,
         "reason_codes": [
-          "STRONG_PLACE_PROFILE"
-        ],
-        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
-      },
-      "strongest_intent_candidate": null,
-      "missing_data_warnings": [
-        "2 missing/unraced passport rows",
-        "No current-race intent feature rows available"
-      ],
-      "unraced_new_horse_warnings": [
-        {
-          "horse": "Camesawconkered",
-          "rp_uid": "8922456",
-          "trainer": "Jane Chapple-Hyam",
-          "passport_strength_score": -1.0,
-          "reason_codes": [
-            "MISSING_PASSPORT"
-          ],
-          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
-        },
-        {
-          "horse": "Reset",
-          "rp_uid": "10088805",
-          "trainer": "Edward Smyth-Osbourne",
-          "passport_strength_score": -1.0,
-          "reason_codes": [
-            "MISSING_PASSPORT"
-          ],
-          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
-        }
-      ]
-    },
-    {
-      "race_date": "2026-12-11",
-      "course": "Meydan",
-      "off_time": "2026-12-11T18:10:00",
-      "race_id": "935359",
-      "race_title": "Jafza One (Division 2) (Handicap) (Turf)",
-      "runner_count": 19,
-      "passport_coverage": 19,
-      "champion_feature_coverage": 2,
-      "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [
-        {
-          "horse": "Be The Standard",
-          "rp_uid": "7852211",
-          "trainer": "Hugo Palmer",
-          "passport_strength_score": 2.25,
-          "reason_codes": [
-            "STRONG_PLACE_PROFILE",
-            "HISTORICAL_MARKET_RESPECT",
-            "OR_FALLING"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        },
-        {
-          "horse": "Listentodwindblow",
-          "rp_uid": "7900532",
-          "trainer": "Doug Watson",
-          "passport_strength_score": 0.25,
-          "reason_codes": [
-            "OR_FALLING"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        }
-      ],
-      "strongest_passport_horse": {
-        "horse": "Rizal",
-        "rp_uid": "7503747",
-        "trainer": "George Scott",
-        "passport_strength_score": 3.9,
-        "reason_codes": [
-          "CASH_RUN_CANDIDATE",
-          "SETUP_RUN_CANDIDATE",
+          "JOCKEY_CONTINUITY",
           "STRONG_PLACE_PROFILE",
           "HISTORICAL_MARKET_RESPECT",
           "OR_RISING"
@@ -1938,61 +1258,27 @@
       "unraced_new_horse_warnings": []
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Dundalk (AW)",
-      "off_time": "2026-12-11T18:15:00",
-      "race_id": "935253",
-      "race_title": "Gift Vouchers Available Online Handicap",
-      "runner_count": 17,
-      "passport_coverage": 17,
-      "champion_feature_coverage": 10,
+      "race_date": "2026-12-13",
+      "course": "Carlisle",
+      "off_time": "2026-12-13T12:32:00",
+      "race_id": "932821",
+      "race_title": "PricedUp Now With Best Odds Guaranteed Handicap Chase (GBB Race)",
+      "runner_count": 7,
+      "passport_coverage": 7,
+      "champion_feature_coverage": 0,
       "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [
-        {
-          "horse": "Sovereign Banter",
-          "rp_uid": "6032297",
-          "trainer": "Andrew Slattery",
-          "passport_strength_score": 2.45,
-          "reason_codes": [
-            "JOCKEY_CONTINUITY",
-            "STRONG_PLACE_PROFILE",
-            "OR_RISING"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        },
-        {
-          "horse": "Whatswrongnow",
-          "rp_uid": "5608559",
-          "trainer": "Batt Burke",
-          "passport_strength_score": 1.98,
-          "reason_codes": [
-            "OR_RISING"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        },
-        {
-          "horse": "Hero Of The Hour",
-          "rp_uid": "2394742",
-          "trainer": "William Delahunty",
-          "passport_strength_score": 1.55,
-          "reason_codes": [
-            "JOCKEY_CONTINUITY",
-            "OR_RISING"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        }
-      ],
+      "top_3_by_champion_read_availability": [],
       "strongest_passport_horse": {
-        "horse": "Sovereign Banter",
-        "rp_uid": "6032297",
-        "trainer": "Andrew Slattery",
-        "passport_strength_score": 2.45,
+        "horse": "Kings Champion",
+        "rp_uid": "7117374",
+        "trainer": "Olly Murphy",
+        "passport_strength_score": 3.8,
         "reason_codes": [
           "JOCKEY_CONTINUITY",
           "STRONG_PLACE_PROFILE",
-          "OR_RISING"
+          "HISTORICAL_MARKET_RESPECT"
         ],
-        "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
       },
       "strongest_intent_candidate": null,
       "missing_data_warnings": [
@@ -2001,32 +1287,226 @@
       "unraced_new_horse_warnings": []
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Southwell (AW)",
-      "off_time": "2026-12-11T18:30:00",
-      "race_id": "932978",
-      "race_title": "All-Weather Championship Is Back Handicap",
-      "runner_count": 14,
-      "passport_coverage": 14,
-      "champion_feature_coverage": 6,
+      "race_date": "2026-12-13",
+      "course": "Navan",
+      "off_time": "2026-12-13T12:40:00",
+      "race_id": "935318",
+      "race_title": "Irish Stallion Farms EBF Handicap Hurdle",
+      "runner_count": 24,
+      "passport_coverage": 24,
+      "champion_feature_coverage": 5,
       "intent_feature_coverage": 0,
       "top_3_by_champion_read_availability": [
         {
-          "horse": "Mythical Isle",
-          "rp_uid": "6442162",
-          "trainer": "Patrick Morris",
-          "passport_strength_score": 1.6,
+          "horse": "Bhean Saibhre",
+          "rp_uid": "5048224",
+          "trainer": "Aidan Anthony Howard",
+          "passport_strength_score": 1.8,
+          "reason_codes": [
+            "OR_RISING"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        },
+        {
+          "horse": "Paradise Lost",
+          "rp_uid": "4381720",
+          "trainer": "Charles O'Brien",
+          "passport_strength_score": 1.55,
+          "reason_codes": [
+            "JOCKEY_CONTINUITY",
+            "SETUP_RUN_CANDIDATE",
+            "OR_FALLING",
+            "HIDDEN_SPEED_VALUE"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        },
+        {
+          "horse": "In For The Night",
+          "rp_uid": "4926679",
+          "trainer": "Conor O'Dwyer",
+          "passport_strength_score": 1.2,
           "reason_codes": [
             "SETUP_RUN_CANDIDATE",
             "OR_FALLING"
           ],
           "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        }
+      ],
+      "strongest_passport_horse": {
+        "horse": "Nelson County",
+        "rp_uid": "5727953",
+        "trainer": "Ross O'Sullivan",
+        "passport_strength_score": 3.1334,
+        "reason_codes": [
+          "JOCKEY_CONTINUITY",
+          "SETUP_RUN_CANDIDATE",
+          "STRONG_PLACE_PROFILE",
+          "OR_FALLING"
+        ],
+        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
+      },
+      "strongest_intent_candidate": null,
+      "missing_data_warnings": [
+        "No current-race intent feature rows available"
+      ],
+      "unraced_new_horse_warnings": []
+    },
+    {
+      "race_date": "2026-12-13",
+      "course": "Wincanton",
+      "off_time": "2026-12-13T12:48:00",
+      "race_id": "933677",
+      "race_title": "High Sheriff Novices' Hurdle (GBB Race)",
+      "runner_count": 6,
+      "passport_coverage": 6,
+      "champion_feature_coverage": 1,
+      "intent_feature_coverage": 0,
+      "top_3_by_champion_read_availability": [
+        {
+          "horse": "Handmedownastar",
+          "rp_uid": "7169825",
+          "trainer": "Nick Scholfield",
+          "passport_strength_score": 0.0,
+          "reason_codes": [
+            "UNEXPOSED_PROFILE"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        }
+      ],
+      "strongest_passport_horse": {
+        "horse": "Skeeter Rock",
+        "rp_uid": "7466745",
+        "trainer": "Jamie Snowden",
+        "passport_strength_score": 3.3,
+        "reason_codes": [
+          "JOCKEY_CONTINUITY",
+          "STRONG_PLACE_PROFILE",
+          "HISTORICAL_MARKET_RESPECT"
+        ],
+        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
+      },
+      "strongest_intent_candidate": null,
+      "missing_data_warnings": [
+        "No current-race intent feature rows available"
+      ],
+      "unraced_new_horse_warnings": []
+    },
+    {
+      "race_date": "2026-12-13",
+      "course": "Southwell",
+      "off_time": "2026-12-13T12:55:00",
+      "race_id": "932829",
+      "race_title": "Conference And Events At Southwell Racecourse Maiden Hurdle (GBB Race)",
+      "runner_count": 14,
+      "passport_coverage": 12,
+      "champion_feature_coverage": 1,
+      "intent_feature_coverage": 0,
+      "top_3_by_champion_read_availability": [
+        {
+          "horse": "Kasgani",
+          "rp_uid": "6362962",
+          "trainer": "Declan Carroll",
+          "passport_strength_score": 0.9,
+          "reason_codes": [
+            "OR_RISING"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        }
+      ],
+      "strongest_passport_horse": {
+        "horse": "Mirage d'Alene",
+        "rp_uid": "9055544",
+        "trainer": "Warren Greatrex",
+        "passport_strength_score": 3.6,
+        "reason_codes": [
+          "SETUP_RUN_CANDIDATE",
+          "STRONG_PLACE_PROFILE",
+          "HISTORICAL_MARKET_RESPECT"
+        ],
+        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
+      },
+      "strongest_intent_candidate": null,
+      "missing_data_warnings": [
+        "2 missing/unraced passport rows",
+        "No current-race intent feature rows available"
+      ],
+      "unraced_new_horse_warnings": [
+        {
+          "horse": "Mamucka",
+          "rp_uid": "10117351",
+          "trainer": "Olly Murphy",
+          "passport_strength_score": -1.0,
+          "reason_codes": [
+            "MISSING_PASSPORT"
+          ],
+          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
         },
         {
-          "horse": "Nakatomi",
-          "rp_uid": "6256643",
-          "trainer": "Alan Brown",
-          "passport_strength_score": 1.55,
+          "horse": "Shimla",
+          "rp_uid": "10117350",
+          "trainer": "T Ellis",
+          "passport_strength_score": -1.0,
+          "reason_codes": [
+            "MISSING_PASSPORT"
+          ],
+          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
+        }
+      ]
+    },
+    {
+      "race_date": "2026-12-13",
+      "course": "Carlisle",
+      "off_time": "2026-12-13T13:02:00",
+      "race_id": "932820",
+      "race_title": "Pertemps Network Handicap Hurdle (Pertemps Hurdle Series Qualifier) (GBB Race)",
+      "runner_count": 10,
+      "passport_coverage": 10,
+      "champion_feature_coverage": 1,
+      "intent_feature_coverage": 0,
+      "top_3_by_champion_read_availability": [
+        {
+          "horse": "Smugglers Haven",
+          "rp_uid": "5007855",
+          "trainer": "Mrs Sara V Bradstock",
+          "passport_strength_score": 0.0,
+          "reason_codes": [
+            "UNEXPOSED_PROFILE"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        }
+      ],
+      "strongest_passport_horse": {
+        "horse": "Sanilam",
+        "rp_uid": "7227187",
+        "trainer": "Sandy Thomson",
+        "passport_strength_score": 2.4,
+        "reason_codes": [
+          "OR_RISING"
+        ],
+        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
+      },
+      "strongest_intent_candidate": null,
+      "missing_data_warnings": [
+        "No current-race intent feature rows available"
+      ],
+      "unraced_new_horse_warnings": []
+    },
+    {
+      "race_date": "2026-12-13",
+      "course": "Navan",
+      "off_time": "2026-12-13T13:10:00",
+      "race_id": "935319",
+      "race_title": "Irish Stallion Farms EBF Handicap Hurdle",
+      "runner_count": 14,
+      "passport_coverage": 14,
+      "champion_feature_coverage": 4,
+      "intent_feature_coverage": 0,
+      "top_3_by_champion_read_availability": [
+        {
+          "horse": "Private Policy",
+          "rp_uid": "4217527",
+          "trainer": "Nigel Thomas Slevin",
+          "passport_strength_score": 1.85,
           "reason_codes": [
             "JOCKEY_CONTINUITY",
             "OR_RISING"
@@ -2034,9 +1514,19 @@
           "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
         },
         {
-          "horse": "We've Got This",
-          "rp_uid": "5845677",
-          "trainer": "Ivan Furtado",
+          "horse": "Spellacy's Cross",
+          "rp_uid": "4938766",
+          "trainer": "James M Barcoe",
+          "passport_strength_score": 1.4,
+          "reason_codes": [
+            "OR_RISING"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        },
+        {
+          "horse": "Gunnery Sergeant",
+          "rp_uid": "5727947",
+          "trainer": "Gordon Elliott",
           "passport_strength_score": 1.3,
           "reason_codes": [
             "SETUP_RUN_CANDIDATE",
@@ -2046,407 +1536,9 @@
         }
       ],
       "strongest_passport_horse": {
-        "horse": "Keats House",
-        "rp_uid": "6215508",
-        "trainer": "Michael & David Easterby",
-        "passport_strength_score": 1.7817,
-        "reason_codes": [
-          "OR_FALLING"
-        ],
-        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
-      },
-      "strongest_intent_candidate": null,
-      "missing_data_warnings": [
-        "No current-race intent feature rows available"
-      ],
-      "unraced_new_horse_warnings": []
-    },
-    {
-      "race_date": "2026-12-11",
-      "course": "Dundalk (AW)",
-      "off_time": "2026-12-11T18:45:00",
-      "race_id": "935254",
-      "race_title": "Irish Stallion Farms EBF Median Auction Fillies Maiden",
-      "runner_count": 14,
-      "passport_coverage": 10,
-      "champion_feature_coverage": 0,
-      "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [],
-      "strongest_passport_horse": {
-        "horse": "Shenata",
-        "rp_uid": "9499146",
-        "trainer": "J P Murtagh",
-        "passport_strength_score": 1.35,
-        "reason_codes": [
-          "JOCKEY_CONTINUITY",
-          "STRONG_PLACE_PROFILE"
-        ],
-        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
-      },
-      "strongest_intent_candidate": null,
-      "missing_data_warnings": [
-        "4 missing/unraced passport rows",
-        "No current-race intent feature rows available"
-      ],
-      "unraced_new_horse_warnings": [
-        {
-          "horse": "Amorcito",
-          "rp_uid": "9796158",
-          "trainer": "Gavin Cromwell",
-          "passport_strength_score": -1.0,
-          "reason_codes": [
-            "MISSING_PASSPORT"
-          ],
-          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
-        },
-        {
-          "horse": "Recanati",
-          "rp_uid": "10117338",
-          "trainer": "Miss Natalia Lupini",
-          "passport_strength_score": -1.0,
-          "reason_codes": [
-            "MISSING_PASSPORT"
-          ],
-          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
-        },
-        {
-          "horse": "Court Date",
-          "rp_uid": "10117337",
-          "trainer": "Andrew Slattery",
-          "passport_strength_score": -1.0,
-          "reason_codes": [
-            "MISSING_PASSPORT"
-          ],
-          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
-        },
-        {
-          "horse": "Liverpool Girl",
-          "rp_uid": "9946363",
-          "trainer": "Derek McCormack",
-          "passport_strength_score": -1.0,
-          "reason_codes": [
-            "MISSING_PASSPORT"
-          ],
-          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
-        }
-      ]
-    },
-    {
-      "race_date": "2026-12-11",
-      "course": "Meydan",
-      "off_time": "2026-12-11T18:45:00",
-      "race_id": "935360",
-      "race_title": "Dubai Traders Market (Division 2) (Handicap) (Turf)",
-      "runner_count": 18,
-      "passport_coverage": 18,
-      "champion_feature_coverage": 5,
-      "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [
-        {
-          "horse": "Zubaru",
-          "rp_uid": "6635764",
-          "trainer": "George Scott",
-          "passport_strength_score": 3.2,
-          "reason_codes": [
-            "STRONG_PLACE_PROFILE",
-            "HISTORICAL_MARKET_RESPECT",
-            "OR_RISING"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        },
-        {
-          "horse": "Zarathos",
-          "rp_uid": "6657550",
-          "trainer": "Dylan Cunha",
-          "passport_strength_score": 2.8,
-          "reason_codes": [
-            "STRONG_PLACE_PROFILE",
-            "OR_RISING"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        },
-        {
-          "horse": "Northcliff",
-          "rp_uid": "4076451",
-          "trainer": "Jane Chapple-Hyam",
-          "passport_strength_score": 2.4246,
-          "reason_codes": [
-            "OR_FALLING",
-            "HIDDEN_SPEED_VALUE"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        }
-      ],
-      "strongest_passport_horse": {
-        "horse": "Marcellinus",
-        "rp_uid": "7713431",
-        "trainer": "Bhupat Seemar",
-        "passport_strength_score": 3.7,
-        "reason_codes": [
-          "STRONG_PLACE_PROFILE",
-          "HISTORICAL_MARKET_RESPECT",
-          "OR_RISING"
-        ],
-        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
-      },
-      "strongest_intent_candidate": null,
-      "missing_data_warnings": [
-        "No current-race intent feature rows available"
-      ],
-      "unraced_new_horse_warnings": []
-    },
-    {
-      "race_date": "2026-12-11",
-      "course": "Southwell (AW)",
-      "off_time": "2026-12-11T19:00:00",
-      "race_id": "932973",
-      "race_title": "AWC Finals Day At Newcastle 26th March EBF Fillies' Novice Stakes (GBB Race)",
-      "runner_count": 9,
-      "passport_coverage": 5,
-      "champion_feature_coverage": 0,
-      "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [],
-      "strongest_passport_horse": {
-        "horse": "Ruby Sands",
-        "rp_uid": "8881319",
-        "trainer": "Ollie Sangster",
-        "passport_strength_score": 2.55,
-        "reason_codes": [
-          "UNEXPOSED_PROFILE",
-          "STRONG_PLACE_PROFILE"
-        ],
-        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
-      },
-      "strongest_intent_candidate": null,
-      "missing_data_warnings": [
-        "4 missing/unraced passport rows",
-        "No current-race intent feature rows available"
-      ],
-      "unraced_new_horse_warnings": [
-        {
-          "horse": "Lady Franklin",
-          "rp_uid": "10117152",
-          "trainer": "Roger Varian",
-          "passport_strength_score": -1.0,
-          "reason_codes": [
-            "MISSING_PASSPORT"
-          ],
-          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
-        },
-        {
-          "horse": "Azayna",
-          "rp_uid": "10116202",
-          "trainer": "Owen Burrows",
-          "passport_strength_score": -1.0,
-          "reason_codes": [
-            "MISSING_PASSPORT"
-          ],
-          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
-        },
-        {
-          "horse": "Florist",
-          "rp_uid": "10116810",
-          "trainer": "Ed Walker",
-          "passport_strength_score": -1.0,
-          "reason_codes": [
-            "MISSING_PASSPORT"
-          ],
-          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
-        },
-        {
-          "horse": "Monk Fryston",
-          "rp_uid": "10116960",
-          "trainer": "Ivan Furtado",
-          "passport_strength_score": -1.0,
-          "reason_codes": [
-            "MISSING_PASSPORT"
-          ],
-          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
-        }
-      ]
-    },
-    {
-      "race_date": "2026-12-11",
-      "course": "Dundalk (AW)",
-      "off_time": "2026-12-11T19:15:00",
-      "race_id": "935255",
-      "race_title": "Kilmardinney Inn Maiden",
-      "runner_count": 13,
-      "passport_coverage": 11,
-      "champion_feature_coverage": 2,
-      "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [
-        {
-          "horse": "Jackandthefox",
-          "rp_uid": "4650595",
-          "trainer": "Miss Jennifer Anne Lynch",
-          "passport_strength_score": 1.9,
-          "reason_codes": [
-            "OR_FALLING"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        },
-        {
-          "horse": "Alandownunder",
-          "rp_uid": "8089279",
-          "trainer": "Kieran P Cotter",
-          "passport_strength_score": 0.45,
-          "reason_codes": [
-            "SETUP_RUN_CANDIDATE",
-            "OR_FALLING",
-            "HIDDEN_SPEED_VALUE"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        }
-      ],
-      "strongest_passport_horse": {
-        "horse": "Jackandthefox",
-        "rp_uid": "4650595",
-        "trainer": "Miss Jennifer Anne Lynch",
-        "passport_strength_score": 1.9,
-        "reason_codes": [
-          "OR_FALLING"
-        ],
-        "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-      },
-      "strongest_intent_candidate": null,
-      "missing_data_warnings": [
-        "2 missing/unraced passport rows",
-        "No current-race intent feature rows available"
-      ],
-      "unraced_new_horse_warnings": [
-        {
-          "horse": "Cleasai",
-          "rp_uid": "10117339",
-          "trainer": "Richard John O'Brien",
-          "passport_strength_score": -1.0,
-          "reason_codes": [
-            "MISSING_PASSPORT"
-          ],
-          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
-        },
-        {
-          "horse": "Inishmot Duke",
-          "rp_uid": "10117340",
-          "trainer": "T G McCourt",
-          "passport_strength_score": -1.0,
-          "reason_codes": [
-            "MISSING_PASSPORT"
-          ],
-          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
-        }
-      ]
-    },
-    {
-      "race_date": "2026-12-11",
-      "course": "Southwell (AW)",
-      "off_time": "2026-12-11T19:30:00",
-      "race_id": "932976",
-      "race_title": "AWC Season 14 Has Begun Handicap",
-      "runner_count": 11,
-      "passport_coverage": 11,
-      "champion_feature_coverage": 4,
-      "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [
-        {
-          "horse": "Pietro",
-          "rp_uid": "5884249",
-          "trainer": "James Fanshawe",
-          "passport_strength_score": 2.95,
-          "reason_codes": [
-            "STRONG_PLACE_PROFILE",
-            "OR_FALLING"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        },
-        {
-          "horse": "Eligible",
-          "rp_uid": "2140735",
-          "trainer": "Michael & David Easterby",
-          "passport_strength_score": 2.7213,
-          "reason_codes": [
-            "SETUP_RUN_CANDIDATE",
-            "OR_FALLING"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        },
-        {
-          "horse": "Royal County Glory",
-          "rp_uid": "7926357",
-          "trainer": "Jack Jones",
-          "passport_strength_score": 2.5054,
-          "reason_codes": [
-            "JOCKEY_CONTINUITY",
-            "OR_RISING"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        }
-      ],
-      "strongest_passport_horse": {
-        "horse": "Pietro",
-        "rp_uid": "5884249",
-        "trainer": "James Fanshawe",
-        "passport_strength_score": 2.95,
-        "reason_codes": [
-          "STRONG_PLACE_PROFILE",
-          "OR_FALLING"
-        ],
-        "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-      },
-      "strongest_intent_candidate": null,
-      "missing_data_warnings": [
-        "No current-race intent feature rows available"
-      ],
-      "unraced_new_horse_warnings": []
-    },
-    {
-      "race_date": "2026-12-11",
-      "course": "Dundalk (AW)",
-      "off_time": "2026-12-11T19:45:00",
-      "race_id": "935256",
-      "race_title": "Ampion Electrical & Solar Apprentice Handicap",
-      "runner_count": 16,
-      "passport_coverage": 16,
-      "champion_feature_coverage": 6,
-      "intent_feature_coverage": 0,
-      "top_3_by_champion_read_availability": [
-        {
-          "horse": "Jasmine Affanalis",
-          "rp_uid": "6855105",
-          "trainer": "David Marnane",
-          "passport_strength_score": 1.85,
-          "reason_codes": [
-            "JOCKEY_CONTINUITY",
-            "OR_RISING"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        },
-        {
-          "horse": "Exceeding",
-          "rp_uid": "5403080",
-          "trainer": "Andrew Slattery",
-          "passport_strength_score": 1.85,
-          "reason_codes": [
-            "JOCKEY_CONTINUITY",
-            "OR_RISING"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        },
-        {
-          "horse": "Enthusiastically",
-          "rp_uid": "7400084",
-          "trainer": "Jamie Heavey",
-          "passport_strength_score": 1.2,
-          "reason_codes": [
-            "OR_RISING"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        }
-      ],
-      "strongest_passport_horse": {
-        "horse": "Jasmine Affanalis",
-        "rp_uid": "6855105",
-        "trainer": "David Marnane",
+        "horse": "Private Policy",
+        "rp_uid": "4217527",
+        "trainer": "Nigel Thomas Slevin",
         "passport_strength_score": 1.85,
         "reason_codes": [
           "JOCKEY_CONTINUITY",
@@ -2461,53 +1553,169 @@
       "unraced_new_horse_warnings": []
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Southwell (AW)",
-      "off_time": "2026-12-11T20:00:00",
-      "race_id": "932977",
-      "race_title": "AW Trials Day - Lingfield 2nd Jan 2027 Handicap",
-      "runner_count": 4,
-      "passport_coverage": 4,
+      "race_date": "2026-12-13",
+      "course": "Wincanton",
+      "off_time": "2026-12-13T13:18:00",
+      "race_id": "933678",
+      "race_title": "Chiropractic Heigh Pain, Neigh Gain Maiden Hurdle (GBB Race)",
+      "runner_count": 13,
+      "passport_coverage": 13,
       "champion_feature_coverage": 2,
       "intent_feature_coverage": 0,
       "top_3_by_champion_read_availability": [
         {
-          "horse": "Arishka's Dream",
-          "rp_uid": "8313817",
-          "trainer": "Michael Appleby",
-          "passport_strength_score": 3.75,
+          "horse": "The Green Mile",
+          "rp_uid": "6446585",
+          "trainer": "Neil Mulholland",
+          "passport_strength_score": 1.85,
           "reason_codes": [
-            "CASH_RUN_CANDIDATE",
+            "JOCKEY_CONTINUITY",
+            "OR_RISING"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        },
+        {
+          "horse": "Criminal",
+          "rp_uid": "7390849",
+          "trainer": "Fergal O'Brien",
+          "passport_strength_score": 1.15,
+          "reason_codes": [
+            "JOCKEY_CONTINUITY",
+            "OR_RISING"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        }
+      ],
+      "strongest_passport_horse": {
+        "horse": "Graceful Glance",
+        "rp_uid": "8313808",
+        "trainer": "Jane Williams",
+        "passport_strength_score": 2.95,
+        "reason_codes": [
+          "JOCKEY_CONTINUITY",
+          "STRONG_PLACE_PROFILE",
+          "HISTORICAL_MARKET_RESPECT"
+        ],
+        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
+      },
+      "strongest_intent_candidate": null,
+      "missing_data_warnings": [
+        "No current-race intent feature rows available"
+      ],
+      "unraced_new_horse_warnings": []
+    },
+    {
+      "race_date": "2026-12-13",
+      "course": "Southwell",
+      "off_time": "2026-12-13T13:25:00",
+      "race_id": "932828",
+      "race_title": "New Years Family Race Day Mares' Maiden Hurdle (GBB Race)",
+      "runner_count": 10,
+      "passport_coverage": 10,
+      "champion_feature_coverage": 0,
+      "intent_feature_coverage": 0,
+      "top_3_by_champion_read_availability": [],
+      "strongest_passport_horse": {
+        "horse": "Sapphos Word",
+        "rp_uid": "7238155",
+        "trainer": "Jamie Snowden",
+        "passport_strength_score": 3.575,
+        "reason_codes": [
+          "STRONG_PLACE_PROFILE",
+          "HISTORICAL_MARKET_RESPECT"
+        ],
+        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
+      },
+      "strongest_intent_candidate": null,
+      "missing_data_warnings": [
+        "No current-race intent feature rows available"
+      ],
+      "unraced_new_horse_warnings": []
+    },
+    {
+      "race_date": "2026-12-13",
+      "course": "Carlisle",
+      "off_time": "2026-12-13T13:33:00",
+      "race_id": "932823",
+      "race_title": "John Budden Memorial Handicap Chase (Go North One Man Series Qualifier) (GBB Race)",
+      "runner_count": 7,
+      "passport_coverage": 7,
+      "champion_feature_coverage": 0,
+      "intent_feature_coverage": 0,
+      "top_3_by_champion_read_availability": [],
+      "strongest_passport_horse": {
+        "horse": "Kazar Forez",
+        "rp_uid": "5738008",
+        "trainer": "Micky Hammond & Becky Smith",
+        "passport_strength_score": 3.9,
+        "reason_codes": [
+          "STRONG_PLACE_PROFILE",
+          "OR_RISING"
+        ],
+        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
+      },
+      "strongest_intent_candidate": null,
+      "missing_data_warnings": [
+        "No current-race intent feature rows available"
+      ],
+      "unraced_new_horse_warnings": []
+    },
+    {
+      "race_date": "2026-12-13",
+      "course": "Navan",
+      "off_time": "2026-12-13T13:42:00",
+      "race_id": "935320",
+      "race_title": "Irish Stallion Farms EBF Handicap Chase",
+      "runner_count": 10,
+      "passport_coverage": 10,
+      "champion_feature_coverage": 3,
+      "intent_feature_coverage": 0,
+      "top_3_by_champion_read_availability": [
+        {
+          "horse": "Stoneyford Lady",
+          "rp_uid": "5521391",
+          "trainer": "Henry De Bromhead",
+          "passport_strength_score": 2.5,
+          "reason_codes": [
             "SETUP_RUN_CANDIDATE",
             "STRONG_PLACE_PROFILE",
-            "HISTORICAL_MARKET_RESPECT",
             "OR_FALLING",
             "HIDDEN_SPEED_VALUE"
           ],
           "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
         },
         {
-          "horse": "Come On Over",
-          "rp_uid": "7613493",
-          "trainer": "David O'Meara",
-          "passport_strength_score": 0.5,
+          "horse": "Piccolo Player",
+          "rp_uid": "8335365",
+          "trainer": "John Patrick Ryan",
+          "passport_strength_score": 1.65,
           "reason_codes": [
             "SETUP_RUN_CANDIDATE",
-            "OR_FALLING"
+            "OR_RISING"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        },
+        {
+          "horse": "Oh Janey",
+          "rp_uid": "5845770",
+          "trainer": "S R B Crawford",
+          "passport_strength_score": 1.6,
+          "reason_codes": [
+            "SETUP_RUN_CANDIDATE",
+            "OR_FALLING",
+            "HIDDEN_SPEED_VALUE"
           ],
           "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
         }
       ],
       "strongest_passport_horse": {
-        "horse": "Arishka's Dream",
-        "rp_uid": "8313817",
-        "trainer": "Michael Appleby",
-        "passport_strength_score": 3.75,
+        "horse": "Stoneyford Lady",
+        "rp_uid": "5521391",
+        "trainer": "Henry De Bromhead",
+        "passport_strength_score": 2.5,
         "reason_codes": [
-          "CASH_RUN_CANDIDATE",
           "SETUP_RUN_CANDIDATE",
           "STRONG_PLACE_PROFILE",
-          "HISTORICAL_MARKET_RESPECT",
           "OR_FALLING",
           "HIDDEN_SPEED_VALUE"
         ],
@@ -2520,21 +1728,78 @@
       "unraced_new_horse_warnings": []
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Dundalk (AW)",
-      "off_time": "2026-12-11T20:15:00",
-      "race_id": "935257",
-      "race_title": "Happy Christmas From All At Dundalk Stadium Handicap",
-      "runner_count": 17,
-      "passport_coverage": 17,
-      "champion_feature_coverage": 10,
+      "race_date": "2026-12-13",
+      "course": "Wincanton",
+      "off_time": "2026-12-13T13:51:00",
+      "race_id": "933680",
+      "race_title": "Thatchers Gold Handicap Hurdle",
+      "runner_count": 7,
+      "passport_coverage": 7,
+      "champion_feature_coverage": 2,
       "intent_feature_coverage": 0,
       "top_3_by_champion_read_availability": [
         {
-          "horse": "Deed Pole",
-          "rp_uid": "4672807",
-          "trainer": "Terence O'Brien",
-          "passport_strength_score": 1.7,
+          "horse": "Taritino",
+          "rp_uid": "4274094",
+          "trainer": "Joe Tickle",
+          "passport_strength_score": 3.45,
+          "reason_codes": [
+            "JOCKEY_CONTINUITY",
+            "SETUP_RUN_CANDIDATE",
+            "STRONG_PLACE_PROFILE",
+            "HISTORICAL_MARKET_RESPECT",
+            "OR_FALLING"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        },
+        {
+          "horse": "Modern Style",
+          "rp_uid": "7431628",
+          "trainer": "Nigel Hawke",
+          "passport_strength_score": 2.3,
+          "reason_codes": [
+            "JOCKEY_CONTINUITY",
+            "STRONG_PLACE_PROFILE"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        }
+      ],
+      "strongest_passport_horse": {
+        "horse": "Taritino",
+        "rp_uid": "4274094",
+        "trainer": "Joe Tickle",
+        "passport_strength_score": 3.45,
+        "reason_codes": [
+          "JOCKEY_CONTINUITY",
+          "SETUP_RUN_CANDIDATE",
+          "STRONG_PLACE_PROFILE",
+          "HISTORICAL_MARKET_RESPECT",
+          "OR_FALLING"
+        ],
+        "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+      },
+      "strongest_intent_candidate": null,
+      "missing_data_warnings": [
+        "No current-race intent feature rows available"
+      ],
+      "unraced_new_horse_warnings": []
+    },
+    {
+      "race_date": "2026-12-13",
+      "course": "Southwell",
+      "off_time": "2026-12-13T13:59:00",
+      "race_id": "932833",
+      "race_title": "Book The Bistro In Sherwoods Restaurant Handicap Hurdle",
+      "runner_count": 12,
+      "passport_coverage": 12,
+      "champion_feature_coverage": 2,
+      "intent_feature_coverage": 0,
+      "top_3_by_champion_read_availability": [
+        {
+          "horse": "Avatar Jet",
+          "rp_uid": "5198189",
+          "trainer": "Declan Carroll",
+          "passport_strength_score": 2.5,
           "reason_codes": [
             "STRONG_PLACE_PROFILE",
             "OR_RISING"
@@ -2542,34 +1807,22 @@
           "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
         },
         {
-          "horse": "Cherry Hill Girl",
-          "rp_uid": "7816051",
-          "trainer": "Andrew Slattery",
-          "passport_strength_score": 1.35,
+          "horse": "Hijo De La Luna",
+          "rp_uid": "4967852",
+          "trainer": "Simon West",
+          "passport_strength_score": 1.85,
           "reason_codes": [
-            "OR_FALLING"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        },
-        {
-          "horse": "Nita",
-          "rp_uid": "7436297",
-          "trainer": "G A Kingston",
-          "passport_strength_score": 1.15,
-          "reason_codes": [
-            "JOCKEY_CONTINUITY",
             "SETUP_RUN_CANDIDATE",
-            "OR_FALLING",
-            "HIDDEN_SPEED_VALUE"
+            "OR_RISING"
           ],
           "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
         }
       ],
       "strongest_passport_horse": {
-        "horse": "Dancing Steve",
-        "rp_uid": "58958882",
-        "trainer": "Adrian McGuinness",
-        "passport_strength_score": 2.4916,
+        "horse": "Castle Quarter",
+        "rp_uid": "2176194",
+        "trainer": "Neil Mulholland",
+        "passport_strength_score": 2.9634,
         "reason_codes": [
           "SETUP_RUN_CANDIDATE",
           "OR_RISING"
@@ -2583,45 +1836,32 @@
       "unraced_new_horse_warnings": []
     },
     {
-      "race_date": "2026-12-11",
-      "course": "Southwell (AW)",
-      "off_time": "2026-12-11T20:30:00",
-      "race_id": "932980",
-      "race_title": "Southwell Racecourse Handicap",
-      "runner_count": 11,
-      "passport_coverage": 11,
-      "champion_feature_coverage": 7,
+      "race_date": "2026-12-13",
+      "course": "Carlisle",
+      "off_time": "2026-12-13T14:08:00",
+      "race_id": "932825",
+      "race_title": "PricedUp Boosted Prices Daily Handicap Hurdle (Go North Cab On Target Series Qualifier)",
+      "runner_count": 12,
+      "passport_coverage": 12,
+      "champion_feature_coverage": 2,
       "intent_feature_coverage": 0,
       "top_3_by_champion_read_availability": [
         {
-          "horse": "First Encounter",
-          "rp_uid": "5102069",
-          "trainer": "John Gallagher",
-          "passport_strength_score": 2.8,
+          "horse": "Rickety Gate",
+          "rp_uid": "3065948",
+          "trainer": "Nicky Richards",
+          "passport_strength_score": 1.3,
           "reason_codes": [
-            "JOCKEY_CONTINUITY",
-            "STRONG_PLACE_PROFILE",
-            "HISTORICAL_MARKET_RESPECT",
+            "SETUP_RUN_CANDIDATE",
             "OR_FALLING"
           ],
           "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
         },
         {
-          "horse": "Glorious Kitty",
-          "rp_uid": "5900738",
-          "trainer": "Michael & David Easterby",
-          "passport_strength_score": 2.5,
-          "reason_codes": [
-            "STRONG_PLACE_PROFILE",
-            "OR_RISING"
-          ],
-          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
-        },
-        {
-          "horse": "Newsreader",
-          "rp_uid": "5102057",
-          "trainer": "Tony Carroll",
-          "passport_strength_score": 1.3,
+          "horse": "Jack Dempsey",
+          "rp_uid": "6710698",
+          "trainer": "Ian Duncan",
+          "passport_strength_score": 0.5,
           "reason_codes": [
             "SETUP_RUN_CANDIDATE",
             "OR_FALLING"
@@ -2630,14 +1870,469 @@
         }
       ],
       "strongest_passport_horse": {
-        "horse": "First Encounter",
-        "rp_uid": "5102069",
-        "trainer": "John Gallagher",
-        "passport_strength_score": 2.8,
+        "horse": "Bunker Bay",
+        "rp_uid": "3801053",
+        "trainer": "Micky Hammond & Becky Smith",
+        "passport_strength_score": 3.5454,
         "reason_codes": [
           "JOCKEY_CONTINUITY",
-          "STRONG_PLACE_PROFILE",
           "HISTORICAL_MARKET_RESPECT",
+          "OR_RISING"
+        ],
+        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
+      },
+      "strongest_intent_candidate": null,
+      "missing_data_warnings": [
+        "No current-race intent feature rows available"
+      ],
+      "unraced_new_horse_warnings": []
+    },
+    {
+      "race_date": "2026-12-13",
+      "course": "Navan",
+      "off_time": "2026-12-13T14:17:00",
+      "race_id": "935321",
+      "race_title": "Irish Stallion Farms EBF Handicap Chase",
+      "runner_count": 17,
+      "passport_coverage": 17,
+      "champion_feature_coverage": 3,
+      "intent_feature_coverage": 0,
+      "top_3_by_champion_read_availability": [
+        {
+          "horse": "Bridie's Beau",
+          "rp_uid": "5587083",
+          "trainer": "Gavin Cromwell",
+          "passport_strength_score": 1.85,
+          "reason_codes": [
+            "SETUP_RUN_CANDIDATE",
+            "OR_RISING"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        },
+        {
+          "horse": "Must Go Now",
+          "rp_uid": "4628849",
+          "trainer": "Edward Cawley",
+          "passport_strength_score": 0.9,
+          "reason_codes": [
+            "SETUP_RUN_CANDIDATE",
+            "OR_FALLING",
+            "HIDDEN_SPEED_VALUE"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        },
+        {
+          "horse": "Prince Palace",
+          "rp_uid": "4908760",
+          "trainer": "P J Rothwell",
+          "passport_strength_score": 0.5,
+          "reason_codes": [
+            "SETUP_RUN_CANDIDATE"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        }
+      ],
+      "strongest_passport_horse": {
+        "horse": "Jupiter Du Gite",
+        "rp_uid": "4743593",
+        "trainer": "T Hogan",
+        "passport_strength_score": 2.4554,
+        "reason_codes": [
+          "JOCKEY_CONTINUITY",
+          "OR_RISING"
+        ],
+        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
+      },
+      "strongest_intent_candidate": null,
+      "missing_data_warnings": [
+        "No current-race intent feature rows available"
+      ],
+      "unraced_new_horse_warnings": []
+    },
+    {
+      "race_date": "2026-12-13",
+      "course": "Wincanton",
+      "off_time": "2026-12-13T14:26:00",
+      "race_id": "933681",
+      "race_title": "South West Tyres Bruton Cup Handicap Hurdle (Challenger Two Mile Hurdle Series Qualifier)",
+      "runner_count": 7,
+      "passport_coverage": 7,
+      "champion_feature_coverage": 0,
+      "intent_feature_coverage": 0,
+      "top_3_by_champion_read_availability": [],
+      "strongest_passport_horse": {
+        "horse": "Knight Templar",
+        "rp_uid": "5186078",
+        "trainer": "Robert Stephens",
+        "passport_strength_score": 2.25,
+        "reason_codes": [
+          "JOCKEY_CONTINUITY",
+          "SETUP_RUN_CANDIDATE",
+          "STRONG_PLACE_PROFILE",
+          "OR_FALLING"
+        ],
+        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
+      },
+      "strongest_intent_candidate": null,
+      "missing_data_warnings": [
+        "No current-race intent feature rows available"
+      ],
+      "unraced_new_horse_warnings": []
+    },
+    {
+      "race_date": "2026-12-13",
+      "course": "Southwell",
+      "off_time": "2026-12-13T14:34:00",
+      "race_id": "932832",
+      "race_title": "Southwell Racecourse Hospitality And Sponsorship Novices' Limited Handicap Hurdle",
+      "runner_count": 7,
+      "passport_coverage": 7,
+      "champion_feature_coverage": 1,
+      "intent_feature_coverage": 0,
+      "top_3_by_champion_read_availability": [
+        {
+          "horse": "Eyeeye",
+          "rp_uid": "4350732",
+          "trainer": "Clare Ellam",
+          "passport_strength_score": 1.15,
+          "reason_codes": [
+            "JOCKEY_CONTINUITY",
+            "SETUP_RUN_CANDIDATE",
+            "OR_FALLING"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        }
+      ],
+      "strongest_passport_horse": {
+        "horse": "Ballela Blaze",
+        "rp_uid": "4910541",
+        "trainer": "Thomas Gallagher",
+        "passport_strength_score": 1.5888,
+        "reason_codes": [
+          "JOCKEY_CONTINUITY",
+          "OR_FALLING"
+        ],
+        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
+      },
+      "strongest_intent_candidate": null,
+      "missing_data_warnings": [
+        "No current-race intent feature rows available"
+      ],
+      "unraced_new_horse_warnings": []
+    },
+    {
+      "race_date": "2026-12-13",
+      "course": "Carlisle",
+      "off_time": "2026-12-13T14:43:00",
+      "race_id": "932824",
+      "race_title": "PricedUp Bog From 10am Handicap Chase (Go North Red Rum Series Qualifier)",
+      "runner_count": 12,
+      "passport_coverage": 12,
+      "champion_feature_coverage": 2,
+      "intent_feature_coverage": 0,
+      "top_3_by_champion_read_availability": [
+        {
+          "horse": "No Regrets",
+          "rp_uid": "2615863",
+          "trainer": "Nicky Richards",
+          "passport_strength_score": 1.6,
+          "reason_codes": [
+            "OR_RISING"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        },
+        {
+          "horse": "Wasdell Dundalk",
+          "rp_uid": "2657518",
+          "trainer": "Lisa Harrison",
+          "passport_strength_score": 0.9,
+          "reason_codes": [
+            "SETUP_RUN_CANDIDATE",
+            "OR_FALLING",
+            "HIDDEN_SPEED_VALUE"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        }
+      ],
+      "strongest_passport_horse": {
+        "horse": "Ballin Bay",
+        "rp_uid": "4743589",
+        "trainer": "Rebecca Menzies",
+        "passport_strength_score": 2.85,
+        "reason_codes": [
+          "SETUP_RUN_CANDIDATE",
+          "STRONG_PLACE_PROFILE",
+          "OR_RISING"
+        ],
+        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
+      },
+      "strongest_intent_candidate": null,
+      "missing_data_warnings": [
+        "No current-race intent feature rows available"
+      ],
+      "unraced_new_horse_warnings": []
+    },
+    {
+      "race_date": "2026-12-13",
+      "course": "Navan",
+      "off_time": "2026-12-13T14:52:00",
+      "race_id": "935322",
+      "race_title": "Irish Stallion Farms EBF Handicap Chase",
+      "runner_count": 13,
+      "passport_coverage": 13,
+      "champion_feature_coverage": 3,
+      "intent_feature_coverage": 0,
+      "top_3_by_champion_read_availability": [
+        {
+          "horse": "Born Bright",
+          "rp_uid": "5574496",
+          "trainer": "Ms Claire O'Connell",
+          "passport_strength_score": 2.55,
+          "reason_codes": [
+            "JOCKEY_CONTINUITY",
+            "SETUP_RUN_CANDIDATE",
+            "STRONG_PLACE_PROFILE",
+            "OR_FALLING"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        },
+        {
+          "horse": "Smallcraftwarning",
+          "rp_uid": "4440459",
+          "trainer": "John Patrick Ryan",
+          "passport_strength_score": 1.3,
+          "reason_codes": [
+            "OR_RISING"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        },
+        {
+          "horse": "Anodandawink",
+          "rp_uid": "7169836",
+          "trainer": "Ciaran Murphy",
+          "passport_strength_score": 0.65,
+          "reason_codes": [
+            "OR_FALLING"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        }
+      ],
+      "strongest_passport_horse": {
+        "horse": "Born Bright",
+        "rp_uid": "5574496",
+        "trainer": "Ms Claire O'Connell",
+        "passport_strength_score": 2.55,
+        "reason_codes": [
+          "JOCKEY_CONTINUITY",
+          "SETUP_RUN_CANDIDATE",
+          "STRONG_PLACE_PROFILE",
+          "OR_FALLING"
+        ],
+        "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+      },
+      "strongest_intent_candidate": null,
+      "missing_data_warnings": [
+        "No current-race intent feature rows available"
+      ],
+      "unraced_new_horse_warnings": []
+    },
+    {
+      "race_date": "2026-12-13",
+      "course": "Wincanton",
+      "off_time": "2026-12-13T15:01:00",
+      "race_id": "935191",
+      "race_title": "PricedUp Bet Mares' Handicap Hurdle",
+      "runner_count": 4,
+      "passport_coverage": 4,
+      "champion_feature_coverage": 0,
+      "intent_feature_coverage": 0,
+      "top_3_by_champion_read_availability": [],
+      "strongest_passport_horse": {
+        "horse": "Basilette",
+        "rp_uid": "4730073",
+        "trainer": "Seamus Mullins",
+        "passport_strength_score": 3.2499,
+        "reason_codes": [
+          "OR_RISING"
+        ],
+        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
+      },
+      "strongest_intent_candidate": null,
+      "missing_data_warnings": [
+        "No current-race intent feature rows available"
+      ],
+      "unraced_new_horse_warnings": []
+    },
+    {
+      "race_date": "2026-12-13",
+      "course": "Southwell",
+      "off_time": "2026-12-13T15:09:00",
+      "race_id": "932830",
+      "race_title": "Golf And Gallop At Southwell Golf Club Conditional Jockeys' Handicap Hurdle",
+      "runner_count": 11,
+      "passport_coverage": 11,
+      "champion_feature_coverage": 0,
+      "intent_feature_coverage": 0,
+      "top_3_by_champion_read_availability": [],
+      "strongest_passport_horse": {
+        "horse": "Glance Of Glory",
+        "rp_uid": "7426991",
+        "trainer": "Martin Keighley",
+        "passport_strength_score": 2.4,
+        "reason_codes": [
+          "SETUP_RUN_CANDIDATE"
+        ],
+        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
+      },
+      "strongest_intent_candidate": null,
+      "missing_data_warnings": [
+        "No current-race intent feature rows available"
+      ],
+      "unraced_new_horse_warnings": []
+    },
+    {
+      "race_date": "2026-12-13",
+      "course": "Carlisle",
+      "off_time": "2026-12-13T15:18:00",
+      "race_id": "932826",
+      "race_title": "Merry Christmas Mares' Open National Hunt Flat Race (Category 1 Elimination) (GBB Race)",
+      "runner_count": 11,
+      "passport_coverage": 6,
+      "champion_feature_coverage": 0,
+      "intent_feature_coverage": 0,
+      "top_3_by_champion_read_availability": [],
+      "strongest_passport_horse": {
+        "horse": "Jezebel Eyes",
+        "rp_uid": "8844484",
+        "trainer": "Sam Thomas",
+        "passport_strength_score": 4.55,
+        "reason_codes": [
+          "UNEXPOSED_PROFILE",
+          "STRONG_PLACE_PROFILE",
+          "HISTORICAL_MARKET_RESPECT"
+        ],
+        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
+      },
+      "strongest_intent_candidate": null,
+      "missing_data_warnings": [
+        "5 missing/unraced passport rows",
+        "No current-race intent feature rows available"
+      ],
+      "unraced_new_horse_warnings": [
+        {
+          "horse": "Watch Me Dance",
+          "rp_uid": "10117348",
+          "trainer": "Lucinda Hughes",
+          "passport_strength_score": -1.0,
+          "reason_codes": [
+            "MISSING_PASSPORT"
+          ],
+          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
+        },
+        {
+          "horse": "Braw Lass",
+          "rp_uid": "10117344",
+          "trainer": "N W Alexander",
+          "passport_strength_score": -1.0,
+          "reason_codes": [
+            "MISSING_PASSPORT"
+          ],
+          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
+        },
+        {
+          "horse": "Coulter's Candy",
+          "rp_uid": "10117345",
+          "trainer": "N W Alexander",
+          "passport_strength_score": -1.0,
+          "reason_codes": [
+            "MISSING_PASSPORT"
+          ],
+          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
+        },
+        {
+          "horse": "Sogann's Secret",
+          "rp_uid": "10117347",
+          "trainer": "John Dawson",
+          "passport_strength_score": -1.0,
+          "reason_codes": [
+            "MISSING_PASSPORT"
+          ],
+          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
+        },
+        {
+          "horse": "Lady Dynamo",
+          "rp_uid": "10117346",
+          "trainer": "Daragh Bourke",
+          "passport_strength_score": -1.0,
+          "reason_codes": [
+            "MISSING_PASSPORT"
+          ],
+          "missing_reason": "UNRACED_OR_NO_FORM_HISTORY_OR_NOT_IN_PASSPORT_BANK"
+        }
+      ]
+    },
+    {
+      "race_date": "2026-12-13",
+      "course": "Navan",
+      "off_time": "2026-12-13T15:27:00",
+      "race_id": "935323",
+      "race_title": "Irish Stallion Farms EBF Future Champions INH Flat Race (Listed Race)",
+      "runner_count": 7,
+      "passport_coverage": 7,
+      "champion_feature_coverage": 0,
+      "intent_feature_coverage": 0,
+      "top_3_by_champion_read_availability": [],
+      "strongest_passport_horse": {
+        "horse": "Heron Hill",
+        "rp_uid": "9014790",
+        "trainer": "Gavin Cromwell",
+        "passport_strength_score": 4.6,
+        "reason_codes": [
+          "STRONG_PLACE_PROFILE",
+          "HISTORICAL_MARKET_RESPECT"
+        ],
+        "missing_reason": "PASSPORT_FOUND_BUT_CHAMPION_FEATURES_INCOMPLETE"
+      },
+      "strongest_intent_candidate": null,
+      "missing_data_warnings": [
+        "No current-race intent feature rows available"
+      ],
+      "unraced_new_horse_warnings": []
+    },
+    {
+      "race_date": "2026-12-13",
+      "course": "Wincanton",
+      "off_time": "2026-12-13T15:36:00",
+      "race_id": "935190",
+      "race_title": "PricedUp Now With Best Odds Guaranteed Handicap Hurdle",
+      "runner_count": 5,
+      "passport_coverage": 5,
+      "champion_feature_coverage": 1,
+      "intent_feature_coverage": 0,
+      "top_3_by_champion_read_availability": [
+        {
+          "horse": "Watchoutitscookie",
+          "rp_uid": "4211321",
+          "trainer": "Nigel Hawke",
+          "passport_strength_score": 1.95,
+          "reason_codes": [
+            "JOCKEY_CONTINUITY",
+            "SETUP_RUN_CANDIDATE",
+            "STRONG_PLACE_PROFILE",
+            "OR_FALLING"
+          ],
+          "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
+        }
+      ],
+      "strongest_passport_horse": {
+        "horse": "Watchoutitscookie",
+        "rp_uid": "4211321",
+        "trainer": "Nigel Hawke",
+        "passport_strength_score": 1.95,
+        "reason_codes": [
+          "JOCKEY_CONTINUITY",
+          "SETUP_RUN_CANDIDATE",
+          "STRONG_PLACE_PROFILE",
           "OR_FALLING"
         ],
         "missing_reason": "INTENT_FEATURES_NOT_AVAILABLE_FOR_CURRENT_RACE"
@@ -2652,7 +2347,7 @@
   "rules": {
     "new_build_only": true,
     "official_final_card_only": true,
-    "official_final_card_path": "/mnt/c/Users/puror/velo-oracle-prime/data/racecards_2026_12_11_standard.json",
+    "official_final_card_path": "/mnt/c/Users/puror/velo-oracle-prime/data/racecards_2026_12_13_standard.json",
     "no_training": true,
     "no_live_engine": true,
     "old_live_velo_untouched": true,

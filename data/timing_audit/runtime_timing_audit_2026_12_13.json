@@ -1,0 +1,346 @@
+{
+  "date": "2026-12-13",
+  "commit_sha": "3c8e1d9b42fbcd5e0d9c3352b6dfb342527764f6",
+  "source": "rp_merged",
+  "total_runtime_sec": 69.1392,
+  "spotlight_runners_parsed": 282,
+  "pdf_intel_runners_attached": 282,
+  "stages": [
+    {
+      "stage": "preflight",
+      "duration_sec": 1.3416,
+      "races": 0,
+      "runners": 0,
+      "notes": ""
+    },
+    {
+      "stage": "racecard_load",
+      "duration_sec": 4.766,
+      "races": 35,
+      "runners": 0,
+      "notes": ""
+    },
+    {
+      "stage": "normalize",
+      "duration_sec": 0.2185,
+      "races": 35,
+      "runners": 395,
+      "notes": ""
+    },
+    {
+      "stage": "pdf_intel_preload",
+      "duration_sec": 1.3217,
+      "races": 4,
+      "runners": 0,
+      "notes": "4/4 courses with RP-merged data"
+    },
+    {
+      "stage": "persist",
+      "duration_sec": 60.9126,
+      "races": 27,
+      "runners": 282,
+      "notes": ""
+    },
+    {
+      "stage": "telegram",
+      "duration_sec": 0.0177,
+      "races": 0,
+      "runners": 0,
+      "notes": ""
+    },
+    {
+      "stage": "local_backup",
+      "duration_sec": 0.0195,
+      "races": 0,
+      "runners": 0,
+      "notes": ""
+    },
+    {
+      "stage": "runner_snapshots",
+      "duration_sec": 0.5415,
+      "races": 27,
+      "runners": 282,
+      "notes": ""
+    }
+  ],
+  "race_timings": [
+    {
+      "race_id": "932822",
+      "course": "Carlisle",
+      "off_time": "12.02",
+      "runners": 12,
+      "score_race_velo_prime_sec": 2.377,
+      "per_runner_avg_ms": 198.082,
+      "pdf_intel_attached_count": 12,
+      "spotlight_parsed_count": 12
+    },
+    {
+      "race_id": "932821",
+      "course": "Carlisle",
+      "off_time": "12.32",
+      "runners": 7,
+      "score_race_velo_prime_sec": 0.4003,
+      "per_runner_avg_ms": 57.193,
+      "pdf_intel_attached_count": 7,
+      "spotlight_parsed_count": 7
+    },
+    {
+      "race_id": "932820",
+      "course": "Carlisle",
+      "off_time": "1.02",
+      "runners": 10,
+      "score_race_velo_prime_sec": 0.5912,
+      "per_runner_avg_ms": 59.122,
+      "pdf_intel_attached_count": 10,
+      "spotlight_parsed_count": 10
+    },
+    {
+      "race_id": "932823",
+      "course": "Carlisle",
+      "off_time": "1.33",
+      "runners": 7,
+      "score_race_velo_prime_sec": 0.4026,
+      "per_runner_avg_ms": 57.516,
+      "pdf_intel_attached_count": 7,
+      "spotlight_parsed_count": 7
+    },
+    {
+      "race_id": "932825",
+      "course": "Carlisle",
+      "off_time": "2.08",
+      "runners": 12,
+      "score_race_velo_prime_sec": 0.7209,
+      "per_runner_avg_ms": 60.073,
+      "pdf_intel_attached_count": 12,
+      "spotlight_parsed_count": 12
+    },
+    {
+      "race_id": "932824",
+      "course": "Carlisle",
+      "off_time": "2.43",
+      "runners": 12,
+      "score_race_velo_prime_sec": 0.8352,
+      "per_runner_avg_ms": 69.6,
+      "pdf_intel_attached_count": 12,
+      "spotlight_parsed_count": 12
+    },
+    {
+      "race_id": "932826",
+      "course": "Carlisle",
+      "off_time": "3.18",
+      "runners": 11,
+      "score_race_velo_prime_sec": 0.7705,
+      "per_runner_avg_ms": 70.044,
+      "pdf_intel_attached_count": 11,
+      "spotlight_parsed_count": 11
+    },
+    {
+      "race_id": "935317",
+      "course": "Navan",
+      "off_time": "12.10",
+      "runners": 18,
+      "score_race_velo_prime_sec": 1.2881,
+      "per_runner_avg_ms": 71.56,
+      "pdf_intel_attached_count": 18,
+      "spotlight_parsed_count": 18
+    },
+    {
+      "race_id": "935318",
+      "course": "Navan",
+      "off_time": "12.40",
+      "runners": 24,
+      "score_race_velo_prime_sec": 1.9821,
+      "per_runner_avg_ms": 82.588,
+      "pdf_intel_attached_count": 24,
+      "spotlight_parsed_count": 24
+    },
+    {
+      "race_id": "935319",
+      "course": "Navan",
+      "off_time": "1.10",
+      "runners": 14,
+      "score_race_velo_prime_sec": 0.8712,
+      "per_runner_avg_ms": 62.232,
+      "pdf_intel_attached_count": 14,
+      "spotlight_parsed_count": 14
+    },
+    {
+      "race_id": "935320",
+      "course": "Navan",
+      "off_time": "1.42",
+      "runners": 10,
+      "score_race_velo_prime_sec": 0.6082,
+      "per_runner_avg_ms": 60.824,
+      "pdf_intel_attached_count": 10,
+      "spotlight_parsed_count": 10
+    },
+    {
+      "race_id": "935321",
+      "course": "Navan",
+      "off_time": "2.17",
+      "runners": 17,
+      "score_race_velo_prime_sec": 1.0724,
+      "per_runner_avg_ms": 63.08,
+      "pdf_intel_attached_count": 17,
+      "spotlight_parsed_count": 17
+    },
+    {
+      "race_id": "935322",
+      "course": "Navan",
+      "off_time": "2.52",
+      "runners": 13,
+      "score_race_velo_prime_sec": 0.7963,
+      "per_runner_avg_ms": 61.251,
+      "pdf_intel_attached_count": 13,
+      "spotlight_parsed_count": 13
+    },
+    {
+      "race_id": "935323",
+      "course": "Navan",
+      "off_time": "3.27",
+      "runners": 7,
+      "score_race_velo_prime_sec": 0.5764,
+      "per_runner_avg_ms": 82.344,
+      "pdf_intel_attached_count": 7,
+      "spotlight_parsed_count": 7
+    },
+    {
+      "race_id": "932827",
+      "course": "Southwell",
+      "off_time": "11.55",
+      "runners": 6,
+      "score_race_velo_prime_sec": 0.5179,
+      "per_runner_avg_ms": 86.319,
+      "pdf_intel_attached_count": 6,
+      "spotlight_parsed_count": 6
+    },
+    {
+      "race_id": "932831",
+      "course": "Southwell",
+      "off_time": "12.25",
+      "runners": 6,
+      "score_race_velo_prime_sec": 0.3766,
+      "per_runner_avg_ms": 62.764,
+      "pdf_intel_attached_count": 6,
+      "spotlight_parsed_count": 6
+    },
+    {
+      "race_id": "932829",
+      "course": "Southwell",
+      "off_time": "12.55",
+      "runners": 14,
+      "score_race_velo_prime_sec": 1.0685,
+      "per_runner_avg_ms": 76.319,
+      "pdf_intel_attached_count": 14,
+      "spotlight_parsed_count": 14
+    },
+    {
+      "race_id": "932828",
+      "course": "Southwell",
+      "off_time": "1.25",
+      "runners": 10,
+      "score_race_velo_prime_sec": 0.9058,
+      "per_runner_avg_ms": 90.584,
+      "pdf_intel_attached_count": 10,
+      "spotlight_parsed_count": 10
+    },
+    {
+      "race_id": "932833",
+      "course": "Southwell",
+      "off_time": "1.59",
+      "runners": 12,
+      "score_race_velo_prime_sec": 0.9258,
+      "per_runner_avg_ms": 77.15,
+      "pdf_intel_attached_count": 12,
+      "spotlight_parsed_count": 12
+    },
+    {
+      "race_id": "932832",
+      "course": "Southwell",
+      "off_time": "2.34",
+      "runners": 7,
+      "score_race_velo_prime_sec": 0.5419,
+      "per_runner_avg_ms": 77.41,
+      "pdf_intel_attached_count": 7,
+      "spotlight_parsed_count": 7
+    },
+    {
+      "race_id": "932830",
+      "course": "Southwell",
+      "off_time": "3.09",
+      "runners": 11,
+      "score_race_velo_prime_sec": 1.1988,
+      "per_runner_avg_ms": 108.983,
+      "pdf_intel_attached_count": 11,
+      "spotlight_parsed_count": 11
+    },
+    {
+      "race_id": "933677",
+      "course": "Wincanton",
+      "off_time": "12.48",
+      "runners": 6,
+      "score_race_velo_prime_sec": 0.4059,
+      "per_runner_avg_ms": 67.647,
+      "pdf_intel_attached_count": 6,
+      "spotlight_parsed_count": 6
+    },
+    {
+      "race_id": "933678",
+      "course": "Wincanton",
+      "off_time": "1.18",
+      "runners": 13,
+      "score_race_velo_prime_sec": 0.7992,
+      "per_runner_avg_ms": 61.477,
+      "pdf_intel_attached_count": 13,
+      "spotlight_parsed_count": 13
+    },
+    {
+      "race_id": "933680",
+      "course": "Wincanton",
+      "off_time": "1.51",
+      "runners": 7,
+      "score_race_velo_prime_sec": 0.5404,
+      "per_runner_avg_ms": 77.199,
+      "pdf_intel_attached_count": 7,
+      "spotlight_parsed_count": 7
+    },
+    {
+      "race_id": "933681",
+      "course": "Wincanton",
+      "off_time": "2.26",
+      "runners": 7,
+      "score_race_velo_prime_sec": 0.4687,
+      "per_runner_avg_ms": 66.96,
+      "pdf_intel_attached_count": 7,
+      "spotlight_parsed_count": 7
+    },
+    {
+      "race_id": "935191",
+      "course": "Wincanton",
+      "off_time": "3.01",
+      "runners": 4,
+      "score_race_velo_prime_sec": 0.3016,
+      "per_runner_avg_ms": 75.41,
+      "pdf_intel_attached_count": 4,
+      "spotlight_parsed_count": 4
+    },
+    {
+      "race_id": "935190",
+      "course": "Wincanton",
+      "off_time": "3.36",
+      "runners": 5,
+      "score_race_velo_prime_sec": 0.5128,
+      "per_runner_avg_ms": 102.568,
+      "pdf_intel_attached_count": 5,
+      "spotlight_parsed_count": 5
+    }
+  ],
+  "flatline_summary": {
+    "flatline_count": 0,
+    "total_races": 27,
+    "flatline_pct": 0.0,
+    "fully_uniform_count": 0,
+    "majority_tied_count": 0,
+    "races": []
+  }
+}

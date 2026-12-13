@@ -1,34 +1,34 @@
 # Passport Bank Expansion Latest
-Generated: 2026-12-11T09:15:51.099173Z
+Generated: 2026-12-13T07:35:21.895191Z
 
 ## Summary
-- **Queued horses**: 31388
-- **Queued for capture**: 70
-- **Next batch count**: 70
-- **Captured/profiled already**: 15963
-- **Parsed passports**: 15963
-- **Total passports after run**: 20050
+- **Queued horses**: 31944
+- **Queued for capture**: 31
+- **Next batch count**: 31
+- **Captured/profiled already**: 16334
+- **Parsed passports**: 16334
+- **Total passports after run**: 20367
 - **Duplicates**: 0
 - **Failures / blocked no UID**: 0
 - **No-form-history or captured-without-passport horses**: 0
-- **Upcoming-race coverage rows**: 14023
+- **Upcoming-race coverage rows**: 14384
 - **Big Race Entries coverage rows**: 0
 - **RPR violations**: 0
 
 ## Status Counts
 | Status | Count |
 |---|---:|
-| PASSPORT_EXISTS | 15963 |
-| NEEDS_SOURCE_REVIEW | 15355 |
-| QUEUED_FOR_CAPTURE | 70 |
+| PASSPORT_EXISTS | 16334 |
+| NEEDS_SOURCE_REVIEW | 15579 |
+| QUEUED_FOR_CAPTURE | 31 |
 
 ## Source Counts
 | Source | Count |
 |---|---:|
-| raw_profile_link_review | 15821 |
-| upcoming_racecard | 13530 |
-| recent_profile_capture | 1530 |
-| racing_imminent | 493 |
+| raw_profile_link_review | 16036 |
+| upcoming_racecard | 13941 |
+| recent_profile_capture | 1510 |
+| racing_imminent | 443 |
 | current_racecard | 14 |
 
 ## Capture Batches
@@ -66,6 +66,8 @@ Generated: 2026-12-11T09:15:51.099173Z
 | passport-bank-2026-12-03 | 0 | 499 | True |
 | passport-bank-2026-12-09 | 0 | 500 | True |
 | passport-bank-2026-12-10 | 0 | 24 | True |
+| passport-bank-2026-12-11 | 0 | 0 | True |
+| passport-bank-2026-12-12 | 0 | 13 | True |
 
 ## Parsed Batches
 | Batch | Horse Profiles | Races | Runners |
@@ -109,6 +111,7 @@ Generated: 2026-12-11T09:15:51.099173Z
 | passport-bank-2026-12-03 | 499 | 0 | 0 |
 | passport-bank-2026-12-09 | 500 | 0 | 0 |
 | passport-bank-2026-12-10 | 24 | 0 | 0 |
+| passport-bank-2026-12-12 | 13 | 0 | 0 |
 | passport-bank-batch-001-2026-05-25 | 500 | 0 | 0 |
 | passport-bank-batch-002-2026-05-25 | 283 | 0 | 0 |
 | passport-bank-big-race-entries-2026-05-25 | 0 | 28 | 1008 |
@@ -119,31 +122,31 @@ Generated: 2026-12-11T09:15:51.099173Z
 ## Next Batch Sample
 | RP UID | Horse | Source | Priority | URL |
 |---|---|---|---:|---|
-| 10117434 | Al Leith Tornado | racing_imminent | 1 | https://www.racingpost.com/profile/horse/10117434/al-leith-tornado/form |
-| 9796158 | Amorcito | racing_imminent | 1 | https://www.racingpost.com/profile/horse/9796158/amorcito/form |
-| 5761795 | Anariza | racing_imminent | 1 | https://www.racingpost.com/profile/horse/5761795/anariza/form |
-| 9281129 | Anniespatient | racing_imminent | 1 | https://www.racingpost.com/profile/horse/9281129/anniespatient/form |
-| 7639437 | Arjwan | racing_imminent | 1 | https://www.racingpost.com/profile/horse/7639437/arjwan/form |
-| 10115734 | Artemis Moon | racing_imminent | 1 | https://www.racingpost.com/profile/horse/10115734/artemis-moon/form |
-| 3910353 | Assessment | racing_imminent | 1 | https://www.racingpost.com/profile/horse/3910353/assessment/form |
-| 10116202 | Azayna | racing_imminent | 1 | https://www.racingpost.com/profile/horse/10116202/azayna/form |
-| 8821470 | Aztec Rose | racing_imminent | 1 | https://www.racingpost.com/profile/horse/8821470/aztec-rose/form |
-| 10117208 | Beau Chastang | racing_imminent | 1 | https://www.racingpost.com/profile/horse/10117208/beau-chastang/form |
-| 7378601 | Belaya River | racing_imminent | 1 | https://www.racingpost.com/profile/horse/7378601/belaya-river/form |
-| 10114468 | Beyond Debate | racing_imminent | 1 | https://www.racingpost.com/profile/horse/10114468/beyond-debate/form |
-| 4739611 | Big City Roller | racing_imminent | 1 | https://www.racingpost.com/profile/horse/4739611/big-city-roller/form |
-| 5017660 | Billy Webster | racing_imminent | 1 | https://www.racingpost.com/profile/horse/5017660/billy-webster/form |
-| 5353797 | Billytherealbigred | racing_imminent | 1 | https://www.racingpost.com/profile/horse/5353797/billytherealbigred/form |
-| 7200239 | Blue Sky Dreaming | racing_imminent | 1 | https://www.racingpost.com/profile/horse/7200239/blue-sky-dreaming/form |
-| 10117336 | Bright Eyed Bear | racing_imminent | 1 | https://www.racingpost.com/profile/horse/10117336/bright-eyed-bear/form |
-| 8922456 | Camesawconkered | racing_imminent | 1 | https://www.racingpost.com/profile/horse/8922456/camesawconkered/form |
-| 10117339 | Cleasai | racing_imminent | 1 | https://www.racingpost.com/profile/horse/10117339/cleasai/form |
-| 10115088 | Come With Me Now | racing_imminent | 1 | https://www.racingpost.com/profile/horse/10115088/come-with-me-now/form |
-| 10117337 | Court Date | racing_imminent | 1 | https://www.racingpost.com/profile/horse/10117337/court-date/form |
-| 10117207 | Cove Road | racing_imminent | 1 | https://www.racingpost.com/profile/horse/10117207/cove-road/form |
-| 10116810 | Florist | racing_imminent | 1 | https://www.racingpost.com/profile/horse/10116810/florist/form |
-| 10117436 | Gopal | racing_imminent | 1 | https://www.racingpost.com/profile/horse/10117436/gopal/form |
-| 10117203 | Grandads Gift | racing_imminent | 1 | https://www.racingpost.com/profile/horse/10117203/grandads-gift/form |
+| 10117581 | Amazing Brothers | racing_imminent | 1 | https://www.racingpost.com/profile/horse/10117581/amazing-brothers/form |
+| 10117344 | Braw Lass | racing_imminent | 1 | https://www.racingpost.com/profile/horse/10117344/braw-lass/form |
+| 10115490 | Camelot Knight | racing_imminent | 1 | https://www.racingpost.com/profile/horse/10115490/camelot-knight/form |
+| 10117345 | Coulter's Candy | racing_imminent | 1 | https://www.racingpost.com/profile/horse/10117345/coulters-candy/form |
+| 10117584 | Emperor's Talent | racing_imminent | 1 | https://www.racingpost.com/profile/horse/10117584/emperors-talent/form |
+| 6478016 | Enthusium | racing_imminent | 1 | https://www.racingpost.com/profile/horse/6478016/enthusium/form |
+| 10115492 | Fast Top Search | racing_imminent | 1 | https://www.racingpost.com/profile/horse/10115492/fast-top-search/form |
+| 10117582 | Full Monty | racing_imminent | 1 | https://www.racingpost.com/profile/horse/10117582/full-monty/form |
+| 8651535 | Gallant Dream | racing_imminent | 1 | https://www.racingpost.com/profile/horse/8651535/gallant-dream/form |
+| 8463779 | Golden Triumph | racing_imminent | 1 | https://www.racingpost.com/profile/horse/8463779/golden-triumph/form |
+| 10117583 | Health Turbo | racing_imminent | 1 | https://www.racingpost.com/profile/horse/10117583/health-turbo/form |
+| 10117346 | Lady Dynamo | racing_imminent | 1 | https://www.racingpost.com/profile/horse/10117346/lady-dynamo/form |
+| 10114503 | Little Gut | racing_imminent | 1 | https://www.racingpost.com/profile/horse/10114503/little-gut/form |
+| 8807026 | Lucky Gibs | racing_imminent | 1 | https://www.racingpost.com/profile/horse/8807026/lucky-gibs/form |
+| 10117351 | Mamucka | racing_imminent | 1 | https://www.racingpost.com/profile/horse/10117351/mamucka/form |
+| 5719027 | Mondial | racing_imminent | 1 | https://www.racingpost.com/profile/horse/5719027/mondial/form |
+| 10115024 | My Day My Say | racing_imminent | 1 | https://www.racingpost.com/profile/horse/10115024/my-day-my-say/form |
+| 10117664 | Ramla Bay | racing_imminent | 1 | https://www.racingpost.com/profile/horse/10117664/ramla-bay/form |
+| 10117658 | Rapturous | racing_imminent | 1 | https://www.racingpost.com/profile/horse/10117658/rapturous/form |
+| 10117659 | Ray Queen | racing_imminent | 1 | https://www.racingpost.com/profile/horse/10117659/ray-queen/form |
+| 10117660 | Risanautr | racing_imminent | 1 | https://www.racingpost.com/profile/horse/10117660/risanautr/form |
+| 8401578 | Robot Star | racing_imminent | 1 | https://www.racingpost.com/profile/horse/8401578/robot-star/form |
+| 10117350 | Shimla | racing_imminent | 1 | https://www.racingpost.com/profile/horse/10117350/shimla/form |
+| 10117661 | Silver Will | racing_imminent | 1 | https://www.racingpost.com/profile/horse/10117661/silver-will/form |
+| 10117347 | Sogann's Secret | racing_imminent | 1 | https://www.racingpost.com/profile/horse/10117347/soganns-secret/form |
 
 ## Continuation Commands
 - `python scripts/ops/build_rp_passport_bank_queue.py --execute`
