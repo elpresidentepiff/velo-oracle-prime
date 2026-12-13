@@ -480,6 +480,8 @@ def score_race_velo_prime(
                 "comment_intel_score": spec_scores.get("comment_intelligence_score"),
                 "longshot_score": spec_scores.get("longshot_score"),
                 "sp_dec": sp_dec,
+                "sp_dec_source": runner.get("_odds_source"),
+                "sp_dec_captured_at": runner.get("_odds_captured_at"),
                 "is_fav": feats["is_fav"] == 1.0,
                 # Rating missingness — forwarded to full_analysis for observability
                 "or_missing": bool(feats["or_missing"]),
@@ -516,6 +518,8 @@ def score_race_velo_prime(
                 row["rpr_missing"] = ei["rpr_missing"]
                 row["ts_missing"] = ei["ts_missing"]
                 row.setdefault("sp_dec", ei.get("sp_dec", 10.0))
+                row.setdefault("sp_dec_source", ei.get("sp_dec_source"))
+                row.setdefault("sp_dec_captured_at", ei.get("sp_dec_captured_at"))
                 break
         results.append(row)
 

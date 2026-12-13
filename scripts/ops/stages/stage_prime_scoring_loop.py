@@ -149,6 +149,8 @@ def run_prime_scoring_loop(
                             _bw_f = float(_bw)
                             if _bw_f > 1.0:
                                 runner["best_odds_decimal"] = _bw_f
+                                runner["_odds_source"] = "FORMFAV_BEST_WIN"
+                                runner["_odds_captured_at"] = _ff.get("captured_at")
                         except (TypeError, ValueError):
                             pass
                 attach_market_movement(runner)

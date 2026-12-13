@@ -336,14 +336,22 @@ def build_scorecard(date: str) -> tuple[list[dict], dict]:
             vp_values = [p.get("velo_prime_prob") or 0.0 for p in preds]
             top = ranked_vp[0]
             outcome = _runner_lookup(result_race, top.get("horse", ""))
-            # sp_dec in the prediction is the pre-score market price (FormFav/RP best_odds_decimal).
-            # Only capture when it's a real price (not the 10.0 placeholder default).
+            # sp_dec in the prediction is the pre-score market price.
+            # Require an explicit sp_dec_source signal (set when FormFav or RP provided
+            # the price) rather than testing for the 10.0 placeholder, which is a valid
+            # real price at certain odds. Use FormFav's own captured_at as the
+            # odds_capture_ts when available; fall back to verdict generated_at.
             _pred_sp = top.get("sp_dec")
+            _pred_source = top.get("sp_dec_source")       # e.g. "FORMFAV_BEST_WIN" or None
+            _pred_captured_at = top.get("sp_dec_captured_at")
             try:
                 _pred_sp_f = float(_pred_sp) if _pred_sp is not None else None
             except (TypeError, ValueError):
                 _pred_sp_f = None
-            _captured = _pred_sp_f if (_pred_sp_f is not None and _pred_sp_f > 1.0 and _pred_sp_f != 10.0) else None
+            # Capture only when there is an explicit source signal and a usable price.
+            _captured = _pred_sp_f if (_pred_source and _pred_sp_f is not None and _pred_sp_f > 1.0) else None
+            _capture_ts = (_pred_captured_at or verdict_generated_at) if _captured else None
+            _price_src = _pred_source if _captured else None
             _add_row(
                 race_id=race_id,
                 course=course,
@@ -359,9 +367,9 @@ def build_scorecard(date: str) -> tuple[list[dict], dict]:
                 score=top.get("velo_prime_prob"),
                 sp_dec=outcome.get("sp_dec"),
                 captured_odds_dec=_captured,
-                odds_capture_ts=verdict_generated_at if _captured else None,
-                price_source="VELO_VERDICTS_PREDICTION_SP_DEC" if _captured else None,
-                odds_timestamp_before_off=_captured_before_off(date, off_time, verdict_generated_at) if _captured else None,
+                odds_capture_ts=_capture_ts,
+                price_source=_price_src,
+                odds_timestamp_before_off=_captured_before_off(date, off_time, _capture_ts) if _captured else None,
                 result_position=outcome.get("position"),
                 win=outcome.get("win"),
                 frame=outcome.get("frame"),
