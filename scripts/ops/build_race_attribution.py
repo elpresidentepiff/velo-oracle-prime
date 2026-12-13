@@ -282,7 +282,7 @@ def fetch_data(date_str: str, model_name: str | None) -> tuple[list[dict], list[
         conn.close()
 
     else:  # supabase client
-        model_filter_q = client.table("canonical_model_scorecards").select(
+        model_filter_q = conn.table("canonical_model_scorecards").select(
             "race_id,course,off_time,model_name,rank,horse_id,horse,score,sp_dec,result_position,win"
         ).eq("run_date", date_str).not_.is_("win", "null")
         if model_name:
