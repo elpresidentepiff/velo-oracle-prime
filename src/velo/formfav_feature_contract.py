@@ -16,7 +16,7 @@ SCHEMA_VERSION = "FORMFAV_FACTUAL_V1"
 RAW_FACT_FIELDS = frozenset({
     "number", "name", "scratched", "jockey", "trainer", "weightKg",
     "claimKg", "barrier", "age", "sex", "sire", "dam", "country",
-    "form", "last20Starts", "stats",
+    "form", "last20Starts", "recentStarts", "stats",
 })
 
 DERIVED_CONTEXT_FIELDS = frozenset({
@@ -25,8 +25,8 @@ DERIVED_CONTEXT_FIELDS = frozenset({
 })
 
 BANNED_KEY_TOKENS = frozenset({
-    "prediction", "predictions", "probability", "winprobability",
-    "placeprobability", "modelrank", "selected", "selection", "tophorse",
+    "prediction", "predictions", "probability", "winprob", "winprobability",
+    "placeprob", "placeprobability", "modelrank", "selected", "selection", "tophorse",
     "confidence", "recommendation", "recommendedbet", "predictedorder",
     "edge", "fairprice", "fairprobability", "pricerank", "modelversion",
     "decorator", "decorators", "badge", "badges", "result", "results",

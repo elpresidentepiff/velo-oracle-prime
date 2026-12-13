@@ -461,6 +461,7 @@ def enrich_existing_racecards(
                     "country": ff.get("country"),
                     "form": ff.get("form"),
                     "last20Starts": ff.get("last20Starts"),
+                    "recentStarts": ff.get("recentStarts") if (ff.get("_provenance") or {}).get("source_is_immutable") else None,
                     "stats": ff.get("stats") or {},
                     "speedMap": ff.get("speedMap"),
                     "classProfile": ff.get("classProfile"),
