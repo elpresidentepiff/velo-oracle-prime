@@ -279,7 +279,7 @@ def fetch_data(date_str: str, model_name: str | None) -> tuple[list[dict], list[
             WHERE  race_id IN ({ids_sql})
             ORDER  BY race_id, position_int NULLS LAST
         """)
-        conn.close()
+        # keep conn open — ledger enrich below needs it; closed after enrichment block
 
     else:  # supabase client
         model_filter_q = conn.table("canonical_model_scorecards").select(
@@ -296,6 +296,48 @@ def fetch_data(date_str: str, model_name: str | None) -> tuple[list[dict], list[
             {"race_id": race_ids},
             "horse_id,race_id,horse,position,btn,sp_dec,official_rating,rpr,tsr,weight_lbs,in_running_comment"
         )
+
+    # ── Enrich runners from official_handicap_ledger (OR + weight pre-race) ──
+    # racing_horse_runs only gets OR/weight after full results scrape (EOD).
+    # official_handicap_ledger has them from the morning racecard build.
+    ledger_rows: list[dict] = []
+    try:
+        if mode == "postgres":
+            ids_sql2 = "'" + "','".join(race_ids) + "'"
+            ledger_rows = _query_pg(conn, f"""
+                SELECT horse_id, race_id,
+                       official_rating, carried_weight_lbs, pounds_from_top,
+                       rating_band_lower, rating_band_upper, out_of_handicap
+                FROM   official_handicap_ledger
+                WHERE  race_date = '{date_str}'
+                  AND  race_id IN ({ids_sql2})
+            """)
+            conn.close()
+        else:
+            ledger_rows = _query_sb(
+                conn, "official_handicap_ledger",
+                {"race_date": date_str, "race_id": race_ids},
+                "horse_id,race_id,official_rating,carried_weight_lbs,pounds_from_top,rating_band_lower,rating_band_upper,out_of_handicap"
+            )
+    except Exception as e:
+        print(f"  [warn] official_handicap_ledger enrich failed: {e}")
+
+    if ledger_rows:
+        ledger_idx = {(str(r["race_id"]), str(r["horse_id"])): r for r in ledger_rows}
+        for runner in runners:
+            key = (str(runner.get("race_id", "")), str(runner.get("horse_id", "")))
+            lrow = ledger_idx.get(key)
+            if lrow:
+                if runner.get("official_rating") is None:
+                    runner["official_rating"] = lrow.get("official_rating")
+                if runner.get("weight_lbs") is None:
+                    runner["weight_lbs"] = lrow.get("carried_weight_lbs")
+                # always carry ledger-only fields
+                runner["pounds_from_top"]   = lrow.get("pounds_from_top")
+                runner["rating_band_lower"] = lrow.get("rating_band_lower")
+                runner["rating_band_upper"] = lrow.get("rating_band_upper")
+                runner["out_of_handicap"]   = lrow.get("out_of_handicap")
+        print(f"  Ledger enriched {len(ledger_rows)} runner rows with OR/weight")
 
     return scorecards, runners
 
