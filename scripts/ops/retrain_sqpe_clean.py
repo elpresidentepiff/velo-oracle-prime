@@ -55,19 +55,22 @@ SP_FEATURES = ["sp_dec", "log_sp", "implied_prob", "sp_rank", "is_fav"]
 # 20-feature challenger: clean 15 + SP group
 CHALLENGER_FEATURES = CLEAN_FEATURES + SP_FEATURES
 
-# 27-feature Phase-2 candidate: SP challenger + best doctrine features
-# Recoverable: distance_fit, going_fit, jockey_switch, trainer_timing, mark_compression
-# Needs rebuild: odds_contraction, odds_resilience (Racing API — testing signal only)
-PHASE2_DOCTRINE_FEATURES = [
-    "distance_fit_score",
-    "going_fit_score",
-    "jockey_switch_intent",
-    "trainer_timing_score",
-    "mark_compression_score",
-    "odds_contraction_score",   # Racing API — in parquet, dead at serve time
-    "odds_resilience_score",    # Racing API — in parquet, dead at serve time
+# Phase 2 (ABANDONED): included odds_contraction_score + odds_resilience_score
+# which are Racing API features — populated in training parquet but zero at serve time.
+# AUC=0.7979 vs sp_challenger 0.7981: no lift, and the evaluation is compromised.
+# DO NOT WIRE Phase2 to shadow scoring.
+
+# Phase 2b: SP challenger + 5 recoverable doctrine features ONLY.
+# All 5 are computed live in v17_feature_extractor.py from horse run history.
+# No Racing API dependency. Train/serve parity confirmed.
+PHASE2B_DOCTRINE_FEATURES = [
+    "distance_fit_score",   # wins+places at ±20% distance — v17_extractor:239
+    "going_fit_score",      # wins+places on same going bucket — v17_extractor:237
+    "jockey_switch_intent", # 1.0 if jockey changed from last run — v17_extractor:254
+    "trainer_timing_score", # trainer recent win rate — v17_extractor:250
+    "mark_compression_score",  # (best_or - curr_or) / best_or — v17_extractor:217
 ]
-PHASE2_FEATURES = CHALLENGER_FEATURES + PHASE2_DOCTRINE_FEATURES
+PHASE2B_FEATURES = CHALLENGER_FEATURES + PHASE2B_DOCTRINE_FEATURES
 
 # fillna rules — applied to both models
 FILLNA: dict = {
@@ -87,14 +90,13 @@ FILLNA: dict = {
     "implied_prob":             None,   # derived from sp_dec after fill
     "sp_rank":                  None,   # rank within race — median fill from train
     "is_fav":                   0.0,
-    # Phase 2 doctrine — fillna 0 (absent = no prior evidence)
+    # Phase 2b doctrine — fillna 0 (absent = no prior history at this trip/going)
+    # All 5 are live-computable from horse_runs; Racing API features excluded.
     "distance_fit_score":       0.0,
     "going_fit_score":          0.0,
     "jockey_switch_intent":     0.0,
     "trainer_timing_score":     0.0,
     "mark_compression_score":   0.0,
-    "odds_contraction_score":   0.0,
-    "odds_resilience_score":    0.0,
 }
 
 PARQUET_PATH = "data/raceform_v17_features.parquet"
@@ -240,7 +242,7 @@ def save_model(model, features: list[str], metrics: dict, name: str,
 def main(dry_run: bool = False, skip_challenger: bool = False) -> None:
     print(f"Loading {PARQUET_PATH} ...")
     needed_cols = list(set(
-        PHASE2_FEATURES + ["target", "race_id", "horse", "date", "is_aw", "field_size"]
+        PHASE2B_FEATURES + ["target", "race_id", "horse", "date", "is_aw", "field_size"]
     ))
     df = pd.read_parquet(PARQUET_PATH, columns=needed_cols)
     print(f"  {len(df):,} rows loaded")
@@ -330,32 +332,34 @@ def main(dry_run: bool = False, skip_challenger: bool = False) -> None:
         dry_run,
     )
 
-    # ── Phase 2 candidate (27 features) ───────────────────────────────────
-    print("\nPreparing Phase 2 candidate 27-feature set ...")
-    tr_p2 = apply_fillna(train_df, PHASE2_FEATURES, dist_f_median, sp_rank_median)
-    ho_p2 = apply_fillna(hold_df,  PHASE2_FEATURES, dist_f_median, sp_rank_median)
+    # ── Phase 2b candidate (25 features) — SP + 5 recoverable doctrine ────
+    # Phase 2 (27f) is ABANDONED: included odds_contraction/resilience which are
+    # Racing API-dead. This is the clean doctrine evaluation with train/serve parity.
+    print("\nPreparing Phase 2b candidate 25-feature set ...")
+    tr_p2b = apply_fillna(train_df, PHASE2B_FEATURES, dist_f_median, sp_rank_median)
+    ho_p2b = apply_fillna(hold_df,  PHASE2B_FEATURES, dist_f_median, sp_rank_median)
 
-    X_tr_p2 = tr_p2[PHASE2_FEATURES].values
-    X_ho_p2 = ho_p2[PHASE2_FEATURES].values
+    X_tr_p2b = tr_p2b[PHASE2B_FEATURES].values
+    X_ho_p2b = ho_p2b[PHASE2B_FEATURES].values
 
     if not dry_run:
-        print("\nFitting sqpe_v18_phase2_candidate (n_estimators=300) ...")
-        p2_model = CalibratedClassifierCV(
+        print("\nFitting sqpe_v18_phase2b_candidate (n_estimators=300) ...")
+        p2b_model = CalibratedClassifierCV(
             GradientBoostingClassifier(**GBM_PARAMS),
             cv=3, method="isotonic",
         )
-        p2_model.fit(X_tr_p2, y_tr)
-        ho_p2["_prob"] = p2_model.predict_proba(X_ho_p2)[:, 1]
+        p2b_model.fit(X_tr_p2b, y_tr)
+        ho_p2b["_prob"] = p2b_model.predict_proba(X_ho_p2b)[:, 1]
     else:
-        print("\n[dry-run] Skipping model fit for sqpe_v18_phase2_candidate")
-        ho_p2["_prob"] = 0.1
+        print("\n[dry-run] Skipping model fit for sqpe_v18_phase2b_candidate")
+        ho_p2b["_prob"] = 0.1
 
-    metrics_p2 = eval_report(ho_p2, "_prob", "sqpe_v18_phase2_candidate holdout")
+    metrics_p2b = eval_report(ho_p2b, "_prob", "sqpe_v18_phase2b_candidate holdout")
     save_model(
-        p2_model if not dry_run else None,
-        PHASE2_FEATURES, metrics_p2, "sqpe_v18_phase2_candidate",
-        len(tr_p2), len(ho_p2),
-        ho_p2["race_id"].nunique(), float(y_ho.mean()),
+        p2b_model if not dry_run else None,
+        PHASE2B_FEATURES, metrics_p2b, "sqpe_v18_phase2b_candidate",
+        len(tr_p2b), len(ho_p2b),
+        ho_p2b["race_id"].nunique(), float(y_ho.mean()),
         dry_run,
     )
 
