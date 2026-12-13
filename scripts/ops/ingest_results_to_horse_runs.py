@@ -167,7 +167,7 @@ def ingest_results(date_str: str) -> None:
                 "position_int": pos_int,
                 # is_win and is_place are GENERATED columns in Supabase
                 # (auto-computed from position_int) — do not insert
-                "official_rating": _to_int(runner.get("or")),
+                "official_rating": _to_int(runner.get("official_rating") or runner.get("or")),
                 "rpr": _to_int(runner.get("rpr")),
                 "tsr": _to_int(runner.get("tsr")),
                 "sp": runner.get("sp"),
