@@ -390,6 +390,7 @@ sp_dec is_fav live_scoring_changed write_execution_allowed sqpe_no_rpr_shadow_pr
 sqpe_no_rpr_shadow_feature_count nds_narrative nds_score nds_disruption nds_is_fade
 nds_overround_signal chain_pace_shape chain_narrative chain_market_status midprice_shadow_action
 midprice_shadow_evidence midprice_shadow_field_band midprice_shadow_rule_version
+sqpe_v18_clean_prob sqpe_v18_sp_prob
 """.split())
 
 
@@ -402,3 +403,14 @@ def test_snapshot_row_only_has_columns_the_table_has() -> None:
     unknown = sorted(set(row) - _TABLE_COLUMNS)
     assert unknown == [], f"writer would be rejected by runner_prediction_snapshots: {unknown}"
     assert not [k for k in row if k.startswith("rich_context")]
+
+
+def test_snapshot_row_preserves_both_v18_shadow_scores() -> None:
+    from src.velo.runner_snapshot_store import _build_snapshot_row
+
+    pred = {"horse": "A", "horse_id": "1", "velo_prime_prob": 0.2,
+            "sqpe_v18_clean_prob": 0.12, "sqpe_v18_sp_prob": 0.17}
+    row = _build_snapshot_row(pred, 0, _RUN_ID, "r1", _DATE_STR, "Ascot", "3.00", "T", "A", 0.2, "2026-05-20T00:00:00Z")
+    assert row["sqpe_v18_clean_prob"] == 0.12
+    assert row["sqpe_v18_sp_prob"] == 0.17
+    assert row["velo_prime_prob"] == 0.2
