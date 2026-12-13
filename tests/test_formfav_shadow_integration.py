@@ -166,6 +166,32 @@ def test_shadow_enrichment_builds_pace_class_form_and_bias_without_mutating_prim
     assert features["ff_training_eligible"] == 1.0
 
 
+def test_recent_start_reaches_shadow_only_with_immutable_provenance() -> None:
+    class RecentClient(_FakeFormFav):
+        def race_form(self, **kwargs):
+            form = super().race_form(**kwargs)
+            form["runners"][0]["recentStarts"] = [{"date": "2026-10-10", "finish_position": 2}]
+            form["runners"][0]["_provenance"] = {"source_is_immutable": True}
+            return form
+
+    races = [{"race_id": "kempton-1612", "date": "2026-10-12", "course": "Kempton (AW)",
+              "off_time": "4.12", "country": "GB", "runners": [{"horse": "Cafe Royal", "start_number": 3}]}]
+    shadow, _ = enrich_existing_racecards(date_str="2026-10-12", races=races, countries={"gb"},
+        include_prices=False, include_track_bias=False, client=RecentClient())
+    assert shadow[0]["runners"][0]["_formfav"]["recentStarts"][0]["finish_position"] == 2
+    assert "_formfav" not in races[0]["runners"][0]
+
+    class MutableClient(RecentClient):
+        def race_form(self, **kwargs):
+            form = super().race_form(**kwargs)
+            form["runners"][0]["_provenance"]["source_is_immutable"] = False
+            return form
+
+    mutable, _ = enrich_existing_racecards(date_str="2026-10-12", races=races, countries={"gb"},
+        include_prices=False, include_track_bias=False, client=MutableClient())
+    assert mutable[0]["runners"][0]["_formfav"]["recentStarts"] is None
+
+
 def test_supabase_loader_reconstructs_rp_card_and_marks_no_scoring(monkeypatch) -> None:
     payload = [{
         "race_id": "rac-1",

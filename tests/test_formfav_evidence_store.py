@@ -51,6 +51,35 @@ def test_capture_writer_refuses_nested_prediction_and_postoff() -> None:
     ) == []
 
 
+def test_recent_starts_are_factual_strictly_prior_and_prediction_free() -> None:
+    form = {"runners": [{"number": 1, "name": "A", "recentStarts": [
+        {"date": "2026-11-06", "track": "York", "position": 2, "margin": "1.5",
+         "winProbability": 0.9, "predictions": {"rank": 1}},
+        {"date": "2026-11-07", "position": 1},
+        {"date": "2026-11-08", "position": 1},
+        {"date": "bad", "position": 1},
+    ]}]}
+    rows = build_capture_rows(
+        provider_race_key="ff:r1", form=form,
+        captured_at=datetime(2026, 11, 7, 11, tzinfo=UTC),
+        off_time_utc=datetime(2026, 11, 7, 12, tzinfo=UTC),
+    )
+    assert rows[0]["source_payload"]["recentStarts"] == [{
+        "date": "2026-11-06", "track": "York", "finish_position": 2,
+        "beaten_lengths": "1.5",
+    }]
+
+
+def test_recent_starts_preserve_empty_and_omit_missing() -> None:
+    form = {"runners": [{"number": 1, "name": "A", "recentStarts": []},
+                        {"number": 2, "name": "B"}]}
+    rows = build_capture_rows(provider_race_key="ff:r1", form=form,
+        captured_at=datetime(2026, 11, 7, 11, tzinfo=UTC),
+        off_time_utc=datetime(2026, 11, 7, 12, tzinfo=UTC))
+    assert rows[0]["source_payload"]["recentStarts"] == []
+    assert "recentStarts" not in rows[1]["source_payload"]
+
+
 def test_capture_persistence_requests_representation() -> None:
     calls = []
     row = {
@@ -92,6 +121,7 @@ def test_manifest_binding_requires_immutable_capture_and_canonical_ids() -> None
             "horse_id": "rp:h1", "horse": "Example",
             "_formfav": {
                 "number": 4, "name": "Example", "form": "321",
+                "recentStarts": [{"date": "2026-11-06", "finish_position": 2}],
                 "identity_match_method": "name_exact",
                 "provenance": {
                     "capture_id": 77,
@@ -105,6 +135,7 @@ def test_manifest_binding_requires_immutable_capture_and_canonical_ids() -> None
     }
     rows, stats = build_manifest_rows([race], sha="abc123")
     assert len(rows) == 1 and rows[0]["training_eligible"] is True
+    assert rows[0]["feature_families"]["raw_facts"]["recentStarts"][0]["finish_position"] == 2
     assert rows[0]["capture_id"] == 77 and rows[0]["code_sha"] == "abc123"
     assert stats["eligible"] == 1
 

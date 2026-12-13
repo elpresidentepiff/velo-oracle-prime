@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from src.velo.product_router import ProductRouter
+from src.intelligence.nds import NDS as _NDS
 from app.services.rich_context_history_provider import (
     CanonicalHistoryProvider,
     SupabaseHistoricalRunRepository,
@@ -333,6 +334,12 @@ def run_prime_scoring_loop(
                     _hist_df = _pd.DataFrame()
                     _nds_results = _nds_engine.analyze_race(_runners_df, _hist_df)
                     _nds_by_horse = {r.horse_name: r for r in _nds_results}
+                    log.info(
+                        "[NDS] race=%s analyzed=%d/%d history=absent market_overround=default",
+                        race.get("race_id"), len(_nds_results), len(preds),
+                    )
+                    if len(_nds_results) != len(preds):
+                        log.warning("[NDS] incomplete runner analysis race=%s", race.get("race_id"))
                     for _p in preds:
                         _nr = _nds_by_horse.get(_p.get("horse", ""))
                         if _nr:
@@ -351,7 +358,7 @@ def run_prime_scoring_loop(
                     if _fade_flags:
                         log.info("[NDS] FADE signals race=%s horses=%s", race.get("race_id"), _fade_flags)
                 except Exception as _nds_err:
-                    log.debug("[NDS] wire-in skipped: %s", _nds_err)
+                    log.warning("[NDS] wire-in skipped: %s", _nds_err)
                     for _p in preds:
                         _p.setdefault("nds_narrative", "none")
                         _p.setdefault("nds_score", 0.0)
@@ -384,7 +391,7 @@ def run_prime_scoring_loop(
                         race.get("race_id"), _pace_shape, _narrative_sig, _market_status,
                     )
                 except Exception as _chain_err:
-                    log.debug("[CHAINS] wire-in skipped: %s", _chain_err)
+                    log.warning("[CHAINS] wire-in skipped: %s", _chain_err)
                     for _p in preds:
                         _p.setdefault("chain_pace_shape", "unavailable")
                         _p.setdefault("chain_narrative", "unavailable")

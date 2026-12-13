@@ -11,7 +11,7 @@ import json
 import subprocess
 import urllib.parse
 from collections.abc import Callable, Mapping
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from typing import Any
 
 from src.velo.formfav_feature_contract import (
@@ -21,10 +21,45 @@ from src.velo.formfav_feature_contract import (
     project_allowed_features,
 )
 
-PARSER_VERSION = "formfav-factual-writer-v1"
+PARSER_VERSION = "formfav-factual-writer-v4-recent-starts"
+
+# Only completed starts strictly before the capture's UTC date are admitted.
+# Historical outcomes are deliberately renamed so the general prohibition on
+# current-race results remains in force. Unknown/provider predictive fields are
+# never copied, even when nested in a recent-start entry.
+_RECENT_START_FIELDS = {
+    "date": "date", "track": "track", "country": "country",
+    "raceNumber": "raceNumber", "raceName": "raceName", "distance": "distance",
+    "raceClass": "raceClass", "maiden": "maiden", "jumps": "jumps",
+    "condition": "condition", "position": "finish_position",
+    "didNotFinish": "didNotFinish", "margin": "beaten_lengths",
+    "jockey": "jockey", "weight": "weight", "barrier": "barrier",
+}
 
 
-def factual_packet(runner: Mapping[str, Any], race_form: Mapping[str, Any]) -> dict[str, Any]:
+def _recent_starts_before_capture(value: Any, cutoff: date) -> list[dict[str, Any]] | None:
+    if not isinstance(value, list):
+        return None
+    result = []
+    for start in value:
+        if not isinstance(start, Mapping):
+            continue
+        try:
+            start_date = date.fromisoformat(str(start.get("date", "")))
+        except ValueError:
+            continue
+        if start_date >= cutoff:
+            continue
+        clean = {
+            target: start[source]
+            for source, target in _RECENT_START_FIELDS.items()
+            if source in start and isinstance(start[source], (str, int, float, bool))
+        }
+        result.append(clean)
+    return result
+
+
+def factual_packet(runner: Mapping[str, Any], race_form: Mapping[str, Any], *, capture_date: date | None = None) -> dict[str, Any]:
     """Return only explicitly allowed facts; aliases are normalised here."""
     candidate = {
         "number": runner.get("number"),
@@ -42,6 +77,7 @@ def factual_packet(runner: Mapping[str, Any], race_form: Mapping[str, Any]) -> d
         "country": runner.get("country"),
         "form": runner.get("form"),
         "last20Starts": runner.get("last20Starts"),
+        "recentStarts": _recent_starts_before_capture(runner.get("recentStarts"), capture_date) if capture_date else None,
         "stats": runner.get("stats"),
         "speedMap": runner.get("speedMap"),
         "classProfile": runner.get("classProfile"),
@@ -69,7 +105,7 @@ def build_capture_rows(
     for runner in form.get("runners") or []:
         if not isinstance(runner, Mapping) or runner.get("number") is None or not runner.get("name"):
             continue
-        packet = factual_packet(runner, form)
+        packet = factual_packet(runner, form, capture_date=captured.date())
         rows.append({
             "provider_race_key": provider_race_key,
             "provider_runner_number": int(runner["number"]),

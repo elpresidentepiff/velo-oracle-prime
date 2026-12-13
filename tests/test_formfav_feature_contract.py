@@ -27,6 +27,8 @@ def factual_packet() -> dict:
 
 @pytest.mark.parametrize("payload,path", [
     ({"winProbability": 0.4}, "$.winProbability"),
+    ({"winProb": 0.4}, "$.winProb"),
+    ({"placeProb": 0.4}, "$.placeProb"),
     ({"nested": {"fairPrice": 2.5}}, "$.nested.fairPrice"),
     ({"rows": [{"modelRank": 1}]}, "$.rows[0].modelRank"),
     ({"decorators": [{"label": "Track specialist"}]}, "$.decorators"),
