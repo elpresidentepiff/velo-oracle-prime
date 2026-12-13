@@ -169,6 +169,13 @@ def _velo_horse_id(venue: str, horse_name: str) -> str:
     return f"rp_{venue}_{_slug(horse_name)}"
 
 
+def _safe_int(v) -> int | None:
+    try:
+        return int(float(str(v).strip()))
+    except (TypeError, ValueError):
+        return None
+
+
 def _sp_dec(sp_str: str) -> float:
     if not sp_str:
         return 0.0
@@ -618,7 +625,13 @@ def _parse_runner(
         "draw": runner.get("draw", "") or card_horse.get("draw", ""),
         "jockey": runner.get("jockeyName") or runner.get("jockey") or card_horse.get("jockey_name") or card_horse.get("jockey") or "",
         "trainer": runner.get("trainerName") or runner.get("trainer") or card_horse.get("trainer_name") or card_horse.get("trainer") or "",
-        "in_running_comment": card_horse.get("in_running_comment") or "",
+        "in_running_comment": (runner.get("comment") or {}).get("comment") or card_horse.get("in_running_comment") or "",
+        "rpr": _safe_int(runner.get("rpRating")),
+        "official_rating": _safe_int(runner.get("officialRating")),
+        "tsr": _safe_int(runner.get("topspeed")),
+        "weight_lbs": _safe_int(runner.get("weightCarriedLbs")),
+        "btn": runner.get("beatenDistance") or runner.get("beatenDistanceToWinner"),
+        "out_of_handicap": bool(runner.get("outOfHandicap")),
     }
 
 
