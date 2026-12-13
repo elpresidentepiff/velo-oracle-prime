@@ -34,6 +34,28 @@ sys.path.insert(0, str(ROOT))
 OUT_DIR = ROOT / "data" / "attribution"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
+
+def _load_verdicts_race_signals(date_str: str) -> dict[str, dict]:
+    """Load handicap_class / pace_scenario_flag per race_id from verdicts file."""
+    fname = ROOT / "data" / f"velo_prime_verdicts_{date_str.replace('-', '_')}.json"
+    if not fname.exists():
+        return {}
+    try:
+        rows = json.loads(fname.read_text())
+        out: dict[str, dict] = {}
+        for row in rows:
+            rid = str(row.get("race_id", ""))
+            if rid and rid not in out:
+                top = row.get("top") or {}
+                out[rid] = {
+                    "handicap_class":        top.get("handicap_class"),
+                    "pace_scenario_flag":     top.get("pace_scenario_flag"),
+                    "handicap_intent_score":  top.get("handicap_intent_score"),
+                }
+        return out
+    except Exception:
+        return {}
+
 # ── in_running_comment keyword sets ─────────────────────────────────────────
 
 _FRONT_KW    = ("made all", "led", "led after", "disputed lead", "set pace",
@@ -115,7 +137,9 @@ def _narrative(winner: dict, attr: dict, field_size: int) -> str:
 
 
 def attribute_race(race_id: str, course: str, off_time: str,
-                   runners: list[dict], scorecards: list[dict]) -> dict:
+                   runners: list[dict], scorecards: list[dict],
+                   race_signals: dict | None = None) -> dict:
+    rs = race_signals or {}
     if not runners:
         return {}
 
@@ -124,6 +148,9 @@ def attribute_race(race_id: str, course: str, off_time: str,
         return {
             "race_id": race_id, "course": course, "off_time": off_time,
             "settled": False, "field_size": len(runners),
+            "handicap_class":       rs.get("handicap_class"),
+            "pace_scenario_flag":   rs.get("pace_scenario_flag"),
+            "handicap_intent_score": rs.get("handicap_intent_score"),
         }
 
     wid = str(winner["horse_id"])
@@ -153,7 +180,7 @@ def attribute_race(race_id: str, course: str, off_time: str,
     # or_dominant: winner was highest OR (quality horse won)
     or_r = or_rank.get(wid)
     attr = {
-        "speed_won":        rpr_rank.get(wid) == 1,
+        "speed_won":        (None if rpr_rank.get(wid) is None else rpr_rank.get(wid) == 1),
         "or_edge":          or_r is not None and or_r == 1,
         "or_dominant":      or_rank.get(wid) is not None and or_rank.get(wid) == n,
         "weight_edge":      weight_rank.get(wid) == 1,
@@ -199,6 +226,9 @@ def attribute_race(race_id: str, course: str, off_time: str,
         },
         "attribution": attr,
         "narrative":   _narrative(winner, attr, n),
+        "handicap_class":        rs.get("handicap_class"),
+        "pace_scenario_flag":    rs.get("pace_scenario_flag"),
+        "handicap_intent_score": rs.get("handicap_intent_score"),
     }
 
 
@@ -356,6 +386,9 @@ def main():
 
     print("  Fetching scorecards and runner data…")
     scorecards, runners = fetch_data(date_str, args.model)
+    verdicts_signals = _load_verdicts_race_signals(date_str)
+    if verdicts_signals:
+        print(f"  Loaded verdicts signals for {len(verdicts_signals)} races")
 
     if not scorecards:
         print(f"  No settled scorecards found for {date_str} — run EOD first.")
@@ -400,7 +433,8 @@ def main():
         meta     = meta_by_race.get(race_id, {})
         runnrs   = runners_by_race.get(race_id, [])
         scs      = sc_winner_by_race.get(race_id, [])
-        attr     = attribute_race(race_id, meta.get("course", ""), meta.get("off_time", ""), runnrs, scs)
+        attr     = attribute_race(race_id, meta.get("course", ""), meta.get("off_time", ""), runnrs, scs,
+                                   race_signals=verdicts_signals.get(race_id))
         results.append(attr)
 
         if not attr.get("settled"):
