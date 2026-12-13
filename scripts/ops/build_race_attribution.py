@@ -57,27 +57,43 @@ def _load_verdicts_race_signals(date_str: str) -> dict[str, dict]:
         return {}
 
 # ── in_running_comment keyword sets ─────────────────────────────────────────
+# Priority (highest first): CLOSER > STRICT_FRONT > PROMINENT > MIDFIELD > FRONT
+# "led Xf out" means horse tracked and hit the front late — that's PROMINENT, not FRONT.
+# "held up" / "rear" language beats any "led" mention (held up, led 2f out = CLOSER).
 
-_FRONT_KW    = ("made all", "led", "led after", "disputed lead", "set pace",
-                "early leader", "led throughout", "disputed")
-_PROMINENT_KW = ("prominent", "close up", "tracked", "chased", "2nd", "3rd")
-_CLOSER_KW   = ("held up", "towards rear", "rear of", "came from behind",
-                "headway", "ran on", "stayed on")
-_MIDFIELD_KW = ("midfield", "mid-division", "settled mid")
+import re as _re
+_LED_LATE = _re.compile(r'\bled \d')   # led 1f out, led 2f out, etc.
+
+_CLOSER_KW     = ("held up", "towards rear", "rear of field", "rear of",
+                  "came from behind", "came from rear", "in rear")
+_STRICT_FRONT_KW = ("made all", "set pace", "led all", "led throughout",
+                    "never headed", "early leader")
+_PROMINENT_KW  = ("prominent", "close up", "tracked", "chased",
+                  "disputed lead", "disputed", "2nd", "3rd")
+_MIDFIELD_KW   = ("midfield", "mid-division", "settled mid")
 
 
 def _parse_style(irc: str | None) -> str:
     if not irc:
         return "UNKNOWN"
     t = irc.lower()
-    if any(k in t for k in _FRONT_KW):
-        return "FRONT"
+    # CLOSER beats everything — "held up ... led 2f out" is a closer
     if any(k in t for k in _CLOSER_KW):
         return "CLOSER"
+    # Strict front-runner markers
+    if any(k in t for k in _STRICT_FRONT_KW):
+        return "FRONT"
+    # "led Xf out" = took lead only late → prominent
+    if _LED_LATE.search(t):
+        return "PROMINENT"
+    # Tracking/close-up language
     if any(k in t for k in _PROMINENT_KW):
         return "PROMINENT"
     if any(k in t for k in _MIDFIELD_KW):
         return "MIDFIELD"
+    # Bare "led" or "led after" with no qualifier = genuine front-runner
+    if "led" in t:
+        return "FRONT"
     return "UNKNOWN"
 
 
