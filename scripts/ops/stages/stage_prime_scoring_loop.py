@@ -139,6 +139,18 @@ def run_prime_scoring_loop(
 
             for runner in race.get("runners", []):
                 attach_formfav_prices(runner, _formfav_prices_by_horse)
+                # Promote FormFav best_win into best_odds_decimal when no RP price exists,
+                # so the scorer uses a real market price and captured_odds_dec gets populated.
+                if not (runner.get("best_odds_decimal") or 0):
+                    _ff = runner.get("_formfav_prices") or {}
+                    _bw = _ff.get("best_win")
+                    if _bw:
+                        try:
+                            _bw_f = float(_bw)
+                            if _bw_f > 1.0:
+                                runner["best_odds_decimal"] = _bw_f
+                        except (TypeError, ValueError):
+                            pass
                 attach_market_movement(runner)
                 api_name = (runner.get("horse_name") or "").lower().strip()
                 api_key = re.sub(r"[^a-z]", "", api_name)

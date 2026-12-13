@@ -299,7 +299,7 @@ def build_scorecard(date: str) -> tuple[list[dict], dict]:
     # path it used. This script was missed by the 12-script sweep.
     _ensure_env()
     try:
-        verdicts, _verdict_method = load_verdicts(date, select="race_id,full_analysis,top_rank_horse_id")
+        verdicts, _verdict_method = load_verdicts(date, select="race_id,full_analysis,top_rank_horse_id,generated_at")
     except Exception as _e:
         verdicts, _verdict_method = [], f"LOAD_ERROR:{_e}"
     if not verdicts:
@@ -330,11 +330,20 @@ def build_scorecard(date: str) -> tuple[list[dict], dict]:
         off_time = (result_race or {}).get("off")
 
         # Main VELO top pick = highest velo_prime_prob
+        verdict_generated_at = v.get("generated_at")
         if preds:
             ranked_vp = sorted(preds, key=lambda p: p.get("velo_prime_prob") or 0.0, reverse=True)
             vp_values = [p.get("velo_prime_prob") or 0.0 for p in preds]
             top = ranked_vp[0]
             outcome = _runner_lookup(result_race, top.get("horse", ""))
+            # sp_dec in the prediction is the pre-score market price (FormFav/RP best_odds_decimal).
+            # Only capture when it's a real price (not the 10.0 placeholder default).
+            _pred_sp = top.get("sp_dec")
+            try:
+                _pred_sp_f = float(_pred_sp) if _pred_sp is not None else None
+            except (TypeError, ValueError):
+                _pred_sp_f = None
+            _captured = _pred_sp_f if (_pred_sp_f is not None and _pred_sp_f > 1.0 and _pred_sp_f != 10.0) else None
             _add_row(
                 race_id=race_id,
                 course=course,
@@ -349,6 +358,10 @@ def build_scorecard(date: str) -> tuple[list[dict], dict]:
                 horse_id=outcome.get("horse_id") or top.get("horse_id"),
                 score=top.get("velo_prime_prob"),
                 sp_dec=outcome.get("sp_dec"),
+                captured_odds_dec=_captured,
+                odds_capture_ts=verdict_generated_at if _captured else None,
+                price_source="VELO_VERDICTS_PREDICTION_SP_DEC" if _captured else None,
+                odds_timestamp_before_off=_captured_before_off(date, off_time, verdict_generated_at) if _captured else None,
                 result_position=outcome.get("position"),
                 win=outcome.get("win"),
                 frame=outcome.get("frame"),
