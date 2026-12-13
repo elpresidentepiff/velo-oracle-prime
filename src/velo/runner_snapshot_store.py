@@ -38,6 +38,8 @@ _PRED_FIELDS = [
     "sqpe_v17_prob",
     "sqpe_no_rpr_shadow_prob",
     "sqpe_no_rpr_shadow_feature_count",
+    "sqpe_v18_clean_prob",
+    "sqpe_v18_sp_prob",
     "market_deception_score",
     "improvement_score",
     "place_prob",

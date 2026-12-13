@@ -19,6 +19,10 @@ ROOT = Path(__file__).resolve().parents[2]
 MODEL_PATH = ROOT / "models" / "sqpe_v17" / "sqpe_v17.pkl"
 V16_MODEL_PATH = ROOT / "models" / "sqpe_v16" / "sqpe_v16.pkl"
 NO_RPR_SHADOW_MODEL_PATH = ROOT / "models" / "sqpe_v17_no_rpr_staging" / "sqpe_v17_no_rpr.pkl"
+V18_CLEAN_MODEL_PATH = ROOT / "models" / "sqpe_v18_clean" / "sqpe_v18_clean.pkl"
+V18_CLEAN_META_PATH = ROOT / "models" / "sqpe_v18_clean" / "metadata.json"
+V18_SP_MODEL_PATH = ROOT / "models" / "sqpe_v18_sp_challenger" / "sqpe_v18_sp_challenger.pkl"
+V18_SP_META_PATH = ROOT / "models" / "sqpe_v18_sp_challenger" / "metadata.json"
 
 # Exact order from model.feature_names_in_
 EXPECTED_FEATURES = [
@@ -65,6 +69,10 @@ _model = None
 _model_feature_names = None
 _no_rpr_shadow_model = None
 _no_rpr_shadow_feature_names = None
+_v18_clean_model = None
+_v18_clean_feature_names: list[str] | None = None
+_v18_sp_model = None
+_v18_sp_feature_names: list[str] | None = None
 
 
 def _load_model():
@@ -147,6 +155,76 @@ def predict_sqpe_no_rpr_shadow(runner_features: dict) -> tuple[float | None, lis
     except Exception as exc:
         logger.warning("SQPE no-RPR shadow prediction failed: %s", exc)
         return None, feature_names
+
+
+def _load_v18_clean():
+    """Load sqpe_v18_clean shadow model (15 features, no SP/RPR/doctrine)."""
+    global _v18_clean_model, _v18_clean_feature_names
+    if _v18_clean_model is not None:
+        return _v18_clean_model
+    if not V18_CLEAN_MODEL_PATH.exists():
+        return None
+    try:
+        import json
+        _v18_clean_model = joblib.load(V18_CLEAN_MODEL_PATH)
+        with open(V18_CLEAN_META_PATH) as f:
+            _v18_clean_feature_names = json.load(f)["feature_contract"]
+        logger.info("sqpe_v18_clean shadow loaded (%d features)", len(_v18_clean_feature_names))
+        return _v18_clean_model
+    except Exception as exc:
+        logger.warning("sqpe_v18_clean load failed: %s", exc)
+        _v18_clean_model = None
+        return None
+
+
+def predict_sqpe_v18_clean(runner_features: dict) -> float | None:
+    """Shadow score using sqpe_v18_clean (no SP, no RPR, no doctrine). Returns None on failure."""
+    model = _load_v18_clean()
+    if model is None:
+        return None
+    feature_names = _v18_clean_feature_names or []
+    vec = [float(runner_features.get(f, 0.0)) for f in feature_names]
+    try:
+        prob = float(model.predict_proba(np.array([vec]))[0, 1])
+        return round(prob, 4)
+    except Exception as exc:
+        logger.warning("sqpe_v18_clean prediction failed: %s", exc)
+        return None
+
+
+def _load_v18_sp():
+    """Load sqpe_v18_sp_challenger shadow model (20 features, adds SP group)."""
+    global _v18_sp_model, _v18_sp_feature_names
+    if _v18_sp_model is not None:
+        return _v18_sp_model
+    if not V18_SP_MODEL_PATH.exists():
+        return None
+    try:
+        import json
+        _v18_sp_model = joblib.load(V18_SP_MODEL_PATH)
+        with open(V18_SP_META_PATH) as f:
+            _v18_sp_feature_names = json.load(f)["feature_contract"]
+        logger.info("sqpe_v18_sp_challenger shadow loaded (%d features)", len(_v18_sp_feature_names))
+        return _v18_sp_model
+    except Exception as exc:
+        logger.warning("sqpe_v18_sp_challenger load failed: %s", exc)
+        _v18_sp_model = None
+        return None
+
+
+def predict_sqpe_v18_sp(runner_features: dict) -> float | None:
+    """Shadow score using sqpe_v18_sp_challenger (best_odds_decimal → sp_dec). Returns None on failure."""
+    model = _load_v18_sp()
+    if model is None:
+        return None
+    feature_names = _v18_sp_feature_names or []
+    vec = [float(runner_features.get(f, 0.0)) for f in feature_names]
+    try:
+        prob = float(model.predict_proba(np.array([vec]))[0, 1])
+        return round(prob, 4)
+    except Exception as exc:
+        logger.warning("sqpe_v18_sp_challenger prediction failed: %s", exc)
+        return None
 
 
 def _parse_sp(sp_str) -> float:

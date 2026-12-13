@@ -336,7 +336,13 @@ def score_race_velo_prime(
     -------
     list[dict]  sorted by velo_prime_prob desc
     """
-    from app.services.sqpe_v17_service import build_v17_feature_vector, predict_sqpe_no_rpr_shadow, predict_sqpe_v17
+    from app.services.sqpe_v17_service import (
+        build_v17_feature_vector,
+        predict_sqpe_no_rpr_shadow,
+        predict_sqpe_v17,
+        predict_sqpe_v18_clean,
+        predict_sqpe_v18_sp,
+    )
     from src.intelligence.macro_regime.bha_macro_context import get_macro_context_for_race
     from src.intelligence.specialist_models.loader import score_runner
     from src.intelligence.velo_prime_ensemble import VeloPrimeEnsemble
@@ -441,6 +447,8 @@ def score_race_velo_prime(
         _feats_by_horse[horse_name] = feats
         sqpe_prob_raw = predict_sqpe_v17(feats)
         sqpe_no_rpr_shadow_prob, sqpe_no_rpr_shadow_features = predict_sqpe_no_rpr_shadow(feats)
+        sqpe_v18_clean_prob = predict_sqpe_v18_clean(feats)
+        sqpe_v18_sp_prob = predict_sqpe_v18_sp(feats)
 
         # Apply BHA Intelligence (Collateral & Decline-Curve)
         sqpe_prob, bha_reasons = _apply_bha_intelligence(sqpe_prob_raw, runner, code)
@@ -473,6 +481,8 @@ def score_race_velo_prime(
                 "sqpe_v17_prob": sqpe_prob,
                 "sqpe_no_rpr_shadow_prob": sqpe_no_rpr_shadow_prob,
                 "sqpe_no_rpr_shadow_feature_count": len(sqpe_no_rpr_shadow_features),
+                "sqpe_v18_clean_prob": sqpe_v18_clean_prob,
+                "sqpe_v18_sp_prob": sqpe_v18_sp_prob,
                 "improvement_score": spec_scores.get("improvement_score"),
                 "release_window_score": spec_scores.get("release_window_score"),
                 "market_deception_score": spec_scores.get("market_deception_score"),
@@ -514,6 +524,8 @@ def score_race_velo_prime(
                 row["horse_id"] = ei["horse_id"]
                 row["sqpe_no_rpr_shadow_prob"] = ei.get("sqpe_no_rpr_shadow_prob")
                 row["sqpe_no_rpr_shadow_feature_count"] = ei.get("sqpe_no_rpr_shadow_feature_count", 0)
+                row["sqpe_v18_clean_prob"] = ei.get("sqpe_v18_clean_prob")
+                row["sqpe_v18_sp_prob"] = ei.get("sqpe_v18_sp_prob")
                 row["or_missing"] = ei["or_missing"]
                 row["rpr_missing"] = ei["rpr_missing"]
                 row["ts_missing"] = ei["ts_missing"]
