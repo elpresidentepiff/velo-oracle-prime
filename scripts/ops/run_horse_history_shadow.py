@@ -99,7 +99,21 @@ def main() -> int:
             return 0
 
         names = [r["horse"] for r in rows if r["horse"]]
-        hist = fetch_history(names)
+        hist, failures = fetch_history(names)
+        withheld = {
+            r["race_id"] for r in rows
+            if not r["horse"] or normalise_name(r["horse"]) in failures
+        }
+        # Never rank a partial field or turn an unavailable lookup into
+        # "no history". Unaffected races remain independently scorable.
+        rows = [r for r in rows if r["race_id"] not in withheld]
+        failed_names = ", ".join(
+            f"{name} ({'/'.join(sorted(sources))})" for name, sources in sorted(failures.items())
+        )
+        coverage = f"; withheld races: {','.join(sorted(withheld))}; failed lookups: {failed_names}" if withheld else ""
+        if not rows:
+            _write(date, "FAILED", [], "No complete fields after history lookup" + coverage)
+            return 0
         hist_rows = []
         if len(hist):
             for i, h in hist.reset_index(drop=True).iterrows():
@@ -139,9 +153,10 @@ def main() -> int:
             })
         out_df = pd.DataFrame(out)
         out_df["rank_in_race"] = out_df.groupby("race_id")["prob"].rank(ascending=False, method="first").astype(int)
-        _write(date, "OK", out_df.to_dict(orient="records"),
-               f"history rows fetched: {len(hist)}; runners scored: {len(out_df)}")
-        print(f"horse_history_shadow {date}: {len(out_df)} runners, {len(hist)} history rows")
+        status = "DEGRADED" if withheld else "OK"
+        _write(date, status, out_df.to_dict(orient="records"),
+               f"history rows fetched: {len(hist)}; runners scored: {len(out_df)}" + coverage)
+        print(f"horse_history_shadow {date}: {status}; {len(out_df)} runners, {len(hist)} history rows" + coverage)
         return 0
     except Exception as exc:  # shadow must never stop the morning run
         _write(date, "FAILED", [], f"{type(exc).__name__}: {exc}")

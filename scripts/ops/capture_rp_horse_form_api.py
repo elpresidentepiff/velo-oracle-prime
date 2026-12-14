@@ -168,7 +168,10 @@ def capture(url_list: Path, capture_date: str, raw_dir: Path, profile_dir: Path,
                     rec["form_http_status"] = form_res.status
                     if form_res.status != 200:
                         rec["status"] = f"FORM_HTTP_{form_res.status}"
+                        rec["finished_at"] = _utc_now()
                         payload["captures"].append(rec)
+                        if delay_seconds:
+                            time.sleep(delay_seconds)
                         continue
 
                     form_json = form_res.json()

@@ -43,14 +43,17 @@ def _batches(names: list[str]) -> Iterable[list[str]]:
         yield names[i : i + _BATCH]
 
 
-def fetch_history(names: list[str], since: str = "2017-01-01") -> pd.DataFrame:
+def fetch_history(names: list[str], since: str = "2017-01-01") -> tuple[pd.DataFrame, dict[str, set[str]]]:
     """History rows for these horses, from raceform (2017-2025) and racing_horse_runs (2026+).
 
     Returns columns: horse, date, course, dist, going, class_raw, type, pos, or_rating,
-    ran, draw, age, wgt, sp, source. Matching is by normalised name."""
+    ran, draw, age, wgt, sp, source. Also returns failed sources by normalised
+    name. A failed fetch is not the same as zero career starts."""
     wanted = {normalise_name(n) for n in names if n}
 
-    def _fetch_batch(batch: list[str]) -> list[dict]:
+    def _fetch_batch(batch: list[str]) -> tuple[list[dict], dict[str, set[str]]]:
+        failed: dict[str, set[str]] = {}
+
         def rf_params(b: list[str]) -> dict:
             # raceform horse names carry a country suffix, so match on prefix then filter.
             orf = ",".join(f"horse.ilike.{n}*" for n in b)
@@ -68,8 +71,8 @@ def fetch_history(names: list[str], since: str = "2017-01-01") -> pd.DataFrame:
             even 1 name 500 at 12:16 during a load spike, OK again at 12:20).
             Strategy: on failure, halve the batch and retry recursively; at a
             single name, retry a few times across short pauses; and never burn
-            the whole step budget — a global deadline raises with context so
-            the lane records WHY it failed instead of hanging.
+            the whole step budget. Exhausted isolated lookups are reported,
+            while a global deadline still fails the lane closed.
             """
             if time.time() > deadline:
                 raise TimeoutError(f"fetch_history deadline exceeded while processing {b[:3]} (table={table})")
@@ -89,7 +92,9 @@ def fetch_history(names: list[str], since: str = "2017-01-01") -> pd.DataFrame:
                         return _get(table, make_params(b))
                     except Exception:
                         continue
-                raise RuntimeError(f"fetch_history: {table} kept failing for names {b[:3]} after retries") from None
+                for name in b:
+                    failed.setdefault(normalise_name(name), set()).add(table)
+                return []
 
         batch_rows: list[dict] = []
         for r in fetch("raceform", rf_params, batch):
@@ -120,20 +125,23 @@ def fetch_history(names: list[str], since: str = "2017-01-01") -> pd.DataFrame:
                         "trainer": r.get("trainer"),
                     }
                 )
-        return batch_rows
+        return batch_rows, failed
 
     batches = list(_batches(sorted({_clean(n) for n in names if n})))
     # Stay inside the raceday step timeout (900s default) with margin.
     deadline = time.time() + int(os.environ.get("HH_FETCH_DEADLINE_SECONDS", "720"))
     rows: list[dict] = []
+    failed: dict[str, set[str]] = {}
     if batches:
         # Batches are independent read-only queries. Each raceform OR query costs
         # ~6s server-side, so a full card (500+ horses) serialised to ~14 minutes;
         # four in parallel brings it to ~4 without changing what is fetched.
         with ThreadPoolExecutor(max_workers=4) as pool:
-            for batch_rows in pool.map(_fetch_batch, batches):
+            for batch_rows, batch_failures in pool.map(_fetch_batch, batches):
                 rows.extend(batch_rows)
-    return pd.DataFrame(rows)
+                for name, sources in batch_failures.items():
+                    failed.setdefault(name, set()).update(sources)
+    return pd.DataFrame(rows), failed
 
 
 MODEL_TAG = "horse_history_candidate_v1"

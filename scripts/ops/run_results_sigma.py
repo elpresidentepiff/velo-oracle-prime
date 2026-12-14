@@ -1844,6 +1844,7 @@ def main():
         "frames": total_frames,
         "misses": total_misses,
         "true_non_runners": total_nr,
+        "true_non_runner_race_ids": sorted(non_runners),
         "official_non_results": total_non_results,
         "official_non_result_races": non_results,
         "identity_failures": 0,

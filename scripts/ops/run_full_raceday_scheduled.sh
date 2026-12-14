@@ -13,19 +13,7 @@ LOG=data/reports/run_full_raceday_cron.log
   echo "===== VELO_Raceday_0700 fired $(date -Is) for ${DATE} ====="
 } >> "${LOG}"
 
-TMPLOG=$(mktemp)
+# Scheduled runs must surface the canonical gate failure, not bypass it.
 PYTHONPATH=. venv/bin/python scripts/ops/run_full_raceday.py \
-  --date "${DATE}" --execute >> "${TMPLOG}" 2>&1
-RC=$?
-cat "${TMPLOG}" >> "${LOG}"
-
-# If the only failure was FormFav coverage gate, retry automatically with partial enrichment.
-if [ "${RC}" -ne 0 ] && grep -q "FAIL_CLOSED" "${TMPLOG}"; then
-  {
-    echo ""
-    echo "===== AUTO-RETRY $(date -Is): FormFav coverage gate fired — retrying with --allow-partial-formfav ====="
-  } >> "${LOG}"
-  PYTHONPATH=. venv/bin/python scripts/ops/run_full_raceday.py \
-    --date "${DATE}" --execute --skip-capture --allow-partial-formfav >> "${LOG}" 2>&1
-fi
-rm -f "${TMPLOG}"
+  --date "${DATE}" --execute >> "${LOG}" 2>&1
+exit $?

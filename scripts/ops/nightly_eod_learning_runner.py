@@ -29,6 +29,33 @@ from scripts.playbook_g_shadow_adapter import PlaybookGShadowAdapter
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger("nightly_runner")
 
+
+def _settled_top_outcome(top_pick: dict, result: dict) -> tuple[str, str | None, str]:
+    """Admit a loss only after the frozen selection is proven to have started."""
+    from src.velo.learning.result_source_selector import runner_outcome_status
+
+    horse_id = str(top_pick.get("horse_id") or "").strip()
+    if not horse_id:
+        return "UNKNOWN", "HORSE_IDENTITY_MISSING", ""
+    runners = result.get("runners") or []
+    matched = [r for r in runners if str(r.get("horse_id") or "").strip() == horse_id]
+    if len(matched) != 1:
+        return "UNKNOWN", "SUBJECT_RESULT_IDENTITY_UNRESOLVED", ""
+    subject = matched[0]
+    subject_status = runner_outcome_status(subject.get("position"))
+    if subject_status == "NON_RUNNER" or subject.get("non_runner") is True:
+        return "VOID", "CONFIRMED_NON_RUNNER", ""
+    if subject_status not in {"FINISHED", "TERMINAL"}:
+        return "UNKNOWN", "SUBJECT_SETTLEMENT_UNRESOLVED", ""
+    winners = [
+        str(r.get("horse_id") or "").strip() for r in runners
+        if str(r.get("position") or "").strip() == "1" and r.get("non_runner") is not True
+    ]
+    if len(winners) != 1 or not winners[0]:
+        return "UNKNOWN", "WINNER_IDENTITY_UNRESOLVED", ""
+    return ("WIN" if horse_id == winners[0] else "LOSS"), None, winners[0]
+
+
 class NightlyEODRunner:
     def __init__(
         self,
@@ -82,22 +109,9 @@ class NightlyEODRunner:
         top_pick = prediction.get("top", {})
         if not top_pick: return "DATA_ERROR"
 
-        top_horse_id = (top_pick.get("horse_id") or "")
-        top_horse_name = (top_pick.get("horse") or top_pick.get("horse_name") or "").strip().lower()
-
-        runners = result.get("runners", [])
-        winner_id = ""
-        winner_name = ""
-        sorted_runners = sorted([r for r in runners if str(r.get("position", "")).isdigit()],
-                             key=lambda r: int(r["position"]))
-        if sorted_runners:
-            winner_id = sorted_runners[0].get("horse_id") or ""
-            winner_name = (sorted_runners[0].get("horse") or "").strip().lower()
-
-        id_match = bool(top_horse_id and winner_id and top_horse_id == winner_id)
-        name_match = bool(top_horse_name and winner_name and top_horse_name == winner_name)
-        outcome = "WIN" if (id_match or name_match) else "LOSS"
-        if outcome == "WIN": return "NONE"
+        outcome, _, _ = _settled_top_outcome(top_pick, result)
+        if outcome != "LOSS":
+            return "NONE" if outcome in {"VOID", "WIN"} else "DATA_ERROR"
         
         prob = float(top_pick.get("velo_prime_prob") or 0)
         fav_won = result.get("favourite_won", False)
@@ -282,34 +296,16 @@ class NightlyEODRunner:
                 continue
             self.stats["matched_races"] += 1
             
-            top_pick = p_race.get("top", {})
-            top_horse_id = (top_pick.get("horse_id") or "")
-            # "horse" is the canonical name field in VELO verdicts (not "horse_name")
-            top_horse_name = (top_pick.get("horse") or top_pick.get("horse_name") or "").strip().lower()
-
-            winner_id = ""
-            winner_name = ""
-            runners = r_race.get("runners", [])
-            sorted_runners = sorted([r for r in runners if str(r.get("position", "")).isdigit()],
-                                 key=lambda r: int(r["position"]))
-            if sorted_runners:
-                winner_id = sorted_runners[0].get("horse_id") or ""
-                winner_name = (sorted_runners[0].get("horse") or "").strip().lower()
-
-            outcome = "UNKNOWN"
-            if top_pick and (winner_id or winner_name):
-                id_match = bool(top_horse_id and winner_id and top_horse_id == winner_id)
-                name_match = bool(top_horse_name and winner_name and top_horse_name == winner_name)
-                outcome = "WIN" if (id_match or name_match) else "LOSS"
-            
+            top_pick = p_race.get("top") or {}
+            outcome, blocked_reason, winner_id = _settled_top_outcome(top_pick, r_race)
             loss_type = self._classify_loss(p_race, r_race)
             
             # Create Event
             event = {
                 "event_type": "result_confirmed",
                 "learning_mode": "OUTCOME_ONLY_EOD_REPLAY",
-                "learning_allowed": True,
-                "learning_permission_reason": "OUTCOME_ONLY_NO_HFS_FEATURES",
+                "learning_allowed": blocked_reason is None,
+                "learning_permission_reason": blocked_reason or "OUTCOME_ONLY_NO_HFS_FEATURES",
                 "hfs_training_safe": False,
                 "hfs_features_used": False,
                 "sentient_state_target": str(self.state_path),
@@ -324,18 +320,21 @@ class NightlyEODRunner:
                 "market_snapshot": {},
                 "prediction_result": outcome,
                 "loss_type": loss_type,
-                "confidence_error": abs(float(top_pick.get("velo_prime_prob") or 0.0) - (1.0 if outcome == "WIN" else 0.0)),
+                "confidence_error": (
+                    abs(float(top_pick.get("velo_prime_prob") or 0.0) - (1.0 if outcome == "WIN" else 0.0))
+                    if blocked_reason is None else None
+                ),
                 "source_prediction": str(self.pred_file),
                 "source_result": str(self.res_file)
             }
             
             # Per-event gate: data quality checks
-            if outcome == "UNKNOWN":
-                event["learning_allowed"] = False
-                event["failure_reason"] = "OUTCOME_UNKNOWN"
-            elif not top_horse_id and not top_horse_name:
-                event["learning_allowed"] = False
-                event["failure_reason"] = "HORSE_IDENTITY_MISSING"
+            if blocked_reason is not None:
+                event["failure_reason"] = blocked_reason
+                self.stats["void_or_unknown"] += 1
+                if outcome == "UNKNOWN":
+                    self.stats["data_error_count"] += 1
+                    self.failures.append({"type": blocked_reason, "race_id": rid})
 
             # Strict HFS Block
             if "strictly_ordered_vector" in top_pick:

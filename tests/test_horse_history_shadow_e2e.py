@@ -46,7 +46,8 @@ def test_shadow_scores_runners_and_writes_ok(tmp_path, monkeypatch):
         "or_rating": "79", "ran": "8", "draw": "2", "age": "4", "wgt": "9-7", "sp": "5/1",
         "dist_f": None, "source": "raceform",
     }])
-    monkeypatch.setattr(shadow, "fetch_history", lambda names: hist)
+    monkeypatch.setattr(shadow, "fetch_history", lambda names: (hist, {}))
+    monkeypatch.setattr(shadow, "write_shadow_rows", lambda *args: "TEST_ONLY")
     import sys
     monkeypatch.setattr(sys, "argv", ["x", "--date", date])
     assert shadow.main() == 0
@@ -59,3 +60,30 @@ def test_shadow_scores_runners_and_writes_ok(tmp_path, monkeypatch):
     assert horses["beta"]["history_known"] is False
     probs = [r["prob"] for r in out["runners"]]
     assert all(0.0 < p < 1.0 for p in probs)
+
+
+@pytest.mark.skipif(not (ROOT / "models/horse_history_candidate/model.pkl").exists(),
+                    reason="candidate model not present")
+def test_failed_history_withholds_whole_race_and_labels_partial_run(tmp_path, monkeypatch):
+    import sys
+
+    shadow = _load_shadow()
+    date = "2026-11-20"
+    _merged(tmp_path, date)
+    card = tmp_path / "data" / "racecard_merged" / f"racecard_ASCOT_{date}.json"
+    doc = json.loads(card.read_text())
+    first = doc["races"]["14:00"]
+    doc["races"]["14:30"] = {
+        **first, "horses": [{**r, "horse": name} for r, name in zip(first["horses"], ("Gamma", "Delta"), strict=True)],
+    }
+    card.write_text(json.dumps(doc))
+    monkeypatch.setattr(shadow, "ROOT", tmp_path)
+    monkeypatch.setattr(shadow, "OUT_DIR", tmp_path / "out")
+    monkeypatch.setattr(shadow, "fetch_history", lambda names: (pd.DataFrame(), {"alpha": {"raceform"}}))
+    monkeypatch.setattr(shadow, "write_shadow_rows", lambda *args: "TEST_ONLY")
+    monkeypatch.setattr(sys, "argv", ["x", "--date", date])
+    assert shadow.main() == 0
+    out = json.loads((tmp_path / "out" / f"{date}.json").read_text())
+    assert out["status"] == "DEGRADED", out.get("detail")
+    assert {r["horse"] for r in out["runners"]} == {"gamma", "delta"}
+    assert "alpha (raceform)" in out["detail"]
