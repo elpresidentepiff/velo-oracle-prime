@@ -334,9 +334,12 @@ def run_prime_scoring_loop(
                     _hist_df = _pd.DataFrame()
                     _nds_results = _nds_engine.analyze_race(_runners_df, _hist_df)
                     _nds_by_horse = {r.horse_name: r for r in _nds_results}
-                    log.info(
-                        "[NDS] race=%s analyzed=%d/%d history=absent market_overround=default",
-                        race.get("race_id"), len(_nds_results), len(preds),
+                    # The governed CLI does not guarantee INFO logger output.
+                    print(
+                        f"[NDS] race={race.get('race_id')} analyzed={len(_nds_results)}/{len(preds)} "
+                        f"nonzero={sum(r.nds_score > 0 for r in _nds_results)} "
+                        "history=absent market_overround=default odds_history=absent",
+                        flush=True,
                     )
                     if len(_nds_results) != len(preds):
                         log.warning("[NDS] incomplete runner analysis race=%s", race.get("race_id"))
@@ -364,38 +367,13 @@ def run_prime_scoring_loop(
                         _p.setdefault("nds_score", 0.0)
                         _p.setdefault("nds_is_fade", False)
 
-                try:
-                    import asyncio as _asyncio
-                    _chain_result = _asyncio.run(
-                        _run_chains(race, race.get("runners", []))
-                    )
-                    _pace_shape = (
-                        _chain_result.get("pace", {})
-                        .get("signals", {})
-                        .get("race_shape", {})
-                        .get("shape", "unknown")
-                    )
-                    _narrative_sig = (
-                        _chain_result.get("narrative", {})
-                        .get("signals", {})
-                        .get("primary_narrative", {})
-                        .get("narrative_type", "unknown")
-                    )
-                    _market_status = _chain_result.get("market", {}).get("status", "unknown")
-                    for _p in preds:
-                        _p["chain_pace_shape"] = _pace_shape
-                        _p["chain_narrative"] = _narrative_sig
-                        _p["chain_market_status"] = _market_status
-                    log.info(
-                        "[CHAINS] race=%s pace=%s narrative=%s market=%s",
-                        race.get("race_id"), _pace_shape, _narrative_sig, _market_status,
-                    )
-                except Exception as _chain_err:
-                    log.warning("[CHAINS] wire-in skipped: %s", _chain_err)
-                    for _p in preds:
-                        _p.setdefault("chain_pace_shape", "unavailable")
-                        _p.setdefault("chain_narrative", "unavailable")
-                        _p.setdefault("chain_market_status", "unavailable")
+                # No governed chain implementation is wired to this path.
+                # Keep the persisted fields truthful; generic chain defaults
+                # are not evidence of pre-off pace, narrative or market inputs.
+                for _p in preds:
+                    _p["chain_pace_shape"] = "unavailable"
+                    _p["chain_narrative"] = "unavailable"
+                    _p["chain_market_status"] = "unavailable"
 
                 top = preds[0]
                 second = preds[1] if len(preds) > 1 else {}
