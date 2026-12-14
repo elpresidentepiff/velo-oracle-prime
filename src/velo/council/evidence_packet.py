@@ -135,7 +135,7 @@ class EvidencePacket:
         # Final Council Status Check
         required_missing = [
             name for name, info in self.data["evidence_sources"].items()
-            if info["required_for_release"] and info["status"] == "MISSING"
+            if info["required_for_release"] and info["status"] != "FOUND"
         ]
         forbidden_sources = [
             name for name, info in self.data["evidence_sources"].items()
@@ -168,24 +168,26 @@ class EvidencePacket:
         
         for p_str in paths:
             p = root / p_str
-            if p.exists():
+            if p.is_file():
                 found_path = str(p_str)
                 status = "FOUND"
                 # For large files or CSVs, we might just note existence
                 if p.suffix in ['.md', '.txt', '.json']:
                     try:
-                        content = p.read_text()
+                        content = p.read_text(encoding="utf-8")
+                        if not content.strip():
+                            status = "EMPTY"
                     except Exception as e:
                         logger.warning('Unexpected error in _find_evidence reading %s: %s', p_str, e, exc_info=True)
-                        content = "UNREADABLE"
+                        status = "UNREADABLE"
                 else:
                     content = f"BINARY_OR_CSV_PRESENT: {p.suffix}"
                 break
         
-        if required and status == "MISSING":
+        if required and status != "FOUND":
             logger.warning(
-                'Missing required evidence field %s for date %s: no file found at any of %s',
-                name, self.date_str, paths
+                'Required evidence field %s for date %s is %s: %s',
+                name, self.date_str, status, paths
             )
         
         self.data["evidence_sources"][name] = {

@@ -37,15 +37,18 @@ def test_no_name_fallback_and_no_winner_guess():
     assert nightly._settled_top_outcome(top, no_winner)[0] == "UNKNOWN"
 
 
-def test_non_runner_records_void_without_learning_permission(tmp_path, monkeypatch):
-    from src.velo.council import agents
-
+def _fixture(tmp_path, monkeypatch, council_status="READY"):
     monkeypatch.setattr(nightly, "ROOT", tmp_path)
-    monkeypatch.setattr(agents, "learning_disposition", lambda _: {"allowed": True, "disposition": "CLEAN"})
     day, tag = "2026-12-13", "2026_12_13"
     artifacts = {
         f"data/sigma_results/sigma_results_{tag}.json": {"sigma_status": "PASS"},
-        f"data/council_runs/council_run_{day}.json": {"council_verdict": "PASS_TO_LEARNING"},
+        f"data/council_runs/council_run_{day}.json": {
+            "metadata": {"date": day},
+            "council_status": council_status,
+            "evidence_packet": {"metadata": {"council_status": council_status}},
+            "council_verdict": "PASS_TO_LEARNING",
+            "agent_responses": [{"agent": "AUDITOR", "labels": []}],
+        },
         f"data/mission_control/{day}_mission_control.json": {"learning_gate_status": "OPEN"},
         f"data/velo_prime_verdicts_{tag}.json": [{"race_id": "932827", "top": {"horse_id": "5424979"}}],
         f"data/results/rp_results_{tag}.json": {
@@ -64,11 +67,68 @@ def test_non_runner_records_void_without_learning_permission(tmp_path, monkeypat
         path = tmp_path / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(payload))
+    return day
+
+
+def test_non_runner_records_void_without_learning_permission(tmp_path, monkeypatch):
+    day = _fixture(tmp_path, monkeypatch)
     runner = nightly.NightlyEODRunner(day, str(tmp_path / "shadow.json"), dry_run=True)
-    monkeypatch.setattr(runner, "_finalize", lambda status: status)
     assert runner.run() == "PASS"
     event = json.loads(runner.events_path.read_text())
     assert event["prediction_result"] == "VOID"
     assert event["learning_allowed"] is False
     assert event["failure_reason"] == "CONFIRMED_NON_RUNNER"
     assert runner.stats["losses"] == 0
+
+
+def test_incomplete_council_blocks_even_with_pass_chair_and_open_mission_control(tmp_path, monkeypatch):
+    day = _fixture(tmp_path, monkeypatch, council_status="EVIDENCE_INCOMPLETE")
+    runner = nightly.NightlyEODRunner(day, str(tmp_path / "shadow.json"))
+    assert runner.run() == "FAIL_GATE_BLOCKED"
+    assert "EVIDENCE_INCOMPLETE" in runner.failures_path.read_text()
+    assert not runner.events_path.exists()
+
+
+def test_admitted_event_reruns_never_update_either_state(tmp_path, monkeypatch):
+    import sys
+    from types import SimpleNamespace
+
+    day = _fixture(tmp_path, monkeypatch)
+    shadow = tmp_path / "shadow.json"
+    live = tmp_path / "data" / "sentient_state.json"
+    for p in (shadow, live):
+        p.write_text('{"starting_state": true}')
+
+    def forbid_adapter(*args, **kwargs):
+        pytest.fail("Evidence-only scheduler instantiated an adapter")
+
+    monkeypatch.setitem(sys.modules, "scripts.playbook_g_shadow_adapter", SimpleNamespace(
+        PlaybookGShadowAdapter=forbid_adapter,
+    ))
+    monkeypatch.setitem(sys.modules, "scripts.playbook_g_live_adapter", SimpleNamespace(
+        PlaybookGLiveAdapter=forbid_adapter,
+    ))
+    monkeypatch.setitem(sys.modules, "scripts.eod_result_study_layer", SimpleNamespace(
+        EODStudyLayer=lambda _: SimpleNamespace(run=lambda: None),
+    ))
+    runner = nightly.NightlyEODRunner(day, str(shadow))
+    payload = json.loads(runner.res_file.read_text())
+    payload["results"][0]["runners"][1]["position"] = "2"
+    runner.res_file.write_text(json.dumps(payload))
+    prior_event = None
+    for _ in range(2):
+        runner = nightly.NightlyEODRunner(day, str(shadow))
+        assert runner.run() == "PASS"
+        event = json.loads(runner.events_path.read_text())
+        assert event["learning_allowed"] is True
+        assert event["prediction_result"] == "LOSS"
+        assert event["learning_mode"] == "EVIDENCE_ONLY"
+        if prior_event:
+            assert event == prior_event
+        prior_event = event
+        status = json.loads(runner.status_path.read_text())
+        assert status["learning_mode"] == "EVIDENCE_ONLY"
+        assert status["engine_updates_applied_first_run"] == 0
+        assert status["engine_updates_applied_duplicate_run"] == 0
+        assert status["live_state_write_authorized"] is False
+        assert live.read_text() == shadow.read_text() == '{"starting_state": true}'

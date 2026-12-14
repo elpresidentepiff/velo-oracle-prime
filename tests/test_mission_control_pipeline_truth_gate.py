@@ -62,7 +62,13 @@ def test_manual_recovery_allows_shadow_learning_but_blocks_promotion(monkeypatch
     council_dir = data_dir / "council_runs"
     council_dir.mkdir()
     (council_dir / "council_run_2026-06-07.json").write_text(
-        json.dumps({"council_verdict": "PASS_TO_LEARNING"})
+        json.dumps({
+            "metadata": {"date": "2026-06-07"},
+            "council_status": "READY",
+            "evidence_packet": {"metadata": {"council_status": "READY"}},
+            "council_verdict": "PASS_TO_LEARNING",
+            "agent_responses": [{"agent": "AUDITOR", "labels": []}],
+        })
     )
     monkeypatch.setattr(update_mission_control, "ROOT", tmp_path)
 
@@ -71,3 +77,13 @@ def test_manual_recovery_allows_shadow_learning_but_blocks_promotion(monkeypatch
     assert result["learning_gate_status"] == "OPEN"
     assert result["promotion_gate_status"] == "BLOCKED"
     assert "GATE_PIPELINE_TRUTH_MANUAL_RECOVERY_ONLY" in result["gate_reasons"]
+
+    # A contradictory PASS cannot open the gate, even for a valid recovery.
+    p = council_dir / "council_run_2026-06-07.json"
+    run = json.loads(p.read_text())
+    run["evidence_packet"]["metadata"]["council_status"] = "EVIDENCE_INCOMPLETE"
+    p.write_text(json.dumps(run))
+    result = update_mission_control.build_mission_control("2026-06-07")
+    assert result["learning_gate_status"] == "BLOCKED"
+    assert result["promotion_gate_status"] == "BLOCKED"
+    assert "GATE_INTEGRITY_EVIDENCE_INCOMPLETE" in result["gate_reasons"]

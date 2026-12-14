@@ -179,7 +179,7 @@ def build_rows(date: str) -> tuple[list[dict], dict]:
             },
             "learning_allowed": bool(e.get("learning_allowed")),
             "missing_hfs_context": not bool(e.get("hfs_features_used")),
-            "consumed_shadow": applied,
+            "consumed_shadow": applied and bool(e.get("learning_allowed")) and e.get("learning_mode") != "EVIDENCE_ONLY",
             "consumed_live": False,
         }
     audit["rows"] = len(rows)

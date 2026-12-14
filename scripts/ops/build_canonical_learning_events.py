@@ -121,7 +121,7 @@ def _sb_get(path: str, page_size: int = 1000) -> list[dict]:
         offset += page_size
 
 
-def _sb_upsert(table: str, rows: list[dict], conflict_cols: str) -> tuple[int, str | None]:
+def _sb_insert_new(rows: list[dict]) -> tuple[int, str | None]:
     try:
         from dotenv import load_dotenv
         load_dotenv(str(ROOT / ".env"))
@@ -133,14 +133,18 @@ def _sb_upsert(table: str, rows: list[dict], conflict_cols: str) -> tuple[int, s
     if not url or not key:
         return 0, "SUPABASE_URL/KEY not configured"
     req = urllib.request.Request(
-        url + "/rest/v1/" + table + f"?on_conflict={conflict_cols}",
+        url + "/rest/v1/canonical_learning_events?select=event_identity_key&on_conflict="
+        + ",".join(EVENT_CONFLICT_COLUMNS),
         data=json.dumps(rows).encode("utf-8"), method="POST",
         headers={"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json",
-                 "Prefer": "resolution=merge-duplicates,return=minimal"},
+                 "Prefer": "resolution=ignore-duplicates,return=representation"},
     )
     try:
-        with urllib.request.urlopen(req, timeout=30):
-            return len(rows), None
+        with urllib.request.urlopen(req, timeout=60) as response:
+            inserted = json.load(response)
+        if not isinstance(inserted, list):
+            return 0, "Invalid insert response for canonical learning events"
+        return len(inserted), None
     except urllib.error.HTTPError as e:
         return 0, f"HTTP {e.code}: {e.read().decode()[:500]}"
     except Exception as e:
@@ -277,25 +281,91 @@ def build_events(date: str) -> tuple[list[dict], dict]:
 
 
 def _dedupe_events(events: list[dict]) -> tuple[list[dict], int]:
-    """One current event per immutable source scorecard row.
-
-    Classification and event type are deliberately excluded: a rerun that
-    corrects settlement must update the same logical event, not create a
-    superseded duplicate beside it.
-    """
-    missing_source_ids = [event for event in events if not event.get("event_identity_key")]
-    if missing_source_ids:
-        raise ValueError("canonical event missing stable event_identity_key")
-    unique = {tuple(event.get(column) for column in EVENT_CONFLICT_COLUMNS): event for event in events}
+    """Collapse equivalent rows only. Conflicting evidence needs review."""
+    unique: dict[str, dict] = {}
+    for event in events:
+        key = event.get("event_identity_key")
+        if not key or event.get("source_scorecard_id") is None or key != f"{event.get('run_date')}:{event['source_scorecard_id']}":
+            raise ValueError("canonical event missing or invalid stable event_identity_key")
+        if key in unique:
+            fields = _different_event_fields(unique[key], event)
+            if fields:
+                raise ValueError(f"CANONICAL_INPUT_MISMATCH {key}: fields={','.join(fields)}")
+        else:
+            unique[key] = event
     return list(unique.values()), len(events) - len(unique)
 
 
-def _persist_events(events: list[dict]) -> tuple[int, str | None, int]:
-    unique, collapsed = _dedupe_events(events)
-    written, error = _sb_upsert(
-        "canonical_learning_events", unique, ",".join(EVENT_CONFLICT_COLUMNS)
-    )
-    return written, error, collapsed
+def _comparable_field(field: str, value):
+    if field == "evidence" and isinstance(value, str):
+        return json.loads(value)
+    if field == "odds_capture_ts" and isinstance(value, str):
+        return datetime.fromisoformat(value.replace("Z", "+00:00"))
+    return value
+
+
+def _different_event_fields(stored: dict, incoming: dict) -> list[str]:
+    # A deploy changes the writer SHA, not the settled facts. Do not replace
+    # the original provenance on a replay. All other event fields must agree.
+    return [
+        field for field in CSV_COLUMNS if field != "generated_from_commit"
+        and (field not in stored or field not in incoming
+             or _comparable_field(field, stored[field]) != _comparable_field(field, incoming[field]))
+    ]
+
+
+def _fetch_existing_events(rows: list[dict]) -> dict[str, dict]:
+    from urllib.parse import urlencode
+
+    keys = [row["event_identity_key"] for row in rows]
+    existing = {}
+    for offset in range(0, len(keys), 100):
+        query = urlencode({
+            "select": ",".join(CSV_COLUMNS),
+            "event_identity_key": "in.(" + ",".join(keys[offset:offset + 100]) + ")",
+        })
+        stored = _sb_get(f"/canonical_learning_events?{query}")
+        if not isinstance(stored, list):
+            raise ValueError("Invalid canonical event readback")
+        existing.update((row["event_identity_key"], row) for row in stored)
+    return existing
+
+
+def _unverified_events(rows: list[dict], existing: dict[str, dict]) -> list[dict]:
+    missing = []
+    for row in rows:
+        key = row["event_identity_key"]
+        if key not in existing:
+            missing.append(row)
+            continue
+        fields = _different_event_fields(existing[key], row)
+        if fields:
+            raise ValueError(f"CANONICAL_EVENT_MISMATCH {key}: fields={','.join(fields)}")
+    return missing
+
+
+def _persist_events(events: list[dict]) -> tuple[int, str | None, int, int]:
+    """Return (inserted, error, input_duplicates, verified_replays)."""
+    written = collapsed = 0
+    try:
+        unique, collapsed = _dedupe_events(events)
+        pending = _unverified_events(unique, _fetch_existing_events(unique))
+        if not pending:
+            return 0, None, collapsed, len(unique)
+        written, error = _sb_insert_new(pending)
+        if error and not error.startswith("HTTP 409:"):
+            return written, error, collapsed, 0
+        # The read above and INSERT can race another worker. Only a complete,
+        # equivalent readback of these exact identities can certify a replay.
+        missing = _unverified_events(pending, _fetch_existing_events(pending))
+        if missing:
+            return written, (
+                f"{error or 'CANONICAL_EVENT_READBACK_MISSING'}; "
+                f"{len(missing)} unverified; first identity={missing[0]['event_identity_key']}"
+            ), collapsed, 0
+        return written, None, collapsed, len(unique) - written
+    except (ValueError, KeyError, OSError) as exc:
+        return written, str(exc), collapsed, 0
 
 
 def _write_csv(rows: list[dict], path: Path) -> None:
@@ -346,6 +416,7 @@ def main() -> None:
 
     audit["mode"] = "EXECUTE" if execute else "DRY_RUN"
     audit["rows_written"] = 0
+    audit["rows_verified_replay"] = 0
     audit["write_error"] = None
 
     print(f"Scorecard rows read: {audit['scorecard_row_count']}")
@@ -360,14 +431,15 @@ def main() -> None:
                 f"BLOCKED: {sum(unmapped.values())} rows would write as UNCLASSIFIED. "
                 f"Add to EVENT_TYPE_MAP first: {sorted(str(k) for k in unmapped)}"
             )
-        written, error, collapsed = _persist_events(events)
+        written, error, collapsed, replayed = _persist_events(events)
         audit["duplicate_conflict_keys_collapsed"] = collapsed
         audit["rows_written"] = written
+        audit["rows_verified_replay"] = replayed
         audit["write_error"] = error
         if error:
             print(f"WRITE FAILED: {error}")
         else:
-            print(f"WROTE {written} rows to public.canonical_learning_events")
+            print(f"INSERTED {written}; VERIFIED REPLAY {replayed} canonical learning events")
     else:
         if audit.get("unmapped_learning_classes"):
             print(f"WARNING (dry-run): these learning_class values are not in EVENT_TYPE_MAP and would block --execute: {list(audit['unmapped_learning_classes'])}")

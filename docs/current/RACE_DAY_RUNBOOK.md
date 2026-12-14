@@ -54,3 +54,20 @@ dated `run_full_raceday_eod` report to be `ok=true` and requires the latest dura
 `pipeline_runs` record for service `velo-results-sigma` and `{D}` to be
 `PASS/completed`. A Railway container exit code or successful deployment alone is not
 proof of EOD completion.
+
+### Learning containment (14 December 2026)
+
+- The governed EOD runner is **evidence-only**. Council's dated run and evidence
+  packet must both be READY; an advisory chair PASS cannot overrule missing
+  evidence. An evidence-only PASS records outcomes and applies **zero** live
+  or shadow model updates. Re-enable shadow consumption only after state and
+  event receipts can be committed atomically and the operator reviews it.
+- Step 20E inserts by the immutable scorecard event identity. A rerun succeeds
+  without writes only when the stored event is equivalent; differing evidence
+  or a collision on a different key blocks the step. Do not use an upsert or
+  silently skip conflicts.
+- **13 and 14 December 2026 are on replay hold** in both full EOD entry points
+  and the cloud catch-up selector. The 13 December summary is an operational
+  PASS with follow-ups, not a clean learning-state sign-off. PASS_IDEMPOTENT
+  does not undo previously consumed non-runner losses. Investigate and plan an
+  isolated replay separately; do not edit historical outcomes or state here.
