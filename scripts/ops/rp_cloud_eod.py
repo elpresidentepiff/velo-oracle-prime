@@ -32,6 +32,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.ops.bounded_subprocess import StepTimeout, run_bounded, timeout_from_env  # noqa: E402
+from scripts.ops.eod_replay_hold import HELD_EOD_DATES  # noqa: E402
 from scripts.ops.persist_daily_artifacts import TEXT_PAYLOAD_KEY  # noqa: E402
 
 LONDON = ZoneInfo("Europe/London")
@@ -373,6 +374,7 @@ def select_catch_up_days(rows: list[dict], today: str, lookback_days: int) -> li
         str(r.get("day"))
         for r in rows
         if first <= str(r.get("day")) < today
+        and str(r.get("day")) not in HELD_EOD_DATES
         and int(r.get("uk_verdict_races") or 0) > 0
         and int(r.get("uk_sigma_rows") or 0) == 0
     }
@@ -388,6 +390,8 @@ def _missing_settlement_days(today: str, lookback_days: int) -> list[str]:
 
 
 def _settle_day(date_str: str, args: argparse.Namespace) -> dict[str, Any]:
+    if date_str in HELD_EOD_DATES:
+        raise RuntimeError(f"EOD_REPLAY_HELD:{date_str}: isolated learning review required")
     print(f"VELO CLOUD RP EOD — {date_str}", flush=True)
     print("executor=Railway source=RacingPost-HTML durable_truth=Supabase", flush=True)
     preparation = prepare_cloud_eod_inputs(date_str)
@@ -482,7 +486,11 @@ def main() -> int:
             catch_up = _missing_settlement_days(today, args.catch_up_days)
         except Exception as exc:  # noqa: BLE001 - finding the backlog must never stop tonight's settlement
             print(f"[CLOUD-EOD] catch-up lookup failed: {type(exc).__name__}: {exc}", flush=True)
-    days = catch_up + ([] if args.backfill_only else [today])
+    if args.date in HELD_EOD_DATES:
+        print(f"[CLOUD-EOD] EOD_REPLAY_HELD:{args.date}", flush=True)
+        return 1
+    catch_up = [day for day in catch_up if day not in HELD_EOD_DATES]
+    days = catch_up + ([] if args.backfill_only or today in HELD_EOD_DATES else [today])
     print(json.dumps({"settle": days, "catch_up": catch_up, "today": today}), flush=True)
     if not days:
         print("[CLOUD-EOD] nothing to settle", flush=True)

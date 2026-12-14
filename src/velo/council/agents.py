@@ -105,6 +105,41 @@ def learning_disposition(agent_responses: List[Dict]) -> Dict:
     }
 
 
+def council_run_learning_disposition(run: Dict, race_date: str) -> Dict:
+    """Council evidence is a prerequisite even when the chair recommends PASS."""
+    metadata = run.get("metadata") or {}
+    evidence = (run.get("evidence_packet") or {}).get("metadata") or {}
+    status = run.get("council_status", "MISSING")
+    evidence_status = evidence.get("council_status", "MISSING")
+    if metadata.get("date") != race_date or status != "READY" or evidence_status != "READY":
+        return {
+            "allowed": False,
+            "disposition": "EVIDENCE_INCOMPLETE",
+            "performance_reasons": [],
+            "integrity_reasons": [
+                f"expected date={race_date}; Council date={metadata.get('date')}; "
+                f"Council status={status}; evidence status={evidence_status}"
+            ],
+        }
+    verdict = run.get("council_verdict")
+    if verdict not in {"PASS_TO_LEARNING", "WATCH_ONLY", "QUARANTINE_DAY"}:
+        return {
+            "allowed": False,
+            "disposition": "COUNCIL_VERDICT_MISSING_OR_INVALID",
+            "performance_reasons": [],
+            "integrity_reasons": [f"Council verdict={verdict}"],
+        }
+    disposition = learning_disposition(run.get("agent_responses", []))
+    if disposition["allowed"] and verdict != "PASS_TO_LEARNING" and not disposition["performance_reasons"]:
+        return {
+            "allowed": False,
+            "disposition": "COUNCIL_VERDICT_WITHOUT_PERFORMANCE_EVIDENCE",
+            "performance_reasons": [],
+            "integrity_reasons": [f"unexplained Council verdict={verdict}"],
+        }
+    return disposition
+
+
 def _extract_sha8(run_id: str) -> str:
     parts = run_id.split("_")
     if len(parts) >= 4:

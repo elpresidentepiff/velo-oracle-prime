@@ -65,6 +65,7 @@ PY = sys.executable
 #
 # Importing the collector's default means there is no second copy to drift.
 from scripts.ops.racing_post_account_collector import DEFAULT_PROFILE_DIR as FIREFOX_PROFILE
+from scripts.ops.eod_replay_hold import HELD_EOD_DATES
 
 
 def _utc_now() -> str:
@@ -172,6 +173,9 @@ def main() -> int:
     args = parser.parse_args()
 
     date = args.date
+    if date in HELD_EOD_DATES:
+        print(f"EOD_REPLAY_HELD:{date}: isolated learning review required")
+        return 1
     date_tag = date.replace("-", "_")
     results: list[dict] = []
 
@@ -349,7 +353,7 @@ def main() -> int:
     )
 
     # ── Step 16a: VP30 operator card ──────────────────────────────────────
-    run_capture_stdout(
+    vp30_ok = run_capture_stdout(
         "Step 16a: VP30 operator card",
         [PY, "scripts/audit/vp30_operator_card.py", "--date", date],
         ROOT / "data" / f"vp30_operator_card_{date}.md",
@@ -357,9 +361,10 @@ def main() -> int:
     )
 
     # ── Step 16b: LLM Council tribunal ────────────────────────────────────
-    run(
+    council_ok = run(
         "Step 16b: VELO Council",
-        [PY, "scripts/audit/run_velo_council.py", "--date", date],
+        [PY, "scripts/audit/run_velo_council.py", "--date", date]
+        + ([] if vp30_ok else ["--vp30-generation-failed"]),
         critical=False, results=results,
     )
 
@@ -379,7 +384,7 @@ def main() -> int:
     # pre-flight read a stale BLOCKED while tonight's council said
     # PASS_TO_LEARNING. ONE_TRUTH's DAY COMPLETE definition requires a
     # final Council + Mission Control refresh; this is it.
-    run(
+    post_council_ok = run(
         "Step 16d: Mission Control final refresh (post-council)",
         [PY, "scripts/ops/update_mission_control.py", "--date", date],
         critical=False, results=results,
@@ -406,12 +411,18 @@ def main() -> int:
         critical=False, results=results,
     )
 
-    # ── Step 20: Playbook G sentient loopback ──────────────────────────────
-    run(
-        "Step 20: Nightly EOD learning runner",
-        [PY, "scripts/ops/nightly_eod_learning_runner.py", "--date", date],
-        critical=False, results=results,
-    )
+    # Do not reuse a stale same-date handoff if the current subprocess failed.
+    learning_label = "Step 20: Nightly EOD learning runner"
+    nightly_ok = False
+    if council_ok and post_council_ok:
+        nightly_ok = run(
+            learning_label,
+            [PY, "scripts/ops/nightly_eod_learning_runner.py", "--date", date],
+            critical=False, results=results,
+        )
+    else:
+        results.append({"step": learning_label, "ok": False, "critical": False,
+                        "reason": "CURRENT_COUNCIL_OR_POST_COUNCIL_REFRESH_FAILED"})
 
     # ── Step 20B: VCP-03 coherence burn-in log ─────────────────────────────
     # Wired 2026-07-28 — was never in daily pipeline, causing 26 missed days
@@ -442,39 +453,45 @@ def main() -> int:
     # 206 wins, MODEL_HIT 33, MODEL_HIT_POLICY_BLOCKED 97). The persist is an
     # idempotent upsert, so this updates the morning's rows in place.
     canonical_csv = ROOT / "data" / "reports" / f"canonical_model_scorecard_{date_tag}.csv"
-    run(
+    scorecard_built = run(
         "Step 20C: Canonical scorecard rebuild (results-aware)",
         [PY, "scripts/ops/build_canonical_model_scorecard.py", "--date", date],
         critical=False, results=results,
     )
-    run(
+    scorecard_persisted = scorecard_built and run(
         "Step 20D: Canonical scorecard persist (post-results)",
         [PY, "scripts/ops/persist_canonical_model_scorecard.py",
          "--date", date, "--csv", str(canonical_csv), "--execute"],
         critical=False, results=results,
     )
-    run(
-        "Step 20E: Canonical learning events build + persist",
-        [PY, "scripts/ops/build_canonical_learning_events.py", "--date", date, "--execute"],
-        critical=False, results=results,
-    )
+    canonical_label = "Step 20E: Canonical learning events build + persist"
+    if scorecard_persisted:
+        run(
+            canonical_label,
+            [PY, "scripts/ops/build_canonical_learning_events.py", "--date", date, "--execute"],
+            critical=False, results=results,
+        )
+    else:
+        results.append({"step": canonical_label, "ok": False, "critical": False,
+                        "reason": "CURRENT_CANONICAL_SCORECARD_NOT_PERSISTED"})
 
     # ── Step 20F: nightly learning events -> velo_learning_events ──────────
     # Wired 2026-09-13. The runner's own events (Step 20's jsonl) reached
     # Supabase for the last time on 2026-05-22; 59 dates existed only on the
     # laptop until the operator-approved backfill. Idempotent (consumption_id).
-    run(
-        "Step 20F: Persist nightly learning events (velo_learning_events)",
-        [
-            PY,
-            "scripts/ops/persist_nightly_learning_events.py",
-            "--date",
-            date,
-            "--execute",
-            "--require-runner-handoff",
-        ],
-        critical=False, results=results,
-    )
+    nightly_label = "Step 20F: Persist nightly learning events (velo_learning_events)"
+    if nightly_ok:
+        run(
+            nightly_label,
+            [
+                PY, "scripts/ops/persist_nightly_learning_events.py",
+                "--date", date, "--execute", "--require-runner-handoff",
+            ],
+            critical=False, results=results,
+        )
+    else:
+        results.append({"step": nightly_label, "ok": False, "critical": False,
+                        "reason": "CURRENT_NIGHTLY_LEARNING_HANDOFF_FAILED"})
 
     # ── Step 21: Passport bank refresh (PHASE A, wired 2026-08-02) ─────────
     # THE BUG THIS CLOSES

@@ -260,8 +260,8 @@ def _council_learning_disposition(date_str: str) -> dict:
                 "performance_reasons": [], "integrity_reasons": ["council run not found"]}
     try:
         d = json.loads(run_path.read_text())
-        from src.velo.council.agents import learning_disposition
-        return learning_disposition(d.get("agent_responses", []))
+        from src.velo.council.agents import council_run_learning_disposition
+        return council_run_learning_disposition(d, date_str)
     except Exception as e:
         return {"allowed": False, "disposition": "COUNCIL_READ_ERROR",
                 "performance_reasons": [], "integrity_reasons": [str(e)]}
@@ -631,11 +631,12 @@ def build_mission_control(date_str: str) -> dict:
     if council_verdict not in ("PASS_TO_LEARNING",):
         promotion_gate = MC_CONFIG.PROMOTION_GATE_BLOCKED
         reason_codes.append(f"GATE_COUNCIL_{council_verdict}")
-        if not learning_disposition["allowed"]:
-            learning_gate = MC_CONFIG.LEARNING_GATE_BLOCKED
-            reason_codes.append(f"GATE_INTEGRITY_{learning_disposition['disposition']}")
-        else:
-            reason_codes.append(f"LEARNING_ALLOWED_{learning_disposition['disposition']}")
+    if not learning_disposition["allowed"]:
+        learning_gate = MC_CONFIG.LEARNING_GATE_BLOCKED
+        promotion_gate = MC_CONFIG.PROMOTION_GATE_BLOCKED
+        reason_codes.append(f"GATE_INTEGRITY_{learning_disposition['disposition']}")
+    elif learning_disposition["disposition"] != "CLEAN":
+        reason_codes.append(f"LEARNING_ALLOWED_{learning_disposition['disposition']}")
 
     if run_truth["status"] == "MANUAL_RECOVERY_ONLY":
         promotion_gate = MC_CONFIG.PROMOTION_GATE_BLOCKED

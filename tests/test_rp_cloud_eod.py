@@ -213,7 +213,12 @@ def test_catch_up_picks_only_whole_day_misses_in_the_window_and_never_today():
 
 
 def _main_with(monkeypatch, argv, missing):
+    from datetime import datetime
+
     settled: list[str] = []
+    monkeypatch.setattr(eod, "datetime", type("FrozenDateTime", (), {
+        "now": staticmethod(lambda tz: datetime(2026, 11, 11, 21, tzinfo=tz)),
+    }))
     monkeypatch.setattr(eod, "_missing_settlement_days", lambda today, n: missing)
     monkeypatch.setattr(eod, "_login", lambda: None)
 

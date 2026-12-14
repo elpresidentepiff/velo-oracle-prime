@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 VÉLØ Nightly EOD Learning Runner
-Automates the nightly learning loop from birth outcomes to shadow brain.
+Records governed nightly outcome evidence without mutating a model.
 
 Strictly outcome-only. No HFS features used.
 """
@@ -22,9 +22,6 @@ from collections import Counter
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-
-from app.playbooks.playbook_g_sentient_loopback import SentientLoopbackEngine
-from scripts.playbook_g_shadow_adapter import PlaybookGShadowAdapter
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger("nightly_runner")
@@ -160,8 +157,8 @@ class NightlyEODRunner:
                 # the model already handled well. 2026-08-03 was the case that
                 # forced this: 32/32 reconciled, 0 identity failures, 100% PDF
                 # enrichment, held out solely because SR was 15.6%.
-                from src.velo.council.agents import learning_disposition
-                _disp = learning_disposition(_council.get("agent_responses", []))
+                from src.velo.council.agents import council_run_learning_disposition
+                _disp = council_run_learning_disposition(_council, self.date_str)
                 self.council_disposition = _disp
                 if not _disp["allowed"]:
                     _gate_blocks.append(
@@ -303,7 +300,7 @@ class NightlyEODRunner:
             # Create Event
             event = {
                 "event_type": "result_confirmed",
-                "learning_mode": "OUTCOME_ONLY_EOD_REPLAY",
+                "learning_mode": "EVIDENCE_ONLY",
                 "learning_allowed": blocked_reason is None,
                 "learning_permission_reason": blocked_reason or "OUTCOME_ONLY_NO_HFS_FEATURES",
                 "hfs_training_safe": False,
@@ -361,78 +358,17 @@ class NightlyEODRunner:
             self.failures.append({"type": "DATA_ERROR_RATE_EXCEEDED", "rate": data_error_rate})
             return self._finalize("FAIL")
 
-        if self.dry_run:
-            logger.info("Dry run complete. No updates applied.")
-            return self._finalize("PASS")
-
-        # 3. Apply to Shadow State (adapter handles idempotency if audit exists)
-        # We use a dedicated audit file for this specific run to check idempotency locally
-        nightly_audit_path = ROOT / "data" / f"playbook_g_nightly_audit_{self.date_tag}.json"
-        
-        adapter = PlaybookGShadowAdapter(str(self.events_path), str(self.state_path), str(nightly_audit_path))
-        adapter.run()
-        audit_1 = json.loads(nightly_audit_path.read_text())
-        updates_1 = audit_1["engine_updates_applied"]
-        
-        # 4. Duplicate Check
-        adapter.run()
-        audit_2 = json.loads(nightly_audit_path.read_text())
-        updates_2 = audit_2["engine_updates_applied"]
-        duplicates_skipped = audit_2["events_skipped_duplicate"]
-        
-        if updates_2 > 0:
-            self.failures.append({"type": "DUPLICATE_REPLAY_MUTATED_STATE", "updates": updates_2})
-            return self._finalize("FAIL")
-
-        if audit_1.get("doctrines_fired_dropped", 0) > 0 or audit_2.get("doctrines_fired_dropped", 0) > 0:
-            self.failures.append({
-                "type": "DOCTRINE_REGRESSION",
-                "detail": "Raw events carried doctrines_fired that the adapter dropped -- "
-                          "this is the 2026-04-25..2026-07-26 hardcoded-[] bug class recurring. "
-                          "Fix scripts/playbook_g_shadow_adapter.py before trusting doctrine_strengths.",
-            })
-            return self._finalize("FAIL")
-
         live_hash_after = self._get_file_hash(self.live_state_path)
         if live_hash_before != live_hash_after:
             self.failures.append({"type": "LIVE_STATE_TOUCHED"})
             return self._finalize("FAIL")
 
-        # Set final stats for finalize
-        self.stats["updates_1"] = updates_1
-        self.stats["updates_2"] = updates_2
-        self.stats["dups"] = duplicates_skipped
-
+        # State and shadow replay receipts were separate local writes. A crash
+        # or a fresh Railway container can lose the receipt, so fail safe:
+        # carry on recording evidence but apply no automatic model updates.
+        logger.info("Evidence-only: live and shadow model-state updates disabled.")
         verdict = self._finalize("PASS")
-
-        # 4b. Apply the SAME night's events to the LIVE state.
-        # Authorized 2026-07-26 (operator sign-off) after the doctrines_fired
-        # bug was fixed and both the shadow backfill and a full live catch-up
-        # (2026-04-26..2026-07-26, 1714 races) were run and cross-checked for
-        # consistency. Only runs after the shadow pass above has PASSED and
-        # proven idempotency + no doctrine-drop regression on tonight's own
-        # events, using the identical event file -- so this is not a blind
-        # extra write, it's gated behind tonight's own shadow verification.
-        if verdict == "PASS":
-            try:
-                from scripts.playbook_g_live_adapter import PlaybookGLiveAdapter
-                live_audit_path = ROOT / "data" / f"playbook_g_live_nightly_audit_{self.date_tag}.json"
-                live_adapter = PlaybookGLiveAdapter(
-                    str(self.events_path), str(self.live_state_path), str(live_audit_path),
-                    authorized=True,
-                )
-                live_adapter.run()
-                live_audit = json.loads(live_audit_path.read_text())
-                if live_audit.get("doctrines_fired_dropped", 0) > 0:
-                    logger.error("LIVE playbook G update had doctrine-drop regression -- see %s", live_audit_path)
-                else:
-                    logger.info("LIVE playbook G state updated: verdict=%s updates=%s",
-                                live_audit.get("verdict"), live_audit.get("engine_updates_applied"))
-            except Exception as e:
-                logger.error(f"LIVE playbook G update failed (shadow state is unaffected): {e}")
-        
-        # 5. Trigger Study Layer
-        if verdict == "PASS":
+        if not self.dry_run and verdict == "PASS":
             try:
                 try:
                     from scripts.eod_result_study_layer import EODStudyLayer
@@ -446,46 +382,6 @@ class NightlyEODRunner:
                 
         return verdict
 
-    def _adapter_state_facts(self) -> dict:
-        """What the Playbook G adapters actually did, read from their own audits.
-
-        The runner must not infer this from its own stats: the live adapter is a
-        separate component that writes sentient_state.json after the runner's
-        own hash guard has already passed, so nothing in self.failures or
-        self.stats can see it. Publishing these alongside the guard means a
-        reader can distinguish "nothing mutated live state unexpectedly" (the
-        guard, live_sentient_state_touched) from "the authorized live adapter
-        wrote N updates tonight" (here) -- a distinction that did not exist
-        before 2026-08-02 and caused live evolution to be reported as
-        shadow-only.
-        """
-        facts: dict = {}
-        for label, path in (
-            ("live_adapter", ROOT / "data" / f"playbook_g_live_nightly_audit_{self.date_tag}.json"),
-            ("shadow_adapter", ROOT / "data" / f"playbook_g_nightly_audit_{self.date_tag}.json"),
-        ):
-            if not path.exists():
-                facts[f"{label}_audit"] = "MISSING"
-                facts[f"{label}_state_written"] = "UNKNOWN"
-                continue
-            try:
-                a = json.loads(path.read_text())
-            except Exception as e:
-                facts[f"{label}_audit"] = f"UNREADABLE:{e}"
-                facts[f"{label}_state_written"] = "UNKNOWN"
-                continue
-            facts[f"{label}_audit"] = str(path.relative_to(ROOT))
-            facts[f"{label}_state_written"] = bool(
-                a.get("live_state_touched") if label == "live_adapter" else a.get("shadow_state_touched")
-            )
-            facts[f"{label}_updates_applied"] = a.get("engine_updates_applied")
-            facts[f"{label}_verdict"] = a.get("verdict")
-        # Authorized by operator sign-off 2026-07-26; the runner only invokes the
-        # live adapter on the verdict == "PASS" path, after the shadow pass has
-        # proven idempotency on tonight's own events.
-        facts["live_state_write_authorized"] = True
-        return facts
-
     def _finalize(self, verdict: str):
         finished_at = datetime.now(timezone.utc).isoformat()
         
@@ -494,39 +390,27 @@ class NightlyEODRunner:
             "run_id": self.run_id,
             "started_at": self.started_at,
             "finished_at": finished_at,
-            "learning_mode": "OUTCOME_ONLY_EOD_REPLAY",
             "prediction_count": self.stats["prediction_count"],
             "result_count": self.stats["result_count"],
             "matched_races": self.stats["matched_races"],
             "events_created": self.stats["events_created"],
-            "engine_updates_applied_first_run": self.stats.get("updates_1", 0),
-            "engine_updates_applied_duplicate_run": self.stats.get("updates_2", 0),
-            "duplicates_skipped_second_run": self.stats.get("dups", 0),
+            "engine_updates_applied_first_run": 0,
+            "engine_updates_applied_duplicate_run": 0,
+            "duplicates_skipped_second_run": 0,
             "wins": self.stats["wins"],
             "losses": self.stats["losses"],
             "void_or_unknown": self.stats["void_or_unknown"],
             "loss_count_by_type": dict(self.stats["loss_count_by_type"]),
             "data_error_count": self.stats["data_error_count"],
             "data_error_rate": self.stats["data_error_count"] / self.stats["prediction_count"] if self.stats["prediction_count"] > 0 else 0,
-            # UNAUTHORIZED-mutation guard, scoped to the shadow/verification
-            # phase only: run() hashes sentient_state.json before the shadow
-            # adapters and again after, and appends LIVE_STATE_TOUCHED if it
-            # changed. False here means "nothing mutated live state while the
-            # shadow pass ran" -- which is the correct answer, and what
-            # eod_result_study_layer's LIVE_STATE_MUTATION_DETECTED check is
-            # for. Keep it.
             "live_sentient_state_touched": any(f["type"] == "LIVE_STATE_TOUCHED" for f in self.failures),
-            "shadow_state_touched": self.stats.get("updates_1", 0) > 0,
-            # ...but it says NOTHING about the AUTHORIZED live adapter, which
-            # runs afterwards (operator sign-off 2026-07-26) and legitimately
-            # writes sentient_state.json. Until 2026-08-02 the status file
-            # reported only the guard, so a reader saw
-            # live_sentient_state_touched=false and concluded live state was
-            # untouched that night, while playbook_g_live_nightly_audit recorded
-            # live_state_touched=true with 49 engine updates applied in the same
-            # run. Both facts are now published, read from the adapters' own
-            # audits rather than inferred from this runner's state.
-            **self._adapter_state_facts(),
+            "learning_mode": "EVIDENCE_ONLY",
+            "live_state_write_authorized": False,
+            "live_adapter_updates_applied": 0,
+            "live_adapter_state_written": False,
+            "shadow_adapter_state_written": False,
+            "shadow_adapter_updates_applied": 0,
+            "shadow_state_touched": False,
             "supabase_writes_attempted": any(f["type"] == "SUPABASE_WRITE_ATTEMPTED" for f in self.failures),
             "supabase_backup_attempted": False,
             "hfs_read_attempted": any(f["type"] == "HFS_READ_ATTEMPTED" for f in self.failures),
@@ -556,10 +440,10 @@ class NightlyEODRunner:
             "live_sentient_state_touched": status["live_sentient_state_touched"],
             "supabase_writes_attempted": status["supabase_writes_attempted"],
             "hfs_features_used": False,
-            "duplicates_blocked": status["duplicates_skipped_second_run"] > 0 or status["events_created"] == 0,
+            "duplicates_blocked": True,  # State consumption is disabled.
             "data_error_rate": status["data_error_rate"],
-            "escalation_required": verdict == "FAIL",
-            "escalation_reason": "Run failed" if verdict == "FAIL" else None
+            "escalation_required": verdict != "PASS",
+            "escalation_reason": verdict if verdict != "PASS" else None
         }
         self.council_path.write_text(json.dumps(council, indent=2))
         
@@ -589,4 +473,4 @@ if __name__ == "__main__":
         pred_file=args.pred_file,
         result_file=args.result_file,
     )
-    runner.run()
+    sys.exit(0 if runner.run() == "PASS" else 1)

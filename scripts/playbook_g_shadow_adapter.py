@@ -129,7 +129,7 @@ class PlaybookGShadowAdapter:
                     continue
                 
                 # 2. Safety Gate: learning_allowed
-                if not event.get("learning_allowed"):
+                if not event.get("learning_allowed") or event.get("learning_mode") == "EVIDENCE_ONLY":
                     self.audit["events_skipped_learning_not_allowed"] += 1
                     self.processed_keys.add(key)
                     continue

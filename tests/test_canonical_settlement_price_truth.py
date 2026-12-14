@@ -269,31 +269,72 @@ def test_terminal_code_survives_scorecard_payload_and_event(monkeypatch):
     assert event["settlement_status"] == "SETTLED"
 
 
-def test_event_rerun_replaces_mutable_classification_for_same_source_row():
-    base = {"run_date": "2026-09-28", "source_scorecard_id": 44, "event_identity_key": "2026-09-28:44"}
+def _canonical_event_fixture():
+    return dict.fromkeys(learning.CSV_COLUMNS) | {
+        "run_date": "2026-09-28", "source_scorecard_id": 44, "event_identity_key": "2026-09-28:44",
+        "learning_class": "MODEL_MISS", "event_type": "MODEL_MISS_NO_POLICY_LAYER",
+        "evidence": '{"source_path":"fixture","notes":null}',
+        "odds_capture_ts": "2026-09-28T07:00:00Z",
+    }
+
+
+def test_event_input_dedupe_only_collapses_equivalent_rows():
+    base = _canonical_event_fixture()
+    unique, collapsed = learning._dedupe_events([base, base | {"generated_from_commit": "new"}])
+    assert collapsed == 1
+    assert unique == [base]
+    assert learning.EVENT_CONFLICT_COLUMNS == ("event_identity_key",)
     events = [
-        {**base, "learning_class": "MODEL_MISS", "event_type": "MODEL_MISS_NO_POLICY_LAYER"},
+        base,
         {**base, "learning_class": "NON_RUNNER_VOID", "event_type": "NON_RUNNER_VOID"},
     ]
-    unique, collapsed = learning._dedupe_events(events)
-    assert collapsed == 1
-    assert unique == [events[-1]]
-    assert learning.EVENT_CONFLICT_COLUMNS == ("event_identity_key",)
+    with pytest.raises(ValueError, match="CANONICAL_INPUT_MISMATCH"):
+        learning._dedupe_events(events)
 
 
-def test_event_rerun_uses_same_supabase_conflict_identity(monkeypatch):
+def test_event_rerun_verifies_logical_event_without_second_write(monkeypatch):
+    stored = {}
     calls = []
 
-    def fake_upsert(table, rows, conflict_cols):
-        calls.append((table, rows, conflict_cols))
+    def fake_insert(rows):
+        calls.append(rows)
+        for r in rows:
+            stored[r["event_identity_key"]] = r | {
+                "evidence": json.loads(r["evidence"]),
+                "odds_capture_ts": "2026-09-28T07:00:00+00:00",
+            }
         return len(rows), None
 
-    monkeypatch.setattr(learning, "_sb_upsert", fake_upsert)
-    base = {"run_date": "2026-09-28", "source_scorecard_id": 44, "event_identity_key": "2026-09-28:44"}
-    learning._persist_events([{**base, "learning_class": "MODEL_MISS", "event_type": "MODEL_MISS_NO_POLICY_LAYER"}])
-    learning._persist_events([{**base, "learning_class": "NON_RUNNER_VOID", "event_type": "NON_RUNNER_VOID"}])
-    assert [call[2] for call in calls] == ["event_identity_key", "event_identity_key"]
-    assert calls[1][1][0]["learning_class"] == "NON_RUNNER_VOID"
+    monkeypatch.setattr(learning, "_fetch_existing_events", lambda _: dict(stored))
+    monkeypatch.setattr(learning, "_sb_insert_new", fake_insert)
+    base = _canonical_event_fixture()
+    assert learning._persist_events([base]) == (1, None, 0, 0)
+    assert learning._persist_events([base | {"generated_from_commit": "later"}]) == (0, None, 0, 1)
+    _, error, _, _ = learning._persist_events([base | {"learning_class": "NON_RUNNER_VOID"}])
+    assert "CANONICAL_EVENT_MISMATCH 2026-09-28:44: fields=learning_class" in error
+    assert len(calls) == 1
+    assert stored[base["event_identity_key"]]["learning_class"] == "MODEL_MISS"
+
+
+@pytest.mark.parametrize("readback", ["equivalent", "different", "unrelated"])
+def test_conflict_is_a_success_only_if_readback_verifies_every_identity(monkeypatch, readback):
+    base = _canonical_event_fixture()
+    found = {
+        "equivalent": {base["event_identity_key"]: base},
+        "different": {base["event_identity_key"]: base | {"rank": 2}},
+        "unrelated": {"2026-09-28:5": base},
+    }[readback]
+    responses = iter([{}, found])
+    monkeypatch.setattr(learning, "_fetch_existing_events", lambda _: next(responses))
+    monkeypatch.setattr(learning, "_sb_insert_new", lambda _: (0, "HTTP 409: canonical_learning_events_unique_row"))
+    written, error, _, replayed = learning._persist_events([base])
+    assert written == 0
+    if readback == "equivalent":
+        assert error is None and replayed == 1
+    elif readback == "different":
+        assert "CANONICAL_EVENT_MISMATCH" in error and replayed == 0
+    else:
+        assert "HTTP 409" in error and replayed == 0
 
 
 def test_unresolved_top_tie_is_explicitly_metric_ineligible(tmp_path, monkeypatch):

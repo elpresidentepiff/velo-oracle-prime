@@ -12,10 +12,8 @@ up from its 2026-04-25 freeze point using the same real historical data
 Reuses PlaybookGShadowAdapter's exact event-preparation and regression-guard
 logic (including the doctrines_fired-dropped check) via inheritance, only
 overriding the shadow-file-only safety gate -- and only when explicitly
-constructed with authorized=True. Never called with authorized=True except
-from scripts/ops/nightly_eod_learning_runner.py, and only after that night's
-shadow pass has already PASSED (proving idempotency + no doctrine-drop
-regression on the identical event file).
+constructed with authorized=True. Governed nightly EOD no longer calls this
+adapter. Evidence-only events cannot be consumed by either adapter.
 """
 import json
 from pathlib import Path
