@@ -192,6 +192,10 @@ def test_persist_retry_does_not_remove_optional_groups_on_unclassified_error(mon
         "app.services.velo_prime_service._enrich_full_analysis_from_warehouse",
         lambda predictions, race, sb: predictions,
     )
+    monkeypatch.setattr(
+        "app.services.velo_prime_service.generate_decision_explanation",
+        lambda top, race: "test explanation",
+    )
 
     ok = persist_race_predictions(_sample_race(), _sample_predictions(), decision_tier="A")
 
@@ -201,7 +205,7 @@ def test_persist_retry_does_not_remove_optional_groups_on_unclassified_error(mon
     assert "top_horse_readiness_state" in table.payloads[0]
 
 
-def test_persist_retry_removes_only_proven_bad_group(monkeypatch):
+def test_persist_hard_blocks_on_schema_drift_without_stripping_columns(monkeypatch):
     monkeypatch.setenv("SUPABASE_URL", "https://example.supabase.co")
     monkeypatch.setenv("SUPABASE_SERVICE_ROLE_KEY", "secret")
     table = _FakeVerdictsTable(
@@ -219,16 +223,18 @@ def test_persist_retry_removes_only_proven_bad_group(monkeypatch):
         "app.services.velo_prime_service._enrich_full_analysis_from_warehouse",
         lambda predictions, race, sb: predictions,
     )
+    monkeypatch.setattr(
+        "app.services.velo_prime_service.generate_decision_explanation",
+        lambda top, race: "test explanation",
+    )
 
     ok = persist_race_predictions(_sample_race(), _sample_predictions(), decision_tier="A")
 
     assert ok is False
-    assert len(table.payloads) == 2
+    assert len(table.payloads) == 1
     assert "active_components" in table.payloads[0]
     assert "excluded_from_ensemble" in table.payloads[0]
-    assert "active_components" not in table.payloads[1]
-    assert "excluded_from_ensemble" not in table.payloads[1]
-    assert "top_horse_readiness_state" in table.payloads[1]
+    assert "top_horse_readiness_state" in table.payloads[0]
 
 
 def test_persist_rejects_missing_required_audit_fields(monkeypatch):

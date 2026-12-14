@@ -95,7 +95,8 @@ def run_source_truth_gate(
             gate_fires={"gate_source_unknown_block": True},
             extra={"git_commit_sha": commit_sha, "racecard_source_raw": racecard_source},
         )
-        _write_obs_packet(obs_block)
+        if persistence_enabled:
+            _write_obs_packet(obs_block)
         return RunPrimeResult(
             status="BLOCKED",
             exit_code=1,

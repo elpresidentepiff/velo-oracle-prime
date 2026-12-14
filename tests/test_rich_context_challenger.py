@@ -70,12 +70,13 @@ def test_passport_is_shadow_evidence_not_production_influence():
 
 
 def test_daily_runner_uses_exact_id_and_pre_off_passport_gate() -> None:
-    runner = (Path(__file__).parents[1] / "scripts" / "ops" / "run_prime_today.py").read_text(
-        encoding="utf-8"
-    )
-    assert 'db.table("new_build_horse_passports")' in runner
-    assert '_passport_before_cutoff(' in runner
-    assert 'connections_passport=_passport_facts' in runner
+    stages = Path(__file__).parents[1] / "scripts" / "ops" / "stages"
+    preload = (stages / "stage_rich_context_preload.py").read_text(encoding="utf-8")
+    scoring_loop = (stages / "stage_prime_scoring_loop.py").read_text(encoding="utf-8")
+
+    assert 'db.table("new_build_horse_passports")' in preload
+    assert '_passport_before_cutoff(' in scoring_loop
+    assert 'connections_passport=_passport_facts' in scoring_loop
 
 
 def test_provider_prediction_leakage_fails_closed():

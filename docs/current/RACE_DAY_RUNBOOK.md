@@ -23,6 +23,12 @@ and then invokes the existing EOD orchestrator. It does not use Racing API or an
 results source. Deployment is not proved by this document: verify the Railway service's
 config file, deployed `main` SHA, next cron time, and the resulting `pipeline_runs` row.
 
+**Prime dry run:** `run_prime_today.py --date {D} --source rp --dry-run` reads
+existing inputs and prints scoring diagnostics. It does not open a durable run,
+write dated scoring or evidence files, run New Build publication steps, publish
+the dashboard, or send Telegram. A dry-run PASS is not production write proof
+and creates no artifact for EOD or learning.
+
 | # | Stage | Command | Expected output | Failure condition | Fallback | Operator approval |
 |---|---|---|---|---|---|---|
 | 1 | Pre-flight | `python scripts/ops/velo_session_start_check.py` | All checks OK | Any CRITICAL | Fix and rerun; do not proceed | No |
