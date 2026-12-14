@@ -64,7 +64,13 @@ def _capture_persisted_row():
     with mock.patch.dict(
         "os.environ",
         {"SUPABASE_URL": "https://example.test", "SUPABASE_SERVICE_KEY": "test-key"},
-    ), mock.patch("supabase.create_client", return_value=fake_client):
+    ), mock.patch("supabase.create_client", return_value=fake_client), mock.patch(
+        "app.services.velo_prime_service._enrich_full_analysis_from_warehouse",
+        side_effect=lambda predictions, race, sb: predictions,
+    ), mock.patch(
+        "app.services.velo_prime_service.generate_decision_explanation",
+        return_value="test explanation",
+    ):
         vps.persist_race_predictions(race, [top], decision_tier="B", commit_sha="deadbeef")
 
     assert captured, "persist_race_predictions never reached the insert boundary"
@@ -119,7 +125,13 @@ def test_no_rpdc_data_persists_as_empty_not_invented():
     with mock.patch.dict(
         "os.environ",
         {"SUPABASE_URL": "https://example.test", "SUPABASE_SERVICE_KEY": "test-key"},
-    ), mock.patch("supabase.create_client", return_value=fake_client):
+    ), mock.patch("supabase.create_client", return_value=fake_client), mock.patch(
+        "app.services.velo_prime_service._enrich_full_analysis_from_warehouse",
+        side_effect=lambda predictions, race, sb: predictions,
+    ), mock.patch(
+        "app.services.velo_prime_service.generate_decision_explanation",
+        return_value="test explanation",
+    ):
         vps.persist_race_predictions(race, [top], decision_tier="C", commit_sha="deadbeef")
 
     assert captured["rpdc_primary_tag"] is None

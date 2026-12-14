@@ -13,6 +13,8 @@ def run_rich_context_shadow_store(
     persistence_enabled: bool,
     db,
 ) -> None:
+    if not persistence_enabled:
+        return
     print(
         "  Rich Context comment shadow: "
         f"{rich_context_comment_eligible_total} runners eligible "

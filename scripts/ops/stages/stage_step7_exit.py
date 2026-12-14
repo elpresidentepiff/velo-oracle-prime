@@ -47,6 +47,28 @@ def run_step7_counts_and_exit(
 ) -> RunPrimeResult:
     """Step 7: Count verification, observability packet write, and exit."""
 
+    if not persistence_enabled:
+        # Step 4 counts logical successes without writing in dry-run mode.
+        # Never close a run, overwrite a dated artifact, publish, or notify
+        # on the strength of those logical counts.
+        ok = bool(scored) and len(scored) == len(normalized) and not (persist_fail or score_errors)
+        status = "PASS" if ok else "FAIL"
+        print(f"DRY RUN {status} — {len(scored)}/{len(normalized)} races scored; no writes or publication")
+        return RunPrimeResult(
+            status=status,
+            exit_code=0 if ok else 1,
+            date_str=date_str,
+            racecard_source=racecard_source,
+            races_fetched=len(raw_races),
+            races_normalized=len(normalized),
+            races_scored=len(scored),
+            persist_ok=0,
+            persist_fail=0,
+            score_errors=len(score_errors),
+            notifications_enabled=False,
+            persistence_enabled=False,
+        )
+
     # ── STEP 7: Verify counts ─────────────────────────────────────────────────
     print("\nSTEP 7: Count verification")
     print(f"  Races fetched:    {len(raw_races)}")

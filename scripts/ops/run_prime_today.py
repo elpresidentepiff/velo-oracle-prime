@@ -204,9 +204,9 @@ _PIPELINE_SERVICE_NAME = "velo-prime-scoring"
 
 def main():
     global _TG_DATE, _TG_NOTIFY_ENABLED
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(allow_abbrev=False)
     parser.add_argument("--date", default=None)
-    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--dry-run", action="store_true", help="Score read-only; do not write or publish race-day output.")
     parser.add_argument("--no-notify", action="store_true")
     parser.add_argument(
         "--no-runner-snapshots",
@@ -377,46 +377,48 @@ def main():
     _degraded_components, _feature_degraded_banner = run_feature_degradation_gate(scored, _display_date)
 
     # ── STEP 5: Build Telegram output ─────────────────────────────────────────
-    print("\nSTEP 5: Send to Telegram")
-    run_step5_telegram(
-        tg=tg,
-        pf_result=pf_result,
-        display_date=_display_date,
-        racecard_source=racecard_source,
-        feature_degraded_banner=_feature_degraded_banner,
-        degraded_components=_degraded_components,
-        notify_enabled=notify_enabled,
-        pdf_intel_cache=pdf_intel_cache,
-        scored=scored,
-        normalized=normalized,
-        persist_map=persist_map,
-        persist_ok=persist_ok,
-        persist_fail=persist_fail,
-        score_errors=score_errors,
-        raw_races=raw_races,
-        date_str=date_str,
-    )
-    _timer.mark("telegram")
-    _gate("telegram", "COMPLETED")
+    if persistence_enabled:
+        print("\nSTEP 5: Send to Telegram")
+        run_step5_telegram(
+            tg=tg,
+            pf_result=pf_result,
+            display_date=_display_date,
+            racecard_source=racecard_source,
+            feature_degraded_banner=_feature_degraded_banner,
+            degraded_components=_degraded_components,
+            notify_enabled=notify_enabled,
+            pdf_intel_cache=pdf_intel_cache,
+            scored=scored,
+            normalized=normalized,
+            persist_map=persist_map,
+            persist_ok=persist_ok,
+            persist_fail=persist_fail,
+            score_errors=score_errors,
+            raw_races=raw_races,
+            date_str=date_str,
+        )
+        _timer.mark("telegram")
+        _gate("telegram", "COMPLETED")
 
     # ── STEP 6: Local backup + runner snapshots + timing audit ───────────────
-    run_step6_backup_and_timing(
-        scored=scored,
-        date_str=date_str,
-        date_tag=date_tag,
-        commit_sha=commit_sha,
-        racecard_source=racecard_source,
-        timer=_timer,
-        gate=_gate,
-        race_timings=_race_timings,
-        spotlight_total=_spotlight_total,
-        pdf_intel_attached_total=_pdf_intel_attached_total,
-        flatline_summary=_flatline_summary,
-        runner_snapshots_enabled=runner_snapshots_enabled,
-        snapshot_run_id=_snapshot_run_id,
-        db=db,
-        write_runner_snapshots=_write_runner_snapshots,
-    )
+    if persistence_enabled:
+        run_step6_backup_and_timing(
+            scored=scored,
+            date_str=date_str,
+            date_tag=date_tag,
+            commit_sha=commit_sha,
+            racecard_source=racecard_source,
+            timer=_timer,
+            gate=_gate,
+            race_timings=_race_timings,
+            spotlight_total=_spotlight_total,
+            pdf_intel_attached_total=_pdf_intel_attached_total,
+            flatline_summary=_flatline_summary,
+            runner_snapshots_enabled=runner_snapshots_enabled,
+            snapshot_run_id=_snapshot_run_id,
+            db=db,
+            write_runner_snapshots=_write_runner_snapshots,
+        )
 
     # ── STEP 7: Count verification + observability + exit ─────────────────────
     return run_step7_counts_and_exit(
@@ -459,5 +461,6 @@ if __name__ == "__main__":
         # uncontrolled exit path (S33), then re-raise.
         from scripts.ops.stages.stage_unhandled_exception import report_unhandled_exception
 
-        report_unhandled_exception(exc)
+        if "--dry-run" not in sys.argv[1:]:
+            report_unhandled_exception(exc)
         raise

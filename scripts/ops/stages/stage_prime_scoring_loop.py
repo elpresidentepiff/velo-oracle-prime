@@ -36,7 +36,8 @@ from workers.spotlight_parser import extract_spotlight_signals
 from app.playbooks.playbook_g_sentient_loopback import SentientLoopbackEngine
 from src.rpd import RPDv2Engine
 from src.velo.rpdc_attach import resolve_runner_rpdc
-from src.velo.midprice_hunter import evaluate_and_log as _midprice_evaluate
+from src.velo.midprice_hunter import evaluate_and_log as _midprice_evaluate_and_log
+from src.velo.midprice_hunter import evaluate_race as _midprice_evaluate
 from src.velo.feature_audit import detect_vp_flatline as _detect_vp_flatline
 from scripts.ops.stages.helpers import (
     effective_confidence,
@@ -97,7 +98,8 @@ def run_prime_scoring_loop(
         print(f"  [sentient] G state load failed (non-fatal, scoring unaffected): {_g_err}")
         _sentient_state = None
 
-    _rpd_db = str(ROOT / "data" / "rpd_tags.db")
+    # Constructor initializes a SQLite schema, even for the pure tagging path.
+    _rpd_db = str(ROOT / "data" / "rpd_tags.db") if persistence_enabled else ":memory:"
     rpd_engine = RPDv2Engine(db_path=_rpd_db)
     print(f"  RPD-C engine: ready (db={_rpd_db})")
 
@@ -418,7 +420,8 @@ def run_prime_scoring_loop(
                 scored.append((race, preds, tier, reasons))
 
                 try:
-                    _midprice_verdict = _midprice_evaluate(
+                    evaluate_midprice = _midprice_evaluate_and_log if persistence_enabled else _midprice_evaluate
+                    _midprice_verdict = evaluate_midprice(
                         race_id=race.get("race_id", ""),
                         race_date=date_str,
                         course=race.get("course", ""),
