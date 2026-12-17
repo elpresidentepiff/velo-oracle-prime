@@ -597,8 +597,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Build New Build RP Passport Bank queue.")
     parser.add_argument("--batch-limit", type=int, default=500)
     parser.add_argument("--execute", action="store_true")
+    parser.add_argument("--refresh-todays-runners", default=None, metavar="DATE")
     args = parser.parse_args()
-    print(json.dumps(run(batch_limit=args.batch_limit, execute=args.execute), indent=2, ensure_ascii=False))
+    print(json.dumps(run(batch_limit=args.batch_limit, execute=args.execute, refresh_todays_runners=args.refresh_todays_runners), indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":
