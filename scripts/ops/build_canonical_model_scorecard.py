@@ -978,15 +978,15 @@ def build_scorecard(date: str) -> tuple[list[dict], dict]:
                 ),
             )
 
-    # Stamp international rows before the completeness check so they are
-    # excluded from the UK/IRE universe. These races have no RP results data
-    # by design; treating them as UNSETTLED would poison result_source_complete
-    # for the whole day. PROXY_CONTEXT_ONLY marks them as scoreable but not
-    # eligible for learning or evaluation.
+    # Stamp international rows: ineligible for evaluation and learning.
+    # settlement_status stays UNSETTLED and subject_outcome_status stays UNKNOWN
+    # (both constraint-compliant); evaluation_ineligible_reason carries the actual
+    # reason. These races are already excluded from expected_race_ids so their
+    # settlement status does not affect result_source_complete.
     for row in rows:
         if str(row.get("race_id")) in international_race_ids:
-            row["settlement_status"] = "PROXY_CONTEXT_ONLY"
-            row["subject_outcome_status"] = "INTERNATIONAL_PROXY"
+            row["settlement_status"] = "UNSETTLED"
+            row["subject_outcome_status"] = "UNKNOWN"
             row["official_evaluation_eligible"] = False
             row["dashboard_metrics_eligible"] = False
             row["evaluation_ineligible_reason"] = "INTERNATIONAL_RACE_NO_UK_IRE_RESULTS"
