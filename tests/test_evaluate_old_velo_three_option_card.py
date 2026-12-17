@@ -209,7 +209,10 @@ def test_runner_identity_miss_returns_none(mod):
 
 
 def _card(races):
-    return {"races": races}
+    return {"date": "2026-07-10", "generated_at": "2026-07-10T08:00:00Z", "races": races}
+
+
+OFF_TIMES = {"1": "2026-07-10T12:35:00Z"}
 
 
 def test_non_runner_excluded_from_evaluated_count(mod):
@@ -225,7 +228,7 @@ def test_non_runner_excluded_from_evaluated_count(mod):
             }
         ]
     )
-    out = mod.evaluate(card, results)
+    out = mod.evaluate(card, results, OFF_TIMES)
     assert out["role_metrics"]["WIN"]["non_runners"] == 1
     assert out["role_metrics"]["WIN"]["evaluated"] == 0
 
@@ -243,7 +246,7 @@ def test_win_accrues_profit_at_sp_minus_stake(mod):
             }
         ]
     )
-    out = mod.evaluate(card, results)
+    out = mod.evaluate(card, results, OFF_TIMES)
     stats = out["role_metrics"]["WIN"]
     assert stats["evaluated"] == 1
     assert stats["wins"] == 1
@@ -264,11 +267,21 @@ def test_loss_deducts_one_stake(mod):
             }
         ]
     )
-    out = mod.evaluate(card, results)
+    out = mod.evaluate(card, results, OFF_TIMES)
     stats = out["role_metrics"]["WIN"]
     assert stats["wins"] == 0
     assert stats["profit_gbp"] == pytest.approx(-1.0)
     assert stats["roi"] == pytest.approx(-1.0)
+
+
+def test_late_card_with_a_real_win_does_not_enter_role_totals(mod):
+    card = _card([{"race_id": "1", "course": "Ascot", "off_time": "1.35",
+                   "picks": [{"role": "WIN", "horse": "Pick Horse"}]}])
+    card["generated_at"] = OFF_TIMES["1"]
+    results = {"results": [_result("1", "Ascot", "1.35", [_runner("Pick Horse", "1")])]}
+    out = mod.evaluate(card, results, OFF_TIMES)
+    assert out["role_metrics"]["WIN"]["evaluated"] == 0
+    assert out["prediction_timing_exclusions"] == {"1": "PREDICTION_NOT_STRICTLY_PRE_OFF"}
 
 
 def test_unresolved_race_tracked_separately(mod):
@@ -299,6 +312,7 @@ def test_load_card_and_results_and_write_outputs_round_trip(mod, tmp_path, monke
 
     card = {
         "date": "2026-07-10",
+        "generated_at": "2026-07-10T08:00:00Z",
         "races": [
             {
                 "race_id": "1",
@@ -320,7 +334,7 @@ def test_load_card_and_results_and_write_outputs_round_trip(mod, tmp_path, monke
     assert loaded_card_path == card_path
     assert loaded_results_path == results_path
 
-    evaluation = mod.evaluate(loaded_card, loaded_results)
+    evaluation = mod.evaluate(loaded_card, loaded_results, OFF_TIMES)
     json_path, md_path = mod.write_outputs("2026-07-10", loaded_card_path, loaded_results_path, evaluation)
 
     assert json_path.exists() and md_path.exists()

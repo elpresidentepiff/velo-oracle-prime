@@ -168,9 +168,11 @@ def run(*, target_date: str, execute: bool) -> dict[str, Any]:
         probs = model.predict_proba(X)[:, 1]
 
         ranked = sorted(zip(probs, meta_rows), key=lambda t: -t[0])
+        prediction_generated_at = _utc_now()
         for rank, (prob, (r, intent_row, doctrine_filled)) in enumerate(ranked, start=1):
             scorecard_rows.append({
                 "race_id": race_id,
+                "prediction_generated_at": prediction_generated_at,
                 "course": r["course"],
                 "off_time": r["off_time"],
                 "horse": r["horse"],

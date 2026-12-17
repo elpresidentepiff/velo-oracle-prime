@@ -226,6 +226,21 @@ class NightlyEODRunner:
         # 2. Reconcile
         preds = json.loads(self.pred_file.read_text())
         from scripts.ops.run_results_sigma import _duplicate_alias_race_ids
+        from scripts.ops.build_canonical_model_scorecard import _sb_get
+        from src.velo.learning.preoff_truth import preoff_block
+        from src.velo.verdict_loader import load_verdicts
+
+        try:
+            proof_rows, method = load_verdicts(self.date_str, select="race_id,generated_at,top_rank_horse_id")
+        except Exception as exc:
+            logger.warning("Canonical prediction time unavailable: %s", type(exc).__name__)
+            proof_rows, method = [], "UNVERIFIED"
+        proof = {str(r["race_id"]): r for r in proof_rows} if method == "race_id" else {}
+        off_times = {
+            str(r["race_id"]): (r.get("raw") or {}).get("race_time")
+            for r in _sb_get(f"/races?date=eq.{self.date_str}&select=race_id,raw")
+            if r.get("race_id")
+        }
 
         pred_identity = {
             str(row.get("race_id", "")): {
@@ -296,6 +311,17 @@ class NightlyEODRunner:
             top_pick = p_race.get("top") or {}
             outcome, blocked_reason, winner_id = _settled_top_outcome(top_pick, r_race)
             loss_type = self._classify_loss(p_race, r_race)
+            if blocked_reason is None:
+                frozen = proof.get(str(rid), {})
+                if str(frozen.get("top_rank_horse_id") or "") != str(top_pick.get("horse_id") or ""):
+                    blocked_reason = "FROZEN_SUBJECT_IDENTITY_UNVERIFIED"
+                else:
+                    blocked_reason = preoff_block(
+                        self.date_str, frozen.get("generated_at"), off_times.get(str(rid)),
+                        r_race.get("actual_off_at"),
+                    )
+                if blocked_reason:
+                    outcome, loss_type = "UNKNOWN", "DATA_ERROR"
             
             # Create Event
             event = {
@@ -465,6 +491,11 @@ if __name__ == "__main__":
         # Default to yesterday
         target_date = (datetime.now(timezone.utc) - timedelta(days=1)).strftime("%Y-%m-%d")
         
+    from scripts.ops.eod_replay_hold import HELD_EOD_DATES
+
+    if target_date in HELD_EOD_DATES:
+        parser.error(f"{target_date} is on EOD replay hold; existing evidence was not rewritten")
+
     runner = NightlyEODRunner(
         target_date,
         args.state,

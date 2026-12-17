@@ -1907,7 +1907,10 @@ async def model_performance_proxy(days: int = Query(default=365, ge=1, le=365)):
     from app.world_dashboard import model_performance_summary
 
     start = (_dt.date.today() - _dt.timedelta(days=days - 1)).isoformat()
-    fields = "model_name,lane_name,run_date,race_id,result_position,settlement_status,win,frame,official_evaluation_eligible,stake_authorised"
+    fields = (
+        "model_name,lane_name,run_date,race_id,horse_id,result_position,settlement_status,win,frame,"
+        "official_evaluation_eligible,subject_is_non_runner,truth_contract_version,stake_authorised"
+    )
     rows = _sb_rest_all(
         f"canonical_model_scorecards?rank=eq.1&run_date=gte.{start}&select={fields}&order=run_date.asc,model_name.asc",
         page=1000,
@@ -2497,6 +2500,27 @@ async def rich_context(date: str = Query(default=None)):
     picks = _sb_rest_rows(
         f"wake_velo_model_picks?race_date=eq.{d}&order=off_minutes.asc.nullslast,race_id.asc&limit=2000"
     )
+    # Ingested placings prove settlement but cannot certify when a model scored.
+    # Use an exact race/model/horse match to the independently checked scorecard.
+    performance_rows = _sb_rest_rows(
+        f"canonical_model_scorecards?run_date=eq.{d}&rank=eq.1"
+        "&truth_contract_version=eq.CANONICAL_TRUTH_V3_PREOFF"
+        "&official_evaluation_eligible=eq.true&limit=1000"
+        "&select=race_id,model_name,horse_id,result_position,win,settlement_status,"
+        "subject_is_non_runner,official_evaluation_eligible,truth_contract_version"
+    )
+    from src.velo.learning.preoff_truth import governed_performance_row
+
+    settled_by_pick = {
+        (str(row["race_id"]), row["model_name"], str(row["horse_id"])): row
+        for row in (performance_rows or [])
+        if governed_performance_row(row)
+    }
+    for row in picks or []:
+        proof = settled_by_pick.get((str(row.get("race_id")), row.get("model_name"), str(row.get("horse_id"))))
+        row["preoff_result_verified"] = proof is not None
+        if proof:
+            row.update(result_position=proof["result_position"], win=proof["win"], result_source="governed_scorecard")
     picks_now = _sb_rest_rows(
         f"wake_velo_enriched_picks?race_date=eq.{d}&order=off_minutes.asc.nullslast,race_id.asc&limit=300"
     )

@@ -44,6 +44,13 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.ops.build_canonical_model_scorecard import _sb_get
+from scripts.ops.eod_replay_hold import HELD_EOD_DATES
+from src.velo.learning.preoff_truth import preoff_block
+from src.velo.learning.result_source_selector import runner_outcome_status
 
 # Same course full-name -> code table used by new_build_dashboard_server.py's
 # numeric_to_velo race_id bridge, kept in sync deliberately rather than
@@ -217,7 +224,7 @@ def _find_runner(result_race: dict, pick: dict) -> tuple[dict | None, str]:
     return None, "IDENTITY_MISS"
 
 
-def evaluate(card: dict, results_payload: dict) -> dict:
+def evaluate(card: dict, results_payload: dict, race_times: dict | None = None) -> dict:
     index = ResultIndex(results_payload)
     role_stats: dict[str, dict[str, Any]] = {
         role: {"evaluated": 0, "wins": 0, "frames": 0, "non_runners": 0, "identity_misses": 0, "profit_gbp": 0.0}
@@ -225,6 +232,7 @@ def evaluate(card: dict, results_payload: dict) -> dict:
     }
     race_reports: list[dict] = []
     unresolved_races: list[dict] = []
+    timing_exclusions: dict[str, str] = {}
 
     for race in card.get("races", []):
         result_race, method = index.find(race)
@@ -242,6 +250,16 @@ def evaluate(card: dict, results_payload: dict) -> dict:
 
         report["status"] = "RESOLVED"
         report["matched_result_race_id"] = result_race.get("race_id")
+        result_race_id = str(result_race.get("race_id") or "")
+        timing_block = preoff_block(
+            str(card.get("date") or ""), card.get("generated_at"),
+            (race_times or {}).get(result_race_id), result_race.get("actual_off_at"),
+        )
+        if timing_block:
+            report["status"] = timing_block
+            timing_exclusions[result_race_id] = timing_block
+            race_reports.append(report)
+            continue
         picks_eval = []
         for pick in race.get("picks", []):
             role = pick.get("role")
@@ -259,6 +277,10 @@ def evaluate(card: dict, results_payload: dict) -> dict:
             if is_non_runner:
                 entry["status"] = "NON_RUNNER"
                 role_stats[role]["non_runners"] += 1
+                picks_eval.append(entry)
+                continue
+            if runner_outcome_status(pos) not in {"FINISHED", "TERMINAL"}:
+                entry["status"] = "OUTCOME_UNKNOWN"
                 picks_eval.append(entry)
                 continue
 
@@ -295,6 +317,7 @@ def evaluate(card: dict, results_payload: dict) -> dict:
         "role_metrics": role_stats,
         "races": race_reports,
         "unresolved_races": unresolved_races,
+        "prediction_timing_exclusions": timing_exclusions,
     }
 
 
@@ -379,10 +402,17 @@ def main() -> int:
         "silently completing with a partial reconciliation.",
     )
     args = parser.parse_args()
+    if args.date in HELD_EOD_DATES:
+        parser.error(f"{args.date} is on EOD replay hold; existing evidence was not rewritten")
 
     card, card_path = load_card(args.date)
     results_payload, results_path = load_results(args.date)
-    evaluation = evaluate(card, results_payload)
+    race_times = {
+        str(row["race_id"]): (row.get("raw") or {}).get("race_time")
+        for row in _sb_get(f"/races?date=eq.{args.date}&select=race_id,raw")
+        if row.get("race_id")
+    }
+    evaluation = evaluate(card, results_payload, race_times)
 
     json_path, md_path = write_outputs(args.date, card_path, results_path, evaluation)
 
@@ -397,6 +427,9 @@ def main() -> int:
     print(f"json={json_path}")
     print(f"md={md_path}")
 
+    if evaluation["prediction_timing_exclusions"]:
+        print(f"ROLE_EVAL_TIMING_BLOCKED: {evaluation['prediction_timing_exclusions']}", file=sys.stderr)
+        return 1
     if args.strict and n_unresolved:
         print(f"ROLE_EVAL_STRICT_FAIL: {n_unresolved} race(s) unresolved or ambiguous", file=sys.stderr)
         return 1

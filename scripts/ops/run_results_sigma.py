@@ -56,6 +56,24 @@ from src.constants import (  # noqa: E402
     validate_tier,
 )
 from src.velo.verdict_loader import load_verdicts  # noqa: E402
+from src.velo.learning.preoff_truth import preoff_block  # noqa: E402
+from src.velo.learning.result_source_selector import runner_outcome_status  # noqa: E402
+
+
+def _absent_sigma_subject(result: dict, horse_id: str, horse_name: str | None) -> str:
+    """A winner proves the race ran, not that this particular horse started."""
+    name = _norm_course(horse_name or "")
+    for entry in result.get("non_runners") or []:
+        if isinstance(entry, dict):
+            entry_id = str(entry.get("horse_id") or "")
+            if horse_id and entry_id:
+                if entry_id == horse_id:
+                    return "NON_RUNNER"
+                continue
+            entry = entry.get("horse") or entry.get("name") or ""
+        if name and isinstance(entry, str) and _norm_course(entry) == name:
+            return "NON_RUNNER"
+    return "SUBJECT_UNRESOLVED"
 
 TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
@@ -709,6 +727,10 @@ def main():
     global NO_NOTIFY
     NO_NOTIFY = args.no_notify
     race_date = args.date or TODAY
+    from scripts.ops.eod_replay_hold import HELD_EOD_DATES
+
+    if race_date in HELD_EOD_DATES:
+        raise SystemExit(f"EOD_REPLAY_HELD:{race_date}")
     _display_date = datetime.strptime(race_date, "%Y-%m-%d").strftime("%d %b %Y")
     run_id = _open_sigma_run(race_date)
     os.environ["_ACTIVE_SIGMA_RUN_ID"] = run_id or ""
@@ -1099,9 +1121,12 @@ def main():
     non_results = []  # official RP cancellation/abandonment/void — excluded from stats
     all_matched = []
 
-    # Positions that mean "did not finish / was not a runner" — exclude from stats
-    # Terminal outcomes such as PU/F/UR are starters and must count as misses.
-    NON_RUNNER_POSITIONS = {"NR", "WD"}
+    timing_exclusions: dict[str, str] = {}
+    race_times = {
+        str(row["race_id"]): (row.get("raw") or {}).get("race_time")
+        for row in sb_get(f"/races?date=eq.{race_date}&select=race_id,raw")
+        if row.get("race_id")
+    }
 
     for race_id, pred in predictions.items():
         predicted_horse_id = str(pred.get("top_rank_horse_id", "") or "")
@@ -1158,14 +1183,14 @@ def main():
         
         # 1. Match by exact horse_id
         if predicted_horse_id:
-            for runner in result.get("full_runners", result.get("runners", [])):
+            for runner in (result.get("full_runners") or []) + (result.get("runners") or []):
                 if str(runner.get("horse_id")) == predicted_horse_id:
                     horse_result = runner
                     provenance += "_HID"
                     break
         
-        # 2. Fallback to name match
-        if not horse_result and info.get("horse"):
+        # Never override a frozen official ID with a different horse's name.
+        if not horse_result and not predicted_horse_id and info.get("horse"):
             pred_name_norm = _norm_course(info["horse"]) # reuse course norm for basic string cleaning
             for runner in result.get("full_runners", result.get("runners", [])):
                 if _norm_course(runner.get("horse", "")) == pred_name_norm:
@@ -1174,41 +1199,31 @@ def main():
                     break
         
         if not horse_result:
-            result_winner = result.get("winner_horse") or ""
-            if result_winner:
-                # Horse absent from result but race resolved → MISS (NR or data error)
-                winner_sp = float(result.get("winner_sp") or 0)
-                if winner_sp > 0 and winner_sp <= 3.0: mc = "short_fav_won"
-                elif winner_sp > 10.0: mc = "outsider_won"
-                else: mc = "mid_priced_won"
-                misses.append(race_id)
-                _ap_absent = pred.get("assigned_product") or predictions.get(race_id, {}).get("assigned_product") or "UNKNOWN"
-                all_matched.append({
-                    "race_id": race_id, "course": result.get("course",""), "off": result.get("off",""),
-                    "predicted": info.get("horse","?"), "predicted_id": predicted_horse_id,
-                    "reconciliation_provenance": provenance + "_HORSE_ABSENT",
-                    "actual_winner": result.get("winner_id","?"), "actual_name": result_winner,
-                    "winner_sp": winner_sp, "velo_prime_prob": vpp,
-                    "predicted_position": None, "predicted_sp": 0,
-                    "outcome": "MISS", "miss_class": mc, "top3": result.get("top3_names",[]),
-                    "assigned_product": _ap_absent,
-                    "ew_outcome": "EW_MISS" if _ap_absent == "EW_CANDIDATE" else None,
-                })
-                print(f"  MISS({mc})             {result.get('course',''):<22} {result.get('off','')}  pred={info.get('horse','?'):<30} [HORSE_ABSENT->MISS]")
+            reason = _absent_sigma_subject(result, predicted_horse_id, info.get("horse"))
+            if reason == "NON_RUNNER":
+                non_runners.append(race_id)
             else:
-                print(f"  [WARN] {race_id}: race matched ({provenance}) but horse {predicted_horse_id}/{info.get('horse')} not found")
                 no_result.append(race_id)
+            print(f"  [{reason}] {race_id}: frozen horse {predicted_horse_id or info.get('horse')} excluded")
             continue
 
         # ── Step 3.4: Non-runner check ────────────────────────────────────────
         pos = str(horse_result.get("position", "")).strip().upper()
-        if pos in NON_RUNNER_POSITIONS or horse_result.get("non_runner") is True:
+        if pos in {"NR", "WD", "NON-RUNNER", "NON RUNNER"} or horse_result.get("non_runner") is True:
             non_runners.append(race_id)
             print(f"  [NR] {race_id}: {info.get('horse','?')} — pos={pos or 'NR'} — excluded")
             continue
-        if not pos:
-            print(f"  [WARN] {race_id}: matched horse has no finishing position")
+        if runner_outcome_status(pos) not in {"FINISHED", "TERMINAL"}:
+            print(f"  [WARN] {race_id}: matched horse has no verified starter outcome")
             no_result.append(race_id)
+            continue
+
+        timing_block = preoff_block(
+            race_date, pred.get("generated_at"), race_times.get(race_id), result.get("actual_off_at")
+        )
+        if timing_block:
+            timing_exclusions[race_id] = timing_block
+            print(f"  [{timing_block}] {race_id}: result matched; prediction excluded")
             continue
 
         # ── Step 3.5: Outcomes ────────────────────────────────────────────────
@@ -1273,7 +1288,7 @@ def main():
     total_misses = len(misses)
     total_nr = len(non_runners)
     total_non_results = len(non_results)
-    total_resolved = total_matched + total_nr + total_non_results
+    total_resolved = total_matched + total_nr + total_non_results + len(timing_exclusions)
     strike_rate = total_hits / total_matched if total_matched else 0
     frame_rate = (total_hits + total_frames) / total_matched if total_matched else 0
     no_result_ct = len(no_result)
@@ -1302,10 +1317,17 @@ def main():
     COMPLETENESS_THRESHOLD = args.min_coverage if args.min_coverage is not None else 0.95
     expected_races = len(predictions)
     coverage_ratio = total_resolved / expected_races if expected_races else 0
-    is_incomplete = coverage_ratio < COMPLETENESS_THRESHOLD
+    is_incomplete = coverage_ratio < COMPLETENESS_THRESHOLD or bool(timing_exclusions)
 
     if is_incomplete:
-        _needed = int(expected_races * COMPLETENESS_THRESHOLD) + 1
+        from math import ceil
+
+        _needed = ceil(expected_races * COMPLETENESS_THRESHOLD)
+        _status = "SIGMA_PREDICTION_TIMING_BLOCKED" if timing_exclusions else "SIGMA_RESULTS_INCOMPLETE_BLOCKED"
+        _action = (
+            "Retain the audit evidence. Do not regenerate missing pre-off predictions."
+            if timing_exclusions else f"Obtain verified result coverage for all {expected_races} races."
+        )
         _coverage_pct = f"{coverage_ratio:.1%}"
         print(f"\n{'=' * 60}")
         print("COMPLETENESS GATE — BLOCKED")
@@ -1314,21 +1336,22 @@ def main():
         print(f"  Matched:         {total_matched}")
         print(f"  Non-runners:     {total_nr}")
         print(f"  Threshold:       {COMPLETENESS_THRESHOLD:.0%} (need >={_needed})")
-        print(f"  Status:          SIGMA_RESULTS_INCOMPLETE_BLOCKED")
+        print(f"  Status:          {_status}")
+        if timing_exclusions:
+            print(f"  Prediction timestamp exclusions: {timing_exclusions}")
         print(f"  Learning:        BLOCKED")
         print(f"  Final reports:   BLOCKED")
-        print(f"  Action:          Obtain full result source for all {expected_races} races, then rerun.")
+        print(f"  Action:          {_action}")
 
         _gate_msg = (
-            f"SIGMA_RESULTS_INCOMPLETE_BLOCKED — {_display_date}\n"
+            f"{_status} — {_display_date}\n"
             f"Expected: {expected_races} races scored\n"
-            f"Matched:  {total_matched} ({_coverage_pct}) — need ≥{_needed} ({COMPLETENESS_THRESHOLD:.0%})\n"
+            f"Resolved: {total_resolved} ({_coverage_pct}) — need ≥{_needed} ({COMPLETENESS_THRESHOLD:.0%})\n"
             f"Unmatched: {no_result_ct} races have no result\n"
             f"\nClassification: PARTIAL_RESULTS_DIAGNOSTIC_ONLY\n"
             f"Learning: BLOCKED\n"
             f"Final reports: BLOCKED\n"
-            f"\nAction: Full result source required covering all {expected_races} races.\n"
-            f"Rerun Sigma when complete coverage is available."
+            f"\nAction: {_action}"
         )
         tg(_gate_msg)
 
@@ -1339,6 +1362,7 @@ def main():
             "generated_at": utc_now_iso(),
             "sigma_status": "PARTIAL_RESULTS_DIAGNOSTIC_ONLY",
             "completeness_gate": "BLOCKED",
+            "blocked_reason": _status,
             "expected_predictions": expected_races,
             "result_races_available": len(results_by_id),
             "resolved": total_resolved,
@@ -1346,6 +1370,7 @@ def main():
             "non_runners": total_nr,
             "official_non_results": total_non_results,
             "non_result_races": non_results,
+            "prediction_timing_exclusions": timing_exclusions,
             "coverage_ratio": round(coverage_ratio, 4),
             "threshold": COMPLETENESS_THRESHOLD,
             "no_result_count": no_result_ct,
@@ -1375,7 +1400,7 @@ def main():
         _dated_path.write_text(json.dumps(_diag, indent=2))
         print(f"\nDiagnostic artifact: {_dated_path}")
         print(f"{'=' * 60}")
-        _close_sigma_run(run_id, status="FAIL", error="SIGMA_RESULTS_INCOMPLETE_BLOCKED")
+        _close_sigma_run(run_id, status="FAIL", error=_status)
         sys.exit(2)
 
     # ── STEP 4: runner_results note ───────────────────────────────────────────

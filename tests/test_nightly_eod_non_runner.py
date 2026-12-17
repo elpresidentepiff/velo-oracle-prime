@@ -38,8 +38,17 @@ def test_no_name_fallback_and_no_winner_guess():
 
 
 def _fixture(tmp_path, monkeypatch, council_status="READY"):
+    from scripts.ops import build_canonical_model_scorecard
+    from src.velo import verdict_loader
+
     monkeypatch.setattr(nightly, "ROOT", tmp_path)
     day, tag = "2026-12-13", "2026_12_13"
+    monkeypatch.setattr(verdict_loader, "load_verdicts", lambda *_a, **_k: ([{
+        "race_id": "932827", "top_rank_horse_id": "5424979", "generated_at": day + "T10:00:00Z",
+    }], "race_id"))
+    monkeypatch.setattr(build_canonical_model_scorecard, "_sb_get", lambda _: [{
+        "race_id": "932827", "raw": {"race_time": day + "T13:00:00Z"},
+    }])
     artifacts = {
         f"data/sigma_results/sigma_results_{tag}.json": {"sigma_status": "PASS"},
         f"data/council_runs/council_run_{day}.json": {

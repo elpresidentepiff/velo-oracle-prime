@@ -72,6 +72,7 @@ def _pick(model, race, horse, *, tie="CLEAN", rows=1, agrees=False, pos=None, wi
         "rank1_rows": rows,
         "agrees_with_prime": agrees,
         "result_position": pos,
+        "preoff_result_verified": pos is not None,
         "win": win,
         "off_minutes": off,
         "off_time": "3.00",
@@ -834,7 +835,7 @@ def test_world_picks_view_only_counts_a_verified_price_as_the_shortest() -> None
 
 
 # --- WAKE-VELO-SETTLE-01 follow-up: results read from the ingested Racing Post results ------------
-def test_scoreboard_counts_results_read_from_ingested_results_and_says_so() -> None:
+def test_scoreboard_does_not_count_ingested_results_without_prediction_proof() -> None:
     from app.world_dashboard import model_scoreboard
 
     def row(race, model, pos, win, source, **kw):
@@ -847,6 +848,7 @@ def test_scoreboard_counts_results_read_from_ingested_results_and_says_so() -> N
             "result_position": pos,
             "win": win,
             "result_source": source,
+            "preoff_result_verified": source == "scorecard",
             "agrees_with_prime": False,
             "lane_name": "x",
         }
@@ -868,7 +870,7 @@ def test_scoreboard_counts_results_read_from_ingested_results_and_says_so() -> N
     }
     assert board["MAIN_VELO_PRIME"]["settled"] == 2 and board["MAIN_VELO_PRIME"]["settled_from_ingested"] == 0
     champ = board["CHAMPION_INTENT_SHADOW"]
-    assert (champ["settled"], champ["settled_from_ingested"], champ["won"], champ["top3"]) == (2, 2, 1, 2)
+    assert (champ["settled"], champ["settled_from_ingested"], champ["won"], champ["top3"]) == (0, 0, 0, 0)
     assert champ["unclean"] == 1  # the multi-pick race is still excluded from the read
 
 

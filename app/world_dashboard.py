@@ -11,6 +11,7 @@ from datetime import UTC, datetime
 from typing import Any
 from zoneinfo import ZoneInfo
 
+from src.velo.learning.preoff_truth import governed_performance_row
 from src.velo.race_identity import (
     BLOCKED_LABEL,
     VERIFIED,
@@ -131,21 +132,13 @@ def model_performance_summary(rows: list[dict[str, Any]], requested_days: int) -
             value["first_date"] = min(value["first_date"], date) if value["first_date"] else date
             value["last_date"] = max(value["last_date"], date) if value["last_date"] else date
         value["top_picks"] += 1
-        _status = str(row.get("settlement_status") or "").upper()
-        # Pre-governance rows have settlement_status=null; fall back to result_position
-        # but explicitly exclude "NR" which the old sentinel (not in (None, "")) let through.
-        settled = _status == "SETTLED" if _status else row.get("result_position") not in (None, "", "NR")
-        if settled:
+        if governed_performance_row(row):
             value["settled_top_picks"] += 1
+            value["official_eligible"] += 1
             if row.get("win") is True or str(row.get("win")).lower() == "true":
                 value["wins"] += 1
             if row.get("frame") is True or str(row.get("frame")).lower() == "true":
                 value["frames"] += 1
-        if (
-            row.get("official_evaluation_eligible") is True
-            or str(row.get("official_evaluation_eligible")).lower() == "true"
-        ):
-            value["official_eligible"] += 1
         if row.get("stake_authorised") is True or str(row.get("stake_authorised")).lower() == "true":
             value["historical_stake_flag_seen"] = True
 
@@ -557,7 +550,9 @@ def model_scoreboard(picks: list[dict[str, Any]]) -> list[dict[str, Any]]:
         rows = by_model[name]
         clean = [r for r in rows if is_clean_pick(r)]
         comparable = [r for r in clean if r["race_id"] in prime_clean]
-        settled = [r for r in clean if _int(r.get("result_position")) is not None]
+        settled = [
+            r for r in clean if r.get("preoff_result_verified") is True and _int(r.get("result_position")) is not None
+        ]
         label, note = MODEL_META.get(name, (name, None))
         board.append(
             {
@@ -598,8 +593,8 @@ def race_grid(picks: list[dict[str, Any]]) -> list[dict[str, Any]]:
             "horse": row.get("top_horse"),
             "clean": is_clean_pick(row),
             "agrees": bool(row.get("agrees_with_prime")),
-            "position": _int(row.get("result_position")),
-            "won": row.get("win"),
+            "position": _int(row.get("result_position")) if row.get("preoff_result_verified") is True else None,
+            "won": row.get("win") if row.get("preoff_result_verified") is True else None,
         }
     return sorted(
         races.values(),
