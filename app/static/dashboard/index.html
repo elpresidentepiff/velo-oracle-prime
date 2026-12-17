@@ -3732,7 +3732,7 @@ function summarizeCanonicalPerformanceRows(rows) {
     // Fail closed: old rows and incomplete/unknown/tied rows are excluded until
     // a governed rebuild explicitly marks them dashboard-safe. VOID rows may be
     // included for selection accounting, but never enter the settled denominator.
-    if (!explicitTrue(r.dashboard_metrics_eligible)) return;
+    if (r.truth_contract_version !== 'CANONICAL_TRUTH_V3_PREOFF' || !explicitTrue(r.dashboard_metrics_eligible)) return;
     const m = r.model_name || 'UNKNOWN';
     if (!byModel[m]) byModel[m] = { selections: 0, settled: 0, voids: 0, wins: 0, frames: 0 };
     const s = byModel[m];
@@ -3741,7 +3741,8 @@ function summarizeCanonicalPerformanceRows(rows) {
       s.voids += 1;
       return;
     }
-    if (r.settlement_status !== 'SETTLED') return;
+    if (r.settlement_status !== 'SETTLED' || !r.horse_id || !explicitTrue(r.official_evaluation_eligible)
+        || explicitTrue(r.subject_is_non_runner) || ['NR', 'WD', 'NON-RUNNER'].includes(String(r.result_position).toUpperCase())) return;
     s.settled += 1;
     if (explicitTrue(r.win)) s.wins += 1;
     if (explicitTrue(r.frame)) s.frames += 1;

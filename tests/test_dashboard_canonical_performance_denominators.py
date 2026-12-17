@@ -36,6 +36,9 @@ def test_dashboard_fails_closed_and_keeps_settled_void_denominators_separate():
         {"rank": 2, "model_name": "CAPTAIN", "dashboard_metrics_eligible": True,
          "settlement_status": "SETTLED", "win": True, "frame": True},
     ]
+    for row in rows[:-1]:
+        row.update(horse_id="H1", truth_contract_version="CANONICAL_TRUTH_V3_PREOFF", official_evaluation_eligible=True)
+    rows.append({**rows[0], "truth_contract_version": "CANONICAL_TRUTH_V2"})
     assert _summarize(rows) == {
         "CAPTAIN": {"selections": 3, "settled": 2, "voids": 1, "wins": 1, "frames": 2}
     }

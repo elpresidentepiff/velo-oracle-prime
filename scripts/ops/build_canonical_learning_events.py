@@ -25,6 +25,8 @@ import urllib.request
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
+from scripts.ops.eod_replay_hold import HELD_EOD_DATES
+from src.velo.learning.preoff_truth import governed_performance_row
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -199,7 +201,8 @@ def build_events(date: str) -> tuple[list[dict], dict]:
     scorecard_rows = _preflight(date)
     commit_sha = _get_commit_sha()
     events: list[dict] = []
-    for row in scorecard_rows:
+    admitted_rows = [row for row in scorecard_rows if governed_performance_row(row)]
+    for row in admitted_rows:
         source_scorecard_id = row.get("id")
         if source_scorecard_id is None:
             raise ValueError("canonical event missing stable source_scorecard_id")
@@ -263,6 +266,7 @@ def build_events(date: str) -> tuple[list[dict], dict]:
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "source_table": "public.canonical_model_scorecards",
         "scorecard_row_count": len(scorecard_rows),
+        "inadmissible_rows_excluded": len(scorecard_rows) - len(admitted_rows),
         "event_count": len(events),
         "event_type_counts": dict(Counter(e["event_type"] for e in events)),
         "promotion_eligible_count": sum(1 for e in events if e["promotion_eligible"]),
@@ -271,7 +275,7 @@ def build_events(date: str) -> tuple[list[dict], dict]:
         # table) purely because nothing reported which ones they were; a new
         # model added to the scorecard builder would have done the same.
         "unmapped_learning_classes": dict(Counter(
-            r.get("learning_class") for r in scorecard_rows
+            r.get("learning_class") for r in admitted_rows
             if r.get("learning_class") not in EVENT_TYPE_MAP
         )),
         "generated_from_commit": commit_sha,
@@ -403,6 +407,8 @@ def main() -> None:
     parser.add_argument("--execute", action="store_true")
     args = parser.parse_args()
     execute = args.execute
+    if args.date in HELD_EOD_DATES:
+        raise SystemExit(f"EOD_REPLAY_HELD:{args.date}")
 
     events, audit = build_events(args.date)
     tag = args.date.replace("-", "_")
@@ -420,6 +426,7 @@ def main() -> None:
     audit["write_error"] = None
 
     print(f"Scorecard rows read: {audit['scorecard_row_count']}")
+    print(f"Evidence excluded: {audit['inadmissible_rows_excluded']} (no verified pre-off settled prediction)")
     print(f"Events generated: {audit['event_count']}")
     print("Event type counts:", audit["event_type_counts"])
     print(f"Promotion-eligible events: {audit['promotion_eligible_count']} (must be 0)")

@@ -32,6 +32,7 @@ except ImportError:
 
 LEDGER_PATH = ROOT / "data" / "model_comparison_ledger.csv"
 LEDGER_COLS = [
+    "truth_contract_version",
     "date", "race_id", "course", "off",
     "velo_top_pick", "velo_outcome", "velo_assigned_product", "velo_ew_outcome", "velo_miss_class",
     "norpr_top_pick", "norpr_prob", "norpr_outcome", "norpr_miss_class",
@@ -359,6 +360,10 @@ def _print_summary(rows: list[dict]) -> None:
 
 
 def run(date_str: str, execute: bool = False) -> list[dict]:
+    from scripts.ops.eod_replay_hold import HELD_EOD_DATES
+
+    if execute and date_str in HELD_EOD_DATES:
+        raise SystemExit(f"EOD_REPLAY_HELD:{date_str}")
     print(f"\nMULTI-MODEL SIGMA — {date_str}")
     print("=" * 50)
 
@@ -535,6 +540,34 @@ def run(date_str: str, execute: bool = False) -> list[dict]:
         )
         sys.exit(2)
 
+    # The legacy outcome joins above are diagnostic only. A lane cannot inherit
+    # Prime's timestamp or turn an absent/unmatched horse into a loss.
+    from scripts.ops.build_canonical_model_scorecard import build_scorecard
+    from src.velo.learning.preoff_truth import TRUTH_VERSION, governed_performance_row
+
+    canonical, _ = build_scorecard(date_str)
+    eligible = {}
+    for c in canonical:
+        if c.get("rank") == 1 and governed_performance_row(c):
+            key = (_join_key(str(c["race_id"])), c["model_name"], _norm(c.get("horse")))
+            eligible[key] = c if key not in eligible else None
+    for row in new_rows:
+        row["truth_contract_version"] = TRUTH_VERSION
+        for prefix, model in (
+            ("velo", "MAIN_VELO_PRIME"), ("norpr", "SQPE_NO_RPR_SHADOW"),
+            ("nb", "NEW_BUILD_LANE_A_MODEL"), ("champion", "CHAMPION_INTENT_SHADOW"),
+            ("mp", "MIDPRICE_SPECIALIST_SHADOW"), ("nbc", "NEW_BUILD_LANE_C_MODEL"),
+        ):
+            proof = eligible.get((row["race_id"], model, _norm(row.get(f"{prefix}_top_pick"))))
+            if proof is None:
+                row[f"{prefix}_outcome"] = "NO_DATA"
+                row[f"{prefix}_miss_class"] = ""
+                if prefix == "velo":
+                    row["velo_ew_outcome"] = ""
+                    row["velo_assigned_product"] = "UNKNOWN"
+                continue
+            row[f"{prefix}_outcome"] = "WIN" if proof["win"] else "PLACE" if proof["frame"] else "MISS"
+            row[f"{prefix}_miss_class"] = _classify_miss(row["winner_sp"]) if row[f"{prefix}_outcome"] == "MISS" else ""
     _print_summary(new_rows)
 
     if execute:
@@ -564,7 +597,7 @@ def run(date_str: str, execute: bool = False) -> list[dict]:
         # Print cumulative summary across all dates
         all_rows = []
         with open(LEDGER_PATH, newline="", encoding="utf-8") as f:
-            all_rows = list(csv.DictReader(f))
+            all_rows = [r for r in csv.DictReader(f) if r.get("truth_contract_version") == TRUTH_VERSION]
         print(f"\n  CUMULATIVE ({len(set(r['date'] for r in all_rows))} days, {len(all_rows)} races):")
         _print_summary(all_rows)
     else:

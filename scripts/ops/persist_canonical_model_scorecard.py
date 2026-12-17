@@ -206,6 +206,10 @@ def main() -> None:
     args = parser.parse_args()
 
     execute = args.execute
+    from scripts.ops.eod_replay_hold import HELD_EOD_DATES
+
+    if args.date in HELD_EOD_DATES:
+        raise SystemExit(f"EOD_REPLAY_HELD:{args.date}")
     csv_path = Path(args.csv)
     if not csv_path.exists():
         raise SystemExit(f"CSV not found: {csv_path}")

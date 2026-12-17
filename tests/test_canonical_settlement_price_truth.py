@@ -12,9 +12,18 @@ from scripts.ops import persist_canonical_model_scorecard as persistence
 ROOT = Path(__file__).resolve().parents[1]
 
 
+@pytest.fixture(autouse=True)
+def _canonical_race_times(monkeypatch):
+    monkeypatch.setattr(scorecard, "_sb_get", lambda path: [
+        {"race_id": "R1", "raw": {"race_time": "2026-09-28T14:00:00+01:00"}},
+    ] if path.startswith("/races?") else [])
+
+
 def _full_field_verdict(race_id: str, *runners: tuple[str, str]) -> dict:
     return {
         "race_id": race_id,
+        "top_rank_horse_id": runners[0][1],
+        "generated_at": "2026-09-28T09:00:00Z",
         "full_analysis": {
             "predictions": [
                 {
@@ -61,6 +70,37 @@ def test_runner_lookup_accepts_position_text_without_losing_terminal_code():
     assert row["outcome_code"] == "RO"
     assert row["outcome_status"] == "TERMINAL"
     assert row["settlement_status"] == "SETTLED"
+
+
+def test_early_prime_does_not_certify_a_later_independent_shadow(tmp_path, monkeypatch):
+    result_dir = tmp_path / "data" / "results"
+    reports = tmp_path / "data" / "reports"
+    result_dir.mkdir(parents=True)
+    reports.mkdir(parents=True)
+    (result_dir / "rp_results_2026_09_28.json").write_text(json.dumps({"results": [
+        {"race_id": "R1", "off": "14:00", "runners": [
+            {"horse": "Pick", "horse_id": "H1", "position": "1", "sp_dec": 5.0},
+        ]},
+    ]}), encoding="utf-8")
+    (reports / "captain_velo_shadow_2026_09_28.json").write_text(json.dumps({
+        "generated_at": "2026-09-28T13:00:00Z",
+        "races": [{"race_id": "R1", "off_time": "14:00", "action": "SHADOW_SELECTION",
+                   "selection": {"horse": "Pick", "horse_id": "H1"}}],
+    }), encoding="utf-8")
+    monkeypatch.setattr(scorecard, "ROOT", tmp_path)
+    monkeypatch.setattr(scorecard, "load_verdicts", lambda *_a, **_k: (
+        [_full_field_verdict("R1", ("Pick", "H1"))], "race_id",
+    ))
+    rows, _ = scorecard.build_scorecard("2026-09-28")
+    prime = next(r for r in rows if r["model_name"] == "MAIN_VELO_PRIME")
+    shadow = next(r for r in rows if r["model_name"] == "CAPTAIN_VELO_VALUE_V1")
+    assert prime["official_evaluation_eligible"] is True
+    assert shadow["win"] is True  # Preserve the raw result; don't count it.
+    assert shadow["official_evaluation_eligible"] is False
+    assert shadow["evaluation_ineligible_reason"] == "PREDICTION_NOT_STRICTLY_PRE_OFF"
+    monkeypatch.setattr(learning, "_preflight", lambda _date: [{**prime, "id": 1}, {**shadow, "id": 2}])
+    events, _ = learning.build_events("2026-09-28")
+    assert [e["model_name"] for e in events] == [prime["model_name"]]
 
 
 def test_captain_price_and_settlement_truth_remain_separate(tmp_path, monkeypatch):
@@ -184,7 +224,7 @@ def test_captain_non_runner_is_void_not_miss(tmp_path, monkeypatch):
     assert captain["evaluation_ineligible_reason"] == "NON_RUNNER_VOID_ACCOUNTING_ONLY"
 
 
-def test_learning_event_preserves_typed_price_and_void(monkeypatch):
+def test_learning_event_excludes_void_even_when_legacy_flag_says_eligible(monkeypatch):
     row = {
         "id": 1,
         "run_date": "2026-09-28",
@@ -224,13 +264,9 @@ def test_learning_event_preserves_typed_price_and_void(monkeypatch):
         "notes": "",
     }
     monkeypatch.setattr(learning, "_preflight", lambda _date: [row])
-    events, _audit = learning.build_events("2026-09-28")
-    event = events[0]
-    assert event["event_type"] == "NON_RUNNER_VOID"
-    assert event["captured_odds_dec"] == 11.0
-    assert event["settled_sp_dec"] is None
-    assert event["stake_void"] is True
-    assert "never a model miss" in event["lesson"]
+    events, audit = learning.build_events("2026-09-28")
+    assert events == []
+    assert audit["inadmissible_rows_excluded"] == 1
 
 
 def test_terminal_code_survives_scorecard_payload_and_event(monkeypatch):
@@ -256,6 +292,7 @@ def test_terminal_code_survives_scorecard_payload_and_event(monkeypatch):
             "result_position": outcome["position"],
             "learning_class": "TERMINAL_LOSS",
             "official_evaluation_eligible": "True",
+            "truth_contract_version": "CANONICAL_TRUTH_V3_PREOFF",
             "dashboard_metrics_eligible": "True",
         }
     )
@@ -358,6 +395,8 @@ def test_unresolved_top_tie_is_explicitly_metric_ineligible(tmp_path, monkeypatc
     )
     verdict = {
         "race_id": "R1",
+        "top_rank_horse_id": "A",
+        "generated_at": "2026-09-28T09:00:00Z",
         "full_analysis": {
             "predictions": [
                 {"horse": "A", "horse_id": "A", "velo_prime_prob": 0.5, "sqpe_no_rpr_shadow_prob": 0.4},
@@ -497,7 +536,9 @@ def test_captured_price_unsafe_timestamp_is_evaluation_ineligible(tmp_path, monk
     assert captain["odds_timestamp_before_off"] is False
     assert captain["official_evaluation_eligible"] is False
     assert captain["dashboard_metrics_eligible"] is False
-    assert captain["evaluation_ineligible_reason"] == "CAPTURE_TIMESTAMP_NOT_STRICTLY_PRE_OFF"
+    assert captain["evaluation_ineligible_reason"] == (
+        "PREDICTION_NOT_STRICTLY_PRE_OFF" if generated_at else "PREDICTION_TIMESTAMP_UNVERIFIED"
+    )
 
 
 def test_migration_is_additive_and_documents_governed_historical_fallback():
@@ -560,16 +601,18 @@ def test_governed_rows_emit_version_marker_that_excludes_legacy_backfill(tmp_pat
         encoding="utf-8",
     )
     monkeypatch.setattr(scorecard, "ROOT", tmp_path)
-    monkeypatch.setattr(scorecard, "load_verdicts", lambda *_args, **_kwargs: ([], "race_id"))
-    row = scorecard.build_scorecard("2026-09-28")[0][0]
-    assert row["truth_contract_version"] == "CANONICAL_TRUTH_V2"
+    monkeypatch.setattr(scorecard, "load_verdicts", lambda *_args, **_kwargs: (
+        [_full_field_verdict("R1", ("A", "A"))], "race_id",
+    ))
+    row = next(r for r in scorecard.build_scorecard("2026-09-28")[0] if r["model_name"] == "CAPTAIN_VELO_VALUE_V1")
+    assert row["truth_contract_version"] == "CANONICAL_TRUTH_V3_PREOFF"
     csv_row = {column: row.get(column, "") for column in persistence.REQUIRED_COLUMNS}
     payload = persistence._row_to_payload(csv_row, "2026-09-28", "deadbeef")
-    assert payload["truth_contract_version"] == "CANONICAL_TRUTH_V2"
+    assert payload["truth_contract_version"] == "CANONICAL_TRUTH_V3_PREOFF"
     payload["id"] = 77
     monkeypatch.setattr(learning, "_preflight", lambda _date: [payload])
     event = learning.build_events("2026-09-28")[0][0]
-    assert event["truth_contract_version"] == "CANONICAL_TRUTH_V2"
+    assert event["truth_contract_version"] == "CANONICAL_TRUTH_V3_PREOFF"
 
 
 def test_legacy_rls_migration_is_idempotent_for_existing_policies():

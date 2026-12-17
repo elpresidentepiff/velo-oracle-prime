@@ -16,6 +16,9 @@ def test_canonical_loader_uses_settled_scorecard_rows(monkeypatch):
                 "win": True,
                 "frame": True,
                 "official_evaluation_eligible": True,
+                "horse_id": "101",
+                "settlement_status": "SETTLED",
+                "truth_contract_version": "CANONICAL_TRUTH_V3_PREOFF",
             },
             {
                 "run_date": "2026-10-02",

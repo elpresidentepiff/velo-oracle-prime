@@ -25,7 +25,7 @@
 
 **Where the data really comes from.** Every row in `races` for 2026-10-01..10-18 has
 `raw._velo_source = racing_post_account_racecard_capture` (11 race days, 0 rows from any other
-source). Racing API fed nothing. Every `pipeline_runs` scoring row in that window has
+source). The decommissioned Racing API fed nothing. Every `pipeline_runs` scoring row in that window has
 `trigger_source = manual`, and the commit SHAs stamped on them (`82f2982`, `ac0d284`, `1673bc8`)
 do not exist in the GitHub repo — scoring runs from a checkout that is **ahead of `main`**.
 Friday 2026-10-16 has **no races and no verdicts**: nothing captured, nothing scored.
@@ -55,19 +55,19 @@ Friday 2026-10-16 has **no races and no verdicts**: nothing captured, nothing sc
 | `ingestion-spine` | branch `feature/v10-launch` (deleted), Racing API creds, build step rewrites source | LEGACY — cannot be rebuilt reproducibly |
 | `velo-shadow-lab` | branch `shadow-lab` (deleted), no deployment | DEAD |
 | `velo-oracle-prime` | no start command, no variables | IDLE |
-| `presidente-bot` | **different repo** (`presidente-bot`, `master`); holds Racing API, Supabase, Railway and trigger secrets | OUTSIDE this repo — unmapped |
+| `presidente-bot` | **different repo** (`presidente-bot`, `master`); holds archived legacy provider, Supabase, Railway and trigger secrets | OUTSIDE this repo — unmapped |
 | `Postgres-8kOH` | Railway Postgres | UNKNOWN — nothing in this repo is verified to use it |
 | `hermes-agent` | — | RETIRED (operator) |
 
 **Known contradictions to resolve (none resolved by this section):**
-1. Six services still hold Racing API credentials (`velo-prime-scoring`, `velo-results-sigma`,
+1. Six services still hold credentials for the decommissioned Racing API (`velo-prime-scoring`, `velo-results-sigma`,
    `velo-daily-ingestion`, `ingestion-spine`, `velo-oracle`, `presidente-bot`) although Law 2 says it is not live.
 2. The text of "Railway — What It Actually Does" below (Sept 13) predates the FormFav services and
    says Railway runs one thing; it runs three lanes' worth. This map wins.
 3. The laptop checkout is ahead of `main`. Until it is pushed, GitHub is not the system.
 4. **Resolved 2026-10-20:** Railway RP login and HTML index capture succeed with the configured
    `RP_EMAIL`/`RP_PASSWORD`; the scheduled worker was failing before capture because its production
-   image omitted `beautifulsoup4` and its config still pointed at the retired Racing API runner.
+   image omitted `beautifulsoup4` and its config still pointed at the decommissioned Racing API runner.
    `velo-rp-capture` now runs the governed RP path. The duplicate `velo-prime-scoring` service
    remains unscheduled and still needs an owner-level Railway config update or retirement.
 
@@ -193,6 +193,8 @@ Canonical dashboard consumer endpoints (`scripts/ops/new_build_dashboard_server.
 **Mid-Price Specialist added to the canonical spine 2026-07-30** (operator-approved): `MIDPRICE_SPECIALIST_SHADOW` rows, whole in-band field per race ranked 1..n (not just the top pick, so rank-depth questions stay answerable), `stake_authorised=false`, `policy_decision=ARCHIVE_CONTEXT_ONLY_NOT_SCORING`. Before this it lived only in `model_comparison_ledger.csv` — the same "generated but never persisted" shape as the Champion gap fixed 2026-07-16. Verified 2026-07-30: 385 rows persisted, canonical total 1,412 across 11 model names.
 
 Builders: `scripts/ops/build_canonical_model_scorecard.py`, `scripts/ops/persist_canonical_model_scorecard.py`, `scripts/ops/build_canonical_learning_events.py`. Law: `docs/current/MODEL_RESULT_REPORTING_LAW.md`. See also `docs/current/VELO_MODEL_SOURCE_MAP.md`.
+
+**Pre-off evaluation contract (2026-12-17):** `CANONICAL_TRUTH_V3_PREOFF` requires each model's own timezone-aware prediction timestamp strictly before the official scheduled off (or an earlier verified actual off, when available). A pre-off odds timestamp is not proof that the model scored before the off. Unverified or late picks stay visible as audit evidence, not wins, losses, denominators or learning events. A verified non-runner is void; an unmatched horse is unresolved, never a miss. Legacy scorecards and learning records are retained as written, not retrospectively certified. The 17 December EOD replay is on hold.
 
 **Wired into the daily pipeline 2026-07-16.** Before this date, `canonical_model_scorecards` stopped dead at 2026-07-07 (2,511 rows) because the build+persist steps existed but were never called from `run_full_raceday.py` — New Build and Champion Intent were producing genuine daily pre-race scorecards that simply never reached the canonical join, so Multi-Model Sigma reported `n/a` for both every day regardless of real performance (root-caused in the RACE-DAY-15 forensic PR, `SCORECARD_GENERATED_NOT_PERSISTED`). `run_full_raceday.py` now runs `build_canonical_model_scorecard.py --date` then `persist_canonical_model_scorecard.py --date --csv <path> --execute` as its final two steps, every morning, non-critical (won't block the day on failure, but should not silently stay broken either — check `data/reports/canonical_model_scorecard_{date}_audit.json`'s `sources_missing` field daily).
 

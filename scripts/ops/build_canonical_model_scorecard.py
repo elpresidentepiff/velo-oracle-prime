@@ -19,6 +19,7 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 import os
 import re
 import sys
@@ -33,7 +34,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.ops import new_build_input_health as _nb_health  # noqa: E402
-from src.velo.verdict_loader import load_verdicts  # noqa: E402
+from src.velo.learning.preoff_truth import TRUTH_VERSION, preoff_block  # noqa: E402
 from src.velo.learning.result_source_selector import (  # noqa: E402
     OUTCOME_FINISHED,
     OUTCOME_NON_RUNNER,
@@ -113,13 +114,14 @@ def _result_source_hash(date: str) -> str | None:
     return hashlib.sha256(raw).hexdigest()
 
 
-def _runner_lookup(result_race: dict, horse_name: str) -> dict:
+def _runner_lookup(result_race: dict, horse_name: str, horse_id: str | None = None) -> dict:
     """Resolve result truth using the shared runner-outcome vocabulary."""
     if not result_race:
         return {}
     key = _norm(horse_name)
     for runner in result_race.get("runners") or []:
-        if _norm(runner.get("horse")) == key:
+        identity_matches = str(runner.get("horse_id")) == horse_id if horse_id else _norm(runner.get("horse")) == key
+        if identity_matches:
             pos = str(runner.get("position") or runner.get("position_text") or runner.get("pos") or "").upper()
             outcome_status = runner_outcome_status(pos)
             if outcome_status == OUTCOME_UNKNOWN and key in {
@@ -192,6 +194,11 @@ def build_scorecard(date: str) -> tuple[list[dict], dict]:
     tag = _date_tag(date)
     results = _load_results(date)
     result_source_hash = _result_source_hash(date)
+    race_times = {
+        str(row["race_id"]): (row.get("raw") or {}).get("race_time")
+        for row in _sb_get(f"/races?date=eq.{date}&select=race_id,raw")
+        if row.get("race_id")
+    }
 
     rows: list[dict] = []
     expected_race_ids: set[str] = set()
@@ -245,7 +252,7 @@ def build_scorecard(date: str) -> tuple[list[dict], dict]:
             "official_evaluation_eligible": False,
             "dashboard_metrics_eligible": False,
             "evaluation_ineligible_reason": None,
-            "truth_contract_version": "CANONICAL_TRUTH_V2",
+            "truth_contract_version": TRUTH_VERSION,
             "policy_decision": None,
             "stake_authorised": None,
             "dashboard_visible": None,
@@ -254,6 +261,18 @@ def build_scorecard(date: str) -> tuple[list[dict], dict]:
             "notes": "",
         }
         base.update(kw)
+        model_timestamp = base.pop("model_timestamp", None)
+        race_key = str(base.get("race_id"))
+        block = preoff_block(
+            date, model_timestamp, race_times.get(race_key),
+            (results.get(race_key) or {}).get("actual_off_at"),
+        )
+        base["prediction_timing_block"] = block
+        base["notes"] = (
+            f"Prediction timestamp={model_timestamp or 'UNVERIFIED'}; "
+            f"RP scheduled off={race_times.get(str(base.get('race_id'))) or 'UNVERIFIED'}. "
+            f"{base.get('notes') or ''}"
+        ).strip()
         declared_learning_class = base.get("learning_class")
         context_only_class = declared_learning_class in {"PROXY_NOT_A_MODEL_CLAIM"}
         inferred_status = runner_outcome_status(base.get("result_position"))
@@ -334,8 +353,10 @@ def build_scorecard(date: str) -> tuple[list[dict], dict]:
         if preds:
             ranked_vp = sorted(preds, key=lambda p: p.get("velo_prime_prob") or 0.0, reverse=True)
             vp_values = [p.get("velo_prime_prob") or 0.0 for p in preds]
-            top = ranked_vp[0]
-            outcome = _runner_lookup(result_race, top.get("horse", ""))
+            official_id = str(v.get("top_rank_horse_id") or "")
+            selected = [p for p in ranked_vp if official_id and str(p.get("horse_id")) == official_id]
+            top = selected[0] if len(selected) == 1 else {}
+            outcome = _runner_lookup(result_race, top.get("horse", ""), official_id) if top else {}
             # sp_dec in the prediction is the pre-score market price.
             # Require an explicit sp_dec_source signal (set when FormFav or RP provided
             # the price) rather than testing for the 10.0 placeholder, which is a valid
@@ -357,6 +378,7 @@ def build_scorecard(date: str) -> tuple[list[dict], dict]:
                 course=course,
                 off_time=off_time,
                 model_name="MAIN_VELO_PRIME",
+                model_timestamp=verdict_generated_at if top else None,
                 lane_name="main",
                 source_path="Supabase velo_verdicts.full_analysis.predictions[]",
                 source_field="velo_prime_prob",
@@ -386,7 +408,7 @@ def build_scorecard(date: str) -> tuple[list[dict], dict]:
             ranked_nr = sorted(preds, key=lambda p: p.get("sqpe_no_rpr_shadow_prob") or 0.0, reverse=True)
             nr_top = ranked_nr[0]
             nr_tie = _tie_status(no_rpr_values)
-            nr_outcome = _runner_lookup(result_race, nr_top.get("horse", ""))
+            nr_outcome = _runner_lookup(result_race, nr_top.get("horse", ""), str(nr_top.get("horse_id") or "") or None)
             if nr_tie != "CLEAN":
                 audit["ties_found"].append(
                     {"race_id": race_id, "field": "sqpe_no_rpr_shadow_prob", "tie_status": nr_tie}
@@ -396,6 +418,7 @@ def build_scorecard(date: str) -> tuple[list[dict], dict]:
                 course=course,
                 off_time=off_time,
                 model_name="SQPE_NO_RPR_SHADOW",
+                model_timestamp=verdict_generated_at,
                 lane_name="value_finder",
                 source_path="Supabase velo_verdicts.full_analysis.predictions[]",
                 source_field="sqpe_no_rpr_shadow_prob",
@@ -417,6 +440,58 @@ def build_scorecard(date: str) -> tuple[list[dict], dict]:
                 tie_status=nr_tie,
                 notes="Top pick is not a principled read if tie_status != CLEAN." if nr_tie != "CLEAN" else "",
             )
+
+    # v18 is stored per horse, not in the canonical verdict. The write time of
+    # the whole single, complete snapshot field determines its eligibility.
+    v18 = _sb_get(
+        f"/runner_prediction_snapshots?race_date=eq.{date}&order=id.asc"
+        "&select=race_id,horse_id,horse,run_id,created_at,sqpe_v18_clean_prob,sqpe_v18_sp_prob"
+    )
+    if len(v18) >= 1000:
+        audit["sources_missing"]["sqpe_v18"] = "Snapshot read might be truncated; no v18 rankings built."
+    else:
+        by_race: dict[str, list[dict]] = {}
+        for snapshot in v18:
+            if snapshot.get("race_id"):
+                by_race.setdefault(str(snapshot["race_id"]), []).append(snapshot)
+        for race_id, field in by_race.items():
+            horse_ids = {str(r.get("horse_id") or "") for r in field}
+            batch_ids = {r.get("run_id") for r in field}
+            if len(batch_ids) != 1 or None in batch_ids or not next(iter(batch_ids)):
+                continue
+            if "" in horse_ids or len(field) != len(horse_ids) or horse_ids != expected_runners_by_race.get(race_id):
+                continue
+            result_race = results.get(race_id)
+            for prob_key, model in (
+                ("sqpe_v18_clean_prob", "SQPE_V18_CLEAN_SHADOW"),
+                ("sqpe_v18_sp_prob", "SQPE_V18_SP_SHADOW"),
+            ):
+                try:
+                    probs = [float(r[prob_key]) for r in field]
+                except (KeyError, TypeError, ValueError):
+                    continue
+                if not all(math.isfinite(p) and 0 <= p <= 1 for p in probs):
+                    continue
+                top = field[probs.index(max(probs))]
+                outcome = _runner_lookup(result_race, top.get("horse", ""), str(top["horse_id"]))
+                # Use the latest timestamp in the field; one late/missing row
+                # invalidates the ranking even if the top runner was on time.
+                times = [r.get("created_at") for r in field]
+                timed = all(preoff_block(date, t, race_times.get(race_id)) is None for t in times)
+                timestamp = max(times, key=lambda t: datetime.fromisoformat(t.replace("Z", "+00:00"))) if timed else next(
+                    t for t in times if preoff_block(date, t, race_times.get(race_id)) is not None
+                )
+                _add_row(
+                    race_id=race_id, course=(result_race or {}).get("course"),
+                    off_time=(result_race or {}).get("off"), model_name=model, lane_name="shadow_only",
+                    model_timestamp=timestamp, source_path="Supabase runner_prediction_snapshots",
+                    source_field=prob_key, sort_direction="descending", rank=1,
+                    horse=top.get("horse"), horse_id=top["horse_id"], score=max(probs),
+                    sp_dec=outcome.get("sp_dec"), result_position=outcome.get("position"),
+                    win=outcome.get("win"), frame=outcome.get("frame"), tie_status=_tie_status(probs),
+                    policy_decision="SHADOW_ONLY", stake_authorised=False, dashboard_visible=True,
+                    learning_class="MODEL_HIT" if outcome.get("win") else "MODEL_MISS",
+                )
 
     # ── New Build Lane A / B / C (two_lane_readiness) ──────────────────────
     readiness_path = ROOT / "data" / "new_build" / "reports" / f"two_lane_readiness_{tag}.json"
@@ -457,6 +532,7 @@ def build_scorecard(date: str) -> tuple[list[dict], dict]:
                     course=course,
                     off_time=off_time,
                     model_name=model_name,
+                    model_timestamp=readiness.get("generated_at"),
                     lane_name=lane_key.replace("_top3", ""),
                     source_path=str(readiness_path.relative_to(ROOT)),
                     source_field=f"race_day_scorecards[].{lane_key}.prob",
@@ -548,6 +624,7 @@ def build_scorecard(date: str) -> tuple[list[dict], dict]:
                     course=race.get("course"),
                     off_time=race.get("off_time"),
                     model_name=f"OLD_VELO_{pick.get('role')}_ROLE",
+                    model_timestamp=old_velo.get("generated_at"),
                     lane_name=pick.get("role"),
                     source_path=str(old_velo_path.relative_to(ROOT)),
                     source_field=f"picks[].{'velo_prime_prob' if pick.get('role') == 'WIN' else 'place_prob' if pick.get('role') == 'PLACE' else 'longshot_role_score'} (role={pick.get('role')})",
@@ -603,6 +680,7 @@ def build_scorecard(date: str) -> tuple[list[dict], dict]:
                 course=(result_race or {}).get("course") or crow.get("course"),
                 off_time=(result_race or {}).get("off") or crow.get("off_time"),
                 model_name="CHAMPION_INTENT_SHADOW",
+                model_timestamp=crow.get("prediction_generated_at"),
                 lane_name="shadow_only",
                 source_path=str(champion_path.relative_to(ROOT)),
                 source_field="champion_intent_shadow_prob",
@@ -693,6 +771,7 @@ def build_scorecard(date: str) -> tuple[list[dict], dict]:
                     course=(result_race or {}).get("course") or mp_race.get("course"),
                     off_time=(result_race or {}).get("off") or mp_race.get("off"),
                     model_name="MIDPRICE_SPECIALIST_SHADOW",
+                    model_timestamp=mp_packet.get("generated_at"),
                     lane_name="shadow_only",
                     source_path=str(midprice_path.relative_to(ROOT)),
                     source_field="midprice_prob",
@@ -743,6 +822,7 @@ def build_scorecard(date: str) -> tuple[list[dict], dict]:
                     course=(result_race or {}).get("course"),
                     off_time=(result_race or {}).get("off"),
                     model_name="MDS_HEAVY_SHADOW_V1",
+                    model_timestamp=mds_packet.get("generated_at"),
                     lane_name="shadow_only",
                     source_path=str(mds_path.relative_to(ROOT)),
                     source_field="mds_heavy_blend",
@@ -791,6 +871,7 @@ def build_scorecard(date: str) -> tuple[list[dict], dict]:
                         course=(result_race or {}).get("course"),
                         off_time=(result_race or {}).get("off"),
                         model_name=lane.get("model_name"),
+                        model_timestamp=forecasting_packet.get("generated_at"),
                         lane_name="forward_shadow_only",
                         source_path=str(forecasting_path.relative_to(ROOT)),
                         source_field=f"lanes.{lane_key}.probability",
@@ -834,6 +915,7 @@ def build_scorecard(date: str) -> tuple[list[dict], dict]:
                 course=(result_race or {}).get("course") or captain_race.get("course"),
                 off_time=(result_race or {}).get("off") or captain_race.get("off_time"),
                 model_name=captain_packet.get("model_version") or "CAPTAIN_VELO_VALUE_V1",
+                model_timestamp=captain_packet.get("generated_at"),
                 lane_name="selective_value_forward_shadow_only",
                 source_path=str(captain_path.relative_to(ROOT)),
                 source_field="selection.quoted_expected_edge",
@@ -896,10 +978,18 @@ def build_scorecard(date: str) -> tuple[list[dict], dict]:
         timing_safe = (not has_captured_price) or row.get("odds_timestamp_before_off") is True
         settled = row.get("settlement_status") == "SETTLED"
         void = row.get("settlement_status") == "VOID"
-        governed_truth = result_source_complete and tie_clean and timing_safe
+        prediction_block = row.pop("prediction_timing_block")
+        governed_truth = (
+            result_source_complete and tie_clean and timing_safe and not prediction_block
+            and row.get("learning_class") != "PROXY_NOT_A_MODEL_CLAIM"
+        )
         row["official_evaluation_eligible"] = bool(governed_truth and settled)
         row["dashboard_metrics_eligible"] = bool(governed_truth and (settled or void))
-        if not result_source_complete:
+        if prediction_block:
+            row["evaluation_ineligible_reason"] = prediction_block
+        elif row.get("learning_class") == "PROXY_NOT_A_MODEL_CLAIM":
+            row["evaluation_ineligible_reason"] = "CONTEXT_ONLY_NOT_A_MODEL"
+        elif not result_source_complete:
             row["evaluation_ineligible_reason"] = "RESULT_SOURCE_INCOMPLETE"
         elif not tie_clean:
             row["evaluation_ineligible_reason"] = "UNRESOLVED_TOP_RANK_TIE"
@@ -1006,6 +1096,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Build canonical model scorecard (read-only).")
     parser.add_argument("--date", required=True, help="YYYY-MM-DD")
     args = parser.parse_args()
+    from scripts.ops.eod_replay_hold import HELD_EOD_DATES
+
+    if args.date in HELD_EOD_DATES:
+        parser.error(f"{args.date} is on EOD replay hold; existing reports were not rewritten")
 
     rows, audit = build_scorecard(args.date)
     tag = _date_tag(args.date)

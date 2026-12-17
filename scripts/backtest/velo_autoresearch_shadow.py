@@ -13,6 +13,8 @@ from typing import Any
 
 from dotenv import load_dotenv
 
+from src.velo.learning.preoff_truth import governed_performance_row
+
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 load_dotenv(ROOT / ".env")
@@ -85,7 +87,10 @@ def _canonical_rows(start: str, end: str) -> list[dict]:
     page_size = 1000
     while True:
         query = {
-            "select": "run_date,race_id,horse,score,settled_sp_dec,sp_dec,result_position,win,frame,official_evaluation_eligible",
+            "select": (
+                "run_date,race_id,horse,horse_id,score,settled_sp_dec,sp_dec,result_position,win,frame,"
+                "official_evaluation_eligible,settlement_status,subject_is_non_runner,truth_contract_version"
+            ),
             "model_name": "eq.MAIN_VELO_PRIME",
             "rank": "eq.1",
             "and": f"(run_date.gte.{start},run_date.lte.{end})",
@@ -110,7 +115,7 @@ def _canonical_rows(start: str, end: str) -> list[dict]:
 def collect_canonical_records(start: str, end: str) -> list[ResearchRecord]:
     records: list[ResearchRecord] = []
     for row in _canonical_rows(start, end):
-        if row.get("official_evaluation_eligible") is False:
+        if not governed_performance_row(row):
             continue
         position = row.get("result_position")
         if position is None and not row.get("win") and not row.get("frame"):
