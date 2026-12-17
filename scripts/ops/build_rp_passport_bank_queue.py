@@ -509,7 +509,54 @@ def write_outputs(rows: list[dict], *, batch_limit: int, execute: bool) -> dict:
     return payload
 
 
-def run(*, batch_limit: int, execute: bool) -> dict:
+
+def add_todays_runners_for_refresh(candidates: dict[str, dict], date: str) -> int:
+    """Force horses that raced today back into the queue regardless of passport status.
+
+    Every race a horse runs, its career form changes. PASSPORT_EXISTS must not
+    suppress a re-capture on race day — the life of the horse must be current.
+    Reads from racecard_injection.json (pre-race) or sigma_results (post-race)
+    for the given date, then demotes those horses to QUEUED_FOR_CAPTURE so
+    apply_status does not short-circuit them.
+    """
+    import re as _re
+    racecard_path = ROOT / "data" / f"racecard_injection_{date.replace('-', '_')}.json"
+    sigma_path = ROOT / "data" / "sigma_results" / f"sigma_results_{date.replace('-', '_')}.json"
+    added = 0
+    for src in (sigma_path, racecard_path):
+        if not src.exists():
+            continue
+        try:
+            data = json.loads(src.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        # Support both racecard_injection and sigma_results shapes
+        races = data.get("races") or data.get("scored_races") or []
+        if isinstance(races, dict):
+            races = list(races.values())
+        for race in races:
+            runners = race.get("horses") or race.get("runners") or []
+            for runner in runners:
+                uid = str(runner.get("horse_id") or runner.get("horse_rp_uid") or "").strip()
+                if not uid:
+                    continue
+                profile_url = runner.get("horse_url") or runner.get("profile_url") or _normalise_profile_url(uid, None)
+                if uid not in candidates:
+                    _candidate(
+                        candidates, uid,
+                        horse=runner.get("horse") or runner.get("horse_name") or uid,
+                        source=f"raced_today_{date}",
+                        priority=1,
+                        profile_url=profile_url,
+                    )
+                # Force re-queue regardless of existing status — form has changed
+                candidates[uid]["status"] = "QUEUED_FOR_CAPTURE"
+                candidates[uid]["refresh_reason"] = f"raced_today_{date}"
+                added += 1
+        break  # only need one source
+    return added
+
+def run(*, batch_limit: int, execute: bool, refresh_todays_runners: str | None = None) -> dict:
     candidates: dict[str, dict] = {}
     add_racecard_injection_candidates(candidates)
     add_existing_profile_candidates(candidates)
@@ -519,8 +566,17 @@ def run(*, batch_limit: int, execute: bool) -> dict:
     # existing row's priority, so a horse already indexed from any other
     # source is promoted in place rather than duplicated.
     imminent = add_racing_imminent_candidates(candidates)
+    if refresh_todays_runners:
+        refreshed = add_todays_runners_for_refresh(candidates, refresh_todays_runners)
+        print(f"  refresh_todays_runners={refresh_todays_runners}: {refreshed} horse(s) forced to QUEUED_FOR_CAPTURE")
     passport_ids = _load_passport_ids()
     rows = apply_status(candidates, passport_ids, _load_captured_profile_ids())
+    # Re-apply QUEUED_FOR_CAPTURE for refresh horses after apply_status (which would
+    # reset them to PASSPORT_EXISTS). Force their status back so they aren't dropped.
+    if refresh_todays_runners:
+        for row in rows:
+            if row.get("refresh_reason", "").startswith("raced_today_"):
+                row["status"] = "QUEUED_FOR_CAPTURE"
 
     imminent_rows = [r for r in rows if r.get("source") == "racing_imminent"]
     needed = [r for r in imminent_rows if r["status"] == "QUEUED_FOR_CAPTURE"]

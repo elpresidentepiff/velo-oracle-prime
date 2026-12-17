@@ -549,9 +549,11 @@ def main() -> int:
         queue_path = ROOT / "data" / "racing_post_url_lists" / "passport_bank_next_batch_latest.txt"
 
         run(
-            "Step 21A: Build passport bank scrape queue",
+            "Step 21A: Build passport bank scrape queue (+ refresh today's racers)",
             [PY, "scripts/ops/build_rp_passport_bank_queue.py",
-             "--batch-limit", str(args.passport_batch_limit), "--execute"],
+             "--batch-limit", str(args.passport_batch_limit),
+             "--refresh-todays-runners", date,
+             "--execute"],
             critical=False, results=results,
         )
 
