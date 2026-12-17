@@ -366,8 +366,8 @@ def build_scorecard(date: str) -> tuple[list[dict], dict]:
                     str(pred.get("horse_id") or "").strip() for pred in preds if str(pred.get("horse_id") or "").strip()
                 }
                 expected_runners_by_race[race_id] = field_ids
-            if not preds or len(field_ids) != len(preds):
-                full_field_identity_complete = False
+                if not preds or len(field_ids) != len(preds):
+                    full_field_identity_complete = False
         result_race = results.get(race_id)
         course = (result_race or {}).get("course")
         off_time = (result_race or {}).get("off")
