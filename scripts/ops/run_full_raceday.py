@@ -540,6 +540,16 @@ def main() -> int:
         [PY, "scripts/ops/build_rpdc_daily.py", "--date", date],
         critical=False, results=results,
     )
+    run(
+        "Step 8.5b: RPDC tag matched-control scorecard",
+        [PY, "scripts/ops/build_rpdc_tag_cumulative_scorecard.py", "--date", date],
+        critical=False, results=results,
+    )
+    run(
+        "Step 8.5c: Horse journey matched-control scorecard",
+        [PY, "scripts/ops/build_horse_journey_cumulative_scorecard.py", "--date", date],
+        critical=False, results=results,
+    )
 
     # ── Auto-ingest RP ratings-sheet PDFs from the inbox (2026-07-30) ─────
     # The 07:00 run self-blocked at the readiness gate every single automated
