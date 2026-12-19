@@ -450,6 +450,35 @@ def _load_racecard_index(date: str) -> dict[str, dict[str, Any]]:
     return idx
 
 
+def _load_standard_card_identities(date: str) -> dict[str, dict[str, Any]]:
+    """Same dated RP cards the cloud EOD wrapper hydrates from Supabase."""
+    path = ROOT / "data" / f"racecards_{date.replace('-', '_')}_standard.json"
+    if not path.is_file():
+        return {}
+    cards = json.loads(path.read_text(encoding="utf-8-sig"))
+    if not isinstance(cards, list):
+        return {}
+    index: dict[str, dict[str, Any]] = {}
+    duplicates: set[str] = set()
+    for card in cards:
+        if not isinstance(card, dict):
+            continue
+        rid = str(card.get("race_id") or "")
+        url = str(card.get("source_url") or card.get("final_url") or "")
+        if not rid.isascii() or not rid.isdecimal() or not re.fullmatch(
+            rf"https://(?:www\.)?racingpost\.com/racecards/\d+/[^/]+/{re.escape(date)}/{rid}/?", url
+        ):
+            continue
+        if rid in index:
+            duplicates.add(rid)
+            continue
+        index[rid] = {
+            str(h["horse_id"]): h for h in card.get("runners") or []
+            if isinstance(h, dict) and h.get("horse_id")
+        }
+    return {rid: rows for rid, rows in index.items() if rid not in duplicates}
+
+
 def _load_readiness_index(date: str) -> dict[str, dict[str, Any]]:
     date_tag = date.replace("-", "_")
     path = ROOT / "data" / "new_build" / "reports" / f"two_lane_readiness_{date_tag}.json"
@@ -515,7 +544,7 @@ def _adapt_race_result(data: dict[str, Any]) -> dict[str, Any]:
             "startingPrice": r.get("odds"),
             "draw": re.sub(r"[^0-9]", "", str(r.get("drawLabel") or "")),
         })
-    return {"race": race, "runners": runners}
+    return {"race": race, "runners": runners, "nonRunners": data.get("nonRunners")}
 
 
 def _find_result_data(next_data: dict[str, Any]) -> dict[str, Any] | None:
@@ -635,7 +664,7 @@ def _parse_runner(
     }
 
 
-def _scrape_table_horse_lookup(html_path: Path) -> dict[str, dict[str, Any]]:
+def _scrape_table_horse_lookup(soup: BeautifulSoup) -> dict[str, dict[str, Any]]:
     """Fallback identity layer for legacy RP result pages.
 
     Some RP result captures expose only horse IDs and positions in
@@ -649,7 +678,6 @@ def _scrape_table_horse_lookup(html_path: Path) -> dict[str, dict[str, Any]]:
         text = re.sub(r"\s+", " ", text or "").strip()
         return re.sub(r"\s+right$", "", text, flags=re.I).strip()
 
-    soup = BeautifulSoup(html_path.read_text(encoding="utf-8", errors="ignore"), "html.parser")
     for row in soup.select('tr[data-test-selector="table-row"]'):
         link = row.find("a", href=lambda h: h and "/profile/horse/" in h)
         if not link:
@@ -675,12 +703,68 @@ def _scrape_table_horse_lookup(html_path: Path) -> dict[str, dict[str, Any]]:
     return lookup
 
 
+def _withdrawal_name(horse: dict[str, Any]) -> str:
+    raw = horse.get("horse_name") or horse.get("horseName") or horse.get("horse") or ""
+    return " ".join(str(raw).split()).casefold()
+
+
+def _official_withdrawals(
+    soup: BeautifulSoup, records: Any, *identity_sources: dict[str, Any]
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """Bind explicit RP withdrawals to a real horse ID, never infer from absence."""
+    evidence: dict[str, set[str]] = {}
+    for entry in records if isinstance(records, list) else []:
+        if not isinstance(entry, dict):
+            continue
+        name = _withdrawal_name(entry)
+        if name:
+            uid = str(entry.get("horseUid") or entry.get("horseId") or "")
+            evidence.setdefault(name, set())
+            if uid.isascii() and uid.isdecimal() and int(uid) > 0:
+                evidence[name].add(uid)
+    for entry in soup.select('[data-testid="Container__NonRunners"] [data-testid$="__NonRunner"]'):
+        name = _withdrawal_name({"horse": " ".join(entry.find_all(string=True, recursive=False))})
+        if name:
+            evidence.setdefault(name, set())
+    entries: list[dict[str, Any]] = []
+    unresolved: list[str] = []
+    for name, reported_ids in sorted(evidence.items()):
+        matches: dict[str, dict[str, Any]] = {}
+        for source in identity_sources:
+            for uid, horse in source.items():
+                if uid.isascii() and uid.isdecimal() and int(uid) > 0 and _withdrawal_name(horse) == name:
+                    matches[uid] = horse
+        ids = reported_ids | matches.keys()
+        if len(ids) != 1:
+            unresolved.append(name)
+            continue
+        uid = next(iter(ids))
+        if any(uid in source and _withdrawal_name(source[uid]) != name for source in identity_sources):
+            unresolved.append(name)
+            continue
+        horse = matches.get(uid, {})
+        entries.append({
+            "horse_id": uid, "horse_rp_uid": uid,
+            "horse": horse.get("horse_name") or horse.get("horse") or name,
+            "position": "NR", "sp": "", "sp_dec": 0.0, "non_runner": True,
+            "draw": horse.get("draw", ""), "jockey": horse.get("jockey_name", ""),
+            "trainer": horse.get("trainer_name", ""), "outcome_source": "RP_EXPLICIT_WITHDRAWAL",
+        })
+    counts: dict[str, int] = {}
+    for entry in entries:
+        uid = entry["horse_id"]
+        counts[uid] = counts.get(uid, 0) + 1
+    unresolved.extend(_withdrawal_name(e) for e in entries if counts[e["horse_id"]] != 1)
+    return [e for e in entries if counts[e["horse_id"]] == 1], sorted(set(unresolved))
+
+
 def _parse_result_page(
     html_path: Path,
     source_url: str,
     racecard_index: dict[str, dict[str, Any]],
     readiness_index: dict[str, dict[str, Any]],
     injection_index: dict[str, dict[str, Any]] | None = None,
+    standard_index: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any] | None:
     source_url = source_url or _canonical_url(html_path)
     next_data = _load_next_data(html_path)
@@ -742,7 +826,8 @@ def _parse_result_page(
     # body.
     url_race_id = _race_id_from_url(source_url)
     next_race_id = str(race.get("raceId") or "")
-    if next_race_id and url_race_id and next_race_id != url_race_id:
+    race_id_conflict = bool(next_race_id and url_race_id and next_race_id != url_race_id)
+    if race_id_conflict:
         print(f"  [WARN] race id mismatch in {html_path.name}: "
               f"page={next_race_id} url={url_race_id} — using url")
         next_race_id = url_race_id
@@ -758,7 +843,8 @@ def _parse_result_page(
     # table_lookup overlays live results values (SP, final jockey/trainer).
     # Must NOT do a uid-level .update() because cards have sp=None which
     # overwrites the real SP found in the results table.
-    _table_lk = dict(_scrape_table_horse_lookup(html_path))
+    soup = BeautifulSoup(html_path.read_text(encoding="utf-8", errors="ignore"), "html.parser")
+    _table_lk = _scrape_table_horse_lookup(soup)
     _card_lk = card_meta.get("horses_by_uid") or {}
     horse_lookup: dict[str, dict[str, Any]] = {}
     for uid in set(list(_table_lk.keys()) + list(_card_lk.keys())):
@@ -801,22 +887,15 @@ def _parse_result_page(
         if isinstance(r, dict)
     ]
     seen_uids = {r.get("horse_rp_uid") for r in runners if r.get("horse_rp_uid")}
-    for uid, card_horse in horse_lookup.items():
-        if uid in seen_uids:
-            continue
-        horse_name = card_horse.get("horse_name") or card_horse.get("horse") or ""
-        runners.append({
-            "horse_id": uid or (_velo_horse_id(venue, horse_name) if venue and horse_name else ""),
-            "horse_rp_uid": uid,
-            "horse": horse_name,
-            "position": "NR",
-            "sp": "",
-            "sp_dec": 0.0,
-            "non_runner": True,
-            "draw": card_horse.get("draw", ""),
-            "jockey": card_horse.get("jockey_name") or card_horse.get("jockey") or "",
-            "trainer": card_horse.get("trainer_name") or card_horse.get("trainer") or "",
-        })
+    withdrawals, unbound = ([], []) if race_id_conflict else _official_withdrawals(
+        soup, page_data.get("nonRunners"), _card_lk, (standard_index or {}).get(race_id, {}),
+    )
+    for entry in withdrawals:
+        if entry["horse_rp_uid"] not in seen_uids:
+            if any(_withdrawal_name(r) == _withdrawal_name(entry) for r in runners):
+                unbound.append(_withdrawal_name(entry))
+            else:
+                runners.append(entry)
 
     # Sort by position (numeric first, then DNF)
     def _sort_key(r: dict) -> tuple:
@@ -857,6 +936,7 @@ def _parse_result_page(
         "top3_rp_uids": [r["horse_rp_uid"] for r in top3],
         "top3_names": [r["horse"] for r in top3],
         "runners": runners,
+        "unresolved_withdrawals": unbound,
         "source": "racing_post",
         "source_url": source_url,
         "raw_file": str(html_path),
@@ -906,10 +986,11 @@ def parse_results(
     racecard_index = _load_racecard_index(date)
     readiness_index = _load_readiness_index(date)
     injection_index = _load_injection_index(date)
+    standard_index = _load_standard_card_identities(date)
 
     for html_path in html_files:
         source_url = url_by_html.get(str(html_path), "")
-        parsed = _parse_result_page(html_path, source_url, racecard_index, readiness_index, injection_index)
+        parsed = _parse_result_page(html_path, source_url, racecard_index, readiness_index, injection_index, standard_index)
         if parsed:
             if not parsed.get("winner_horse"):
                 parse_errors.append({
@@ -956,6 +1037,7 @@ def parse_results(
         "generated_at": _utc_now(),
         "html_files_seen": len(html_files),
         "racecard_indexed": len(racecard_index),
+        "standard_racecard_identity_indexed": len(standard_index),
         "readiness_indexed": len(readiness_index),
         "races_parsed": len(results),
         "parse_errors": len(parse_errors),
