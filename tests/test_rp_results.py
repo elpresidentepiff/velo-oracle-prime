@@ -33,6 +33,54 @@ from scripts.ops.parse_rp_results_capture import (
 from scripts.ops.build_rp_results_url_list import build_results_url_list
 
 
+def test_cloud_results_keeps_explicit_withdrawal_without_merged_card(tmp_path, monkeypatch):
+    from scripts.ops import parse_rp_results_capture as parser
+
+    monkeypatch.setattr(parser, "ROOT", tmp_path)
+    (tmp_path / "data").mkdir()
+    rp_url = "https://www.racingpost.com/racecards/30/leicester/2026-12-18/935556"
+    (tmp_path / "data/racecards_2026_12_18_standard.json").write_text(json.dumps([
+        {"race_id": "935556", "source_url": rp_url, "runners": [
+            {"horse": "Dancing Steve", "horse_id": "58958882"},
+            {"horse": "Not Listed As Withdrawn", "horse_id": "123456"},
+        ]},
+        {"race_id": "100", "source_url": rp_url, "runners": []},
+    ]), encoding="utf-8")
+    lookup = parser._load_standard_card_identities("2026-12-18")
+    assert set(lookup) == {"935556"}
+    page = tmp_path / "rp.html"
+    state = {"raceResult": {"data": {
+        "raceId": 935556, "courseName": "Leicester",
+        "runners": [{"horseUid": 100, "horseName": "Winner", "finishingPosition": 1, "odds": "2/1"}],
+        "nonRunners": [{"horseName": "Dancing Steve", "reason": "reserve"}],
+    }}}
+    doc = {"props": {"pageProps": {"initialState": state}}}
+    page.write_text(f'<script id="__NEXT_DATA__" type="application/json">{json.dumps(doc)}</script>', encoding="utf-8")
+    result = parser._parse_result_page(page, rp_url.replace("/racecards/", "/results/"), {}, {}, standard_index=lookup)
+    assert result["winner_id"] == "100"
+    assert {x["horse_id"]: x["position"] for x in result["runners"]} == {"100": "1", "58958882": "NR"}
+    assert result["unresolved_withdrawals"] == []
+
+
+def test_dom_withdrawal_names_fail_closed_on_ambiguous_and_conflicting_ids():
+    from bs4 import BeautifulSoup
+    from scripts.ops.parse_rp_results_capture import _official_withdrawals
+
+    soup = BeautifulSoup(
+        '<section data-testid="Container__NonRunners">'
+        '<span data-testid="Text__Up The Anti__NonRunner">Up The Anti<span> (reserve)</span></span>'
+        '</section>',
+        "html.parser",
+    )
+    identity = {"5708826": {"horse": "Up The Anti"}}
+    entries, missing = _official_withdrawals(soup, [], identity)
+    assert [(r["horse_id"], r["position"]) for r in entries] == [("5708826", "NR")]
+    assert missing == []
+    assert _official_withdrawals(soup, [], identity, {"99": {"horse": "Up The Anti"}}) == ([], ["up the anti"])
+    assert _official_withdrawals(soup, [{"horseName": "Up The Anti", "horseId": 99}], identity) == ([], ["up the anti"])
+    assert _official_withdrawals(soup, [], {}) == ([], ["up the anti"])
+
+
 # ── Fixtures ──────────────────────────────────────────────────────────────────
 
 def _make_result_runner(

@@ -1,6 +1,7 @@
 import json
 import logging
 import os
+import re
 from datetime import datetime
 from pathlib import Path
 from typing import Dict, List, Optional
@@ -24,6 +25,22 @@ _BANNING_LANGUAGE_TERMS = (
     "is stale", "client files deleted",
 )
 
+# Match the actual use of this occurrence, not the presence of a
+# nearby positive or negative reference to a different occurrence.
+_RETIRED_REFERENCE_BEFORE = re.compile(r"\b(?:pointed at the retired|holds?|still hold)\s*$")
+_CREDENTIAL_INVENTORY_AFTER = re.compile(
+    r"^(?:\s+(?:user(?:name)?(?:\s+and\s+password)?|password|credentials?|secrets?|creds)\b"
+    r"|\s*,.*\bsecrets\b)"
+)
+_NO_FEED_AFTER = re.compile(r"^\s+fed nothing\b")
+_LIVE_USE_AFTER = re.compile(
+    r"^\s+(?:is\s+(?:our\s+|the\s+)?(?:live|primary|active)\b|"
+    r"(?:feeds|supplies|provides|powers|drives)\s+)"
+)
+_LIVE_USE_BEFORE = re.compile(
+    r"\b(?:live source|result source|active provider)\s*[:=]\s*$"
+)
+
 
 def _forbidden_term_is_live_usage(content_lower: str, term: str) -> bool:
     """True if `term` appears in `content_lower` outside the context window
@@ -34,6 +51,19 @@ def _forbidden_term_is_live_usage(content_lower: str, term: str) -> bool:
         idx = content_lower.find(term, start)
         if idx == -1:
             return False
+        before = content_lower[max(0, idx - _BANNING_LANGUAGE_WINDOW):idx].split("\n")[-1]
+        after = content_lower[idx + len(term):idx + len(term) + _BANNING_LANGUAGE_WINDOW].split("\n")[0]
+        if _LIVE_USE_BEFORE.search(before) or _LIVE_USE_AFTER.search(after):
+            return True
+        retired = _RETIRED_REFERENCE_BEFORE.search(before)
+        if _NO_FEED_AFTER.search(after) or (
+            retired and (
+                retired.group().startswith("pointed at the retired")
+                or _CREDENTIAL_INVENTORY_AFTER.search(after)
+            )
+        ):
+            start = idx + len(term)
+            continue
         window = content_lower[
             max(0, idx - _BANNING_LANGUAGE_WINDOW): idx + len(term) + _BANNING_LANGUAGE_WINDOW
         ]

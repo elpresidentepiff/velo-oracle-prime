@@ -712,6 +712,7 @@ def _build_sigma_row(
 
 
 def main():
+    os.environ.pop("_ACTIVE_SIGMA_RUN_ID", None)
     parser = argparse.ArgumentParser()
     # Racing API is decommissioned for live use (ONE_TRUTH law, 2026-06-10).
     # cache = data/results/rp_results_{date}.json from parse_rp_results_capture.
@@ -723,16 +724,23 @@ def main():
                         help="Suppress all Telegram sends (abort/gate/hits/misses/frames/final reports). "
                              "Runs the full official Sigma reconciliation, writes all local/Supabase "
                              "artifacts exactly as normal; only the Telegram send is skipped.")
+    parser.add_argument(
+        "--verify-only", action="store_true",
+        help="Reconcile frozen verdicts against the dated RP cache without publishing, "
+             "creating a run, or writing settlement or learning state.",
+    )
     args = parser.parse_args()
+    if args.verify_only and (not args.date or args.source != "cache" or args.min_coverage is not None):
+        parser.error("--verify-only requires an explicit date, source=cache, and the canonical coverage gate")
     global NO_NOTIFY
-    NO_NOTIFY = args.no_notify
+    NO_NOTIFY = args.no_notify or args.verify_only
     race_date = args.date or TODAY
     from scripts.ops.eod_replay_hold import HELD_EOD_DATES
 
     if race_date in HELD_EOD_DATES:
         raise SystemExit(f"EOD_REPLAY_HELD:{race_date}")
     _display_date = datetime.strptime(race_date, "%Y-%m-%d").strftime("%d %b %Y")
-    run_id = _open_sigma_run(race_date)
+    run_id = None if args.verify_only else _open_sigma_run(race_date)
     os.environ["_ACTIVE_SIGMA_RUN_ID"] = run_id or ""
 
     print(f"\nVELO RESULTS + SIGMA — {race_date}")
@@ -1318,6 +1326,25 @@ def main():
     expected_races = len(predictions)
     coverage_ratio = total_resolved / expected_races if expected_races else 0
     is_incomplete = coverage_ratio < COMPLETENESS_THRESHOLD or bool(timing_exclusions)
+
+    if args.verify_only:
+        # The verification contract requires an exact identity-level disposition
+        # for every pick, even where the production coverage floor is lower.
+        blocked = is_incomplete or bool(no_result) or not total_matched
+        print(json.dumps({
+            "verification": "BLOCKED" if blocked else "VERIFIED_READ_ONLY",
+            "date": race_date,
+            "expected_predictions": expected_races,
+            "evaluated_starters": total_matched,
+            "wins": total_hits,
+            "top_three": total_hits + total_frames,
+            "confirmed_non_runner_race_ids": sorted(non_runners),
+            "official_non_result_race_ids": sorted(non_results),
+            "unresolved_race_ids": sorted(no_result),
+            "prediction_timing_exclusions": timing_exclusions,
+            "supabase_writes": False,
+        }))
+        return 2 if blocked else 0
 
     if is_incomplete:
         from math import ceil
@@ -1951,10 +1978,11 @@ def main():
 
 if __name__ == "__main__":
     try:
-        main()
+        exit_code = main()
     except SystemExit:
         _close_sigma_run((os.getenv("_ACTIVE_SIGMA_RUN_ID") or "").strip() or None, status="FAIL", error="script exited before successful completion")
         raise
     except Exception as exc:
         _close_sigma_run((os.getenv("_ACTIVE_SIGMA_RUN_ID") or "").strip() or None, status="FAIL", error=str(exc))
         raise
+    sys.exit(exit_code)
