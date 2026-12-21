@@ -199,7 +199,7 @@ def _build_eod_integrity(sigma: dict, sigma_rows: list[dict], day_rows: list[dic
     ew_race_ids = [str(row.get("race_id") or "") for row in ew_rows]
     ew_outcomes: dict[str, int] = {}
     for row in ew_rows:
-        outcome = (row.get("velo_ew_outcome") or "MISSING").strip() or "MISSING"
+        outcome = (row.get("velo_ew_outcome") or "").strip() or "UNVERIFIED"
         ew_outcomes[outcome] = ew_outcomes.get(outcome, 0) + 1
 
     missing_pick_ids = [
@@ -241,6 +241,8 @@ def _build_eod_integrity(sigma: dict, sigma_rows: list[dict], day_rows: list[dic
         true_non_runners = 0
     accounted_predictions = len(sigma_rows) + true_non_runners
     sigma_ew_count = (sigma.get("ew_tracking") or {}).get("ew_candidate_n")
+    sigma_ew_ids = {str(row.get("race_id") or "") for row in sigma_rows
+                    if row.get("assigned_product") == "EW_CANDIDATE"}
     blocking_reasons: list[str] = []
     if sigma.get("sigma_status") != "PASS":
         blocking_reasons.append(f"SIGMA_STATUS_{sigma.get('sigma_status') or 'MISSING'}")
@@ -254,8 +256,10 @@ def _build_eod_integrity(sigma: dict, sigma_rows: list[dict], day_rows: list[dic
         blocking_reasons.append("SIGMA_DUPLICATE_OR_MISSING_RACE_ID")
     if len(ledger_ids) != len(ledger_id_set) or ledger_duplicates:
         blocking_reasons.append("LEDGER_DUPLICATE_OR_MISSING_RACE_ID")
-    if sigma_ew_count != len(ew_rows):
+    if sigma_ew_count != len(sigma_ew_ids) or sigma_ew_count != len(ew_rows):
         blocking_reasons.append("EW_CANDIDATE_COUNT_MISMATCH")
+    if sigma_ew_ids != set(ew_race_ids):
+        blocking_reasons.append("EW_CANDIDATE_IDENTITY_MISMATCH")
     if missing_pick_ids:
         blocking_reasons.append("VELO_TOP_PICK_IDENTITY_MISSING")
 

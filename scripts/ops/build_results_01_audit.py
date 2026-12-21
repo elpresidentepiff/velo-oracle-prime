@@ -645,11 +645,12 @@ def _section6_lane_performance(audit_rows, ledger_rows):
     for row in ledger_rows:
         velo_out = str(row.get("velo_outcome", "") or "").upper()
         ap = str(row.get("velo_assigned_product", "") or "UNKNOWN").upper()
-        ledger_lanes[ap]["n"] += 1
-        if velo_out == "WIN":
-            ledger_lanes[ap]["wins"] += 1
-        if velo_out in ("WIN", "PLACE", "PLACED"):
-            ledger_lanes[ap]["places"] += 1
+        if velo_out in ("WIN", "PLACE", "PLACED", "MISS"):
+            ledger_lanes[ap]["n"] += 1
+            if velo_out == "WIN":
+                ledger_lanes[ap]["wins"] += 1
+            if velo_out in ("WIN", "PLACE", "PLACED"):
+                ledger_lanes[ap]["places"] += 1
 
         # NB lane
         nb_pick = row.get("nb_top_pick", "") or ""
@@ -875,18 +876,21 @@ def _section9_ew_candidate(audit_rows, ledger_rows, race_map):
     unknown_field = sum(1 for r in ew_rows if r["field_size"] == "FIELD_SIZE_UNKNOWN")
     unknown_sp = sum(1 for r in ew_rows if r["winner_sp_dec"] == "PRICE_UNKNOWN")
 
-    place_rate = round(ew_places / n, 4) if n > 0 else 0.0
+    evaluated = sum(r["ew_outcome"] in ("EW_WIN", "EW_PLACE", "EW_MISS") for r in ew_rows)
+    place_rate = round(ew_places / evaluated, 4) if evaluated else None
 
     # EW profit cannot be claimed without price+field
-    profit_claimable = unknown_field == 0 and unknown_sp == 0
+    profit_claimable = evaluated == n and unknown_field == 0 and unknown_sp == 0
     ew_verdict = "EW_REALITY_CHECKED"
-    if unknown_field > 0 or unknown_sp > 0:
+    if not profit_claimable:
         ew_verdict = "EW_PARTIAL_DATA_NO_PROFIT_CLAIM"
 
     return {
         "n": n,
         "ew_wins": ew_wins,
         "ew_places": ew_places,
+        "evaluated": evaluated,
+        "unverified": n - evaluated,
         "place_rate": place_rate,
         "unknown_field_size": unknown_field,
         "unknown_sp": unknown_sp,
@@ -895,6 +899,11 @@ def _section9_ew_candidate(audit_rows, ledger_rows, race_map):
         "note": "EW profit cannot be claimed without SP and field size — SP_PROXY_IS_NOT_DIVIDEND_PROOF",
         "rows": ew_rows,
     }
+
+
+def _ew_place_rate_label(ew: dict) -> str:
+    rate = ew.get("place_rate")
+    return "unavailable" if rate is None else f"{rate:.1%}"
 
 
 def _section10_midprice_miss(audit_rows, ledger_rows):
@@ -1195,7 +1204,7 @@ def _section14_operator_brief(all_sections, win_rows):
         f"    Top3 containment={nb.get('top3_hit_rate', 'UNKNOWN')} — CONTAINMENT IS NOT PROFIT",
         "",
         "Q7. EW CANDIDATE LANE",
-        f"    n={ew.get('n', 0)} EW place rate={ew.get('place_rate', 0):.1%}",
+        f"    n={ew.get('n', 0)} EW place rate={_ew_place_rate_label(ew)}",
         f"    Verdict: {ew.get('verdict', 'UNKNOWN')}",
         f"    Unknown field size: {ew.get('unknown_field_size', 0)} | Unknown SP: {ew.get('unknown_sp', 0)}",
         "",
@@ -1329,7 +1338,7 @@ def main():
     print(f"  S8 new build: n={nb_data.get('n', 0)}, SR={nb_data.get('sr', 0):.1%}")
 
     ew_data = _section9_ew_candidate(audit_rows, ledger_rows, race_map)
-    print(f"  S9 EW candidate: n={ew_data.get('n', 0)}, place_rate={ew_data.get('place_rate', 0):.1%}")
+    print(f"  S9 EW candidate: n={ew_data.get('n', 0)}, place_rate={_ew_place_rate_label(ew_data)}")
 
     mp_data = _section10_midprice_miss(audit_rows, ledger_rows)
     print(f"  S10 midprice miss: n={mp_data.get('n_midprice_misses', 0)}")

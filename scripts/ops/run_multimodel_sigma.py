@@ -341,19 +341,21 @@ def _print_summary(rows: list[dict]) -> None:
 
     # EW_CANDIDATE split for Old VELO
     ew_rows = [r for r in rows if r.get("velo_assigned_product") == "EW_CANDIDATE"]
+    ew_verified = [r for r in ew_rows if r.get("velo_ew_outcome") in ("EW_WIN", "EW_PLACE", "EW_MISS")]
     win_rows = [r for r in rows if r.get("velo_assigned_product") == "WIN_ONLY"]
+    win_verified = [r for r in win_rows if r.get("velo_outcome") in ("WIN", "PLACE", "MISS")]
     if ew_rows or win_rows:
         print()
         print("  VELO PRODUCT SPLIT:")
         if win_rows:
-            wo_wins = sum(1 for r in win_rows if r.get("velo_outcome") == "WIN")
-            wo_sr = wo_wins / len(win_rows)
-            print(f"    WIN_ONLY   n={len(win_rows):3d}  wins={wo_wins:3d}  SR={wo_sr:.1%}")
+            wo_wins = sum(1 for r in win_verified if r.get("velo_outcome") == "WIN")
+            wo_sr = f"{wo_wins / len(win_verified):.1%}" if win_verified else "unavailable"
+            print(f"    WIN_ONLY   verified={len(win_verified)}/{len(win_rows)}  wins={wo_wins}  SR={wo_sr}")
         if ew_rows:
-            ew_placed = sum(1 for r in ew_rows if r.get("velo_ew_outcome") in ("EW_WIN", "EW_PLACE"))
-            ew_won = sum(1 for r in ew_rows if r.get("velo_ew_outcome") == "EW_WIN")
-            ew_pr = ew_placed / len(ew_rows)
-            print(f"    EW_CAND    n={len(ew_rows):3d}  placed={ew_placed:3d}  place%={ew_pr:.1%}  wins={ew_won}")
+            ew_placed = sum(1 for r in ew_verified if r.get("velo_ew_outcome") in ("EW_WIN", "EW_PLACE"))
+            ew_won = sum(1 for r in ew_verified if r.get("velo_ew_outcome") == "EW_WIN")
+            ew_pr = f"{ew_placed / len(ew_verified):.1%}" if ew_verified else "unavailable"
+            print(f"    EW_CAND    verified={len(ew_verified)}/{len(ew_rows)}  placed={ew_placed}  place%={ew_pr}  wins={ew_won}")
         unknown_n = sum(1 for r in rows if r.get("velo_assigned_product", "UNKNOWN") not in ("WIN_ONLY", "EW_CANDIDATE", "FRAME_ONLY", "VISION_ONLY", "PASS"))
         if unknown_n:
             print(f"    UNKNOWN    n={unknown_n:3d}  (pre-fix rows — no assigned_product stored)")
@@ -564,7 +566,8 @@ def run(date_str: str, execute: bool = False) -> list[dict]:
                 row[f"{prefix}_miss_class"] = ""
                 if prefix == "velo":
                     row["velo_ew_outcome"] = ""
-                    row["velo_assigned_product"] = "UNKNOWN"
+                    # The product belongs to the frozen verdict; withholding
+                    # settlement must not erase that pre-race classification.
                 continue
             row[f"{prefix}_outcome"] = "WIN" if proof["win"] else "PLACE" if proof["frame"] else "MISS"
             row[f"{prefix}_miss_class"] = _classify_miss(row["winner_sp"]) if row[f"{prefix}_outcome"] == "MISS" else ""
