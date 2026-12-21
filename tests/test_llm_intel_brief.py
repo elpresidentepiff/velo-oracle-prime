@@ -96,6 +96,25 @@ def test_eod_integrity_blocks_missing_pick_and_race_count_drift():
     assert "VELO_TOP_PICK_IDENTITY_MISSING" in integrity["blocking_reasons"]
 
 
+def test_eod_keeps_frozen_ew_candidate_without_admitting_unverified_outcome():
+    ledger = _ledger_rows()
+    ledger[0].update(velo_outcome="NO_DATA", velo_ew_outcome="")
+    integrity = brief._build_eod_integrity(_sigma_payload(), _sigma_rows(), ledger)
+    assert integrity["status"] == "PASS"
+    assert integrity["ew_candidate_count"] == 1
+    assert integrity["ew_outcomes"] == {"UNVERIFIED": 1}
+    assert integrity["old_velo_outcomes"]["MISS"] == 0
+
+
+def test_eod_rejects_different_ew_race_ids_even_when_count_matches():
+    ledger = _ledger_rows()
+    ledger[0]["velo_assigned_product"] = "WIN_ONLY"
+    ledger[1]["velo_assigned_product"] = "EW_CANDIDATE"
+    integrity = brief._build_eod_integrity(_sigma_payload(), _sigma_rows(), ledger)
+    assert "EW_CANDIDATE_IDENTITY_MISMATCH" in integrity["blocking_reasons"]
+    assert integrity["status"] == "BLOCKED"
+
+
 def test_eod_integrity_accounts_for_confirmed_non_runner_without_hiding_it():
     sigma = _sigma_payload()
     sigma["expected_predictions"] = 3
