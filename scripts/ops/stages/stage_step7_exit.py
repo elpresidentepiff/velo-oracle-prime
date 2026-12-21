@@ -1,11 +1,32 @@
 """MAIN-03: Step 7 count verification + observability + exit paths — extracted from run_prime_today.py by VELORIUM."""
 
+import json
 import os
 import subprocess
 import sys
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent.parent.parent
+
+
+def _send_pipeline_alert(text: str) -> None:
+    """Send a Telegram alert for pipeline failures. Never raises."""
+    token = os.getenv("TELEGRAM_BOT_TOKEN")
+    chat_id = os.getenv("TELEGRAM_CHAT_ID")
+    if not token or not chat_id:
+        print(f"[ALERT NO-TG]: {text[:120]}")
+        return
+    try:
+        body = json.dumps({"chat_id": chat_id, "text": text[:4096]}).encode()
+        req = urllib.request.Request(
+            f"https://api.telegram.org/bot{token}/sendMessage",
+            data=body,
+            headers={"Content-Type": "application/json"},
+        )
+        urllib.request.urlopen(req, timeout=10)
+    except Exception as e:
+        print(f"[ALERT TG FAIL]: {e}")
 
 from scripts.ops.stages.stage_options import RunPrimeResult  # noqa: E402
 
@@ -262,9 +283,16 @@ def run_step7_counts_and_exit(
         try:
             from publish_daily_predictions_to_dashboard import publish as _publish_dashboard
             _dash = _publish_dashboard(date_str)
-            print(f"  Dashboard: {_dash.get('races_found', 0)} races published → {_dash.get('destination_table_or_api', '')}")
+            _dash_races = _dash.get('races_found', 0)
+            print(f"  Dashboard: {_dash_races} races published → {_dash.get('destination_table_or_api', '')}")
+            if _dash_races == 0:
+                _dash_err_msg = f"[VELO ALERT] Dashboard publish 0 races for {date_str} — check publish_daily_predictions_to_dashboard.py"
+                print(f"  [ALERT] {_dash_err_msg}")
+                _send_pipeline_alert(_dash_err_msg)
         except Exception as _dash_err:
-            print(f"  [WARN] Dashboard auto-publish failed (non-fatal): {_dash_err}")
+            _dash_err_msg = f"[VELO ALERT] Dashboard auto-publish FAILED for {date_str}: {_dash_err}"
+            print(f"  [ALERT] Dashboard publish failed: {_dash_err}")
+            _send_pipeline_alert(_dash_err_msg)
 
         return RunPrimeResult(
             status="PASS",

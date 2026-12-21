@@ -889,6 +889,15 @@ def main() -> int:
     report_path.write_text(json.dumps({"date": date, "generated_at": _utc_now(), "results": results}, indent=2), encoding="utf-8")
     print(f"  Report: {report_path}")
 
+    # ── Integrity check: alert via Telegram on any missing critical artefact ──
+    import subprocess as _sp
+    _ic = _sp.run(
+        [PY, "scripts/ops/velo_integrity_check.py", "--date", date, "--mode", "morning"],
+        capture_output=False,
+    )
+    if _ic.returncode != 0:
+        print("  [INTEGRITY FAIL] One or more morning artefacts missing — Telegram alert sent.")
+
     return 0 if all(r["ok"] or not r["critical"] for r in results) else 1
 
 
