@@ -765,6 +765,19 @@ def main() -> int:
     if not ensure_durable_runner_snapshot(date, results):
         return 1
 
+    # Same ephemeral-container problem for the run-observability packet: when
+    # Railway scores the day, the packet exists only in velo_report_artifacts.
+    # Mission Control reads source truth from the LOCAL packet and otherwise
+    # reports UNKNOWN, which makes the council return EVIDENCE_INCOMPLETE and
+    # blocks the nightly learning handoff (every night 2026-12-19..22).
+    # Read-only hydration; non-critical because the EOD run retries it.
+    run(
+        "Step 9 run-observability packet: hydrate from Supabase",
+        [PY, "scripts/ops/sync_observability_from_supabase.py", "--date", date],
+        critical=False,
+        results=results,
+    )
+
     # Evidence-only factual lanes.  This reads immutable packets after the
     # canonical run and writes a date-scoped readiness report; it never scores
     # a FormFav provider prediction or changes Prime.  The report is persisted

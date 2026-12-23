@@ -42,6 +42,30 @@ def _fetch_verdicts(target: str) -> tuple[list[dict], str]:
     return rows, method
 
 
+def _legacy_top(row: dict) -> dict | None:
+    """The top-pick object the locally-scored archive carries as ``row["top"]``.
+
+    Locally scored days store ``top`` (== the highest-ranked entry of
+    ``full_analysis.predictions``). Supabase rows only carry ``full_analysis`` and
+    ``top_rank_horse_id``, so a Railway-scored day hydrated here had no ``top`` and
+    nightly_eod_learning_runner reported HORSE_IDENTITY_MISSING for every race
+    (2026-12-19..22). Derive it the same way the 2026-07-24 manual repair did.
+    """
+    analysis = row.get("full_analysis")
+    preds = analysis.get("predictions") if isinstance(analysis, dict) else None
+    if not isinstance(preds, list):
+        return None
+    preds = [p for p in preds if isinstance(p, dict)]
+    if not preds:
+        return None
+    want = str(row.get("top_rank_horse_id") or "")
+    if want:
+        for pred in preds:
+            if str(pred.get("horse_id") or "") == want:
+                return pred
+    return preds[0]
+
+
 def sync_local_verdict_archive(target: str) -> dict:
     """Hydrate the canonical dated local verdict file without scoring or DB writes."""
     output = DATA / f"velo_prime_verdicts_{target.replace('-', '_')}.json"
@@ -54,6 +78,11 @@ def sync_local_verdict_archive(target: str) -> dict:
             "row_count": 0,
             "path": str(output),
         }
+    for row in rows:
+        if "top" not in row:  # additive only: never replaces a stored value
+            top = _legacy_top(row)
+            if top is not None:
+                row["top"] = top
     output.write_text(json.dumps(rows, indent=2, default=str), encoding="utf-8")
     return {
         "status": "LOCAL_HYDRATED",
