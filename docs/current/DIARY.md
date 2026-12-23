@@ -13,6 +13,14 @@ select * from world_status_register order by race_date desc; -- day x country co
 
 ## Entries
 
+### 2026-12-24 00:15 UTC — Claude (operator session) — T-30 price capture job built, NOT deployed
+
+Branch / commit:  PR #263 branch.
+Changed:          NEW scripts/ops/capture_t30_prices.py, tests, migration 20261223235900 (pick_price_captures), railway.t30.toml.
+Evidence:         4 tests pass; report-only replay of 12-22 priced 4 of 4 races checked. CLOSE rows not exercised against a live table.
+Open / broken:    needs operator go-ahead: apply the migration, create the Railway cron service with SUPABASE_URL and SUPABASE_SERVICE_KEY. Depends on the FormFav live worker storing quotes and on `races` holding today's off times.
+Next safe action: apply, deploy, check the first racing day's rows against the races run.
+
 ### 2026-12-23 23:55 UTC — Claude (operator session) — T-30 price backfill; all laptop-only git work pushed to a private backup
 
 Branch / commit:  PR #263 branch (script, docs). Backup: private repo `velo-oracle-prime-backup` (Actions off): local branches, stashes, dirty-checkout snapshots, backfill CSV. No database writes.
