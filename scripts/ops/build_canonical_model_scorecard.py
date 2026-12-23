@@ -992,26 +992,27 @@ def build_scorecard(date: str) -> tuple[list[dict], dict]:
             row["evaluation_ineligible_reason"] = "INTERNATIONAL_RACE_NO_UK_IRE_RESULTS"
 
     uk_ire_rows = [row for row in rows if str(row.get("race_id")) not in international_race_ids]
-    # Note: shadow models may score races not in the main verdicts' expected_race_ids.
-    # The old emitted_race_ids ⊆ expected_race_ids check was correct for single-model
-    # scoring but fires as a false positive for multi-model scorecards. Identity
-    # completeness is tracked via the verdict horse_ids check in the loop above.
+    # Learning Integrity: the day-level completeness gate keeps BOTH of its original conditions.
+    # They are scoped to UK/IRE rows only, because international rows have no UK/IRE results by
+    # design and are stamped ineligible above. Do not relax them: a scorecard that emits a race
+    # outside the verdict universe, or any UK/IRE row whose outcome is unknown, is not a complete
+    # result source (tests/test_canonical_settlement_price_truth.py::
+    # test_result_source_complete_rejects_partial_scorecard_universe pins this).
+    emitted_race_ids = {str(row["race_id"]) for row in uk_ire_rows if row.get("race_id")}
+    if not emitted_race_ids.issubset(expected_race_ids):
+        full_field_identity_complete = False
     source_selection = select_result_source(
         date,
         results_dir=ROOT / "data" / "results",
         expected_race_ids=expected_race_ids,
         expected_runners_by_race=expected_runners_by_race,
     )
-    # full_universe_complete verifies all VELO-verdict runners are in results.
-    # We do not gate on individual OUTCOME_UNKNOWN rows here: a single shadow model
-    # horse-name mismatch must not make the whole day ineligible. Rows that cannot
-    # be settled are already marked UNSETTLED_UNKNOWN with evaluation_ineligible_reason
-    # on a per-row basis below, so the learning pipeline sees accurate per-row eligibility.
     result_source_complete = bool(
         full_field_identity_complete
         and expected_race_ids
         and source_selection.completeness.get("full_universe_complete")
         and uk_ire_rows
+        and all(row.get("subject_outcome_status") != OUTCOME_UNKNOWN for row in uk_ire_rows)
     )
     for row in rows:
         row["result_source_hash"] = source_selection.source_hash or result_source_hash

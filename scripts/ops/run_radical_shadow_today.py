@@ -174,6 +174,13 @@ def main() -> int:
     _frame_path = MODEL_DIR / "sigma_frame_gate.pkl"
     win_gate = SigmaGate(_win_path if _win_path.exists() else _fallback)
     frame_gate = SigmaGate(_frame_path if _frame_path.exists() else _fallback)
+    # A substituted model must be visible in the output, never reported as if it were the
+    # purpose-trained gate: win_gate_probability / frame_gate_probability come from ONE combined
+    # model while a split file is missing.
+    if not _win_path.exists():
+        obstacles.append("WIN_GATE_FALLBACK_SINGLE_MODEL: sigma_win_gate.pkl absent, using sigma_gate.pkl")
+    if not _frame_path.exists():
+        obstacles.append("FRAME_GATE_FALLBACK_SINGLE_MODEL: sigma_frame_gate.pkl absent, using sigma_gate.pkl")
     if not win_gate.loaded:
         obstacles.append(f"WIN_GATE_NOT_LOADED:{win_gate.error or win_gate.model_path}")
     if not frame_gate.loaded:
