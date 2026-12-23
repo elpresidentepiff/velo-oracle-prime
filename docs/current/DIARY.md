@@ -13,6 +13,14 @@ select * from world_status_register order by race_date desc; -- day x country co
 
 ## Entries
 
+### 2026-12-23 23:55 UTC — Claude (operator session) — T-30 price backfill; all laptop-only git work pushed to a private backup
+
+Branch / commit:  PR #263 branch (script, docs). Backup: private repo `velo-oracle-prime-backup` (Actions off): local branches, stashes, dirty-checkout snapshots, backfill CSV. No database writes.
+Changed:          NEW scripts/audit/backfill_pick_prices.py; Bible and this entry.
+Evidence:         1,361 picks, T-30 to close -4.3% (SE 0.4). No price edge.
+Open / broken:    going-forward price capture at verdict time / fixed time is NOT built. Git-ignored files (.env, .claude/private, ignored data) are not in the backup. Two old stashes hold raw RP pages: keep them out of the public repo.
+Next safe action: build the T-30 capture job; then the surface split on prospective data.
+
 ### 2026-12-23 23:30 UTC — Claude (operator session) — Price-source and timing checks: the price signal does not hold
 
 Branch / commit:  `p4-price-checks`, from `fix/eod-learning-critical-chain-rebased` @ 7afc602b. Read-only Supabase queries; no writes, no deploy.
