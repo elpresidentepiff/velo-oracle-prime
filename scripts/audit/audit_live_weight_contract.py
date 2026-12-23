@@ -220,6 +220,11 @@ def _build_inputs_from_verdict_rows(target_date: str) -> tuple[list[dict[str, An
         race_id = str(verdict_row["race_id"])
         race_row = races.get(race_id, {})
         analysis = verdict_row.get("full_analysis")
+        # Verdict format changed in May 2026: full_analysis was a list of runners, and is now an object
+        # {governance, plot_intel, predictions} whose `predictions` list holds the runners. Accept both, or this
+        # audit silently finds nothing on every day since 2026-05 (it did, from 05-08 to 12-23).
+        if isinstance(analysis, dict):
+            analysis = analysis.get("predictions")
         if not isinstance(analysis, list) or not analysis:
             continue
 
@@ -277,10 +282,26 @@ def _build_inputs_from_verdict_rows(target_date: str) -> tuple[list[dict[str, An
     return day_runs, "persisted_verdict_runtime_sample"
 
 
+def _varying_components(item: dict[str, Any]) -> int:
+    """How many components take more than one value across this race's runners.
+
+    The ensemble drops a component that is constant across a field (zero-variance kill switch), so ablating it in
+    such a race proves nothing. A race where most components vary is a meaningful place to run the ablation.
+    """
+    count = 0
+    for component in COMPONENTS:
+        values = [row.get(component) for row in item["ensemble_inputs"] if row.get(component) is not None]
+        if len(values) >= 2 and (max(values) - min(values)) >= 1e-6:
+            count += 1
+    return count
+
+
 def _choose_trace_race(day_runs: list[dict[str, Any]]) -> dict[str, Any]:
     ranked = sorted(
         day_runs,
         key=lambda item: (
+            _varying_components(item),
+            item["component_summary"]["runner_count"],
             sum(
                 1
                 for component in COMPONENTS
