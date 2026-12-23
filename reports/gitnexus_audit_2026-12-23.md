@@ -13,8 +13,8 @@ GitNexus CLI 1.6.11, commit 1a115fc0. Python files: 1577. Graph file-edges: 1402
 | `app/main.py` | velo-oracle + velo-oracle-prime web (dashboard/API) |
 | `workers/daily_pipeline.py` | velo-daily-ingestion (no schedule) |
 
-- Reachable using graph edges only: **125** files.
-- Reachable once subprocess/path-literal launches are added: **229** files (104 files, 45% of the live set, are invisible to a plain code graph).
+- Reachable using graph edges only: **123** files.
+- Reachable once subprocess/path-literal launches are added: **227** files (104 files, 45% of the live set, are invisible to a plain code graph).
 - Of the live set, **2** are reachable ONLY through a bare file-name match (weakest signal: a name in an error message or help string matches too). Verify these by reading before relying on them.
   - `archive/dead_scripts/ingest_spotlight_pdf.py`
   - `scripts/audit/build_policy_lane_ledger.py`
@@ -24,10 +24,10 @@ GitNexus CLI 1.6.11, commit 1a115fc0. Python files: 1577. Graph file-edges: 1402
 |---|---|---|
 | UNPLUGGED | 588 | 37% |
 | TEST | 261 | 16% |
-| LIVE | 229 | 14% |
-| TEST_ONLY | 201 | 12% |
-| ARCHIVE_DOCS_RESEARCH | 201 | 12% |
-| DOC_REFERENCED_MANUAL | 97 | 6% |
+| LIVE | 227 | 14% |
+| ARCHIVE_DOCS_RESEARCH | 206 | 13% |
+| TEST_ONLY | 200 | 12% |
+| DOC_REFERENCED_MANUAL | 95 | 6% |
 
 Per folder:
 
@@ -133,8 +133,10 @@ All unplugged: 125 edited in the last 45 days, 23 in 46-180 days, 346 older, 94 
 
 ## C. Left-behind experiments
 
-- archive/docs/research Python: 201 files. Live files that import or launch something in them (should be none):
+- archive/docs/research Python: 206 files. Live files that import or launch something in them (should be none):
   - `app/main.py` -> `archive/dead_scripts/ingest_spotlight_pdf.py`  (file-name match only: probably a message, not a launch)
+  - `app/main.py` -> `quarantine/app/ml/model_ops/loader.py`
+  - `app/main.py` -> `quarantine/app/services/model_manager.py`
 - Same file name in more than one place: 47 names, e.g. `cli.py` x4, `features.py` x4, `main.py` x4, `models.py` x4, `schema.py` x4, `metrics.py` x3, `model_registry.py` x3, `orchestrator.py` x3
 
 ## D. Hard-law checks, restricted to LIVE files
@@ -180,9 +182,9 @@ All unplugged: 125 edited in the last 45 days, 23 in 46-180 days, 346 older, 94 
 | 39 | 2026-10-11 | `ops/formfav-raceday-20261012` |
 | 29 | 2026-10-17 | `fix/rp-session-alerting-and-venue-allowlist` |
 | 28 | 2026-10-14 | `origin/fix/rp-session-alerting-and-venue-allowlist` |
+| 25 | 2026-12-23 | `origin/fix/eod-learning-critical-chain-rebased` |
+| 25 | 2026-12-23 | `fix/eod-learning-critical-chain-rebased` |
 | 25 | 2026-10-18 | `research/evo2-challenger-lab` |
-| 24 | 2026-12-23 | `origin/fix/eod-learning-critical-chain-rebased` |
-| 24 | 2026-12-23 | `fix/eod-learning-critical-chain-rebased` |
 | 21 | 2026-10-04 | `origin/fix/railway-cloud-raceday-20261004` |
 | 20 | 2026-12-23 | `fix/eod-learning-critical-chain` |
 | 13 | 2026-12-23 | `recover/local-main-on-origin-20261223` |
@@ -198,7 +200,7 @@ All unplugged: 125 edited in the last 45 days, 23 in 46-180 days, 346 older, 94 
 
 ## G. Live code with no test mentioning it
 
-103 of 229 live files are not mentioned by any test (44%). Largest 20:
+101 of 227 live files are not mentioned by any test (44%). Largest 20:
 
 | lines | file |
 |---|---|
@@ -215,10 +217,21 @@ All unplugged: 125 edited in the last 45 days, 23 in 46-180 days, 346 older, 94 
 | 503 | `archive/dead_scripts/ingest_spotlight_pdf.py` |
 | 498 | `src/intelligence/nds.py` |
 | 494 | `scripts/ops/run_execution_bridge_shadow.py` |
-| 491 | `quarantine/app/services/model_manager.py` |
 | 476 | `scripts/ops/nightly_eod_learning_runner.py` |
 | 474 | `scripts/ops/build_racecard_merged_from_injection.py` |
 | 462 | `workers/form_detailed_parser.py` |
 | 456 | `scripts/ops/run_llm_intel_brief.py` |
 | 454 | `src/rpd/rpdc_rules.py` |
 | 452 | `workers/postdata_parser.py` |
+| 439 | `src/preflight.py` |
+
+## H. Imports in LIVE code that do not resolve to a file
+
+| file | line | imports | at module level? |
+|---|---|---|---|
+| `app/main.py` | 4229 | `app.ml.model_ops.loader` | no (lazy: the feature cannot work) |
+| `app/main.py` | 4126 | `app.services.model_manager` | no (lazy: the feature cannot work) |
+| `app/main.py` | 2569 | `src.velo.rich_context_challenger_features_v3` | no (lazy: the feature cannot work) |
+| `scripts/ops/nightly_eod_learning_runner.py` | 374 | `scripts.eod_result_study_layer` | no (lazy: the feature cannot work) |
+
+Read each site: some have a deliberate fallback (an `except ImportError` branch), others silently fail.

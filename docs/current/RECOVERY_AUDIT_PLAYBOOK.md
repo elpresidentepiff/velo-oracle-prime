@@ -13,11 +13,11 @@ Mission (operator, 2026-12-23): find what is real, working and valuable in VELO 
 6. Before any branch work: `git fetch`, compare `main` with `origin/main` both ways, and say so in the first report.
 
 ## 1. State at the start (2026-12-23, all re-runnable)
-- 1,577 tracked Python files. LIVE (reachable from the 6 production entry points) **229** (first count said 248: 19 were false, see lesson 12); DOC_REFERENCED_MANUAL 97; TEST_ONLY 201; ARCHIVE/DOCS/RESEARCH 201; TESTS 261; **UNPLUGGED 588 (111,724 lines)**.
+- 1,577 tracked Python files. LIVE (reachable from the 6 production entry points) **227** (first count said 248: 21 were false, see lessons 12 and 14); DOC_REFERENCED_MANUAL 95; TEST_ONLY 200; ARCHIVE/QUARANTINE/DOCS/RESEARCH 206; TESTS 261; **UNPLUGGED 588 (111724 lines)**.
 - Of the 588: 125 have ANY commit in the last 45 days, but that is mostly bulk-edit noise (one commit added logging in 270 places). Counting only focused commits (at most 20 files): 235 have at least one, **18 have three or more**, 353 have none this year.
 - 45% of the live set is reachable only through `subprocess`/path-literal launches that a plain code graph cannot see.
 - Production picks, graded on 2,727 races Sep-Dec 2026: ~25% winners, ~59% top-3, flat-stake ROI at SP about -6.6% (Sep -7.1, Oct +5.7, Nov -13.3, Dec -10.2). No proven betting edge at SP.
-- Safety net: 44% of live files (103 of 229) have no test mentioning them; the suite is red on pristine `main` (67 failing, 1 collection error); 98 branches hold work not on `origin/main`.
+- Safety net: 44% of live files (101 of 227) have no test mentioning them; the suite is red on pristine `main` (67 failing, 1 collection error); 98 branches hold work not on `origin/main`.
 - Railway: 2 services run stale branches (`velo-shadow-lab`, `ingestion-spine`); `velo-daily-ingestion` cannot start (its script is not on `main`); 6 services still hold unused Racing API credentials.
 
 ## 2. Tools, and the traps already found
@@ -60,6 +60,7 @@ Mission (operator, 2026-12-23): find what is real, working and valuable in VELO 
 11. A "which code writes this table" analysis that only recognised `.table("x").insert()` reported "no writer" for tables live code plainly writes, because much of the code writes through REST helpers. **Test every analysis against known positives before believing its negatives; here, mentions of the table name in string literals matched every known live table.**
 12. A safety blocklist made 13 dead files look live. `app/core/safety_guards.py` lists quarantined betting agents by path; the audit read the list as a launch, and everything those agents import (Betfair client, playbook orchestrators, `app/vetp`, `execution_risk`) became "live". Error messages naming a script did the same for 6 more. **A mention is not a use. When a result is surprising, trace the chain from a root (BFS with parents) and read the edge that carries it.** The fix counts a bare file name only in a launch-shaped string literal; 19 files were demoted and each was checked by hand.
 13. Security detail does not belong in a public repo. The first push of the P1 findings was blocked, correctly: the repository is public. Check visibility before writing findings down, keep exploitable detail in git-ignored files (`.claude/private/`), and put only a neutral pointer in the DIARY.
+14. A graph edge is not proof an import works. GitNexus resolves imports by NAME, so live `from app.services.model_manager import ...` was linked to a copy under `quarantine/` and the module became the biggest "live" hub, while on the deployed commit the real path does not exist. **Check that a path exists, not just that the graph has an edge.** The audit now never counts `quarantine/` as live and lists unresolvable imports in live code (report section H).
 
 ## 6. Resume protocol for any session
 1. Start Claude in the repo root (the GitNexus approval is per project). `/mcp` must list `gitnexus`.

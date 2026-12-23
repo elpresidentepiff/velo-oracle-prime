@@ -1,12 +1,12 @@
 # VELO programme map — what the repository holds, by area, with the data beside it (2026-12-23)
 
-Generated from `file_ledger_2026-12-23.csv` (corrected run: 229 live) (class, lines, FOCUSED commits: a commit touching more than 20 files is a
+Generated from `file_ledger_2026-12-23.csv` (corrected run: 227 live) (class, lines, FOCUSED commits: a commit touching more than 20 files is a
 bulk edit and does not count as work on a file) plus read-only counts from the database. It is a map, not a verdict:
 each verdict below is labelled **READ** (I read the code or ran the query) or **INFERRED** (from class, docstring, history).
 INFERRED verdicts must be confirmed by reading before anything is moved or deleted (playbook P3).
 
 ## 1. The code, by area (top 28 by lines)
-| area | files | lines | LIVE | DOC_MANUAL | TEST_ONLY | UNPLUGGED | ARCHIVE/DOCS/RES | TEST | focused commits 2026 | last focused edit |
+| area | files | lines | LIVE | DOC_MANUAL | TEST_ONLY | UNPLUGGED | ARCHIVE/QUAR/DOCS/RES | TEST | focused commits 2026 | last focused edit |
 |---|---|---|---|---|---|---|---|---|---|---|
 | scripts/ops | 398 | 110023 | 119 | 24 | 63 | 192 | 0 | 0 | 701 | 2026-12-23 |
 | archive/dead_scripts | 124 | 30894 | 1 | 0 | 0 | 0 | 123 | 0 | 4 | 2026-07-27 |
@@ -31,7 +31,7 @@ INFERRED verdicts must be confirmed by reading before anything is moved or delet
 | docs/stabilization | 6 | 2315 | 0 | 0 | 0 | 0 | 6 | 0 | 6 | 2026-06-02 |
 | workers/velo_vox | 9 | 2245 | 4 | 0 | 0 | 5 | 0 | 0 | 8 | 2026-12-05 |
 | src/agents | 8 | 2127 | 0 | 0 | 0 | 8 | 0 | 0 | 2 | 2026-03-28 |
-| quarantine/app | 5 | 2071 | 2 | 2 | 1 | 0 | 0 | 0 | 5 | 2026-05-27 |
+| quarantine/app | 5 | 2071 | 0 | 0 | 0 | 0 | 5 | 0 | 5 | 2026-05-27 |
 | src/data | 6 | 2059 | 1 | 1 | 0 | 4 | 0 | 0 | 3 | 2026-04-23 |
 | src/tracks | 2 | 1858 | 0 | 0 | 1 | 1 | 0 | 0 | 2 | 2026-02-17 |
 | app/playbooks | 5 | 1734 | 1 | 3 | 0 | 1 | 0 | 0 | 11 | 2026-07-28 |
@@ -61,7 +61,7 @@ Every table written in the last two days is mentioned by live code, so there is 
 ## 3. Programme verdicts (v0)
 | programme | what it is | evidence | verdict | next action |
 |---|---|---|---|---|
-| Core daily pipeline (RP capture -> FormFav readiness gate -> scoring -> sigma -> canonical scorecards and learning events) | the thing that earns its keep | READ (Railway configs, DB freshness, gate code in PR #261 work); 229 live files, 44% with no test mentioning them | **KEEP; test the 120 untested live files first** | P2 |
+| Core daily pipeline (RP capture -> FormFav readiness gate -> scoring -> sigma -> canonical scorecards and learning events) | the thing that earns its keep | READ (Railway configs, DB freshness, gate code in PR #261 work); 227 live files, 44% with no test mentioning them | **KEEP; test the 120 untested live files first** | P2 |
 | Shadow lanes: MDS heavy, mid-price, rich-context challenger, RPDC daily, velo_prime_ensemble (684 lines, 15 focused commits) | disciplined shadow research that is actually wired in and writing daily | READ (DB writes through 12-22; live code mentions) | **KEEP; the "edge" machinery is live, not lost** | P4: re-measure each claim |
 | Research scripts behind the claims (`place_frame_economics_audit`, `audit_vp30_lineage`, `midprice_leakage_audit`, `fit_rich_context_challenger_v1/v2`, `train_new_build_soft_label_challenger`, `train_sqpe_midprice_specialist`, `train_rpdc_specialist_model`, RPDC audits) | how the +73% / +11.86% / +13.5% numbers were produced | INFERRED (names, class UNPLUGGED, 0-2 focused commits) | **MANUAL-TOOL: keep, add to runbook, re-run read-only in P4** | P4 |
 | World shadow (AU/CA/FR/HK/JP/US) | complete evidence + settlement system, PAPER only, 5,398 graded picks | READ (tables, results, docs) | **DECIDE: schedule on Railway, or archive.** No price edge shown; `learning_eligible` is false on every row | E-28 |
@@ -78,4 +78,4 @@ Every table written in the last two days is mentioned by live code, so there is 
 - The edge machinery you remember is not lost: it is live as shadow lanes and writes every day. What is unplugged is mostly the research scripts that produced the headline numbers; they are tools to re-run, not code to wire in.
 - The one big idle system is World. It works, it is measured, it has no scheduler and no demonstrated edge.
 - The largest asset is data, not code, and none of it has a live writer. Back it up first.
-- The "live" list was overstated by 19 files on first count: a safety blocklist naming quarantined betting agents made the Betfair client, the playbook orchestrators, `app/vetp` and `execution_risk` look live. The audit now counts a bare file name only in launch-shaped strings; live is **229**, not 248.
+- The "live" list was overstated by 19 files on first count: a safety blocklist naming quarantined betting agents made the Betfair client, the playbook orchestrators, `app/vetp` and `execution_risk` look live. The audit now counts a bare file name only in launch-shaped strings; live is **227**, not 248 (two more files were live only through dangling imports into `quarantine/`).

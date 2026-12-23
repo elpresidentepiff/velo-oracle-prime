@@ -101,6 +101,9 @@ NO_EDIT = 999                      # age reported for a file with no commit in t
 
 TEXT_EXT = (".py", ".sh", ".toml", ".yml", ".yaml", ".json", ".ps1", ".bat", ".cmd", ".cfg", ".ini")
 MAX_TEXT_BYTES = 1_500_000
+NEVER_LIVE_PREFIXES = ("tests/", "quarantine/")
+ARCHIVE_PREFIXES = ("archive/", "docs/", "research/", "quarantine/")
+IMPORT_ROOTS = ("app", "src", "scripts", "workers", "new_build_velo", "research", "tools", "alembic")
 PATH_RE = re.compile(r"((?:scripts|src|app|workers|new_build_velo|research|tools|alembic)/[\w./-]+\.py)")
 MODULE_RE = re.compile(r"(?:-m\s+|import_module\(\s*[\"'])([A-Za-z_][\w.]+)")
 BASENAME_RE = re.compile(r"\b([A-Za-z_][A-Za-z0-9_]{7,}\.py)\b")   # 8+ chars: skips utils.py, main.py
@@ -310,9 +313,11 @@ def launch_targets(filename, source, pyset, by_base):
 # Steps 3-5: walk and classify
 # --------------------------------------------------------------------------------------------
 
-def reachable(roots, graph_edges, text_edges, pyset, use_text=True, skip_prefixes=("tests/",)):
-    """Every Python file reachable from `roots`.  Test files are never traversed INTO: a test
-    that imports a script does not make that script live."""
+def reachable(roots, graph_edges, text_edges, pyset, use_text=True, skip_prefixes=NEVER_LIVE_PREFIXES):
+    """Every Python file reachable from `roots`.  Test files are never traversed INTO (a test that imports a
+    script does not make it live), and neither is quarantine/: the graph resolves an import by NAME, so a live
+    `from app.services.model_manager import ...` whose module was moved into quarantine/ still got an edge there
+    (2026-12-23), which hid a broken import behind a "live" label.  See dangling_imports()."""
     seen = {r for r in roots if r in pyset}
     queue = list(seen)
     while queue:
@@ -331,13 +336,13 @@ def classify(path, live, live_plus_laptop, test_refs, doc_refs):
     """One class per file.  ORDER MATTERS: the first matching rule wins."""
     if path in live:
         return "LIVE"
-    if path not in test_refs and path in doc_refs and not path.startswith(("tests/", "archive/", "docs/", "research/")):
+    if path not in test_refs and path in doc_refs and not path.startswith(("tests/",) + ARCHIVE_PREFIXES):
         return "DOC_REFERENCED_MANUAL"
     if path in live_plus_laptop:
         return "LAPTOP_ONLY"
     if path.startswith("tests/"):
         return "TEST"
-    if path.startswith(("archive/", "docs/", "research/")):
+    if path.startswith(ARCHIVE_PREFIXES):
         return "ARCHIVE_DOCS_RESEARCH"
     if path in test_refs:
         return "TEST_ONLY"
@@ -376,6 +381,43 @@ def git_history(since):
     return last, subject, ncommits, focused, last_focused
 
 
+def dangling_imports(live_files, tracked):
+    """Imports in LIVE files that point at a repo module that does not exist at that path.
+
+    Returns sorted (file, module, line, at_module_level).  A module-level one crashes the file on import; a
+    lazy one (inside a function or try) leaves a feature that silently cannot work.  The graph cannot see this
+    because it resolves imports by name and will happily link to a moved or quarantined copy.
+    """
+    tracked = set(tracked)
+    folders = set()
+    for t in tracked:
+        parts = t.split("/")
+        folders.update("/".join(parts[:i]) for i in range(1, len(parts)))
+
+    def exists(module):
+        path = module.replace(".", "/")
+        return path + ".py" in tracked or path + "/__init__.py" in tracked or path in folders
+
+    found = set()
+    for path in live_files:
+        try:
+            tree = ast.parse(read_text(path))
+        except (SyntaxError, ValueError, RecursionError, MemoryError):
+            continue
+        top = {id(n) for n in tree.body}
+        for node in ast.walk(tree):
+            if isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+                modules = [node.module]
+            elif isinstance(node, ast.Import):
+                modules = [a.name for a in node.names]
+            else:
+                continue
+            for module in modules:
+                if module.split(".")[0] in IMPORT_ROOTS and not exists(module):
+                    found.add((path, module, node.lineno, id(node) in top))
+    return sorted(found)
+
+
 # --------------------------------------------------------------------------------------------
 # The inventory: everything computed once, then rendered
 # --------------------------------------------------------------------------------------------
@@ -403,6 +445,7 @@ class Audit:
     since: str
     cli_version: str
     head: str
+    dangling: list = field(default_factory=list)
     cls: dict = field(default_factory=dict)
 
     def age(self, path):
@@ -475,6 +518,7 @@ def build_audit(since=DEFAULT_SINCE, today=None):
                   today=today or datetime.date.today(), since=since, cli_version=cli_version,
                   head=run(["git", "rev-parse", "--short", "HEAD"]).strip())
     audit.cls = {p: classify(p, live, live_plus_laptop, test_refs, doc_refs) for p in py}
+    audit.dangling = dangling_imports(sorted(live), tracked)
     return audit
 
 
@@ -553,7 +597,7 @@ def section_c(a, w):
     arch = [p for p, c in a.cls.items() if c == "ARCHIVE_DOCS_RESEARCH"]
     w(f"- archive/docs/research Python: {len(arch)} files. Live files that import or launch something in them (should be none):")
     bad = [(x, y) for x in sorted(a.live) for y in sorted(a.graph_edges.get(x, set()) | a.text_edges.get(x, set()))
-           if y.startswith(("archive/", "docs/", "research/"))]
+           if y.startswith(ARCHIVE_PREFIXES)]
     for x, y in bad[:15]:
         weak = y not in a.graph_edges.get(x, set()) and y not in a.strong_edges.get(x, set())
         w(f"  - `{x}` -> `{y}`" + ("  (file-name match only: probably a message, not a launch)" if weak else ""))
@@ -622,6 +666,18 @@ def section_g(a, w):
         w(f"| {count_lines(p)} | `{p}` |")
 
 
+def section_h(a, w):
+    """H. Imports in live code that point at modules that are not there."""
+    w("\n## H. Imports in LIVE code that do not resolve to a file\n")
+    if not a.dangling:
+        w("None.")
+        return
+    w("| file | line | imports | at module level? |\n|---|---|---|---|")
+    for path, module, line, top in a.dangling:
+        w(f"| `{path}` | {line} | `{module}` | {'YES: crashes on import' if top else 'no (lazy: the feature cannot work)'} |")
+    w("\nRead each site: some have a deliberate fallback (an `except ImportError` branch), others silently fail.")
+
+
 def render_report(a):
     lines = []
     w = lines.append
@@ -630,7 +686,7 @@ def render_report(a):
       f"Graph file-edges: {sum(len(v) for v in a.graph_edges.values())} (IMPORTS+CALLS). "
       f"Text-launch edges the graph cannot see: {sum(len(v) for v in a.text_edges.values())}. "
       f"History window: since {a.since}.\n")
-    for section in (section_a, section_b, section_c, section_d, section_e, section_f, section_g):
+    for section in (section_a, section_b, section_c, section_d, section_e, section_f, section_g, section_h):
         section(a, w)
     return "\n".join(lines) + "\n"
 

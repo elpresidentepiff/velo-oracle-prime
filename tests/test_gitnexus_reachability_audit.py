@@ -384,3 +384,45 @@ def test_a_blocklist_of_quarantined_paths_does_not_make_them_live():
 def test_an_unparsable_python_file_keeps_the_lenient_name_rule():
     broken = 'run unique_helper_name.py now (\n'                  # does not parse: do not hide a possible launch
     assert audit.launch_edges("app/main.py", broken, PYSET, BY_BASE) == {"scripts/ops/unique_helper_name.py": "name"}
+
+
+def test_quarantine_is_never_traversed_into_and_never_live():
+    # the graph links `from app.services.model_manager import x` to quarantine/app/services/model_manager.py by name
+    pyset = {"app/main.py", "quarantine/app/services/model_manager.py", "src/helper_module.py"}
+    graph = {"app/main.py": {"quarantine/app/services/model_manager.py", "src/helper_module.py"},
+             "quarantine/app/services/model_manager.py": {"src/helper_module.py"}}
+    assert audit.reachable({"app/main.py"}, graph, {}, pyset) == {"app/main.py", "src/helper_module.py"}
+    assert audit.classify("quarantine/app/old.py", set(), set(), set(), {"quarantine/app/old.py"}) == "ARCHIVE_DOCS_RESEARCH"
+
+
+def test_dangling_imports_finds_moved_modules_and_separates_lazy_from_module_level(tmp_path, monkeypatch):
+    files = {
+        "app/main.py": ("import os\nimport json\nfrom app.core import settings\n"
+                        "from app.gone_module import crash_on_import\n"
+                        "def handler():\n"
+                        "    from app.services.model_manager import get_model_manager\n"
+                        "    import app.core.settings\n"
+                        "    return get_model_manager\n"),
+        "app/core/__init__.py": "",
+        "app/core/settings.py": "X = 1\n",
+        "quarantine/app/services/model_manager.py": "def get_model_manager(): pass\n",
+    }
+    for rel, body in files.items():
+        f = tmp_path / rel
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(body, encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+    audit.clear_caches()
+    found = audit.dangling_imports(["app/main.py"], list(files))
+    assert found == [
+        ("app/main.py", "app.gone_module", 4, True),                 # module level: crashes on import
+        ("app/main.py", "app.services.model_manager", 6, False),     # lazy: only the quarantine copy exists
+    ]
+
+
+def test_the_report_has_a_dangling_imports_section(mini_repo):
+    a = audit.build_audit(since="2000-01-01", today=datetime.date.today())
+    report = audit.render_report(a)
+    assert "## H. Imports in LIVE code that do not resolve to a file" in report
+    assert "None." in report.split("## H.")[1]                       # the mini repo has none
+
