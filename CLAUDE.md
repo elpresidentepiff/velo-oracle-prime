@@ -44,12 +44,18 @@ Fix order and status (2026-07-28):
 - Fix 7 Doctrine collapse: **DONE** (`de0c2ea`) — LAY_THE_STORY now fires only MDS>0.55; SHADOW_TRACKING only SP>=10; both state files reset to 0.5 neutral. Multiplier 0.516→0.994 avg.
 - Fix 6 `VELO_G_SHADOW_MODE=live`: **BLOCKED** — needs 3+ months post-reset data showing positive signal. Earliest 2026-10-28.
 
-## Railway Status (audited 2026-07-28)
+## Railway Status (re-audited 2026-12-23; the 2026-07-28 "scoring cron is DEAD" finding is superseded)
 
-Railway runs ONE thing: the FastAPI dashboard (`app.main:app` on port 8080 → reads Supabase).
-Scoring cron is DEAD — requires local RP browser session that cannot exist in a Railway container.
-If remote dashboard access matters: keep it. If local-only: cancel Railway, run dashboard locally.
-Do NOT attempt to wire scoring/EOD on Railway — structurally impossible without local browser.
+Railway runs the FastAPI dashboard (`app.main:app` on port 8080 → reads Supabase) AND, since 2026-12-19,
+a scoring cron. Evidence: `pipeline_runs` rows with `trigger_source = railway_cron` on every day 12-19..12-22 —
+`velo-prime-scoring` / `daily_scoring` at ~07:10–07:21 UTC and `velo-results-sigma` / `results_reconciliation_light`
+at ~21:05 and ~22:06 UTC. Railway's EOD also persists `velo_learning_events` (~21:05–21:13 UTC).
+
+Consequence: the scoring day's files (observability packet, run-truth, verdicts with the legacy `top` pick) live on
+the Railway container, not on this laptop. The laptop gets them back from Supabase: Step 9 hydrates the packet
+(`sync_observability_from_supabase.py`) and the verdicts (`sync_verdicts_from_supabase.py`). If that hydration is
+skipped, Mission Control `source_truth` is UNKNOWN and local learning is blocked. See `docs/current/DIARY.md` 2026-12-22.
+Do not assume the laptop's local files are the scoring record; check `pipeline_runs` first.
 
 ## Session start
 
