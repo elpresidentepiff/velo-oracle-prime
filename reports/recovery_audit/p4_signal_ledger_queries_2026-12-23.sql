@@ -173,3 +173,55 @@ select case when vp >= 0.30 then 'vp>=0.30' when vp >= 0.20 then 'vp 0.20-0.30' 
   round(100.0*sum(case when fr then (sp_dec-1)/4.0 else -1 end)/count(*),1) place_roi_quarter_odds,
   round(100.0*sum(case when fr then (sp_dec-1)/5.0 else -1 end)/count(*),1) place_roi_fifth_odds
 from pick group by 1 order by 1;
+
+-- Q12. Walk-forward segment scan: does any segment VELO records beat the favourite in BOTH halves?
+-- Half 1 = verdicts generated Sep-Oct, half 2 = Nov-Dec 2026. Win bets at official SP; fav_roi = backing the favourite in the
+-- same races. About 46 segments qualified (n >= 80 per half); the best by worst-half ROI is chase (+9.4%, then -1.8%).
+-- NONE is positive in both halves. Searching ~46 segments, one or two look good by chance: a segment must hold OUT of sample.
+select * from (
+with lv as (select distinct on (race_id) race_id, generated_at, top_rank_horse_id, decision_tier, confidence_level, race_archetype,
+              assigned_product, race_type,
+              (select max((p->>'velo_prime_prob')::numeric) from jsonb_array_elements(full_analysis->'predictions') p) vp
+            from velo_verdicts where generated_at >= '2026-09-01' and jsonb_typeof(full_analysis) = 'object'
+            order by race_id, generated_at desc),
+runs as (select race_id, horse_id, is_win, position_int, sp_dec, count(*) over (partition by race_id) field,
+                row_number() over (partition by race_id order by sp_dec) rn
+         from racing_horse_runs where sp_dec >= 1),
+b as (select lv.*, p.is_win pw, (p.position_int between 1 and 3) pf, p.sp_dec psp, p.field, f.is_win fw, f.sp_dec fsp,
+             (lv.top_rank_horse_id = f.horse_id) pick_is_fav, case when lv.generated_at < '2026-11-01' then 1 else 2 end half
+      from lv join runs p on p.race_id = lv.race_id and p.horse_id = lv.top_rank_horse_id
+              join runs f on f.race_id = lv.race_id and f.rn = 1),
+seg as (select half, d, v, pw, pf, psp, fw, fsp from b cross join lateral (values
+          ('tier', decision_tier), ('confidence', confidence_level), ('archetype', race_archetype), ('product', assigned_product),
+          ('race_type', race_type),
+          ('vp_band', case when vp >= 0.40 then '>=.40' when vp >= 0.30 then '.30-.40' when vp >= 0.20 then '.20-.30' else '<.20' end),
+          ('field', case when field <= 7 then '<=7' when field <= 11 then '8-11' else '12+' end),
+          ('pick_price', case when psp < 3 then '<3' when psp < 5 then '3-5' when psp < 8 then '5-8' when psp < 14 then '8-14' else '14+' end),
+          ('pick_is_fav', pick_is_fav::text)) x(d, v) where v is not null)
+select d, v,
+  count(*) filter (where half = 1) n1,
+  round(100.0 * sum(case when pw then psp - 1 else -1 end) filter (where half = 1) / nullif(count(*) filter (where half = 1), 0), 1) roi1,
+  round(100.0 * sum(case when fw then fsp - 1 else -1 end) filter (where half = 1) / nullif(count(*) filter (where half = 1), 0), 1) fav_roi1,
+  count(*) filter (where half = 2) n2,
+  round(100.0 * sum(case when pw then psp - 1 else -1 end) filter (where half = 2) / nullif(count(*) filter (where half = 2), 0), 1) roi2,
+  round(100.0 * sum(case when fw then fsp - 1 else -1 end) filter (where half = 2) / nullif(count(*) filter (where half = 2), 0), 1) fav_roi2,
+  round(100.0 * avg(pw::int), 1) win_pct, round(100.0 * avg(pf::int), 1) frame_pct
+from seg group by d, v
+having count(*) filter (where half = 1) >= 80 and count(*) filter (where half = 2) >= 80) t
+order by least(roi1, roi2) desc limit 16;
+
+-- Q13. Does VELO agreeing with the market's favourite make the favourite more reliable?
+-- (2026-12-23: agree n=957: favourite wins 42.5% in BOTH halves, top-3 79.2%, avg SP 2.49, ROI -5.2%;
+--  disagree n=1,887: 30.6%, 64.7%, SP 3.20, -11.8%. The agreeing favourites are also shorter-priced, so most of the lift is
+--  the market's own price information, not an independent VELO signal.)
+with lv as (select distinct on (race_id) race_id, generated_at, top_rank_horse_id from velo_verdicts
+            where generated_at >= '2026-09-01' and jsonb_typeof(full_analysis) = 'object' order by race_id, generated_at desc),
+runs as (select race_id, horse_id, is_win, position_int, sp_dec, row_number() over (partition by race_id order by sp_dec) rn,
+                count(*) over (partition by race_id) field from racing_horse_runs where sp_dec >= 1),
+b as (select lv.race_id, (lv.top_rank_horse_id = f.horse_id) agree, f.is_win fw, (f.position_int between 1 and 3) ff, f.sp_dec fsp,
+             case when lv.generated_at < '2026-11-01' then 1 else 2 end half
+      from lv join runs f on f.race_id = lv.race_id and f.rn = 1
+      where f.field >= 5 and f.race_id in (select race_id from runs group by race_id having count(*) filter (where is_win) = 1))
+select agree, half, count(*) n, round(100.0*avg(fw::int),1) fav_win_pct, round(100.0*avg(ff::int),1) fav_frame_pct,
+       round(avg(fsp),2) fav_avg_sp, round(100.0*sum(case when fw then fsp-1 else -1 end)/count(*),1) fav_roi_pct
+from b group by rollup(agree, half) order by agree nulls last, half nulls last;
