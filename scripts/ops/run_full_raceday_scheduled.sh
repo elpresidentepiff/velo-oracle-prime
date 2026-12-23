@@ -13,10 +13,11 @@ LOG=data/reports/run_full_raceday_cron.log
   echo "===== VELO_Raceday_0700 fired $(date -Is) for ${DATE} ====="
 } >> "${LOG}"
 
-# --allow-partial-formfav: 80% coverage (FORMFAV_MIN_COVERAGE=0.80 in .env) is
-# the gate. FAIL_CLOSED only fires below that floor. Never block a scored run
-# because a handful of races missed FormFav enrichment — the pipeline degrades
-# loudly but scoring proceeds.
+# Scheduled runs must surface the canonical gate failure, not bypass it.
+# Do NOT add --allow-partial-formfav here: it makes Step 0 non-critical AND passes
+# --min-coverage 0 to Step 5.6, so a UK day would be scored with NO FormFav
+# enrichment at all (FORMFAV_MIN_COVERAGE in .env is not consulted on that path).
+# Operator rule 2026-12-23: a UK racing day is never scored before FormFav is stored.
 PYTHONPATH=. venv/bin/python scripts/ops/run_full_raceday.py \
-  --date "${DATE}" --execute --allow-partial-formfav >> "${LOG}" 2>&1
+  --date "${DATE}" --execute >> "${LOG}" 2>&1
 exit $?
