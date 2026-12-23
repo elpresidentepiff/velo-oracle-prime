@@ -13,6 +13,18 @@ select * from world_status_register order by race_date desc; -- day x country co
 
 ## Entries
 
+### 2026-12-23 19:30 UTC — Claude (operator session) — Recovery and audit mission opened: GitNexus rebuilt and pinned, full-repo ledger, playbook
+
+Branch / commit:  `fix/eod-learning-critical-chain-rebased` (PR #263, draft, stacked on #262). Nothing merged, nothing deployed.
+Changed:          NEW `docs/current/RECOVERY_AUDIT_PLAYBOOK.md` (method, phases P0-P8, traps, lessons); NEW `scripts/audit/gitnexus_reachability_audit.py`; NEW `reports/gitnexus_audit_2026-12-23.md`; NEW `reports/recovery_audit/file_ledger_2026-12-23.csv` (one row per tracked .py: class, lines, last edit, commits in 2026, last commit subject, live-via, tests, runbook). Outside git: `.mcp.json` pinned to `gitnexus@1.6.11` + 2 GiB pool; personal `.claude/settings.local.json` (approves the gitnexus server) and `.claude/hooks/gitnexus-reindex.sh` (reindex after commit/merge/pull); global gitnexus CLI 1.4.7 -> 1.6.11; Windows task `VELO_Raceday_Morning` and WSL cron 07:30 disabled.
+Evidence:
+  - GitNexus index rebuilt: 1.6.11 / engine 0.19.1, 1,570 of 1,577 Python files in the graph (was ~190: a 458 MiB buffer pool ran out during load and the loader silently dropped data), full-text search available; vector search and embeddings not installed.
+  - Classification of 1,577 files: LIVE 248, DOC_REFERENCED_MANUAL 85, TEST_ONLY 199, ARCHIVE/DOCS/RESEARCH 200, TESTS 261, UNPLUGGED 584 (111,240 lines; 124 edited in the last 45 days, 23 in 46-180, 343 older, 94 untouched in 2026). 49% of the live set is reachable only through subprocess/path-literal launches. First gold-candidate cut: 58 files (not live, >=120 lines, >=3 commits in 2026, tests or runbook mention).
+  - Graded production picks, 2,727 races Sep-Dec 2026: ~25% winners, ~59% top-3, flat-stake ROI at SP about -6.6%.
+  - Railway: 2 services run stale branches; `velo-daily-ingestion` cannot start (`workers/daily_pipeline.py` not on `main`); 6 services hold unused Racing API credentials.
+Open / broken:   P1-P8 in the playbook. Operator decisions pending: Railway cleanup (Racing API variables, retire `velo-daily-ingestion` and `ingestion-spine`, `velo-shadow-lab`, duplicate dashboard); PR merge order #261 -> #262 -> #263; E-19 rewrite; laptop EOD tasks.
+Next safe action: new session in the repo root (`/mnt/c/Users/puror/velo-oracle-prime`), `/mcp` shows gitnexus, then P1 (Railway truth table) and P3 starting with the 58 gold candidates. Vector search needs an engine whose extensions the vendor hosts.
+
 ### 2026-12-23 17:30 UTC — Claude (operator session) — Line-by-line audit of the 11 laptop-only commits; fixes; race-day prep for 24-26 Dec
 
 Branch / commit:  nothing pushed, nothing deployed. Local branches: `fix/eod-learning-critical-chain` @ 7cdf8ff2 (adds: removal of the FormFav bypass from `run_full_raceday_scheduled.sh`); `recover/local-main-on-origin-20261223` (origin/main c2818476 + the 11 laptop-only commits + 2 fix commits, 13 ahead); `fix/cloud-no-uk-ire-racing-clean-exit` (origin/main + 2 commits). The last two live in scratch worktrees under the session scratchpad; the branch refs persist in the repo, the worktree directories are disposable.
