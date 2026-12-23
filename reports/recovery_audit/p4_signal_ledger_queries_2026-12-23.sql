@@ -225,3 +225,37 @@ b as (select lv.race_id, (lv.top_rank_horse_id = f.horse_id) agree, f.is_win fw,
 select agree, half, count(*) n, round(100.0*avg(fw::int),1) fav_win_pct, round(100.0*avg(ff::int),1) fav_frame_pct,
        round(avg(fsp),2) fav_avg_sp, round(100.0*sum(case when fw then fsp-1 else -1 end)/count(*),1) fav_roi_pct
 from b group by rollup(agree, half) order by agree nulls last, half nulls last;
+
+-- Q14. Surface study: live pick vs favourite on AW vs turf, Sep-Dec. Surface is DERIVED from the going text (standard/slow/fast = AW);
+-- jump races were NOT separated (racing_horse_runs.race_type labels did not match), so "TURF FLAT" includes jumps. Exploratory.
+-- (2026-12-23: AW 31.4% of 2,894 scored races: pick wins 20.9% vs favourite 35.5%, pick ROI -35.9% vs favourite -10.9%;
+--  turf incl. jumps 68.6%: 25.2% vs 35.7%, -14.8% vs -9.3%.)
+with lv as (select distinct on (race_id) race_id, top_rank_horse_id from velo_verdicts
+            where generated_at >= '2026-09-01' and jsonb_typeof(full_analysis) = 'object' order by race_id, generated_at desc),
+runs as (select race_id, horse_id, is_win, position_int, sp_dec, going, row_number() over (partition by race_id order by sp_dec) rn
+         from racing_horse_runs where sp_dec >= 1),
+b as (select p.is_win pw, (p.position_int between 1 and 3) pf, p.sp_dec psp, f.is_win fw, f.sp_dec fsp,
+             case when lower(coalesce(p.going,'')) like '%standard%' or lower(coalesce(p.going,'')) ~ '^(slow|fast)' then 'AW' else 'TURF+JUMPS' end surf
+      from lv join runs p on p.race_id = lv.race_id and p.horse_id = lv.top_rank_horse_id join runs f on f.race_id = lv.race_id and f.rn = 1)
+select surf, count(*) races, round(100.0*avg(pw::int),1) pick_win, round(100.0*avg(fw::int),1) fav_win,
+  round(100.0*sum(case when pw then psp-1 else -1 end)/count(*),1) pick_roi, round(100.0*sum(case when fw then fsp-1 else -1 end)/count(*),1) fav_roi
+from b group by surf;
+
+-- Q15/Q16. Paired price movement for ALL picks and for the OTHER runners in the same price band (not conditioned on winners).
+-- movement = (price stored on the verdict) / (official SP) - 1. (2026-12-23: 2,596 picks, median +4.2%, 58.1% priced at or above SP;
+-- picks +0% to +8% by band vs other runners -5% to -28%.) UNVERIFIED: same source and capture time for picks and other runners?
+-- any model input later than the captured price? price actually obtainable? Do not call this CLV until those are checked.
+with lv as (select distinct on (race_id) race_id, top_rank_horse_id, full_analysis from velo_verdicts
+            where generated_at >= '2026-09-01' and jsonb_typeof(full_analysis) = 'object' order by race_id, generated_at desc),
+preds as (select lv.race_id, p->>'horse_id' hid, (p->>'sp_dec')::numeric cap, (p->>'horse_id') = lv.top_rank_horse_id is_pick
+          from lv, jsonb_array_elements(lv.full_analysis->'predictions') p),
+j as (select preds.is_pick, preds.cap, r.sp_dec::numeric sp,
+             case when preds.cap < 3 then '1 <3' when preds.cap < 5 then '2 3-5' when preds.cap < 8 then '3 5-8'
+                  when preds.cap < 14 then '4 8-14' else '5 14+' end band
+      from preds join racing_horse_runs r on r.race_id = preds.race_id and r.horse_id = preds.hid
+      where preds.cap >= 1 and r.sp_dec >= 1)
+select band, count(*) filter (where is_pick) picks,
+  round((100.0*(percentile_cont(0.5) within group (order by (cap/sp-1)::float8) filter (where is_pick)))::numeric,1) pick_median_pct,
+  count(*) filter (where not is_pick) other_runners,
+  round((100.0*(percentile_cont(0.5) within group (order by (cap/sp-1)::float8) filter (where not is_pick)))::numeric,1) other_median_pct
+from j group by band order by band;
