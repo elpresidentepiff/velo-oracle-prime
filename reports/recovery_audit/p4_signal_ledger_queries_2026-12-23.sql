@@ -137,3 +137,39 @@ select to_char(generated_at, 'YYYY-MM') m, count(*) verdicts,
                  when jsonb_typeof(full_analysis) = 'array' then (select count(*) from jsonb_object_keys(full_analysis->0)) end), 0) fields_per_runner,
   round(avg(cardinality(active_components)), 1) avg_active_components
 from velo_verdicts group by 1 order by 1;
+
+-- Q9. Frame (top-3) rate and win rate of every lane's rank-1 pick, governed record, 2026-09-01 on. (Run Q6 with frame added.)
+select model_name, lane_name, count(*) picks, round(100.0*avg(win::int),1) win_pct, round(100.0*avg(frame::int),1) frame_pct,
+  round(avg(settled_sp_dec),1) avg_sp
+from canonical_model_scorecards
+where rank = 1 and win is not null and frame is not null and run_date >= '2026-09-01'
+group by 1, 2 having count(*) >= 100 order by frame_pct desc;
+
+-- Q10. The three Old VELO roles together (WIN + PLACE + LONGSHOT, rank-1 each) against the market's three shortest-priced
+-- horses in the same races. (2026-12-23, 2,557 races: Old VELO any-win 48.5%, any-top-3 85.2%, back-all-three win ROI -23.2%;
+-- market three: any-win 69.8%, any-top-3 94.8%, ROI -13.8%.)  Roles always pick 3 different horses.
+with r as (select race_id, model_name, horse_id, win, frame, settled_sp_dec from canonical_model_scorecards
+           where rank = 1 and model_name in ('OLD_VELO_WIN_ROLE','OLD_VELO_PLACE_ROLE','OLD_VELO_LONGSHOT_ROLE')
+             and win is not null and frame is not null and run_date >= '2026-09-01'),
+per as (select race_id, count(distinct horse_id) horses, bool_or(win) any_win, bool_or(frame) any_frame, count(*) filter (where frame) frames_n
+        from r group by race_id having count(distinct model_name) = 3)
+select count(*) races, round(avg(horses),2) avg_distinct_horses, round(100.0*avg(any_win::int),1) any_win_pct,
+       round(100.0*avg(any_frame::int),1) any_frame_pct, round(avg(frames_n),2) avg_frames_per_race from per;
+
+-- Q11. Place-only economics by confidence segment, fields of 8+ runners, official SP. ASSUMES 3 places at 1/4 odds
+-- (or 1/5): real each-way terms vary by race and bookmaker and are NOT stored, so this is a bracket, not a measurement.
+-- (2026-12-23: vp>=0.30 picks n=1,213, frame 55.6%, place ROI -1.0% at 1/4 or -9.9% at 1/5; favourite n=1,985, frame 66.0%,
+-- -5.8% / -11.9%. Standard error about 3.4 points: not distinguishable from break-even.)
+with lv as (select distinct on (race_id) race_id, top_rank_horse_id,
+              (select max((p->>'velo_prime_prob')::numeric) from jsonb_array_elements(full_analysis->'predictions') p) vp
+            from velo_verdicts where generated_at >= '2026-09-01' and jsonb_typeof(full_analysis) = 'object'
+            order by race_id, generated_at desc),
+runs as (select race_id, horse_id, is_win, position_int, sp_dec, count(*) over (partition by race_id) field
+         from racing_horse_runs where sp_dec >= 1),
+pick as (select lv.race_id, lv.vp, r.is_win, (r.position_int between 1 and 3) fr, r.sp_dec
+         from lv join runs r on r.race_id = lv.race_id and r.horse_id = lv.top_rank_horse_id where r.field >= 8)
+select case when vp >= 0.30 then 'vp>=0.30' when vp >= 0.20 then 'vp 0.20-0.30' else 'vp<0.20' end seg, count(*) n,
+  round(100.0*avg(is_win::int),1) win_pct, round(100.0*avg(fr::int),1) frame_pct,
+  round(100.0*sum(case when fr then (sp_dec-1)/4.0 else -1 end)/count(*),1) place_roi_quarter_odds,
+  round(100.0*sum(case when fr then (sp_dec-1)/5.0 else -1 end)/count(*),1) place_roi_fifth_odds
+from pick group by 1 order by 1;
