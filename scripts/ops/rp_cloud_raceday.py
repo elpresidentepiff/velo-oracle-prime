@@ -48,6 +48,17 @@ _ORCHESTRATOR_TIMEOUT_SECONDS = 5400
 # and raced each other to score the day.
 _DEFAULT_MORNING_OWNER = "velo-rp-capture"
 
+# formfav_readiness.py exits 2 for "not ready" and 0 for ready (or for "cannot check here").
+_FORMFAV_NOT_READY_EXIT = 2
+
+
+class StepFailed(RuntimeError):
+    """A step exited non-zero. Still a RuntimeError, so every existing handler keeps working."""
+
+    def __init__(self, message: str, returncode: int) -> None:
+        super().__init__(message)
+        self.returncode = returncode
+
 
 def _run(label: str, command: list[str], env: dict[str, str] | None = None, timeout: float | None = None) -> None:
     print(f"\n[CLOUD-RP] {label}: {' '.join(command)}", flush=True)
@@ -65,7 +76,42 @@ def _run(label: str, command: list[str], env: dict[str, str] | None = None, time
             f"RP session or a network stall: re-authenticate the Railway browser profile if it recurs."
         ) from exc
     if returncode:
-        raise RuntimeError(f"{label} failed with exit code {returncode}")
+        raise StepFailed(f"{label} failed with exit code {returncode}", returncode)
+
+
+def _url_list_path(date_str: str) -> Path:
+    return ROOT / "data" / "racing_post_url_lists" / f"rp_racecards_{date_str}.txt"
+
+
+def _build_url_list(date_str: str) -> None:
+    _run(
+        "build UK/IRE race URL list",
+        [
+            sys.executable,
+            "scripts/ops/build_racing_post_racecard_url_list.py",
+            "--date",
+            date_str,
+            "--target-date",
+            date_str,
+            "--execute",
+        ],
+    )
+
+
+def _racing_post_lists_no_uk_ire_racing(date_str: str) -> bool:
+    """True only when Racing Post's own index was captured and lists ZERO UK/IRE racecards.
+
+    Used after the FormFav gate reports "not ready". On a day with no UK/IRE racing (Christmas
+    week: 2026-12-23, 24 and 25) FormFav has nothing to store and neither does Racing Post, and the
+    right outcome is a clean "nothing to score", not a crashed cron. Anything short of positive proof
+    returns False or raises: a failed login, a small or errored capture, a failed list build, or a
+    missing list file all leave the caller failing closed, exactly as before.
+    """
+    _capture_index_and_tomorrow(date_str)
+    url_list = _url_list_path(date_str)
+    url_list.unlink(missing_ok=True)  # never trust a list left over from an earlier run
+    _build_url_list(date_str)
+    return url_list.exists() and not url_list.read_text(encoding="utf-8").strip()
 
 
 def _not_the_morning_owner(
@@ -164,33 +210,43 @@ def main() -> int:
     # FormFav is a mandatory pre-race enrichment gate.  Run it before opening
     # the Racing Post capture path so a cloud run cannot silently score from a
     # stale or missing enrichment packet.
-    _run(
-        "FormFav readiness gate",
-        [
-            sys.executable,
-            "scripts/ops/formfav_readiness.py",
-            "--date",
-            date_str,
-            "--countries",
-            "gb,ie",
-        ],
-    )
+    try:
+        _run(
+            "FormFav readiness gate",
+            [
+                sys.executable,
+                "scripts/ops/formfav_readiness.py",
+                "--date",
+                date_str,
+                "--countries",
+                "gb,ie",
+            ],
+        )
+    except StepFailed as gate_failure:
+        # The gate stays mandatory. The ONE case that is not a failure is a day with no UK/IRE
+        # racing at all (2026-12-23 was one: FormFav, Racing Post's index, irishracing.com and
+        # Sporting Life all listed none), where "0 FormFav races" is the correct answer. That is
+        # accepted only on positive proof from Racing Post itself; a worker outage on a racing day
+        # still lists UK/IRE cards there and still fails here.
+        if gate_failure.returncode != _FORMFAV_NOT_READY_EXIT:
+            raise
+        try:
+            no_racing = _racing_post_lists_no_uk_ire_racing(date_str)
+        except Exception as probe_error:
+            raise gate_failure from probe_error
+        if not no_racing:
+            raise
+        print(
+            f"\n[CLOUD-RP] NO_UK_IRE_RACING — FormFav stores 0 gb/ie races and Racing Post's own index "
+            f"lists 0 UK/IRE racecards for {date_str}. Nothing to capture or score; exiting 0.",
+            flush=True,
+        )
+        return 0
 
     _capture_index_and_tomorrow(date_str)
 
-    _run(
-        "build UK/IRE race URL list",
-        [
-            sys.executable,
-            "scripts/ops/build_racing_post_racecard_url_list.py",
-            "--date",
-            date_str,
-            "--target-date",
-            date_str,
-            "--execute",
-        ],
-    )
-    url_list = ROOT / "data" / "racing_post_url_lists" / f"rp_racecards_{date_str}.txt"
+    _build_url_list(date_str)
+    url_list = _url_list_path(date_str)
     if not url_list.exists() or not url_list.read_text(encoding="utf-8").strip():
         raise RuntimeError(f"No Racing Post race URLs built for {date_str}: {url_list}")
 
