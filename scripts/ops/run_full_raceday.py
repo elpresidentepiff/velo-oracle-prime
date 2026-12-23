@@ -875,6 +875,17 @@ def main() -> int:
         [PY, "scripts/ops/run_llm_intel_brief.py", "--date", date, "--mode", "suggestions"],
         critical=False, results=results)
 
+    # ── Dashboard daily predictions staging (2026-12-23) ──────────────────
+    # publish_daily_predictions_to_dashboard.py was never called by an
+    # orchestrator: dashboard_daily_predictions_{date}.json only existed on days
+    # someone ran it by hand (last manual run 2026-12-21 11:28 for the 19th and
+    # 20th), while velo_integrity_check requires it every morning. Reads
+    # Supabase verdicts + the local verdict file and writes one local JSON; no
+    # Supabase write, no scoring change. Must run before the artifact persist.
+    run("Dashboard daily predictions staging (local JSON)",
+        [PY, "scripts/ops/publish_daily_predictions_to_dashboard.py", "--date", date],
+        critical=False, results=results)
+
     # ── Persist the dashboard's report files to Supabase (2026-09-13) ─────
     # Railway serves the dashboard from git + Supabase and cannot see these
     # local files; app/main.py now reads velo_report_artifacts first.
