@@ -10,6 +10,103 @@
 
 **Operational inventory:** `docs/current/PLATFORM_CONTROL_REGISTER.md` records the currently verified GitHub, Railway, Supabase, branch and service state. It is an evidence register, not a competing doctrine file.
 
+## THE VELO BIBLE — what is true today (verified 2026-12-23; where it conflicts with a dated section below, THIS wins)
+
+**How to read the tags.** Every claim says how it was checked: `[code]` read in the code · `[db]` an exact query against the system of record · `[railway]` a service config or deployment read · `[graph]` the GitNexus code graph · `[ci]` a workflow file · `[measured]` computed from stored results · `[claimed]` stated in a comment or old doc and NOT re-checked. Counts from database *estimates* are never used here: estimates were wrong by up to 100x. Evidence files: `reports/recovery_audit/` (ledger, flows, manifest, programme map, P3 queue). Defects: `docs/current/DIARY.md` E-list. Security-relevant findings are deliberately not in this public file (E-26).
+
+### 1. What VELO is, in one honest paragraph
+VELO is a UK/Irish horse-racing selection system. Each morning it logs into Racing Post, captures the day's cards, checks that a second data source (FormFav) is stored first, scores every runner with an ensemble, freezes a verdict, and each evening settles it against results and records the outcome (sigma). It runs unattended on Railway from two cron jobs plus one always-on worker. Around the live scorer it runs about twenty shadow lanes that are scored and recorded but never staked. `[railway][code][db]` **It has not demonstrated a betting edge.** Over 3,060 graded, priced races its top pick wins 25.0% and returns -7.8% of flat stakes at starting price. `[measured]` What it does have is unusually rigorous evidence capture: every card, price, verdict and result is stored, and a completeness gate decides what may be learned from. `[db][code]`
+
+### 2. What runs in production (read from Railway, 2026-12-23) `[railway]`
+| Service | What it runs | When | Role |
+|---|---|---|---|
+| `velo-rp-capture` | `scripts/ops/rp_cloud_raceday.py` | cron 07:00 UTC | the morning chain (section 3). Last run 12-23 exited non-zero on a no-racing day; fixed in PR #261, unmerged |
+| `velo-results-sigma` | `scripts/ops/rp_cloud_eod.py --execute --no-notify` | cron 21:00 UTC | the evening chain |
+| `velo-formfav-live` | `scripts/ops/formfav_live_worker.py` | always on | FormFav ingestion for gb, ie, au, ca, fr, hk, jp, us |
+| `velo-formfav-uk-shadow` | `scripts/ops/run_formfav_uk_enhanced_shadow.py --countries gb,ie` | cron 08:30 UTC | FormFav enrichment packet |
+| `velo-oracle` | `gunicorn app.main:app` | always on | dashboard and API (reads Supabase) |
+| `velo-prime-scoring` | the same script as `velo-rp-capture` | **no schedule** | a label that `pipeline_runs` still uses; unused otherwise |
+| `velo-oracle-prime` | no start command set in Railway | none | unclear; see drift ledger |
+| `velo-daily-ingestion`, `velo-shadow-lab` | legacy | none | every deployment REMOVED: configuration only |
+| `ingestion-spine` | legacy ingestion service | still deployed (last deploy 2026-04-16) | decision pending (E-26) |
+| `presidente-bot` | a different repo | n/a | outside this repo; needs its own review |
+| `Postgres-8kOH` | a Railway database | n/a | no VELO service is verified to use it |
+Every repo service deploys commit `c2818476` (PR #260, 2026-12-21). Merging a PR to `main` redeploys them.
+
+### 3. The daily chain, in order `[code]` (the code graph cannot see this: stages are launched as subprocesses)
+**Morning** `rp_cloud_raceday.py` runs the FormFav readiness gate (at least 1 race stored, form on 100% of races, runner stats on at least 80%, form updated within 7 h, worker heartbeat within 30 min), captures the Racing Post index, builds the URL list, then hands to `run_full_raceday.py`: 0 FormFav readiness · 1 capture index · 2 URL list · 3 capture racecards · 4 parse · 5 validate injection (fail closed) · 5.1 backfill races · 5.5 merged racecards · 5.55 arrival snapshots · 5.6 FormFav UK enhanced shadow · 6 New Build feed · 8.5 RPDC daily · **9 live scoring `run_prime_today.py`** · 9.1 no-RPR shadow · 9.1b mid-price shadow · 9.1c MDS-heavy shadow · 9.1d horse-history shadow · 9.2 tri-lane stress · 9.3 agent review · 9.4 deep race agent · 9.5 course master · 9.6 old-VELO three-option card · integrity check and persistence. About 45 stage scripts. A UK racing day is never scored before FormFav is stored; the bypass flag `--allow-partial-formfav` is forbidden (it sets the coverage floor to zero).
+**Evening** `rp_cloud_eod.py` captures results, then `run_full_raceday_eod.py` launches 35 stages: results sigma, multi-model sigma, execution-bridge shadow (paper), place-stack shadow, canonical scorecards and learning events, the council, mission control, the truth watchdog, integrity check, persistence.
+**No UK/IRE racing 23, 24, 25 Dec. Next card Sat 26 Dec (Boxing Day, 11 meetings).** Run `scripts/ops/racing_day_preflight.py --dates 2026-12-26` (PR #261) at about 12:00 and 18:00 UTC on 12-25 and 06:30 UTC on 12-26; start nothing until it prints READY.
+
+### 4. How the live score is made `[code]`
+`score_race_velo_prime()` in `app/services/velo_prime_service.py` calls the live model `sqpe_v17` and three shadow variants (no-RPR, v18 clean, v18 sp), then `VeloPrimeEnsemble` (`src/intelligence/velo_prime_ensemble.py`) combines the components as a weighted average **normalised by the active weights**, clamped to 0.001-0.999. Live profile `SQPE_IMPROVEMENT_MDS_V1` (default; the env var `VELO_ENSEMBLE_PROFILE` can switch it, and the Railway services read do not set it `[railway]`): `VP = (0.45 sqpe_v17 + 0.12 improvement_score + 0.10 market_deception_score) / 0.67`. `place_prob` is a badge only, `longshot_score` is frozen at zero, `release_window_score` and `comment_intel_score` are stored but weightless. The Playbook G doctrine multiplier is computed and logged but not applied (shadow mode). All model files are in git (`models/`, 47 MB) and must load under `scikit-learn==1.8.0` and `lightgbm==4.6.0`. **The code comment "ROI +13.5% (n=338, 2026-05-08)" for this profile is `[claimed]`: the live record since then does not reproduce it (section 6).**
+
+### 5. What the system of record holds `[db]` (exact counts, 2026-12-23)
+| Table | Rows | Span / state |
+|---|---|---|
+| `velo_verdicts` (one frozen verdict per race) | 8,506 | 2026-03-15 to 12-22, 209 days, 4 engine variants |
+| `canonical_model_scorecards` (every model and lane, every runner) | 223,261 | 2026-05-27 to 12-22, 127 days, 24 model/lane variants |
+| `canonical_learning_events` | 201,141 | same span; learning is gated per event |
+| `sigma_audits` (settled top picks) | 6,889 | 2026-01-09 to 12-22; 4,202 graded, 3,980 priced |
+| `pipeline_runs` | 610 | 2026-03-15 to 12-23 |
+| FormFav (`formfav_*`) | factual captures 762,134; runner form 126,364; races 12,281; results 12,117; predictions 11,988; market snapshots about 350,000 (database estimate; the exact count times out) | current to 12-23 19:05 UTC |
+| `racing_horse_runs`, `runner_release_candidates`, `today_rpdc_tags` | 148,539; 84,026; 18,527 | current to 12-22 |
+| `raceform` (historical form) | 1,387,120 | **frozen: ends 2025-07-05**; no live code writes it |
+| `intelligence.*` (RPDC tags, plot flags, trajectories, 2024-25) | about 1.2 million | **frozen**; no live code writes it |
+| `world_*` (international shadow) | scorecards 52,440; sigma audits 5,398 | **idle since 2026-12-07**; nothing schedules it (E-28) |
+| `race_attribution` | 2,352 | stale since 12-12 (manual script) |
+Of 234 public tables, 161 hold data and 73 are empty; at least 40 tables belong to unrelated products sharing the project (E-29). Models and lanes in the scorecards: the live `MAIN_VELO_PRIME` (4,788 rows, 126 days) plus shadows `CHAMPION_INTENT_SHADOW`, `MIDPRICE_SPECIALIST_SHADOW`, `MDS_HEAVY_SHADOW_V1`, `NEW_BUILD_LANE_A/B/C_MODEL`, `OLD_VELO_WIN/PLACE/LONGSHOT_ROLE`, `SQPE_NO_RPR_SHADOW`, `SQPE_V18_CLEAN_SHADOW`, `SQPE_V18_SP_SHADOW` and others.
+
+### 6. What it has actually achieved `[measured]` (top pick per race, flat 1 unit at decimal SP, `sigma_audits`, graded and priced)
+| Month 2026 | Races | Winners | ROI at SP |
+|---|---|---|---|
+| Apr | 128 | 23.4% | -25.4% |
+| Jul | 103 | 24.3% | -38.2% |
+| Aug | 102 | 28.4% | +14.7% |
+| Sep | 747 | 23.8% | -7.1% |
+| Oct | 609 | 27.8% | +5.7% |
+| Nov | 743 | 24.5% | -13.3% |
+| Dec | 628 | 24.4% | -10.2% |
+| **All** | **3,060** | **25.0%** | **-7.8%** |
+By decision tier: A 1,242 races, 31.6% winners, -1.9%; B 1,110, 21.3%, -17.2%; C 589, 19.5%, -6.9%; D 115, 18.3%, +14.0%. Tier A is close to break-even at SP; the rest lose. **Limits:** SP is not the price a bettor gets; May, June and Jan-Mar have no graded priced rows at all; samples under about 500 races are noise. The international World shadow (11-05 to 12-07, final basis) shows the same pattern: AU 28.2% winners at -7.3%, US 18.9% at 0.0%. **Claims not yet re-checked (P4):** sqpe_v17.1 AUC 0.9296 on a 2025 holdout (it uses RPR, a rating, for about half its feature importance, grandfathered by design `[code]`); MDS carries signal; ensemble surgery +13.5%; shadow Model C top-decile +11.86%; MDS+VP30 place ROI +73%; soft-label challenger AUC 0.7028. They stay `[claimed]` until reproduced from stored data.
+
+### 7. The Laws and what actually enforces them `[code][ci]`
+| Law (numbers as in the Law section below) | Enforced by | Verdict |
+|---|---|---|
+| 8 No live staking | CI runs `test_no_live_order_path.py` and `test_execution_risk.py` on every PR; a shallow AST scan (`app/core/safety_guards.py`) of three live files | **Enforced in CI, not at runtime** |
+| 2 Racing API not live | CI blocks the source via `enforce_source_truth` and bans direct client imports | **Partly.** `api.theracingapi.com` is still named in 5 live files and raw credential reads remain; the ban only catches the client class |
+| 1 Live weights frozen | the weights are constants in code; default profile | **Procedural.** No check proves them at runtime; the one script that would (`audit_live_weight_contract.py`) is run by nothing (E-31) |
+| 7 Learning blocked on degraded days | per-event gates in the learning builders; E-19 shows one gate was loosened for 12 days | **Enforced, but one gate was loosened for the events built 12-17 for 12-03..12-16; repair is PR #262** |
+| 6 Supabase is the system of record | verdicts, scorecards and results are all there (section 5) | **Confirmed** `[db]` |
+| 4 RPDC memory is never overwritten; 5 Mission Control never defaults | stated in the Law below | `[claimed]` this session: not re-verified |
+CI itself: the main test job runs the tests of the legacy `workers/ingestion_spine/`; five targeted release checks run beside it. The full suite (257 files, 2,947 tests) is not in CI and is red on pristine `main` (67 failing, 1 collection error, E-22). 44% of live files (101 of 227) are not mentioned by any test. `[ci][measured]`
+
+### 8. The code, by status `[code][graph]` (full ledger: `reports/recovery_audit/file_ledger_2026-12-23.csv`)
+1,577 tracked Python files. **LIVE 227 (76,750 lines)**, reachable from the production entry points; 104 of them are reachable only through subprocess launches the code graph cannot follow. TEST 261. DOC-REFERENCED MANUAL TOOLS 95. TEST-ONLY 200. ARCHIVE/QUARANTINE/DOCS 206. **UNPLUGGED 588 (111,724 lines)**: nothing launches, imports or names them. Of those 588 only 18 have three or more focused commits this year (bulk edits are not work). Of 514 execution flows in the code graph only 139 start in live code. Four imports in live code point at modules that no longer exist (two dead web endpoints, E-30). The shadow lanes are live; what is unplugged is mostly the research scripts that produced the headline numbers.
+
+### 9. What it depends on, to move it `[code]` (generated: `reports/recovery_audit/live_manifest_2026-12-23.md`)
+Python 3.11-3.12 with the pins in `requirements_production.txt`; 79 environment variable names read by live code (names only in the manifest; values live in Railway); 56 database tables touched by live code; the 24 model folders in `models/` (all in git); outside services: Racing Post (logged-in HTML capture), FormFav API, Supabase, Telegram, OpenRouter/DeepSeek (LLM briefs only) and the decommissioned Racing API (still named, see section 7). Schedules: capture 07:00 UTC, FormFav UK shadow 08:30 UTC, evening 21:00 UTC; the FormFav worker is always on. Build files: `Dockerfile.rpcapture`, `Dockerfile.formfav`, `railway.toml`, `railway.eod.toml`, `railway.scoring.toml`.
+
+### 10. Drift ledger: what this file used to say versus what is true (2026-12-23)
+| Older claim (section) | Status | Evidence |
+|---|---|---|
+| `velo-prime-scoring` has cron `0 7 * * *` (System Map) | **DRIFTED**: no schedule now | `[railway]` |
+| `ingestion-spine` branch deleted, "LEGACY, cannot be rebuilt" | **DRIFTED**: a deployment from April is still live | `[railway]` |
+| `velo-oracle-prime` "no start command, no variables, IDLE" | **DRIFTED**: has variables and a 12-21 deploy; start command still unset | `[railway]` |
+| Six services hold Racing API credentials | **DRIFTED**: more than six | `[railway]` |
+| `velo-formfav-us-shadow` DEAD, `hermes-agent` retired | **CONFIRMED**: neither service exists now | `[railway]` |
+| Live formula and weights (What is LIVE) | **CONFIRMED** | `[code]` |
+| Live model files present | **CONFIRMED** | manifest `[code]` |
+| Scoring cron on `velo-rp-capture` 07:00 | **CONFIRMED**; 12-23 run exited non-zero (no-racing day) | `[railway]` |
+| System of record is Supabase `velo_verdicts` | **CONFIRMED** (8,506 rows); the evaluation record is the canonical scorecards and `sigma_audits` | `[db]` |
+| FormFav / World "SHADOW ONLY, live" | **DRIFTED**: FormFav live; World scoring idle since 12-07 | `[db]` |
+| "Live-path import of Racing API is a BLOCKER" (Law 2) | **VIOLATED**: five live files name the host | `[code]` |
+| Subsystem Truth Board (2026-07-29), LLM council, Mission Control, Learning Loop Audit (2026-07-28) | **STALE** (5 months): not re-verified | n/a |
+| "What is BLOCKED / KNOWN ISSUES (2026-07-28)" | **STALE**: the live defect register is the DIARY E-list | n/a |
+
+### 11. What to do with the rest of this file
+Sections below are dated history. **KEEP** (still the best reference): Law, What is VÉLØ, What is LIVE, Canonical Model Truth Spine, Standard Daily Operation, The One Command, What must happen BEFORE / AFTER, What blocks learning, Never touch without operator approval. **PARTLY SUPERSEDED**: System Map and Railway (service tables replaced by section 2; the build and deploy fault rules there still hold). **STALE**: Subsystem Truth Board, Learning Loop Audit, Deep Audit 2026-08-01, Known Issues. History is not deleted. Next steps are in the DIARY resume point.
+
 ## Law (operator-decided, permanent unless stated otherwise)
 1. VÉLØ is a behavioural prediction engine for racing. Live weights are **frozen**.
 2. **Racing API is not live.** It may exist only as archived legacy, deleted dependency, sidecar reference, documented history, or non-live experimental adapter. Any live-path import of Racing API is a BLOCKER. No document may claim Racing API is connected.

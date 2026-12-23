@@ -13,6 +13,26 @@ select * from world_status_register order by race_date desc; -- day x country co
 
 ## Entries
 
+### 2026-12-23 22:15 UTC — Claude (operator session) — RESUME POINT: building the VELO truth file ("the Bible") inside ONE_TRUTH.md
+
+Branch / commit:  `fix/eod-learning-critical-chain-rebased` (PR #263, draft, head `ed9a358b` when written). Nothing merged, nothing deployed.
+Mission:          unmask VELO. Everything about the real VELO goes in `docs/current/ONE_TRUTH.md` (the only truth file; no new ones). It must survive an investor audit, show what to carry to move the live system, and be safe for a PUBLIC repo (no security detail; that lives in the git-ignored `.claude/private/`).
+Done so far:      audit script + 52 tests (playbook section 7); ledger with focused-commit and live_via columns; programme map; P3 queue (73 files, verdict columns empty); execution-flow review (`execution_flows_2026-12-23.md`); exact database inventory; P1 Railway truth (private); defects E-26..E-31; lessons 9-14.
+Plan, in order (tick as done; each item ends with a commit):
+  B1  DONE  Engine facts verified in code: live formula and weights, model files, shadow lanes (Bible section 4).
+  B2  DONE  System of record verified with exact counts; measured results recomputed (sections 5, 6).
+  B3  DONE  Law enforcement table (section 7).
+  B4  DONE  Move manifest: `scripts/audit/live_manifest.py` (5 tests) -> `live_manifest_2026-12-23.md/.csv`, `db_tables_2026-12-23.txt`.
+  B5  PARTLY  Drift ledger written for the System Map, Railway, LIVE and Law claims (section 10). NOT yet checked: Subsystem Truth Board, Learning Loop Audit, Mission Control, council, sidecars, learning Fix 6 (all marked STALE).
+  B6  DONE (v1)  Bible written at the top of ONE_TRUTH.md; older sections tagged KEEP / PARTLY SUPERSEDED / STALE (section 11). Next: re-verify each STALE section and fold it in.
+  B7  Read the three leads: `audit_live_weight_contract.py`, `live_sidecar_ablation_audit.py`, `build_industry_selection_league.py`; run them read-only if safe; decide wire-in.
+  B8  P3 queue: read the 73 files in batches, fill verdict / evidence / owner / next_action in the CSV.
+  B9  P4: re-run each claimed edge (MDS, ensemble surgery, shadow Model C, place economics, rich-context) read-only; mark verified or not.
+Tags used in the Bible: [code] read in code, [db] exact query, [railway] service config or deployment read, [graph] GitNexus, [measured] computed from stored results, [unverified] claimed but not re-checked.
+Rules that bind this work: repo is PUBLIC (check before writing findings); never `git stash`; no Supabase/Railway/Telegram writes without named approval; never `--allow-partial-formfav`; tools in `scripts/audit/`; private notes in `.claude/private/`.
+Open / broken:   E-26 urgent (operator decision, see private file), E-19, merge order #261 -> #262 -> #263, laptop EOD tasks, E-30/E-31.
+Next safe action: start at B1. Re-run the audit first (`python3 scripts/audit/gitnexus_reachability_audit.py ...`, playbook section 7) and diff the ledger.
+
 ### 2026-12-23 21:30 UTC — Claude (operator session) — P1 Railway truth, data inventory, focused-commit signal, 514-flow review, live set corrected 248 -> 227
 
 Branch / commit:  `fix/eod-learning-critical-chain-rebased` (PR #263, draft). Nothing merged, nothing deployed; no Railway, Supabase or Telegram write.
