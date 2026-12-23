@@ -20,10 +20,12 @@ HOW IT WORKS (read this once, then the code is short)
     4. Walk.          Breadth-first from the roots over graph + text edges.  Reached = LIVE.
     5. Classify.      Every other file gets a class (see CLASSES) from who refers to it.
     6. Evidence.      Per file: lines, last edit, commits this year, last commit message, whether
-                      a test or an operator runbook mentions it.  That is the CSV "ledger".
+                      a test or an operator runbook mentions it, and how many FOCUSED commits (not bulk edits) touched
+      it.  That is the CSV "ledger".
 
 CLASSES (first match wins; see classify())
-    LIVE                   reachable from a production root
+    LIVE                   reachable from a production root (the ledger's live_via says how: graph, launch/path-literal,
+                           or name-match-only = weakest evidence, verify by reading)
     DOC_REFERENCED_MANUAL  not live, no test names it, but an operator doc does: a manual tool
     LAPTOP_ONLY            reachable only from the laptop orchestrators (LAPTOP_ROOTS)
     TEST                   lives under tests/
@@ -93,6 +95,7 @@ DEPLOYED_OFF_MAIN = [
 
 DEFAULT_SINCE = "2026-01-01"       # "commits this year" window for the ledger
 RECENT_DAYS = 45                   # "recently edited" threshold used in the report
+BULK_COMMIT_FILES = 20             # a commit touching more files than this is a bulk edit (formatting, logging, moves), not work on a file
 MIN_INDEX_COVERAGE = 0.9           # abort if fewer than this share of tracked .py files are in the index
 NO_EDIT = 999                      # age reported for a file with no commit in the window
 
@@ -116,7 +119,7 @@ CLASSES = ("LIVE", "DOC_REFERENCED_MANUAL", "LAPTOP_ONLY", "TEST", "ARCHIVE_DOCS
            "TEST_ONLY", "UNPLUGGED")
 LEDGER_COLUMNS = ["path", "area", "class", "lines", "last_edit", "days_since_edit", "commits_2026",
                   "last_commit_subject", "live_via", "touched_by_tests", "named_in_runbook",
-                  "production_root"]
+                  "production_root", "focused_commits_2026", "last_focused_edit"]
 
 
 # --------------------------------------------------------------------------------------------
@@ -224,24 +227,30 @@ def graph_file_edges(pyset):
 # Step 2: text edges the graph cannot see
 # --------------------------------------------------------------------------------------------
 
-def python_string_literals(source):
-    """The string literals of a Python file, EXCLUDING docstrings (and so all comments).
+def python_string_list(source):
+    """The string literals of a Python file as a list, EXCLUDING docstrings (and so all comments).
 
-    A file name in a docstring or comment is documentation, not a launch.  Falls back to the raw
-    text when the file does not parse, so a syntax error cannot hide a real launch.
+    A file name in a docstring or comment is documentation, not a launch.  Returns None when the file does not
+    parse, so the caller can fall back to the raw text: a syntax error must not hide a real launch.
     """
     try:
         tree = ast.parse(source)
     except (SyntaxError, ValueError, RecursionError, MemoryError):
-        return source
+        return None
     docstring_ids = set()
     for node in ast.walk(tree):
         if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)) and node.body:
             first = node.body[0]
             if isinstance(first, ast.Expr) and isinstance(getattr(first, "value", None), ast.Constant):
                 docstring_ids.add(id(first.value))
-    return "\n".join(n.value for n in ast.walk(tree)
-                     if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in docstring_ids)
+    return [n.value for n in ast.walk(tree)
+            if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in docstring_ids]
+
+
+def python_string_literals(source):
+    """All non-docstring string literals joined by newlines (raw source if the file does not parse)."""
+    literals = python_string_list(source)
+    return source if literals is None else "\n".join(literals)
 
 
 def drop_comment_lines(source):
@@ -249,26 +258,52 @@ def drop_comment_lines(source):
     return "\n".join(line for line in source.split("\n") if not line.lstrip().startswith("#"))
 
 
-def launch_targets(filename, source, pyset, by_base):
-    """Python files that `filename` launches or references, found by text.
+def _names_a_launch(literal, name):
+    """True if this string literal is the bare file name, or a command line that starts with it.
 
-    Three signals, strongest first: a repo-relative path (scripts/ops/x.py), a `-m pkg.mod` or
-    import_module("pkg.mod") module name, and a file name that is unique in the repo.
+    "unique_tool.py", "unique_tool.py --flag" and "python unique_tool.py" are launches.  "run unique_tool.py first",
+    "see unique_tool.py for details" and a path into a folder that does not hold the file are prose or lists,
+    not launches.  (2026-12-23: a safety blocklist of quarantined paths and a few error messages made 21 files look live.)
     """
-    text = python_string_literals(source) if filename.endswith(".py") else drop_comment_lines(source)
-    found = set()
+    return bool(re.match(r"^(?:(?:python3?|py)\s+(?:-\S+\s+)*)?(?:\./)?" + re.escape(name) + r"(?:\s|$)", literal.strip()))
+
+
+def launch_edges(filename, source, pyset, by_base):
+    """Python files that `filename` launches or references, found by text, with the STRENGTH of each signal.
+
+    Returns {target: kind}.  kind is "path" (a repo-relative path such as scripts/ops/x.py) or "module"
+    (`-m pkg.mod`, import_module("pkg.mod")): strong evidence.  Or "name": a bare file name that is unique in the
+    repo, found in a string literal that is the name itself or a command starting with it (see _names_a_launch).
+    Strongest kind wins per target.
+    """
+    literals = python_string_list(source) if filename.endswith(".py") else None
+    text = drop_comment_lines(source) if literals is None and not filename.endswith(".py") else (
+        "\n".join(literals) if literals is not None else source)
+    found = {}
     for m in PATH_RE.findall(text):
         if m in pyset and m != filename:
-            found.add(m)
+            found[m] = "path"
     for m in MODULE_RE.findall(text):
         base = m.replace(".", "/")
         for cand in (base + ".py", base + "/__init__.py"):
-            if cand in pyset and cand != filename:
-                found.add(cand)
-    for m in BASENAME_RE.findall(text):
-        if len(by_base.get(m, [])) == 1 and by_base[m][0] != filename:
-            found.add(by_base[m][0])
+            if cand in pyset and cand != filename and cand not in found:
+                found[cand] = "module"
+    # bare file names: strict per-literal rule in Python files; any token in shell/toml/yaml (no literals there)
+    chunks = literals if literals is not None else [text]
+    for chunk in chunks:
+        for m in BASENAME_RE.findall(chunk):
+            target = by_base.get(m, [])
+            if len(target) != 1 or target[0] == filename or target[0] in found:
+                continue
+            if literals is not None and not _names_a_launch(chunk, m):
+                continue                  # a parsed Python file: only launch-shaped literals count
+            found[target[0]] = "name"
     return found
+
+
+def launch_targets(filename, source, pyset, by_base):
+    """Just the set of targets (see launch_edges for the strength of each)."""
+    return set(launch_edges(filename, source, pyset, by_base))
 
 
 # --------------------------------------------------------------------------------------------
@@ -310,19 +345,35 @@ def classify(path, live, live_plus_laptop, test_refs, doc_refs):
 
 
 def git_history(since):
-    """Per file: date and subject of the last commit, and number of commits, since `since`."""
+    """Per file, since `since`: last commit date and subject, commit count, and the FOCUSED subset.
+
+    A bulk commit (more than BULK_COMMIT_FILES files: a logging sweep, a reformat, a folder move) says
+    nothing about work on any one file.  On 2026-12-23 such commits made 124 unplugged files look
+    "recently edited"; only 18 had three or more focused commits.  Returns
+    (last, subject, ncommits, focused_count, last_focused).
+    """
     last, subject, ncommits = {}, {}, collections.Counter()
-    cur, cur_subject = None, ""
+    focused, last_focused = collections.Counter(), {}
+    commits, cur = [], None
     log = run(["git", "log", "--name-only", "--format=@@%cs|%s", f"--since={since}"], timeout=300)
     for line in log.split("\n"):
         if line.startswith("@@"):
-            cur, _, cur_subject = line[2:].partition("|")
-        elif line:
-            ncommits[line] += 1
-            if line not in last:        # git log is newest-first, so the first sighting is the last edit
-                last[line] = cur
-                subject[line] = cur_subject
-    return last, subject, ncommits
+            date, _, subj = line[2:].partition("|")
+            cur = (date, subj, [])
+            commits.append(cur)
+        elif line and cur:
+            cur[2].append(line)
+    for date, subj, files in commits:           # git log is newest-first
+        is_focused = len(files) <= BULK_COMMIT_FILES
+        for f in files:
+            ncommits[f] += 1
+            if f not in last:                    # first sighting = last edit
+                last[f] = date
+                subject[f] = subj
+            if is_focused:
+                focused[f] += 1
+                last_focused.setdefault(f, date)
+    return last, subject, ncommits, focused, last_focused
 
 
 # --------------------------------------------------------------------------------------------
@@ -334,9 +385,11 @@ class Audit:
     py: list
     graph_edges: dict
     text_edges: dict
+    strong_edges: dict
     src_cache: dict
     by_base: dict
     live_graph_only: set
+    live_strong: set
     live: set
     live_plus_laptop: set
     test_refs: set
@@ -344,6 +397,8 @@ class Audit:
     last: dict
     subject: dict
     ncommits: dict
+    focused: dict
+    last_focused: dict
     today: datetime.date
     since: str
     cli_version: str
@@ -387,14 +442,17 @@ def build_audit(since=DEFAULT_SINCE, today=None):
                   and not t.startswith(("data/", "node_modules/"))
                   and os.path.exists(t) and os.path.getsize(t) < MAX_TEXT_BYTES]
     text_edges, src_cache = collections.defaultdict(set), {}
+    strong_edges = collections.defaultdict(set)         # the same edges minus the weak bare-file-name ones
     for f in text_files:
         src_cache[f] = read_text(f)
-        targets = launch_targets(f, src_cache[f], pyset, by_base)
-        if targets:
-            text_edges[f] |= targets
+        edges = launch_edges(f, src_cache[f], pyset, by_base)
+        if edges:
+            text_edges[f] |= set(edges)
+            strong_edges[f] |= {t for t, kind in edges.items() if kind != "name"}
 
     live_graph_only = reachable(ROOTS, graph_edges, text_edges, pyset, use_text=False)
     live = reachable(ROOTS, graph_edges, text_edges, pyset)
+    live_strong = reachable(ROOTS, graph_edges, strong_edges, pyset)     # without bare-file-name edges
     live_plus_laptop = reachable(set(ROOTS) | LAPTOP_ROOTS, graph_edges, text_edges, pyset)
 
     # "touched by tests": a non-test file whose name or dotted module appears in any test source
@@ -409,10 +467,11 @@ def build_audit(since=DEFAULT_SINCE, today=None):
     doc_text = "\n".join(read_text(t) for t in doc_files if os.path.exists(t))
     doc_refs = {p for p in py if p in doc_text or (len(os.path.basename(p)) >= 9 and os.path.basename(p) in doc_text)}
 
-    last, subject, ncommits = git_history(since)
-    audit = Audit(py=py, graph_edges=graph_edges, text_edges=text_edges, src_cache=src_cache, by_base=by_base,
-                  live_graph_only=live_graph_only, live=live, live_plus_laptop=live_plus_laptop,
+    last, subject, ncommits, focused, last_focused = git_history(since)
+    audit = Audit(py=py, graph_edges=graph_edges, text_edges=text_edges, strong_edges=strong_edges, src_cache=src_cache, by_base=by_base,
+                  live_graph_only=live_graph_only, live_strong=live_strong, live=live, live_plus_laptop=live_plus_laptop,
                   test_refs=test_refs, doc_refs=doc_refs, last=last, subject=subject, ncommits=ncommits,
+                  focused=focused, last_focused=last_focused,
                   today=today or datetime.date.today(), since=since, cli_version=cli_version,
                   head=run(["git", "rev-parse", "--short", "HEAD"]).strip())
     audit.cls = {p: classify(p, live, live_plus_laptop, test_refs, doc_refs) for p in py}
@@ -439,6 +498,11 @@ def section_a(a, w):
     w(f"\n- Reachable using graph edges only: **{len(a.live_graph_only)}** files.")
     w(f"- Reachable once subprocess/path-literal launches are added: **{len(a.live)}** files "
       f"({invisible} files, {100 * invisible // max(len(a.live), 1)}% of the live set, are invisible to a plain code graph).")
+    weak = sorted(a.live - a.live_strong)
+    w(f"- Of the live set, **{len(weak)}** are reachable ONLY through a bare file-name match (weakest signal: a name in "
+      "an error message or help string matches too). Verify these by reading before relying on them.")
+    for p in weak[:12]:
+        w(f"  - `{p}`")
     w(f"- Plus laptop-only orchestrators (run_full_raceday*.py): +{len(a.live_plus_laptop) - len(a.live)} files.\n")
     counts = collections.Counter(a.cls.values())
     w("| class | files | share |\n|---|---|---|")
@@ -477,6 +541,10 @@ def section_b(a, w):
     tot = collections.Counter(age_bucket(a.age(p)) for p in unp)
     w(f"\nAll unplugged: {tot[recent]} edited in the last {RECENT_DAYS} days, {tot['46-180d']} in 46-180 days, "
       f"{tot['181d+']} older, {tot['no 2026 edit']} untouched all year.")
+    f1 = sum(1 for p in unp if a.focused.get(p, 0) >= 1)
+    f3 = sum(1 for p in unp if a.focused.get(p, 0) >= 3)
+    w(f"\n**Bulk edits inflate those ages.** Counting only focused commits (at most {BULK_COMMIT_FILES} files each): "
+      f"{f1} unplugged files have at least one, {f3} have three or more, {len(unp) - f1} have none in the window.")
 
 
 def section_c(a, w):
@@ -487,7 +555,8 @@ def section_c(a, w):
     bad = [(x, y) for x in sorted(a.live) for y in sorted(a.graph_edges.get(x, set()) | a.text_edges.get(x, set()))
            if y.startswith(("archive/", "docs/", "research/"))]
     for x, y in bad[:15]:
-        w(f"  - `{x}` -> `{y}`")
+        weak = y not in a.graph_edges.get(x, set()) and y not in a.strong_edges.get(x, set())
+        w(f"  - `{x}` -> `{y}`" + ("  (file-name match only: probably a message, not a launch)" if weak else ""))
     if not bad:
         w("  - none")
     dup = {b: v for b, v in a.by_base.items() if len(v) > 1 and not b.startswith("__")}
@@ -570,15 +639,24 @@ def write_ledger(a, path):
     """One row per tracked .py: the evidence a reviewer needs before giving a verdict."""
     header = list(LEDGER_COLUMNS)
     if a.since != DEFAULT_SINCE:
-        header[header.index("commits_2026")] = f"commits_since_{a.since}"
+        for col in ("commits_2026", "focused_commits_2026"):
+            header[header.index(col)] = col.replace("2026", f"since_{a.since}")
     with open(path, "w", newline="", encoding="utf-8") as fh:
         wr = csv.writer(fh)
         wr.writerow(header)
         for p in sorted(a.py):
-            via = "graph" if p in a.live_graph_only else ("launch/path-literal" if p in a.live else "")
+            if p in a.live_graph_only:
+                via = "graph"
+            elif p in a.live_strong:
+                via = "launch/path-literal"
+            elif p in a.live:
+                via = "name-match-only"              # weakest evidence: verify by reading
+            else:
+                via = ""
             wr.writerow([p, area_of(p), a.cls[p], count_lines(p), a.last.get(p, ""),
                          a.age(p) if p in a.last else "", a.ncommits.get(p, 0), (a.subject.get(p, "") or "")[:90],
-                         via, int(p in a.test_refs), int(p in a.doc_refs), int(p in ROOTS)])
+                         via, int(p in a.test_refs), int(p in a.doc_refs), int(p in ROOTS),
+                         a.focused.get(p, 0), a.last_focused.get(p, "")])
 
 
 def main(argv=None):

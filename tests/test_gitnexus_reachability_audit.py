@@ -228,8 +228,8 @@ def test_the_report_and_ledger_are_complete_and_repeatable(mini_repo, tmp_path):
     ledger = tmp_path / "ledger.csv"
     audit.write_ledger(a, str(ledger))
     rows = list(csv.DictReader(ledger.open(encoding="utf-8")))
-    window_col = "commits_since_2000-01-01"          # a non-default --since renames the commits column
-    assert list(rows[0].keys()) == [window_col if c == "commits_2026" else c for c in audit.LEDGER_COLUMNS]
+    window_col = "commits_since_2000-01-01"          # a non-default --since renames both commit columns
+    assert list(rows[0].keys()) == [c.replace("2026", "since_2000-01-01") for c in audit.LEDGER_COLUMNS]
     assert len(rows) == 8                                                    # one row per tracked .py file
     by_path = {r["path"]: r for r in rows}
     assert by_path["scripts/ops/worker_job.py"]["live_via"] == "launch/path-literal"
@@ -266,4 +266,121 @@ def test_a_custom_history_window_is_named_in_the_ledger_header(mini_repo, tmp_pa
     ledger = tmp_path / "ledger.csv"
     audit.write_ledger(a, str(ledger))
     header = ledger.read_text(encoding="utf-8").splitlines()[0].split(",")
-    assert "commits_since_2000-01-01" in header and "commits_2026" not in header
+    assert "commits_since_2000-01-01" in header and "focused_commits_since_2000-01-01" in header
+    assert "commits_2026" not in header and "focused_commits_2026" not in header
+
+
+def test_bulk_commits_do_not_count_as_focused_work(tmp_path, monkeypatch):
+    # one commit that touches 25 files (a logging sweep), then one commit that edits a single file
+    for i in range(25):
+        f = tmp_path / f"scripts/ops/job_{i:02d}_long_name.py"
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text("x = 1\n", encoding="utf-8")
+    _git(tmp_path, "init", "-q")
+    _git(tmp_path, "add", "-A")
+    _git(tmp_path, "commit", "-q", "-m", "chore: sweep all files")
+    (tmp_path / "scripts/ops/job_03_long_name.py").write_text("x = 2\n", encoding="utf-8")
+    _git(tmp_path, "add", "-A")
+    _git(tmp_path, "commit", "-q", "-m", "fix: real change to job 03")
+    monkeypatch.chdir(tmp_path)
+    last, subject, ncommits, focused, last_focused = audit.git_history("2000-01-01")
+    assert ncommits["scripts/ops/job_03_long_name.py"] == 2          # both commits touched it
+    assert focused["scripts/ops/job_03_long_name.py"] == 1           # only the single-file one is work
+    assert subject["scripts/ops/job_03_long_name.py"] == "fix: real change to job 03"
+    assert ncommits["scripts/ops/job_07_long_name.py"] == 1
+    assert focused["scripts/ops/job_07_long_name.py"] == 0           # swept, never worked on
+    assert "scripts/ops/job_07_long_name.py" not in last_focused
+
+
+def test_the_ledger_carries_the_focused_columns(mini_repo, tmp_path):
+    a = audit.build_audit(since="2000-01-01", today=datetime.date.today())
+    ledger = tmp_path / "ledger.csv"
+    audit.write_ledger(a, str(ledger))
+    row = next(r for r in csv.DictReader(ledger.open(encoding="utf-8"))
+               if r["path"] == "scripts/ops/orphan_experiment.py")
+    assert row["focused_commits_since_2000-01-01"] == "1"            # the mini repo's only commit is small
+    assert row["last_focused_edit"] == a.last_focused["scripts/ops/orphan_experiment.py"] != ""
+
+
+def test_launch_edges_say_how_strong_each_signal_is():
+    src = ('a = "scripts/ops/worker_job.py"\n'          # a path: strong
+           'b = "python -m scripts.ops.unique_helper_name"\n'   # a module: strong
+           'p = "main_other_tool.py"\n')                         # exactly a bare name (a path-join segment): weak
+    pyset = PYSET | {"tools/main_other_tool.py"}
+    by_base = {**BY_BASE, "main_other_tool.py": ["tools/main_other_tool.py"]}
+    assert audit.launch_edges("app/main.py", src, pyset, by_base) == {
+        "scripts/ops/worker_job.py": "path",
+        "scripts/ops/unique_helper_name.py": "module",
+        "tools/main_other_tool.py": "name",
+    }
+
+
+def test_a_path_beats_a_bare_name_for_the_same_target():
+    src = 'x = "scripts/ops/worker_job.py"\ny = "worker_job.py"\n'
+    assert audit.launch_edges("app/main.py", src, PYSET, BY_BASE) == {"scripts/ops/worker_job.py": "path"}
+
+
+def test_a_file_reachable_only_by_a_name_match_is_marked_in_the_ledger(tmp_path, monkeypatch):
+    files = {
+        "app/main.py": 'MESSAGE = "script archived_tool_script.py is disabled"\nSEGMENT = "exact_name_script.py"\n',
+        "archive/old_stuff/archived_tool_script.py": "print('old')\n",
+        "archive/old_stuff/exact_name_script.py": "print('old')\n",
+        "scripts/ops/real_launch_script.py": "print('x')\n",
+    }
+    files["app/main.py"] += 'import subprocess\nsubprocess.run(["python", "scripts/ops/real_launch_script.py"])\n'
+    for rel, body in files.items():
+        f = tmp_path / rel
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(body, encoding="utf-8")
+    _git(tmp_path, "init", "-q")
+    _git(tmp_path, "add", "-A")
+    _git(tmp_path, "commit", "-q", "-m", "init")
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(audit, "ROOTS", {"app/main.py": "web"})
+    monkeypatch.setattr(audit, "LAPTOP_ROOTS", set())
+    monkeypatch.setattr(audit, "check_cli_version", lambda: "test")
+    monkeypatch.setattr(audit, "graph_rows", lambda q: [["4"]] if "count(f)" in q else [["app/main.py", "scripts/ops/real_launch_script.py"]])
+    a = audit.build_audit(since="2000-01-01", today=datetime.date.today())
+    ledger = tmp_path / "ledger.csv"
+    audit.write_ledger(a, str(ledger))
+    via = {r["path"]: r["live_via"] for r in csv.DictReader(ledger.open(encoding="utf-8"))}
+    assert via["scripts/ops/real_launch_script.py"] == "graph"
+    assert via["archive/old_stuff/exact_name_script.py"] == "name-match-only"   # the literal is exactly the name
+    assert via["archive/old_stuff/archived_tool_script.py"] == ""               # a sentence mentioning it is not a launch
+    report = audit.render_report(a)
+    assert "file-name match only" in report                       # section C flags the archive edge as probably a message
+    assert "ONLY through a bare file-name match" in report
+
+
+@pytest.mark.parametrize("literal, is_launch", [
+    ("unique_helper_name.py", True),                              # a path-join segment or argv element
+    ("unique_helper_name.py --execute", True),                   # a command line starting with the name
+    ("python unique_helper_name.py --date 2026-12-23", True),
+    ("python3 -u unique_helper_name.py", True),
+    ("run unique_helper_name.py first", False),                  # advice in a message
+    ("see unique_helper_name.py for details", False),
+    ("sigma-daily script (unique_helper_name.py) is archived/disabled.", False),
+    ("PDF saved but unique_helper_name.py not found", False),
+    ("app/agents/unique_helper_name.py", False),                 # a path into a folder that does not hold the file
+])
+def test_a_bare_file_name_counts_only_in_launch_shaped_literals(literal, is_launch):
+    src = f"x = {literal!r}\n"
+    edges = audit.launch_edges("app/main.py", src, PYSET, BY_BASE)
+    assert (edges == {"scripts/ops/unique_helper_name.py": "name"}) is is_launch
+    if not is_launch:
+        assert edges == {}
+
+
+def test_a_blocklist_of_quarantined_paths_does_not_make_them_live():
+    # app/core/safety_guards.py style: a list of forbidden module paths. The files live under quarantine/.
+    src = 'FORBIDDEN = ["app/agents/betfair_execution_agent.py", "app/agents/betfair_trading_agents.py"]\n'
+    pyset = {"app/core/safety_guards.py", "quarantine/app/agents/betfair_execution_agent.py",
+             "quarantine/app/agents/betfair_trading_agents.py"}
+    by_base = {"betfair_execution_agent.py": ["quarantine/app/agents/betfair_execution_agent.py"],
+               "betfair_trading_agents.py": ["quarantine/app/agents/betfair_trading_agents.py"]}
+    assert audit.launch_edges("app/core/safety_guards.py", src, pyset, by_base) == {}
+
+
+def test_an_unparsable_python_file_keeps_the_lenient_name_rule():
+    broken = 'run unique_helper_name.py now (\n'                  # does not parse: do not hide a possible launch
+    assert audit.launch_edges("app/main.py", broken, PYSET, BY_BASE) == {"scripts/ops/unique_helper_name.py": "name"}

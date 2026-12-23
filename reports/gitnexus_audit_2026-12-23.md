@@ -1,6 +1,6 @@
 # GitNexus audit of velo-oracle-prime — 2026-12-23
 
-Index: 1.6.11 / engine 0.19.1, commit 1a115fc0. Python files: 1577. Graph file-edges: 1402 (IMPORTS+CALLS). Text-launch edges the graph cannot see: 956.
+GitNexus CLI 1.6.11, commit 1a115fc0. Python files: 1577. Graph file-edges: 1402 (IMPORTS+CALLS). Text-launch edges the graph cannot see: 872. History window: since 2026-01-01.
 
 ## A. What is live (reachable from the production entry points)
 
@@ -14,34 +14,37 @@ Index: 1.6.11 / engine 0.19.1, commit 1a115fc0. Python files: 1577. Graph file-e
 | `workers/daily_pipeline.py` | velo-daily-ingestion (no schedule) |
 
 - Reachable using graph edges only: **125** files.
-- Reachable once subprocess/path-literal launches are added: **248** files (123 files, 49% of the live set, are invisible to a plain code graph).
+- Reachable once subprocess/path-literal launches are added: **229** files (104 files, 45% of the live set, are invisible to a plain code graph).
+- Of the live set, **2** are reachable ONLY through a bare file-name match (weakest signal: a name in an error message or help string matches too). Verify these by reading before relying on them.
+  - `archive/dead_scripts/ingest_spotlight_pdf.py`
+  - `scripts/audit/build_policy_lane_ledger.py`
 - Plus laptop-only orchestrators (run_full_raceday*.py): +0 files.
 
 | class | files | share |
 |---|---|---|
-| UNPLUGGED | 584 | 37% |
+| UNPLUGGED | 588 | 37% |
 | TEST | 261 | 16% |
-| LIVE | 248 | 15% |
-| ARCHIVE_DOCS_RESEARCH | 200 | 12% |
-| TEST_ONLY | 199 | 12% |
-| DOC_REFERENCED_MANUAL | 85 | 5% |
+| LIVE | 229 | 14% |
+| TEST_ONLY | 201 | 12% |
+| ARCHIVE_DOCS_RESEARCH | 201 | 12% |
+| DOC_REFERENCED_MANUAL | 97 | 6% |
 
 Per folder:
 
 | folder | LIVE | LAPTOP_ONLY | TEST_ONLY | UNPLUGGED | ARCHIVE/DOCS/RESEARCH | TEST |
 |---|---|---|---|---|---|---|
-| scripts | 128 | 0 | 76 | 331 | 0 | 0 |
+| scripts | 125 | 0 | 76 | 333 | 0 | 0 |
 | tests | 0 | 0 | 0 | 0 | 0 | 261 |
-| src | 62 | 0 | 25 | 120 | 0 | 0 |
-| app | 32 | 0 | 68 | 59 | 0 | 0 |
-| archive | 2 | 0 | 0 | 0 | 183 | 0 |
+| src | 60 | 0 | 26 | 120 | 0 | 0 |
+| app | 21 | 0 | 69 | 61 | 0 | 0 |
+| archive | 1 | 0 | 0 | 0 | 184 | 0 |
 | workers | 11 | 0 | 10 | 40 | 0 | 0 |
 | new_build_velo | 9 | 0 | 10 | 1 | 0 | 0 |
 | data | 0 | 0 | 0 | 8 | 0 | 0 |
 | research | 0 | 0 | 0 | 0 | 11 | 0 |
 | hackathon | 0 | 0 | 0 | 10 | 0 | 0 |
 
-## B. Unplugged: nothing launches, imports or calls these (584 files, 111240 lines)
+## B. Unplugged: nothing launches, imports or calls these (588 files, 111724 lines)
 
 Largest, with days since last edit:
 
@@ -77,6 +80,7 @@ Built or edited in the last 45 days but still unplugged (new features nobody wir
 
 | days | lines | file |
 |---|---|---|
+| 6 | 143 | `scripts/ops/backfill_dec_learning_events.py` |
 | 9 | 236 | `scripts/research/evaluate_factual_family_challenger.py` |
 | 10 | 492 | `scripts/ops/build_race_attribution.py` |
 | 10 | 116 | `scripts/ops/ingest_attribution_to_supabase.py` |
@@ -101,13 +105,12 @@ Built or edited in the last 45 days but still unplugged (new features nobody wir
 | 18 | 203 | `scripts/audit/aw_tier_a_forward_watch.py` |
 | 18 | 736 | `scripts/audit/build_industry_selection_league.py` |
 | 18 | 372 | `scripts/audit/build_named_lane_operator_card.py` |
-| 18 | 966 | `scripts/audit/build_unified_evidence_corpus.py` |
 
 ### B2. The unplugged files by area and by age
 
 | area | files | lines | edited <=45d | 46-180d | 181d+ | no 2026 edit |
 |---|---|---|---|---|---|---|
-| scripts/ops | 190 | 28784 | 49 | 13 | 128 | 0 |
+| scripts/ops | 192 | 29143 | 50 | 13 | 129 | 0 |
 | scripts/audit | 44 | 17386 | 27 | 1 | 16 | 0 |
 | workers/ingestion_spine | 30 | 4809 | 2 | 0 | 28 | 0 |
 | scripts/backtest | 15 | 4738 | 5 | 2 | 8 | 0 |
@@ -124,31 +127,30 @@ Built or edited in the last 45 days but still unplugged (new features nobody wir
 | app/ml | 6 | 967 | 2 | 0 | 4 | 0 |
 | workers/velo_vox | 5 | 879 | 1 | 0 | 4 | 0 |
 
-All unplugged: 124 edited in the last 45 days, 23 in 46-180 days, 343 older, 94 untouched all year.
+All unplugged: 125 edited in the last 45 days, 23 in 46-180 days, 346 older, 94 untouched all year.
+
+**Bulk edits inflate those ages.** Counting only focused commits (at most 20 files each): 235 unplugged files have at least one, 18 have three or more, 353 have none in the window.
 
 ## C. Left-behind experiments
 
-- archive/docs/research Python: 200 files. Live files that import or launch something in them (should be none):
-  - `app/main.py` -> `archive/dead_scripts/close_sigma_loops.py`
-  - `app/main.py` -> `archive/dead_scripts/ingest_spotlight_pdf.py`
-- Same file name in more than one place: 47 names, e.g. `models.py` x4, `features.py` x4, `main.py` x4, `cli.py` x4, `schema.py` x4, `supabase_client.py` x3, `orchestrator.py` x3, `predictor.py` x3
+- archive/docs/research Python: 201 files. Live files that import or launch something in them (should be none):
+  - `app/main.py` -> `archive/dead_scripts/ingest_spotlight_pdf.py`  (file-name match only: probably a message, not a launch)
+- Same file name in more than one place: 47 names, e.g. `cli.py` x4, `features.py` x4, `main.py` x4, `models.py` x4, `schema.py` x4, `metrics.py` x3, `model_registry.py` x3, `orchestrator.py` x3
 
 ## D. Hard-law checks, restricted to LIVE files
 
 
-**Racing API (decommissioned): reads credentials or calls the host**: 6 live files
+**Racing API (decommissioned): reads credentials or calls the host**: 5 live files
 
-- `archive/dead_scripts/close_sigma_loops.py` (6): `RACING_API_BASE = os.getenv("RACING_API_BASE_URL", "https://api.theracingapi.com").rstrip("/")`
 - `app/services/v17_feature_extractor.py` (4): `RACING_API_BASE = os.getenv("RACING_API_BASE_URL", "https://api.theracingapi.com/v1").rstrip("/")`
 - `workers/velo_vox/agent_loop.py` (4): `_RAPI_USER = os.getenv("RACING_API_USERNAME", "")`
 - `workers/velo_vox/evidence_builder.py` (4): `_RAPI_USER = os.getenv("RACING_API_USERNAME", "")`
 - `workers/velo_vox/velo_vox_agent.py` (4): `rapi_user = os.getenv("RACING_API_USERNAME", "")`
 - `scripts/ops/run_results_sigma.py` (3): `RACING_USER = os.getenv("RACING_API_USERNAME", "")`
 
-**Telegram send**: 6 live files
+**Telegram send**: 5 live files
 
 - `app/main.py` (3, has a no-notify/no-telegram switch: NO): `f"https://api.telegram.org/bot{_TG_TOKEN}/sendMessage",`
-- `archive/dead_scripts/close_sigma_loops.py` (2, has a no-notify/no-telegram switch: NO): `f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage",`
 - `scripts/ops/run_results_sigma.py` (2, has a no-notify/no-telegram switch: yes): `f"https://api.telegram.org/bot{TOKEN}/sendMessage", data=body, headers={"Content-Type": "application/json"}`
 - `scripts/ops/stages/stage_step7_exit.py` (2, has a no-notify/no-telegram switch: yes): `f"https://api.telegram.org/bot{token}/sendMessage",`
 - `scripts/ops/velo_daily_run_truth_watchdog.py` (2, has a no-notify/no-telegram switch: yes): `f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage",`
@@ -179,8 +181,8 @@ All unplugged: 124 edited in the last 45 days, 23 in 46-180 days, 343 older, 94 
 | 29 | 2026-10-17 | `fix/rp-session-alerting-and-venue-allowlist` |
 | 28 | 2026-10-14 | `origin/fix/rp-session-alerting-and-venue-allowlist` |
 | 25 | 2026-10-18 | `research/evo2-challenger-lab` |
-| 22 | 2026-12-23 | `origin/fix/eod-learning-critical-chain-rebased` |
-| 22 | 2026-12-23 | `fix/eod-learning-critical-chain-rebased` |
+| 24 | 2026-12-23 | `origin/fix/eod-learning-critical-chain-rebased` |
+| 24 | 2026-12-23 | `fix/eod-learning-critical-chain-rebased` |
 | 21 | 2026-10-04 | `origin/fix/railway-cloud-raceday-20261004` |
 | 20 | 2026-12-23 | `fix/eod-learning-critical-chain` |
 | 13 | 2026-12-23 | `recover/local-main-on-origin-20261223` |
@@ -196,7 +198,7 @@ All unplugged: 124 edited in the last 45 days, 23 in 46-180 days, 343 older, 94 
 
 ## G. Live code with no test mentioning it
 
-120 of 248 live files are not mentioned by any test (48%). Largest 20:
+103 of 229 live files are not mentioned by any test (44%). Largest 20:
 
 | lines | file |
 |---|---|
@@ -207,16 +209,16 @@ All unplugged: 124 edited in the last 45 days, 23 in 46-180 days, 343 older, 94 
 | 605 | `scripts/ops/build_innovation_protocol.py` |
 | 605 | `scripts/ops/run_tri_lane_stress_test.py` |
 | 585 | `scripts/ops/run_multimodel_sigma.py` |
-| 579 | `quarantine/app/agents/betfair_execution_agent.py` |
 | 577 | `scripts/ops/router_shadow_audit.py` |
 | 540 | `src/velo/execution_bridge.py` |
-| 515 | `app/agents/odds_movement_predictor.py` |
 | 509 | `scripts/audit/sidecar_stack_operator_card.py` |
 | 503 | `archive/dead_scripts/ingest_spotlight_pdf.py` |
 | 498 | `src/intelligence/nds.py` |
 | 494 | `scripts/ops/run_execution_bridge_shadow.py` |
 | 491 | `quarantine/app/services/model_manager.py` |
-| 490 | `quarantine/app/agents/betfair_trading_agents.py` |
 | 476 | `scripts/ops/nightly_eod_learning_runner.py` |
 | 474 | `scripts/ops/build_racecard_merged_from_injection.py` |
 | 462 | `workers/form_detailed_parser.py` |
+| 456 | `scripts/ops/run_llm_intel_brief.py` |
+| 454 | `src/rpd/rpdc_rules.py` |
+| 452 | `workers/postdata_parser.py` |

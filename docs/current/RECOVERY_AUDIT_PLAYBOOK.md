@@ -13,11 +13,11 @@ Mission (operator, 2026-12-23): find what is real, working and valuable in VELO 
 6. Before any branch work: `git fetch`, compare `main` with `origin/main` both ways, and say so in the first report.
 
 ## 1. State at the start (2026-12-23, all re-runnable)
-- 1,577 tracked Python files. LIVE (reachable from the 6 production entry points) 248; DOC_REFERENCED_MANUAL 85; TEST_ONLY 199; ARCHIVE/DOCS/RESEARCH 200; TESTS 261; **UNPLUGGED 584 (111,240 lines)**.
-- Of the 584: 124 edited in the last 45 days, 23 in 46-180 days, 343 older, 94 untouched in 2026. Caution: bulk edits (e.g. one commit added logging in 270 places) inflate "recent".
-- 49% of the live set is reachable only through `subprocess`/path-literal launches that a plain code graph cannot see.
+- 1,577 tracked Python files. LIVE (reachable from the 6 production entry points) **229** (first count said 248: 19 were false, see lesson 12); DOC_REFERENCED_MANUAL 97; TEST_ONLY 201; ARCHIVE/DOCS/RESEARCH 201; TESTS 261; **UNPLUGGED 588 (111,724 lines)**.
+- Of the 588: 125 have ANY commit in the last 45 days, but that is mostly bulk-edit noise (one commit added logging in 270 places). Counting only focused commits (at most 20 files): 235 have at least one, **18 have three or more**, 353 have none this year.
+- 45% of the live set is reachable only through `subprocess`/path-literal launches that a plain code graph cannot see.
 - Production picks, graded on 2,727 races Sep-Dec 2026: ~25% winners, ~59% top-3, flat-stake ROI at SP about -6.6% (Sep -7.1, Oct +5.7, Nov -13.3, Dec -10.2). No proven betting edge at SP.
-- Safety net: 48% of live files have no test; the suite is red on pristine `main` (67 failing, 1 collection error); 98 branches hold work not on `origin/main`.
+- Safety net: 44% of live files (103 of 229) have no test mentioning them; the suite is red on pristine `main` (67 failing, 1 collection error); 98 branches hold work not on `origin/main`.
 - Railway: 2 services run stale branches (`velo-shadow-lab`, `ingestion-spine`); `velo-daily-ingestion` cannot start (its script is not on `main`); 6 services still hold unused Racing API credentials.
 
 ## 2. Tools, and the traps already found
@@ -30,9 +30,9 @@ Mission (operator, 2026-12-23): find what is real, working and valuable in VELO 
 
 ## 3. Phases (each ends with a DIARY entry and a decision list)
 **P0 Baseline (done 2026-12-23).** Index rebuilt, harness and ledger committed, production map read from Railway.
-**P1 Production truth.** For every Railway service: branch, start command, schedule, env-var names, last deploy, whether the code exists on `main`. Output: keep / repoint to `main` / retire. (Needs approval to change anything.)
+**P1 Production truth (done 2026-12-23; the table and the security findings are held in the git-ignored `.claude/private/` because this repo is PUBLIC: see DIARY E-26/E-27).** For every Railway service: branch, start command, schedule, env-var names, last deploy, whether the code exists on `main`. Output: keep / repoint to `main` / retire. (Needs approval to change anything.)
 **P2 Live path review (248 files).** Per file: tests that reach it, gates it enforces, flags that bypass a gate, Telegram/Supabase writes, Racing API reads. Fix or record each. Start from the entry points, not the folders.
-**P3 Gold hunt (584 unplugged + 199 test-only).** Order: the 58 "gold candidates" (not live, >=120 lines, >=3 commits in 2026, tests or runbook mention), then the 124 recently edited, then the rest by area. Per file give one verdict with its evidence:
+**P3 Gold hunt (584 unplugged + 199 test-only).** Order: the queue in `reports/recovery_audit/p3_queue_<date>.csv` (73 files: not live, >=120 lines, at least 2 FOCUSED commits; it replaces the earlier "58", which counted bulk commits and by construction excluded unplugged files), then the other unplugged files with any focused commit (235 in all), then the rest by area. Fill the `verdict`, `evidence`, `owner`, `next_action` columns in the CSV as you go. Per file give one verdict with its evidence:
 - **WIRE-IN**: valuable, working, not connected. Evidence: runs clean, tests pass or can be written, produces a documented output. Needs an owner entry point.
 - **MANUAL-TOOL**: valid operator tool. Action: add to the runbook.
 - **ARCHIVE**: superseded or experiment finished. Evidence: newer replacement named, or no output ever consumed.
@@ -56,6 +56,10 @@ Mission (operator, 2026-12-23): find what is real, working and valuable in VELO 
 7. Auto-generated "reachability" first overstated problems (comment text counted as launches). **Spot-check every alarming number against the source lines.**
 8. Tools existed but were never switched on (GitNexus unapproved; the reindex hook documented but absent). **A documented procedure must have a test that proves it runs.**
 9. A tool others must trust has to explain itself and prove itself. The audit script was refactored into documented functions only after a byte-for-byte comparison of old and new output (the ledgers were identical), and its tests were mutation-checked: one test passed for the wrong reason (the file name it used was too short for the rule to see) until a deliberate break exposed it. **Prove a refactor changes nothing; try to break your own tests.**
+10. Postgres row estimates lied: `pg_stat_user_tables.n_live_tup` said the `intelligence` schema was empty (it holds ~1.2M rows) and that 197 public tables were empty (124 hold data; 73 are truly empty). **Never decide "unused" from an estimate: `count(*)` each table, in batches (one big query times out).**
+11. A "which code writes this table" analysis that only recognised `.table("x").insert()` reported "no writer" for tables live code plainly writes, because much of the code writes through REST helpers. **Test every analysis against known positives before believing its negatives; here, mentions of the table name in string literals matched every known live table.**
+12. A safety blocklist made 13 dead files look live. `app/core/safety_guards.py` lists quarantined betting agents by path; the audit read the list as a launch, and everything those agents import (Betfair client, playbook orchestrators, `app/vetp`, `execution_risk`) became "live". Error messages naming a script did the same for 6 more. **A mention is not a use. When a result is surprising, trace the chain from a root (BFS with parents) and read the edge that carries it.** The fix counts a bare file name only in a launch-shaped string literal; 19 files were demoted and each was checked by hand.
+13. Security detail does not belong in a public repo. The first push of the P1 findings was blocked, correctly: the repository is public. Check visibility before writing findings down, keep exploitable detail in git-ignored files (`.claude/private/`), and put only a neutral pointer in the DIARY.
 
 ## 6. Resume protocol for any session
 1. Start Claude in the repo root (the GitNexus approval is per project). `/mcp` must list `gitnexus`.
@@ -69,6 +73,8 @@ Mission (operator, 2026-12-23): find what is real, working and valuable in VELO 
 **Run** (about 4 minutes; the graph queries dominate), from the repo root, with the index current and `gitnexus --version` equal to the pin in `.mcp.json`:
 `python3 scripts/audit/gitnexus_reachability_audit.py reports/gitnexus_audit_<date>.md reports/recovery_audit/file_ledger_<date>.csv`
 Optional `--since YYYY-MM-DD` changes the history window (default 2026-01-01; a non-default window renames the `commits_2026` column).
+
+**Read how a file is live** in the ledger's `live_via`: `graph` (an import or call), `launch/path-literal` (a path or `-m` module in a string), `name-match-only` (a bare file name in a launch-shaped string: the weakest evidence, verify by reading; 2 files today). Also read `focused_commits_2026` rather than `commits_2026`: a commit touching more than 20 files is a bulk edit and says nothing about the file.
 
 **Read the classes** (first match wins): LIVE (reached from a Railway root, by import/call or by a launch the graph cannot see), DOC_REFERENCED_MANUAL (not live, but an operator doc names it: a manual tool), LAPTOP_ONLY, TEST, ARCHIVE_DOCS_RESEARCH, TEST_ONLY, UNPLUGGED. **UNPLUGGED means no automatic caller, not worthless.** Only reading the file gives a verdict (phase P3).
 
