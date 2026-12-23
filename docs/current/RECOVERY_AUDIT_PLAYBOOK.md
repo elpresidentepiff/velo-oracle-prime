@@ -22,7 +22,7 @@ Mission (operator, 2026-12-23): find what is real, working and valuable in VELO 
 
 ## 2. Tools, and the traps already found
 - **Index:** `GITNEXUS_LBUG_BUFFER_POOL_SIZE=2147483648 npx -y gitnexus@1.6.11 analyze --force`. Pinned in `.mcp.json` and the reindex hook. Why: 1.6.12 pins engine 0.18.3 whose full-text/vector extensions the vendor no longer hosts (HTTP 404); the default 458 MiB buffer pool ran out during load and silently dropped ~85% of the Python files from the graph.
-- **Ledger:** `python3 scripts/audit/gitnexus_reachability_audit.py reports/gitnexus_audit_<date>.md reports/recovery_audit/file_ledger_<date>.csv` (run from the repo root, index current). Production roots are hard-coded at the top of the script: re-read them from Railway (`get-service-config`) each time.
+- **Ledger:** `python3 scripts/audit/gitnexus_reachability_audit.py reports/gitnexus_audit_<date>.md reports/recovery_audit/file_ledger_<date>.csv` (run from the repo root, index current). Production roots are hard-coded at the top of the script: re-read them from Railway (`get-service-config`) each time. How to run, read and change the script: section 7.
 - **Trap:** the Node CLI cuts stdout at 64 KB when piped. Redirect to a file; never parse a pipe.
 - **Trap:** never `git stash` here. The repo has 17 old stashes of the operator's, shared by every worktree; a no-op stash followed by `pop` applies one of theirs.
 - **Trap:** filenames inside comments, docstrings and error strings are not launches. The harness reads string literals via `ast` and ignores comments.
@@ -55,9 +55,29 @@ Mission (operator, 2026-12-23): find what is real, working and valuable in VELO 
 6. Tooling failed silently (piped output cut at 64 KB; a memory pool dropping data; a version mismatch returning empty). **Treat an empty result as "unknown", and prove the tool on a known case first.**
 7. Auto-generated "reachability" first overstated problems (comment text counted as launches). **Spot-check every alarming number against the source lines.**
 8. Tools existed but were never switched on (GitNexus unapproved; the reindex hook documented but absent). **A documented procedure must have a test that proves it runs.**
+9. A tool others must trust has to explain itself and prove itself. The audit script was refactored into documented functions only after a byte-for-byte comparison of old and new output (the ledgers were identical), and its tests were mutation-checked: one test passed for the wrong reason (the file name it used was too short for the rule to see) until a deliberate break exposed it. **Prove a refactor changes nothing; try to break your own tests.**
 
 ## 6. Resume protocol for any session
 1. Start Claude in the repo root (the GitNexus approval is per project). `/mcp` must list `gitnexus`.
 2. `git fetch`; compare with `origin/main`; read the top DIARY entry and this file.
 3. Refresh the index and ledger (section 2). Diff the ledger against the previous one.
 4. Work the next phase; record every verdict in `reports/recovery_audit/` and the DIARY.
+
+## 7. The audit script: how to run it, read it, and change it
+`scripts/audit/gitnexus_reachability_audit.py` answers one question: of every tracked Python file, which does production reach, and which does nothing reach. It is read-only (it writes only the report, the ledger and one temp file). Learn it in this order: the module docstring (method, classes, traps, limits), then `build_audit()` (the whole method in one function), then `reachable()` and `classify()` (the two rules that decide everything), then `launch_targets()` (what a code graph cannot see), then the tests in `tests/test_gitnexus_reachability_audit.py` (33 tests, no GitNexus needed; each pins a rule that was once wrong).
+
+**Run** (about 4 minutes; the graph queries dominate), from the repo root, with the index current and `gitnexus --version` equal to the pin in `.mcp.json`:
+`python3 scripts/audit/gitnexus_reachability_audit.py reports/gitnexus_audit_<date>.md reports/recovery_audit/file_ledger_<date>.csv`
+Optional `--since YYYY-MM-DD` changes the history window (default 2026-01-01; a non-default window renames the `commits_2026` column).
+
+**Read the classes** (first match wins): LIVE (reached from a Railway root, by import/call or by a launch the graph cannot see), DOC_REFERENCED_MANUAL (not live, but an operator doc names it: a manual tool), LAPTOP_ONLY, TEST, ARCHIVE_DOCS_RESEARCH, TEST_ONLY, UNPLUGGED. **UNPLUGGED means no automatic caller, not worthless.** Only reading the file gives a verdict (phase P3).
+
+**It stops on its own** when the index holds under 90% of the tracked `.py` files (`ABORT: the index holds N of M ...`) or the graph returns no edges. Both mean a bad index: rebuild it (section 2) and rerun, never trust the numbers. A printed `WARNING: gitnexus CLI is X but .mcp.json pins Y` means queries may silently return nothing.
+
+**Change it safely.**
+1. When Railway services change, edit `ROOTS`, `LAPTOP_ROOTS` and `DEPLOYED_OFF_MAIN` at the top (each is dated; re-read from Railway, never from memory).
+2. Before changing any rule, run the old and new script on the same checkout and `cmp` the two ledgers. A refactor must give identical files.
+3. Add a test for the new rule, then break the rule on purpose and confirm the test fails.
+4. The report is deterministic (ties are ordered by path), so two runs on one commit diff cleanly. Diff each new ledger against the last one in `reports/recovery_audit/`.
+
+**What it cannot see:** imports built from variables, commands chosen by an environment variable, cron lines that live only on a laptop or in Railway, and anything a person types by hand.

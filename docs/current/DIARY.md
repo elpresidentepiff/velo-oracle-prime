@@ -13,6 +13,17 @@ select * from world_status_register order by race_date desc; -- day x country co
 
 ## Entries
 
+### 2026-12-23 20:30 UTC — Claude (operator session) — Audit script made teachable: documented, tested, behaviour proven unchanged
+
+Branch / commit:  `fix/eod-learning-critical-chain-rebased` (PR #263, draft). Nothing merged, nothing deployed.
+Changed:          `scripts/audit/gitnexus_reachability_audit.py` rewritten as documented, importable functions (module docstring = method, classes, traps, limits); NEW `tests/test_gitnexus_reachability_audit.py` (33 tests, GitNexus faked); `docs/current/RECOVERY_AUDIT_PLAYBOOK.md` section 7 (run / read / change) and lesson 9.
+Evidence:
+  - Old and new script run back to back on the same checkout: the 1,577-row ledger is byte-identical (`cmp`), and identical to the committed `file_ledger_2026-12-23.csv`. Class counts unchanged (LIVE 248, UNPLUGGED 584, ...). The reports differ only in the header line and in an example list that used to depend on Python's random set order; ordering is now deterministic.
+  - Tests: 33 pass. Three deliberate breaks (test-vs-runbook precedence, the unique-file-name rule, walking into tests/) are each caught. A fourth break was first NOT caught: the test used a file name too short for the rule to match, so it passed for the wrong reason. Fixed; the break is now caught.
+  - New guards: aborts when the index holds under 90% of tracked `.py` files (the 2026-12-23 failure dropped ~85% silently) or returns no edges; warns when the `gitnexus` CLI version differs from the `.mcp.json` pin. Temp file is unique per call; git calls no longer go through a shell. The 8 ruff findings are gone.
+Open / broken:   unchanged from the 19:30 entry (P1-P8; operator decisions on Railway, merge order #261 -> #262 -> #263, E-19 rewrite, laptop EOD tasks).
+Next safe action: P1 and P3 in a fresh session in the repo root. Re-run the script then and diff the ledger against `file_ledger_2026-12-23.csv`.
+
 ### 2026-12-23 19:30 UTC — Claude (operator session) — Recovery and audit mission opened: GitNexus rebuilt and pinned, full-repo ledger, playbook
 
 Branch / commit:  `fix/eod-learning-critical-chain-rebased` (PR #263, draft, stacked on #262). Nothing merged, nothing deployed.
