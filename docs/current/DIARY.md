@@ -13,6 +13,14 @@ select * from world_status_register order by race_date desc; -- day x country co
 
 ## Entries
 
+### 2026-12-23 23:30 UTC — Claude (operator session) — Price-source and timing checks: the price signal does not hold
+
+Branch / commit:  `p4-price-checks`, from `fix/eod-learning-critical-chain-rebased` @ 7afc602b. Read-only Supabase queries; no writes, no deploy.
+Changed:          ONE_TRUTH.md (checks result under the paired-price paragraph); Q17 in the P4 queries file.
+Evidence:         see the Bible paragraph. Stored price has no source or time; scorecard captured price empty in December; FormFav post-verdict movement -3.8% over 1,145 picks.
+Open / broken:    pick-time price provenance not written (`_odds_source` is set only when FormFav prices are promoted, and verdicts run before FormFav quotes exist: median wait 200-330 minutes). `captured_odds_dec` not populating. Missing price stored as 10.0.
+Next safe action: write price, source, timestamp at verdict time (or take a FormFav/exchange quote at a fixed time before the off); define the closing price; then prospective measurement. Surface split only after that.
+
 ### 2026-12-23 22:15 UTC — Claude (operator session) — RESUME POINT: building the VELO truth file ("the Bible") inside ONE_TRUTH.md
 
 Branch / commit:  `fix/eod-learning-critical-chain-rebased` (PR #263, draft, head `ed9a358b` when written). Nothing merged, nothing deployed.

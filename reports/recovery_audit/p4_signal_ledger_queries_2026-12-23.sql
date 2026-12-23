@@ -259,3 +259,22 @@ select band, count(*) filter (where is_pick) picks,
   count(*) filter (where not is_pick) other_runners,
   round((100.0*(percentile_cont(0.5) within group (order by (cap/sp-1)::float8) filter (where not is_pick)))::numeric,1) other_median_pct
 from j group by band order by band;
+
+-- Q17. Same-source price movement: FormFav best_win, first quote at/after the verdict vs last quote before the off.
+-- Run in half-month windows (a two-month window times out). Exploratory: quote count not held constant.
+-- (2026-12-23: picks 202 / 444 / 499, mean ln(p0/p1) -3.83% / -3.44% / -4.10%; other runners -9.8% / -10.0% / -11.0%.)
+with v as materialized (select v.race_id, v.top_rank_horse_id pick, v.generated_at gen, ((r.date + r.time) at time zone 'Europe/London') off_at
+  from velo_verdicts v join races r on r.race_id=v.race_id where v.generated_at>='2026-11-01' and v.generated_at<'2026-11-16' and jsonb_typeof(v.full_analysis)='object'),
+k as materialized (select distinct provider_race_key key, off_time_utc off_at from formfav_factual_captures
+  where off_time_utc>='2026-11-01' and off_time_utc<'2026-11-17' and split_part(provider_race_key,':',2) in ('gb','uk','ie','ire')),
+h as materialized (select v.race_id, v.pick, v.gen, v.off_at, k.key, h.horse_id, regexp_replace(lower(regexp_replace(h.horse,'\([^)]*\)','','g')),'[^a-z0-9]','','g') nm
+  from v join k on k.off_at=v.off_at join racing_horse_runs h on h.race_id=v.race_id where v.gen<v.off_at),
+rk as materialized (select distinct race_id, key, gen, off_at from h),
+s as materialized (select rk.race_id, a.* from rk cross join lateral (
+  select horse_name, (array_agg(best_win::numeric order by captured_at) filter (where captured_at>=rk.gen))[1] p0,
+    min(captured_at) filter (where captured_at>=rk.gen) t0, (array_agg(best_win::numeric order by captured_at desc))[1] p1, max(captured_at) t1
+  from formfav_market_snapshots m where m.provider_race_key=rk.key and m.captured_at<rk.off_at and m.best_win>1 group by horse_name) a)
+select h.horse_id=h.pick is_pick, count(*) n, round((100*avg(ln(p0/p1)))::numeric,2) mean_log_x100,
+  round(100.0*avg((p0>p1)::int),1) beat_close_pct, round(100.0*avg((p0<p1)::int),1) lengthened_pct
+from h join s on s.race_id=h.race_id and regexp_replace(lower(regexp_replace(s.horse_name,'\([^)]*\)','','g')),'[^a-z0-9]','','g')=h.nm
+where s.t1>s.t0 group by 1 order by 1;
