@@ -298,6 +298,96 @@ def check_rp_session_health() -> dict:
     }
 
 
+
+def check_learning_eligibility_rate() -> dict:
+    """13. Learning eligibility rate for recent dates.
+
+    Detects the international-race-poisoning pattern: when intl races are
+    present in expected_race_ids, result_source_complete is forced False for
+    all events, making official_evaluation_eligible 0% for the entire date.
+    Fixed by _load_intl_race_ids() in build_canonical_model_scorecard.py
+    (commit 6a3812c1). This check surfaces any date where the rate collapses
+    to 0% so it isn't silently missed.
+    """
+    import os, urllib.request, urllib.error
+    try:
+        from dotenv import load_dotenv
+        load_dotenv(str(ROOT / ".env"))
+    except Exception:
+        pass
+    sb_url = os.environ.get("SUPABASE_URL")
+    sb_key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or os.environ.get("SUPABASE_KEY")
+    if not sb_url or not sb_key:
+        return {
+            "check": "13. Learning Eligibility Rate",
+            "value": "SUPABASE_NOT_CONFIGURED",
+            "status": WARN,
+            "detail": "Cannot check eligibility rate without Supabase credentials",
+        }
+    try:
+        import json as _json
+        from datetime import timedelta
+        today = date.today()
+        window_start = (today - timedelta(days=5)).isoformat()
+        query = (
+            f"/canonical_learning_events"
+            f"?select=run_date,official_evaluation_eligible"
+            f"&run_date=gte.{window_start}"
+            f"&run_date=lt.{today.isoformat()}"
+        )
+        req = urllib.request.Request(
+            sb_url + "/rest/v1" + query,
+            headers={
+                "apikey": sb_key,
+                "Authorization": f"Bearer {sb_key}",
+                "Range-Unit": "items",
+                "Range": "0-9999",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=15) as r:
+            rows = _json.loads(r.read().decode())
+        if not isinstance(rows, list) or not rows:
+            return {
+                "check": "13. Learning Eligibility Rate",
+                "value": "NO_EVENTS",
+                "status": INFO,
+                "detail": f"No canonical_learning_events in [{window_start}, {today.isoformat()})",
+            }
+        from collections import defaultdict
+        date_total: dict[str, int] = defaultdict(int)
+        date_eligible: dict[str, int] = defaultdict(int)
+        for row in rows:
+            d = row.get("run_date") or "UNKNOWN"
+            date_total[d] += 1
+            if row.get("official_evaluation_eligible"):
+                date_eligible[d] += 1
+        zero_dates = [d for d in sorted(date_total) if date_eligible[d] == 0]
+        if zero_dates:
+            return {
+                "check": "13. Learning Eligibility Rate",
+                "value": f"0% on: {', '.join(zero_dates)}",
+                "status": WARN,
+                "detail": (
+                    f"{len(zero_dates)} date(s) with 0%% official_evaluation_eligible — "
+                    "likely intl-race poisoning. Run backfill_dec_learning_events.py --execute."
+                ),
+            }
+        rates = {d: f"{100*date_eligible[d]//date_total[d]}%" for d in sorted(date_total)}
+        return {
+            "check": "13. Learning Eligibility Rate",
+            "value": str(rates),
+            "status": OK,
+            "detail": f"All recent dates have eligible events",
+        }
+    except Exception as exc:
+        return {
+            "check": "13. Learning Eligibility Rate",
+            "value": f"ERROR: {exc}",
+            "status": WARN,
+            "detail": "Eligibility rate check failed; investigate manually",
+        }
+
+
 def check_todays_raceday_ran() -> dict:
     """12. Did today's morning raceday pipeline actually fire?
 
@@ -358,6 +448,7 @@ def run_checks() -> list[dict]:
         check_no_go_rules(),
         check_rp_session_health(),
         check_todays_raceday_ran(),
+        check_learning_eligibility_rate(),
     ]
 
 

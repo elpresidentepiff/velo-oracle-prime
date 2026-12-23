@@ -29,6 +29,7 @@ PASSPORT_PATH = NEW_BUILD_ROOT / "passports" / "horse_passports_v1.jsonl"
 PASSPORT_FEATURE_PATH = NEW_BUILD_ROOT / "features" / "rp_profile_passport_features_latest.parquet"
 CHAMPION_REGISTRY_PATH = NEW_BUILD_ROOT / "models" / "champion" / "champion_registry.json"
 INTENT_FEATURE_PATH = NEW_BUILD_ROOT / "training" / "intent_features.parquet"
+LIVE_INTENT_DIR = NEW_BUILD_ROOT / "current_cards"
 
 RPR_POLICY = "RPR_ARCHIVE_ONLY_EXCLUDED_FROM_VELO"
 RPR_POLICY_KEYS = {"rpr_policy", "rp_rpr_velo_allowed", "rpr_feature_allowed"}
@@ -129,6 +130,108 @@ def _load_intent_keys() -> set[tuple[str, str]]:
             return set()
         df = df[["race_id", "horse"]]
     return {(str(row.race_id), norm(row.horse)) for row in df.itertuples(index=False)}
+
+
+def _load_live_intent_data() -> dict[tuple[str, str], dict]:
+    """Load current-card intent JSONL files from the last 3 days into a lookup dict.
+
+    Returns mapping (race_id, normalised_horse) → feature dict for each row
+    in any current_card_intent_features_YYYY_MM_DD.jsonl found recently.
+    Only files from the last 3 days (by filename date) are loaded.
+    """
+    from datetime import timedelta
+    result: dict[tuple[str, str], dict] = {}
+    if not LIVE_INTENT_DIR.exists():
+        return result
+    today = datetime.now(timezone.utc).date()
+    cutoff = (today - timedelta(days=3)).isoformat().replace("-", "_")
+    today_str = today.isoformat().replace("-", "_")
+    for path in sorted(LIVE_INTENT_DIR.glob("current_card_intent_features_*.jsonl")):
+        # Filename: current_card_intent_features_YYYY_MM_DD.jsonl
+        stem = path.stem  # e.g. current_card_intent_features_2026_12_18
+        date_part = stem[len("current_card_intent_features_"):]  # e.g. 2026_12_18
+        if not (cutoff <= date_part <= today_str):
+            continue
+        try:
+            for line in path.read_text(encoding="utf-8").splitlines():
+                line = line.strip()
+                if not line:
+                    continue
+                row = json.loads(line)
+                race_id = str(row.get("race_id") or "")
+                horse = norm(row.get("horse") or "")
+                if race_id and horse:
+                    result[(race_id, horse)] = row
+        except Exception:
+            continue
+    return result
+
+
+def _compute_intent_score(feats: dict) -> float | None:
+    """Composite intent signal from current-card intent features.
+
+    Returns None if fewer than 3 non-null features are present.
+    Formula mirrors the passport spine intent_score_v1 and extends it with
+    going/course/sp_shortening signals.
+    """
+    score = 0.0
+    nf = 0
+
+    def _f(key: str) -> float | None:
+        v = feats.get(key)
+        try:
+            return float(v) if v is not None else None
+        except (TypeError, ValueError):
+            return None
+
+    trip = _f("intent_trip_match")
+    if trip is not None:
+        score += trip * 2.0
+        nf += 1
+
+    going = _f("intent_going_match")
+    if going is not None:
+        score += going * 1.5
+        nf += 1
+
+    course = _f("intent_course_win_history")
+    if course is not None:
+        score += (1.0 if course > 0 else 0.0) * 1.0
+        nf += 1
+
+    class_drop = _f("intent_class_drop_vs_best")
+    if class_drop is not None:
+        score += (1.0 if class_drop > 0 else 0.0) * 1.5
+        nf += 1
+
+    sp_short = _f("intent_sp_shortening")
+    if sp_short is not None:
+        score += sp_short * 1.0
+        nf += 1
+
+    wins10 = _f("intent_wins_last10")
+    if wins10 is not None:
+        score += min(wins10, 3) * 0.3
+        nf += 1
+
+    top3_6 = _f("intent_top3_last6")
+    if top3_6 is not None:
+        score += min(top3_6, 4) * 0.2
+        nf += 1
+
+    break_run = _f("intent_run_after_break")
+    if break_run is not None and 1 <= break_run <= 2:
+        score -= 0.5
+        nf += 1
+
+    runs_since_win = _f("runs_since_win")
+    if runs_since_win is not None:
+        score -= min(runs_since_win, 10) * 0.05
+        nf += 1
+
+    if nf < 3:
+        return None
+    return round(score, 4)
 
 
 def _racecard_source(capture_date: str, path: Path) -> str:
@@ -364,6 +467,7 @@ def build_current_card_feed(*, execute: bool = False, racecard_path: Path | None
     passport_features = _load_passport_features()
     champion_passport_features = _load_champion_passport_features()
     intent_keys = _load_intent_keys()
+    live_intent = _load_live_intent_data()
     feature_check = _current_card_feature_check()
     feed_by_id: dict[str, dict[str, Any]] = {}
     race_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -409,7 +513,11 @@ def build_current_card_feed(*, execute: bool = False, racecard_path: Path | None
                 feature = passport_features.get(uid or "")
                 passport_found = passport is not None
                 champion_available = bool(feature) and all(col in feature for col in champion_passport_features)
-                intent_available = (race_id, norm(runner.get("horse"))) in intent_keys
+                _norm_horse = norm(runner.get("horse"))
+                _intent_key = (race_id, _norm_horse)
+                _live_feats = live_intent.get(_intent_key)
+                intent_available = _intent_key in intent_keys or _live_feats is not None
+                _intent_score = _compute_intent_score(_live_feats) if _live_feats else None
                 feed_row_id = stable_id(race_key, uid, runner.get("horse"))
                 # Task 3 — race-day output labels
                 _pp_career_runs = (live_pp or {}).get("pp_career_runs")
@@ -451,6 +559,7 @@ def build_current_card_feed(*, execute: bool = False, racecard_path: Path | None
                     "passport_found": passport_found,
                     "champion_features_available": champion_available,
                     "intent_features_available": intent_available,
+                    "intent_score": _intent_score,
                     "missing_reason": _missing_reason(
                         passport_found=passport_found,
                         champion_features_available=champion_available,

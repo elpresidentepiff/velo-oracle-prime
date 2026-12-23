@@ -549,9 +549,11 @@ def main() -> int:
         queue_path = ROOT / "data" / "racing_post_url_lists" / "passport_bank_next_batch_latest.txt"
 
         run(
-            "Step 21A: Build passport bank scrape queue",
+            "Step 21A: Build passport bank scrape queue (+ refresh today's racers)",
             [PY, "scripts/ops/build_rp_passport_bank_queue.py",
-             "--batch-limit", str(args.passport_batch_limit), "--execute"],
+             "--batch-limit", str(args.passport_batch_limit),
+             "--refresh-todays-runners", date,
+             "--execute"],
             critical=False, results=results,
         )
 
@@ -640,6 +642,15 @@ def main() -> int:
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps({"date": date, "generated_at": _utc_now(), "results": results}, indent=2), encoding="utf-8")
     print(f"  Report: {report_path}")
+
+    # ── Integrity check: alert via Telegram on any missing critical artefact ──
+    import subprocess as _sp
+    _ic = _sp.run(
+        [PY, "scripts/ops/velo_integrity_check.py", "--date", date, "--mode", "eod"],
+        capture_output=False,
+    )
+    if _ic.returncode != 0:
+        print("  [INTEGRITY FAIL] One or more EOD artefacts missing — Telegram alert sent.")
 
     return 0 if all(r["ok"] or not r["critical"] for r in results) else 1
 

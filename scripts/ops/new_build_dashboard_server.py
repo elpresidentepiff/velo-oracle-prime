@@ -1366,6 +1366,48 @@ async def old_velo_three_option_card():
     return FileResponse(str(card_path), media_type="application/json")
 
 
+def _latest_dated_report(stem_prefix: str, target_date: str) -> Path | None:
+    """Return the report file for target_date, or the most recent prior one."""
+    reports_dir = ROOT / "data" / "reports"
+    date_tag = target_date.replace("-", "_")
+    exact = reports_dir / f"{stem_prefix}_{date_tag}.json"
+    if exact.exists():
+        return exact
+    # Fall back to the most recent prior file
+    candidates = sorted(reports_dir.glob(f"{stem_prefix}_20*.json"), reverse=True)
+    for c in candidates:
+        if c.stem <= f"{stem_prefix}_{date_tag}":
+            return c
+    return None
+
+
+@app.get("/rpdc_tag_matched_control.json", include_in_schema=False)
+async def rpdc_tag_matched_control(date: str = Query(default=None)):
+    target = date or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    path = _latest_dated_report("rpdc_tag_matched_control", target)
+    if not path:
+        raise HTTPException(status_code=404, detail=f"RPDC tag matched control not found for {target}")
+    return FileResponse(str(path), media_type="application/json")
+
+
+@app.get("/rpdc_tag_matched_control_cumulative.json", include_in_schema=False)
+async def rpdc_tag_matched_control_cumulative(date: str = Query(default=None)):
+    target = date or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    path = _latest_dated_report("rpdc_tag_matched_control_cumulative", target)
+    if not path:
+        raise HTTPException(status_code=404, detail=f"RPDC tag cumulative not found for {target}")
+    return FileResponse(str(path), media_type="application/json")
+
+
+@app.get("/horse_journey_matched_control.json", include_in_schema=False)
+async def horse_journey_matched_control(date: str = Query(default=None)):
+    target = date or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    path = _latest_dated_report("horse_journey_matched_control", target)
+    if not path:
+        raise HTTPException(status_code=404, detail=f"Horse journey matched control not found for {target}")
+    return FileResponse(str(path), media_type="application/json")
+
+
 @app.get("/api/deep-race-agent")
 async def deep_race_agent(date: str = Query(default=None)):
     target = date or datetime.now(timezone.utc).strftime("%Y-%m-%d")

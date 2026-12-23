@@ -29,6 +29,11 @@ def validate_injection(path: Path) -> tuple[list[str], dict]:
     duplicate_ids = len(race_ids) - len(set(race_ids))
     null_off_times = [race.get("course", "?") for race in races if not race.get("off_time")]
     courses = sorted({race.get("course") for race in races if race.get("course")})
+    # Count only UK/IRE courses — international cards are captured for context but must not
+    # inflate the count or block legitimate single-venue UK/IRE days.
+    UK_IRE = {"GB", "IE", "IRE"}
+    uk_ire_races = [r for r in races if (r.get("country") or "").upper() in UK_IRE]
+    scoring_courses = sorted({r.get("course") for r in uk_ire_races if r.get("course")})
     active_runners = sum(
         1
         for race in races
@@ -42,8 +47,8 @@ def validate_injection(path: Path) -> tuple[list[str], dict]:
         failures.append(f"RACE_ID_DUPLICATE: {duplicate_ids} duplicate race(s)")
     if null_off_times:
         failures.append(f"OFF_TIME_NULL: {len(null_off_times)} race(s): {null_off_times[:5]}")
-    if len(courses) < 3:
-        failures.append(f"COURSE_COUNT_LOW: {len(courses)} course(s): {courses}")
+    if len(scoring_courses) < 1:
+        failures.append(f"COURSE_COUNT_LOW: 0 UK/IRE course(s) found — all {len(courses)} captured course(s) are international: {courses}")
     if active_runners < len(races) * 2:
         failures.append(
             f"RUNNER_COUNT_LOW: {active_runners} active runners across {len(races)} races"
@@ -54,6 +59,8 @@ def validate_injection(path: Path) -> tuple[list[str], dict]:
         "races": len(races),
         "unique_race_ids": len(set(race_ids)),
         "courses": len(courses),
+        "scoring_courses": len(scoring_courses),
+        "scoring_courses_list": scoring_courses,
         "active_runners": active_runners,
     }
     return failures, summary

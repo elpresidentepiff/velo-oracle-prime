@@ -540,6 +540,16 @@ def main() -> int:
         [PY, "scripts/ops/build_rpdc_daily.py", "--date", date],
         critical=False, results=results,
     )
+    run(
+        "Step 8.5b: RPDC tag matched-control scorecard",
+        [PY, "scripts/ops/build_rpdc_tag_cumulative_scorecard.py", "--date", date],
+        critical=False, results=results,
+    )
+    run(
+        "Step 8.5c: Horse journey matched-control scorecard",
+        [PY, "scripts/ops/build_horse_journey_cumulative_scorecard.py", "--date", date],
+        critical=False, results=results,
+    )
 
     # ── Auto-ingest RP ratings-sheet PDFs from the inbox (2026-07-30) ─────
     # The 07:00 run self-blocked at the readiness gate every single automated
@@ -878,6 +888,15 @@ def main() -> int:
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps({"date": date, "generated_at": _utc_now(), "results": results}, indent=2), encoding="utf-8")
     print(f"  Report: {report_path}")
+
+    # ── Integrity check: alert via Telegram on any missing critical artefact ──
+    import subprocess as _sp
+    _ic = _sp.run(
+        [PY, "scripts/ops/velo_integrity_check.py", "--date", date, "--mode", "morning"],
+        capture_output=False,
+    )
+    if _ic.returncode != 0:
+        print("  [INTEGRITY FAIL] One or more morning artefacts missing — Telegram alert sent.")
 
     return 0 if all(r["ok"] or not r["critical"] for r in results) else 1
 

@@ -123,6 +123,37 @@ def _sb_get(path: str, page_size: int = 1000) -> list[dict]:
         offset += page_size
 
 
+def _sb_delete_by_date(date: str) -> tuple[int, str | None]:
+    """Delete all canonical_learning_events rows for a run_date. Returns (deleted_count, error)."""
+    try:
+        from dotenv import load_dotenv
+        load_dotenv(str(ROOT / ".env"))
+    except Exception:
+        import logging as _lg; _lg.getLogger(__name__).debug('Swallowed exception in scripts/ops/build_canonical_learning_events.py')
+        pass
+    url = os.environ.get("SUPABASE_URL")
+    key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or os.environ.get("SUPABASE_KEY")
+    if not url or not key:
+        return 0, "SUPABASE_URL/KEY not configured"
+    req = urllib.request.Request(
+        url + f"/rest/v1/canonical_learning_events?run_date=eq.{date}",
+        method="DELETE",
+        headers={
+            "apikey": key,
+            "Authorization": f"Bearer {key}",
+            "Prefer": "return=representation",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=60) as response:
+            deleted = json.load(response)
+        return len(deleted) if isinstance(deleted, list) else 0, None
+    except urllib.error.HTTPError as e:
+        return 0, f"HTTP {e.code}: {e.read().decode()[:500]}"
+    except Exception as e:
+        return 0, str(e)
+
+
 def _sb_insert_new(rows: list[dict]) -> tuple[int, str | None]:
     try:
         from dotenv import load_dotenv
@@ -405,10 +436,14 @@ def main() -> None:
     parser.add_argument("--date", required=True)
     parser.add_argument("--dry-run", action="store_true", default=True)
     parser.add_argument("--execute", action="store_true")
+    parser.add_argument("--delete-and-rebuild", action="store_true",
+                        help="Delete existing canonical_learning_events rows for the date before inserting. "
+                             "Requires --execute. Use for backfill after scorecard data was corrected.")
     args = parser.parse_args()
     execute = args.execute
     if args.date in HELD_EOD_DATES:
         raise SystemExit(f"EOD_REPLAY_HELD:{args.date}")
+    delete_and_rebuild = args.delete_and_rebuild
 
     events, audit = build_events(args.date)
     tag = args.date.replace("-", "_")
@@ -438,6 +473,12 @@ def main() -> None:
                 f"BLOCKED: {sum(unmapped.values())} rows would write as UNCLASSIFIED. "
                 f"Add to EVENT_TYPE_MAP first: {sorted(str(k) for k in unmapped)}"
             )
+        if delete_and_rebuild:
+            deleted_count, delete_error = _sb_delete_by_date(args.date)
+            if delete_error:
+                raise SystemExit(f"DELETE FAILED: {delete_error}")
+            print(f"DELETED {deleted_count} existing canonical_learning_events rows for {args.date}")
+            audit["delete_and_rebuild_deleted"] = deleted_count
         written, error, collapsed, replayed = _persist_events(events)
         audit["duplicate_conflict_keys_collapsed"] = collapsed
         audit["rows_written"] = written
