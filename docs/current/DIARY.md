@@ -13,6 +13,14 @@ select * from world_status_register order by race_date desc; -- day x country co
 
 ## Entries
 
+### 2026-12-24 21:52 UTC — Claude (operator session) — Public domain removed from `ingestion-spine` (operator approved)
+
+Changed:          Railway: removed `ingestion-spine-production.up.railway.app`. Service, settings, variables and deployment kept.
+Evidence:         only caller in code is `.github/workflows/smoke-prod.yml` (disabled manually; last run 2026-06-10); 2 HTTP requests in 30 days (12-18, /health and /healthz); no database cron job; last pipeline_runs row 2026-03-27. After removal /health and /healthz return 404.
+Open / broken:    if smoke-prod is re-enabled its spine job fails. Failed outside callers cannot be seen once the host is unrouted.
+Restore:          generate a new service domain on the service.
+Next safe action: on 2026-12-26 look for errors in other services that name the spine.
+
 ### 2026-12-24 21:50 UTC — Claude (operator session) — T-30 price capture DEPLOYED (operator approved)
 
 Branch / commit:  PR #263 branch. No code change.
