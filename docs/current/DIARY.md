@@ -13,6 +13,15 @@ select * from world_status_register order by race_date desc; -- day x country co
 
 ## Entries
 
+### 2026-12-24 21:50 UTC — Claude (operator session) — T-30 price capture DEPLOYED (operator approved)
+
+Branch / commit:  PR #263 branch. No code change.
+Changed:          Supabase: migration create_pick_price_captures applied (RLS on, no anon read). Railway: NEW cron service `velo-t30-capture` from `fix/eod-learning-critical-chain-rebased`, `*/5 9-22 * * *`, Supabase values as reference variables to velo-results-sigma.
+Evidence:         build SUCCESS; one manual run logged "0 rows written" (no racing 12-24). The insert path and CLOSE rows are NOT yet exercised live.
+Seen:             07:00 rp-capture and 21:00 results-sigma CRASHED on 12-24 (no racing). PR #261 fixes the 07:00 one only; the 21:00 one still fails on a no-racing day, left as is (an evening index probe cannot prove "no racing"). #261 -> #262 -> #263 merge cleanly in a local trial; none merged.
+Open / broken:    this service deploys from the PR branch: repoint it to `main` after #263 merges, before the branch is deleted. Every push to the branch redeploys it.
+Next safe action: on 2026-12-26 check the 07:00 run, then `pick_price_captures` rows against the races run.
+
 ### 2026-12-24 00:15 UTC — Claude (operator session) — T-30 price capture job built, NOT deployed
 
 Branch / commit:  PR #263 branch.
