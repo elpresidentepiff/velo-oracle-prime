@@ -13,6 +13,13 @@ select * from world_status_register order by race_date desc; -- day x country co
 
 ## Entries
 
+### 2026-12-24 23:30 UTC — Claude (operator session) — Market-add test: FAIL (form model adds nothing to the price)
+
+Changed:          NEW scripts/audit/market_add_test/ (code, pre-registered rules, result); one paragraph in ONE_TRUTH.md. Read-only Supabase export; free Betfair SP files. No database or deploy change.
+Evidence:         18,720 unseen races; see the ONE_TRUTH paragraph and RESULT_2026-12-24.txt. 99.6% of runners matched to BSP; winner flags agree 99.99%.
+Open / broken:    result covers one linear feature set only. Each-way/place terms not yet tested. Operator decision: stop building win pickers for profit.
+Next safe action: test each-way value at SP by race shape; have a second reviewer attack the test code.
+
 ### 2026-12-24 21:52 UTC — Claude (operator session) — Public domain removed from `ingestion-spine` (operator approved)
 
 Changed:          Railway: removed `ingestion-spine-production.up.railway.app`. Service, settings, variables and deployment kept.
