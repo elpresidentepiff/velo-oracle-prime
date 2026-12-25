@@ -1,0 +1,36 @@
+  b = pd.concat(frames)
+  fit 2021-22: top pick wins 38.3%
+  unseen 2023+: top pick wins 29.9%
+  most used inputs: ['field', 'rel_rpr_n_last', 'rel_npos_mean3', 'rel_rpr_n_best3', 'rel_trainer_rate', 'npos_last', 'rel_jockey_rate', 'rpr_minus_or']
+
+PRIMARY: market = Betfair SP
+  fit converged=True races=12517 params=1
+  market weights on ['lm']: [1.002]
+  fit converged=True races=12517 params=2
+  form+market weights on ['lm', 'lf']: [0.99 0.02]
+
+=== Betfair SP: test races 18720 (2024-01-01 to 2025-07-04) ===
+  log-likelihood per race, market: -1.75169
+  log-likelihood per race, form+market: -1.75154
+  form+market minus market: 0.00015  95% CI 0.00002 to 0.00027
+  bets market edge>0.00 com=5%: n=1351 avg odds=18.5 ROI=-5.58% CI -17.17% to +7.99%
+  bets market edge>0.05 com=5%: n=56 avg odds=37.1 ROI=-10.20% CI -33.70% to +18.70%
+  bets market edge>0.10 com=5%: only 12 bets
+  bets market edge>0.20 com=5%: only 9 bets
+  bets form+market edge>0.00 com=5%: n=2006 avg odds=33.7 ROI=-3.61% CI -22.07% to +21.52%
+  bets form+market edge>0.05 com=5%: n=61 avg odds=37.1 ROI=-24.45% CI -49.18% to -0.84%  <-- PRIMARY
+  bets form+market edge>0.10 com=5%: only 13 bets
+  bets form+market edge>0.20 com=5%: only 9 bets
+  bets market edge>0.00 com=2%: n=17298 avg odds=35.0 ROI=+0.14% CI -4.66% to +5.86%
+  bets market edge>0.05 com=2%: n=196 avg odds=34.1 ROI=+10.76% CI -36.53% to +78.56%
+  bets market edge>0.10 com=2%: n=39 avg odds=44.7 ROI=-11.95% CI -48.02% to +28.53%
+  bets market edge>0.20 com=2%: only 11 bets
+  bets form+market edge>0.00 com=2%: n=23529 avg odds=46.8 ROI=-2.96% CI -8.23% to +2.56%
+  bets form+market edge>0.05 com=2%: n=256 avg odds=52.7 ROI=+3.07% CI -43.32% to +62.12%
+  bets form+market edge>0.10 com=2%: n=38 avg odds=47.7 ROI=-9.63% CI -49.01% to +31.94%
+  bets form+market edge>0.20 com=2%: only 11 bets
+
+SECONDARY: LightGBM starting from industry SP, fit 2021-2023
+  fit converged=True races=38184 params=1
+  test races 18855
+  price+form minus price alone: -0.00123  95% CI -0.00308 to 0.00064

@@ -145,6 +145,8 @@ Sections below are dated history. **KEEP** (still the best reference): Law, What
 
 **Each-way test, 2026-12-25: FAIL.** No form model; standard place terms at industry SP, GB+IRE. Every runner with positive expected value on unseen 2024 to 2025-07-05: 1,740 bets, ROI -7.9% (95% CI -21.7% to +9.8%); the same rule on 2021-23, where it was fitted, lost 17.4%. Higher thresholds turn positive only on the test years, on long odds with very wide ranges. Extra-place offers and best-odds terms were not tested. Code: `scripts/audit/each_way_test/`.
 
+**Non-linear market-add test, 2026-12-25: FAIL.** LightGBM in place of the linear form model, same splits and pass mark. Against Betfair SP the log-likelihood gain was 0.00015 per race (95% CI 0.00002 to 0.00027), detectable but tiny; the primary bets (n=61) returned -24.5% (CI -49% to -0.8%). Against industry SP there was no gain. The test years had already been looked at. Code: `scripts/audit/nonlinear_test/`.
+
 ## Law (operator-decided, permanent unless stated otherwise)
 1. VÉLØ is a behavioural prediction engine for racing. Live weights are **frozen**.
 2. **Racing API is not live.** It may exist only as archived legacy, deleted dependency, sidecar reference, documented history, or non-live experimental adapter. Any live-path import of Racing API is a BLOCKER. No document may claim Racing API is connected.

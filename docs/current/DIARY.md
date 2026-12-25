@@ -917,3 +917,8 @@ Next safe action: push `ops/recovery`, merge to `main` (Railway builds from `mai
 - Claimed same-day leak in test 1 lagged features: 0 of 1,047,579 rows share horse and date, so no run can see a same-day run.
 - Claimed wrong four-place denominator in test 2: the fourth draw excludes the three horses already placed, which is correct. `place_probs` matches brute force at 16 and 20 runners (max error below 1e-14).
 - Check script run from the scratch copy; results of both tests unchanged. Only the opening of the review has been received so far.
+
+## 2026-12-25 — Non-linear market-add test: FAIL
+
+- Pre-registered in `scripts/audit/nonlinear_test/PREREG_NONLINEAR.md` before running; output in `RESULT_NONLINEAR.txt`.
+- Likelihood condition met by 0.00015 per race; betting condition failed (n=61, -24.45%). Overall FAIL. No writes to Supabase or Railway.
