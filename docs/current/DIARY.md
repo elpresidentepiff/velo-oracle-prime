@@ -911,3 +911,9 @@ Next safe action: push `ops/recovery`, merge to `main` (Railway builds from `mai
 - FormFav worker is running. No GB/IRE rows for 12-26 yet, as expected: it stores a race only inside 24 h of the off. `formfav_readiness.py --date 2026-12-26` therefore says NOT READY today. Re-run after about 13:00 UTC on 12-25.
 - Check on 12-26: 07:00 `velo-rp-capture` result (about 07:30), then `pick_price_captures` after the first races.
 - No GitNexus check for docs-only appends to this file and the review pack.
+
+## 2026-12-25 — Kimi review, first part: both claimed bugs rejected
+
+- Claimed same-day leak in test 1 lagged features: 0 of 1,047,579 rows share horse and date, so no run can see a same-day run.
+- Claimed wrong four-place denominator in test 2: the fourth draw excludes the three horses already placed, which is correct. `place_probs` matches brute force at 16 and 20 runners (max error below 1e-14).
+- Check script run from the scratch copy; results of both tests unchanged. Only the opening of the review has been received so far.
