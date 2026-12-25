@@ -765,6 +765,19 @@ def main() -> int:
     if not ensure_durable_runner_snapshot(date, results):
         return 1
 
+    # Same ephemeral-container problem for the run-observability packet: when
+    # Railway scores the day, the packet exists only in velo_report_artifacts.
+    # Mission Control reads source truth from the LOCAL packet and otherwise
+    # reports UNKNOWN, which makes the council return EVIDENCE_INCOMPLETE and
+    # blocks the nightly learning handoff (every night 2026-12-19..22).
+    # Read-only hydration; non-critical because the EOD run retries it.
+    run(
+        "Step 9 run-observability packet: hydrate from Supabase",
+        [PY, "scripts/ops/sync_observability_from_supabase.py", "--date", date],
+        critical=False,
+        results=results,
+    )
+
     # Evidence-only factual lanes.  This reads immutable packets after the
     # canonical run and writes a date-scoped readiness report; it never scores
     # a FormFav provider prediction or changes Prime.  The report is persisted
@@ -860,6 +873,17 @@ def main() -> int:
     # DEEPSEEK_API_KEY is not set in .env; non-critical either way.
     run("LLM Morning Suggestions Brief",
         [PY, "scripts/ops/run_llm_intel_brief.py", "--date", date, "--mode", "suggestions"],
+        critical=False, results=results)
+
+    # ── Dashboard daily predictions staging (2026-12-23) ──────────────────
+    # publish_daily_predictions_to_dashboard.py was never called by an
+    # orchestrator: dashboard_daily_predictions_{date}.json only existed on days
+    # someone ran it by hand (last manual run 2026-12-21 11:28 for the 19th and
+    # 20th), while velo_integrity_check requires it every morning. Reads
+    # Supabase verdicts + the local verdict file and writes one local JSON; no
+    # Supabase write, no scoring change. Must run before the artifact persist.
+    run("Dashboard daily predictions staging (local JSON)",
+        [PY, "scripts/ops/publish_daily_predictions_to_dashboard.py", "--date", date],
         critical=False, results=results)
 
     # ── Persist the dashboard's report files to Supabase (2026-09-13) ─────

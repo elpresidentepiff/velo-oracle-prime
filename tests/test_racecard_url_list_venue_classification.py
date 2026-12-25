@@ -189,3 +189,12 @@ def test_july06_standard_cache_has_405_active_runners():
     assert len(races) == 36
     total_runners = sum(len(r.get("runners", [])) for r in races)
     assert total_runners == 405
+
+
+@pytest.mark.parametrize("slug", ["sedgefield", "kelso"])
+def test_sedgefield_and_kelso_are_classified_uk_ire(slug):
+    """2026-12-22: sedgefield was missing, so all 7 races that day (6 on 2026-12-01) went to
+    the international list; the canonical scorecard then stamped them
+    INTERNATIONAL_RACE_NO_UK_IRE_RESULTS/UNSETTLED and hid 3 MAIN_VELO_PRIME wins.
+    """
+    assert slug in UK_IRE_VENUES
