@@ -904,3 +904,10 @@ Next safe action: push `ops/recovery`, merge to `main` (Railway builds from `mai
 - Read-only export of `raceform` id and race_name (to mark handicaps). No writes to Supabase or Railway.
 - Kimi has no repo access: a self-contained review pack (code and results, no data, no keys) is on the operator's desktop as `KIMI_PACK_2026-12-25.md`.
 - Neither test has had an independent review yet.
+
+## 2026-12-25 — Boxing Day readiness check (read-only)
+
+- T-30 job: deployed (SUCCESS), table columns and constraints match the rows it builds; 4 unit tests pass; report-only replay of 2026-12-22 gave OK rows. `pick_price_captures` still has 0 rows: live insert and CLOSE rows are unproven until 12-26.
+- FormFav worker is running. No GB/IRE rows for 12-26 yet, as expected: it stores a race only inside 24 h of the off. `formfav_readiness.py --date 2026-12-26` therefore says NOT READY today. Re-run after about 13:00 UTC on 12-25.
+- Check on 12-26: 07:00 `velo-rp-capture` result (about 07:30), then `pick_price_captures` after the first races.
+- No GitNexus check for docs-only appends to this file and the review pack.
