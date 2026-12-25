@@ -922,3 +922,9 @@ Next safe action: push `ops/recovery`, merge to `main` (Railway builds from `mai
 
 - Pre-registered in `scripts/audit/nonlinear_test/PREREG_NONLINEAR.md` before running; output in `RESULT_NONLINEAR.txt`.
 - Likelihood condition met by 0.00015 per race; betting condition failed (n=61, -24.45%). Overall FAIL. No writes to Supabase or Railway.
+
+## 2026-12-25 — Boxing Day card read (private)
+
+- Captured 77 UK/IRE racecards for 12-26 (722 runners). RP form-history requests refused (403, 722/722); not retried. History from `racing_horse_runs` (598/722).
+- Passports rebuilt locally from stored data (no new runs); not sent to Supabase.
+- Race-by-race notes kept off the repo (RP copyright). Opinions only; no verdicts or other database writes.
