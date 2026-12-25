@@ -928,3 +928,9 @@ Next safe action: push `ops/recovery`, merge to `main` (Railway builds from `mai
 - Captured 77 UK/IRE racecards for 12-26 (722 runners). RP form-history requests refused (403, 722/722); not retried. History from `racing_horse_runs` (598/722).
 - Passports rebuilt locally from stored data (no new runs); not sent to Supabase.
 - Race-by-race notes kept off the repo (RP copyright). Opinions only; no verdicts or other database writes.
+
+## 2026-12-25 — Cron check (no UK/IRE racing today)
+
+- 07:00 `velo-rp-capture` 12-25: crashed at the FormFav readiness gate (0 GB/IRE races). Expected on a blank day; the fix is PR #261, open and unmerged.
+- 21:00 `velo-results-sigma` 12-24: crashed with "No Supabase races found". Same cause; #261 does not cover this job.
+- 12-26 depends on FormFav rows for the 26th (worker heartbeat seen 07:51 UTC). Check after 12:00 UTC today.
