@@ -897,3 +897,10 @@ Next safe action: push `ops/recovery`, merge to `main` (Railway builds from `mai
   - Dashboard not wired yet — intentional, the data must land first.
   - No scoring change: the question is whether a flagged pattern predicts anything. Measure after about 500 flagged picks against Sigma outcomes.
 
+
+## 2026-12-25 — Each-way test: FAIL; review pack for Kimi
+
+- Pre-registered in `scripts/audit/each_way_test/PREREG_EACH_WAY.md`; result in `RESULT_EACH_WAY.txt`. Primary: n=1,740, ROI -7.86%, CI -21.67% to +9.83%. Place-probability maths checked against brute force.
+- Read-only export of `raceform` id and race_name (to mark handicaps). No writes to Supabase or Railway.
+- Kimi has no repo access: a self-contained review pack (code and results, no data, no keys) is on the operator's desktop as `KIMI_PACK_2026-12-25.md`.
+- Neither test has had an independent review yet.

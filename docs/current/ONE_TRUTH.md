@@ -143,6 +143,8 @@ Sections below are dated history. **KEEP** (still the best reference): Law, What
 
 **Does a form model add anything to the market price? (2026-12-24, `scripts/audit/market_add_test/`, rules written before the result) `[measured]`: NO.** 54 form features from `raceform` (prior runs only), conditional logit fit 2021-22, combined with the market on 2023, tested on 18,720 GB/IRE races 2024-01 to 2025-07. Against Betfair SP the form weight was -0.001 and log-likelihood per race did not change (95% CI -0.00001 to 0.00000); value bets at BSP, 5% commission: 56 bets, -10.2% (CI -33% to +19%). Same with industry SP. Form alone picked 28.4% winners against the favourite's 34.2%. Exploratory: form also added nothing to Betfair's morning average price. Limits: one linear feature set; no sectional, GPS or video data.
 
+**Each-way test, 2026-12-25: FAIL.** No form model; standard place terms at industry SP, GB+IRE. Every runner with positive expected value on unseen 2024 to 2025-07-05: 1,740 bets, ROI -7.9% (95% CI -21.7% to +9.8%); the same rule on 2021-23, where it was fitted, lost 17.4%. Higher thresholds turn positive only on the test years, on long odds with very wide ranges. Extra-place offers and best-odds terms were not tested. Code: `scripts/audit/each_way_test/`.
+
 ## Law (operator-decided, permanent unless stated otherwise)
 1. VÉLØ is a behavioural prediction engine for racing. Live weights are **frozen**.
 2. **Racing API is not live.** It may exist only as archived legacy, deleted dependency, sidecar reference, documented history, or non-live experimental adapter. Any live-path import of Racing API is a BLOCKER. No document may claim Racing API is connected.
