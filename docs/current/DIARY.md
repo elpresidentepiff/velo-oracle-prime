@@ -941,3 +941,12 @@ Next safe action: push `ops/recovery`, merge to `main` (Railway builds from `mai
 - 12-26 EOD: 25/26 steps; only Step 16c (LLM report) failed, which marks the cron crashed. 70 races reconciled.
 - `pick_price_captures` proven live: 12-26 62 T30 + 62 CLOSE OK (1 NO_QUOTE each); 12-27 17 T30 + 13 CLOSE by 13:45 UTC.
 - Not pushed during racing: a push redeploys `velo-t30-capture`.
+
+## 2026-12-27 — Canonical learning re-run for 12-26 and 12-27
+
+- Operator asked to run sigma learning. Cloud had already run sigma and nightly learning for both days.
+- Gap: `canonical_learning_events` was empty for both. Every scorecard row was `RESULT_SOURCE_INCOMPLETE`. Cloud runs `main` (c2818476), which lacks the international-race exclusion on PR #263, and the evening container never receives the morning `_intl` URL list.
+- Re-ran from the laptop with branch code (8551aef3): results capture, scorecard build and persist, learning events. Eval gate unchanged. No Telegram, no weight or state changes.
+- Written: 12-26 3,043 events, 12-27 1,930 events; promotion-eligible 0.
+- Still open: will recur on any night with an international race until the exclusion is deployed AND the list reaches the evening container.
+
