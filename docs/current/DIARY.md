@@ -934,3 +934,10 @@ Next safe action: push `ops/recovery`, merge to `main` (Railway builds from `mai
 - 07:00 `velo-rp-capture` 12-25: crashed at the FormFav readiness gate (0 GB/IRE races). Expected on a blank day; the fix is PR #261, open and unmerged.
 - 21:00 `velo-results-sigma` 12-24: crashed with "No Supabase races found". Same cause; #261 does not cover this job.
 - 12-26 depends on FormFav rows for the 26th (worker heartbeat seen 07:51 UTC). Check after 12:00 UTC today.
+
+## 2026-12-27 — Run check
+
+- Cloud scoring PASS: 12-26 73 races/682 runners; 12-27 41 races/479 runners. Not re-run locally.
+- 12-26 EOD: 25/26 steps; only Step 16c (LLM report) failed, which marks the cron crashed. 70 races reconciled.
+- `pick_price_captures` proven live: 12-26 62 T30 + 62 CLOSE OK (1 NO_QUOTE each); 12-27 17 T30 + 13 CLOSE by 13:45 UTC.
+- Not pushed during racing: a push redeploys `velo-t30-capture`.
