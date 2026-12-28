@@ -15,7 +15,8 @@ select * from world_status_register order by race_date desc; -- day x country co
 
 ### 2026-12-28 07:30 UTC — Claude (chat session) — RP Spotlight facts not persisted from cloud; RP horse form refused with 403
 
-Branch / commit:  fix/spotlight-persist-and-rp-refusal (PR open; NOT merged, NOT deployed)
+Branch / commit:  main @ c8020bc8 (PR #264, merged and deployed 2026-12-28 11:31 UTC on operator approval)
+  - DB: 1,671 rows inserted into `rp_arrival_snapshot_facts` for 12-26 / 12-27 / 12-28 on operator approval, `source_capture_provenance = RESTORED_FROM_VELO_VERDICTS_FETCH_TIME`. `has_diomed_text = false` on those rows means NOT RESTORED, not absent
 Changed:
   - `scripts/ops/build_arrival_snapshot_packets.py` — uses the shared Supabase key resolver; exits 1 when packets are not persisted
   - `scripts/ops/capture_rp_horse_form_api.py` — stops after 10 consecutive 401/403/429 (`FAIL_SOURCE_REFUSED`) and logs what the refusal looked like
@@ -27,10 +28,10 @@ Evidence:
   - 12 tests pass in the two files above
 Open / broken:
   - Horse form is still refused by Racing Post. The change stops the hammering and records evidence; it does not restore the data. Needs an access decision from the operator, not a workaround
-  - **Corrected 2026-12-28 09:20 UTC (operator pointed to the pre-race stamps; an earlier version of this line wrongly said the data was lost).** Spotlight facts for 12-26, 12-27 and 12-28 are missing from `rp_arrival_snapshot_facts` but recoverable from the runner comment packets inside `velo_verdicts`: 1,671 runners (682 / 479 / 510), every one with `captured_at` before the off, `raw_text_sha256` and `factual_spans`. Cross-check on 12-21 and 12-22, where both exist: 419 of 419 runners match on race and horse, 418 of 419 on text hash, 419 on off time. Not in those packets: Diomed facts, source URL and HTML hash; `captured_at` there is the scoring fetch time, not the RP parse time. Backfill NOT run: the table is append-only
+  - **Corrected 2026-12-28 09:20 UTC (operator pointed to the pre-race stamps; an earlier version of this line wrongly said the data was lost).** Spotlight facts for 12-26, 12-27 and 12-28 are missing from `rp_arrival_snapshot_facts` but recoverable from the runner comment packets inside `velo_verdicts`: 1,671 runners (682 / 479 / 510), every one with `captured_at` before the off, `raw_text_sha256` and `factual_spans`. Cross-check on 12-21 and 12-22, where both exist: 419 of 419 runners match on race and horse, 418 of 419 on text hash, 419 on off time. Not in those packets: Diomed facts, source URL and HTML hash; `captured_at` there is the scoring fetch time, not the RP parse time. Backfill RUN 2026-12-28 11:31 UTC: 682 / 479 / 510 rows, all matching source on text hash, capture time and name; table total 6,454 -> 8,125
   - `test_a_stalled_non_critical_step_is_recorded_and_the_day_continues` fails: its expected dict has no `lane_status` (file not touched here)
   - GitNexus 1.6.12 `analyze` crashed in the sandbox, so impact and detect_changes were NOT run. Callers traced by grep: both scripts are run only as subprocesses by `run_full_raceday.py` / `run_full_raceday_eod.py`
-Next safe action: merge after the morning run finishes, then check `rp_arrival_snapshot_facts` for the next race date and read `refusal_evidence` in the capture log
+Next safe action: after the 12-29 07:00 run, check `rp_arrival_snapshot_facts` has rows labelled `RP_PARSED_AT` and read `refusal_evidence` in the capture log
 
 ### 2026-12-13 03:45 UTC — Claude (operator session) — 5-8 SP band deep-dive + FormFav odds wire-in
 
