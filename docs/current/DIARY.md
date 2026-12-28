@@ -27,7 +27,7 @@ Evidence:
   - 12 tests pass in the two files above
 Open / broken:
   - Horse form is still refused by Racing Post. The change stops the hammering and records evidence; it does not restore the data. Needs an access decision from the operator, not a workaround
-  - Spotlight facts for race dates 12-26 and 12-27 are lost: no archived copy with the pre-off source timestamp. Not backfilled. 12-28 ran the old code too
+  - **Corrected 2026-12-28 09:20 UTC (operator pointed to the pre-race stamps; an earlier version of this line wrongly said the data was lost).** Spotlight facts for 12-26, 12-27 and 12-28 are missing from `rp_arrival_snapshot_facts` but recoverable from the runner comment packets inside `velo_verdicts`: 1,671 runners (682 / 479 / 510), every one with `captured_at` before the off, `raw_text_sha256` and `factual_spans`. Cross-check on 12-21 and 12-22, where both exist: 419 of 419 runners match on race and horse, 418 of 419 on text hash, 419 on off time. Not in those packets: Diomed facts, source URL and HTML hash; `captured_at` there is the scoring fetch time, not the RP parse time. Backfill NOT run: the table is append-only
   - `test_a_stalled_non_critical_step_is_recorded_and_the_day_continues` fails: its expected dict has no `lane_status` (file not touched here)
   - GitNexus 1.6.12 `analyze` crashed in the sandbox, so impact and detect_changes were NOT run. Callers traced by grep: both scripts are run only as subprocesses by `run_full_raceday.py` / `run_full_raceday_eod.py`
 Next safe action: merge after the morning run finishes, then check `rp_arrival_snapshot_facts` for the next race date and read `refusal_evidence` in the capture log
