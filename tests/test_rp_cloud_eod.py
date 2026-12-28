@@ -100,6 +100,21 @@ def test_prepare_cloud_eod_uses_only_scored_races(tmp_path, monkeypatch):
     assert [row["top"]["horse"] for row in backup] == ["Alpha", "Beta"]
 
 
+def test_international_list_skips_scored_uk_ire_and_urlless_races(tmp_path, monkeypatch):
+    monkeypatch.setattr(eod, "URL_LIST_ROOT", tmp_path)
+    base = "https://www.racingpost.com/racecards/1"
+    races = [
+        _race("1", f"{base}/nakayama/2026-11-02/1"),
+        _race("2", f"{base}/wetherby/2026-11-02/2"),
+        _race("3", f"{base}/unlisted-course/2026-11-02/3"),
+        _race("4", ""),
+    ]
+
+    assert eod._write_international_list("2026-11-02", races, {"3"}) == 1
+    written = (tmp_path / "rp_racecards_2026-11-02_intl.txt").read_text(encoding="utf-8")
+    assert written == f"{base}/nakayama/2026-11-02/1\n"
+
+
 def test_prepare_cloud_eod_blocks_missing_rp_url(tmp_path, monkeypatch):
     races = [_race("100", "")]
     verdicts = [_verdict("100", "h1", "Alpha")]
