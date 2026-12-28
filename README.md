@@ -181,3 +181,6 @@ archive/legacy/2026-05-19-cleanup/
 ```
 
 Full git history is preserved from inception (697+ commits).
+
+## Optional research tools
+The local model comparison dashboard, browser smoke checks and document tools are documented under `tools/`. See `docs/STACK_DEVELOPMENT_TOOLS.md`. Production scoring remains unchanged.
