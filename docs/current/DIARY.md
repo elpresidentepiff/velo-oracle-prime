@@ -950,3 +950,9 @@ Next safe action: push `ops/recovery`, merge to `main` (Railway builds from `mai
 - Written: 12-26 3,043 events, 12-27 1,930 events; promotion-eligible 0.
 - Still open: will recur on any night with an international race until the exclusion is deployed AND the list reaches the evening container.
 
+
+## 2026-12-28 — Overseas-race list rebuilt in the evening run (not yet live)
+
+- `rp_cloud_eod.py` now rebuilds `rp_racecards_<date>_intl.txt` from race URLs; a scored race is never listed.
+- Replayed 12-26 and 12-27 without writes: result source complete on both (17 and 1 overseas races listed). 4 related test files pass.
+- Not live: `velo-results-sigma` runs `main`. Takes effect when PR #263 is merged (operator decision). Until then, a night with an overseas race needs the laptop re-run.
