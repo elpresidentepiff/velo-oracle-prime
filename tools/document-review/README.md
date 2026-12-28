@@ -1,0 +1,1 @@
+Optional local document conversion. Install requirements in a separate virtual environment, then run `python tools/document-review/convert.py FILE`. Check output against the original. Keep private documents and output outside Git.
