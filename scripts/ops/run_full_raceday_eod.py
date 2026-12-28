@@ -83,6 +83,11 @@ def _daily_artifact_persist_command(date: str, *, include_passports: bool) -> li
     return command
 
 
+def eod_exit_code(results: list[dict], integrity_returncode: int) -> int:
+    """0 only if every critical step passed AND the integrity/learning-chain check passed."""
+    return 0 if all(r["ok"] or not r["critical"] for r in results) and integrity_returncode == 0 else 1
+
+
 def run(label: str, cmd: list[str], *, critical: bool, results: list[dict]) -> bool:
     print(f"\n{'='*70}\n{label}\n{'='*70}")
     print("  $ " + " ".join(cmd))
@@ -342,6 +347,32 @@ def main() -> int:
     run(
         "Step 14b: Rebuild sigma retrieval corpus",
         [PY, "scripts/ops/build_sigma_retrieval_corpus.py", "--require-through-date", date],
+        critical=False, results=results,
+    )
+
+    # ── Step 14c: hydrate the run-observability packet ────────────────────
+    # Mission Control takes source_truth ONLY from the local
+    # data/velo_run_observability_{date}_*.json packet (law: never by default).
+    # When Railway does the daily scoring that packet is written on an
+    # ephemeral container and survives only in Supabase velo_report_artifacts,
+    # so without this step source_truth=UNKNOWN, the council returns
+    # EVIDENCE_INCOMPLETE (16b exits 1) and Steps 20/20F refuse to run.
+    # Root-caused 2026-12-22: every night 2026-12-19..22. Read-only.
+    run(
+        "Step 14c: Hydrate run-observability packet from Supabase",
+        [PY, "scripts/ops/sync_observability_from_supabase.py", "--date", date],
+        critical=False, results=results,
+    )
+
+    # ── Step 14d: rebuild the daily run-truth packet locally ──────────────
+    # Mission Control's run_truth reads data/velo_daily_run_truth_{date}.json
+    # (DAILY_RUN_TRUTH_MISSING -> GATE_PIPELINE_TRUTH_MISSING keeps the
+    # learning gate BLOCKED). Railway writes it on an ephemeral container, so
+    # rebuild it here from Supabase (read-only; no Telegram without
+    # --notify-on-alert). Same root cause as Step 14c, 2026-12-19..22.
+    run(
+        "Step 14d: Rebuild daily run-truth packet",
+        [PY, "scripts/ops/velo_daily_run_truth_watchdog.py", "--date", date],
         critical=False, results=results,
     )
 
@@ -650,9 +681,14 @@ def main() -> int:
         capture_output=False,
     )
     if _ic.returncode != 0:
-        print("  [INTEGRITY FAIL] One or more EOD artefacts missing — Telegram alert sent.")
+        print("  [INTEGRITY FAIL] An EOD artefact is missing or the learning chain did not pass "
+              "(gate / runner verdict) — Telegram alert sent, exit code 1.")
 
-    return 0 if all(r["ok"] or not r["critical"] for r in results) else 1
+    # Learning is critical (operator, 2026-12-22): the learning steps stay non-critical so the
+    # run still reaches the Step 22 persist, but a night where the learning chain did not pass
+    # is a FAILED night. Exit 1 makes velo_daily.sh record it and escalate on consecutive nights;
+    # before this, 8 nights of blocked learning all exited 0.
+    return eod_exit_code(results, _ic.returncode)
 
 
 if __name__ == "__main__":

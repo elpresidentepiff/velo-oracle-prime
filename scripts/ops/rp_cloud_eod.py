@@ -31,6 +31,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from scripts.ops.build_racing_post_racecard_url_list import _is_uk_ire_slug, _venue_slug_from_url  # noqa: E402
 from scripts.ops.bounded_subprocess import StepTimeout, run_bounded, timeout_from_env  # noqa: E402
 from scripts.ops.eod_replay_hold import HELD_EOD_DATES  # noqa: E402
 from scripts.ops.persist_daily_artifacts import TEXT_PAYLOAD_KEY  # noqa: E402
@@ -188,6 +189,28 @@ def _hydrate_report_artifacts(date_str: str) -> int:
     return written
 
 
+def _write_international_list(date_str: str, races: list[dict], scored_race_ids: set[str]) -> int:
+    """Rebuild the morning's international URL list, which stays on the morning container's disk.
+
+    The canonical scorecard reads it to leave overseas races out of the day's result completeness check. Without it
+    one overseas race marks every UK/IRE row RESULT_SOURCE_INCOMPLETE (2026-12-26, 2026-12-27). A scored race is
+    never listed, and a race with no usable URL is not listed, so neither can loosen the check.
+    """
+    urls = []
+    for race in races:
+        if str(race.get("race_id") or "") in scored_race_ids:
+            continue
+        raw = race.get("raw") or {}
+        url = str(raw.get("source_url") or raw.get("final_url") or "").strip()
+        slug = _venue_slug_from_url(url)
+        if slug and not _is_uk_ire_slug(slug):
+            urls.append(url)
+    path = URL_LIST_ROOT / f"rp_racecards_{date_str}_intl.txt"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("".join(f"{url}\n" for url in sorted(urls)), encoding="utf-8")
+    return len(urls)
+
+
 def prepare_cloud_eod_inputs(date_str: str) -> dict[str, Any]:
     """Materialize the exact scored race universe from durable morning truth."""
     races = _get(
@@ -279,6 +302,7 @@ def prepare_cloud_eod_inputs(date_str: str) -> dict[str, Any]:
     verdict_path.write_text(json.dumps(backup_verdicts, indent=2), encoding="utf-8")
     url_path.write_text("\n".join(result_urls) + "\n", encoding="utf-8")
     hydrated = _hydrate_report_artifacts(date_str)
+    international = _write_international_list(date_str, races, set(latest))
 
     return {
         "date": date_str,
@@ -286,6 +310,7 @@ def prepare_cloud_eod_inputs(date_str: str) -> dict[str, Any]:
         "scored_races": len(latest),
         "results_urls": len(result_urls),
         "report_artifacts_hydrated": hydrated,
+        "international_races_listed": international,
         "racecard_path": str(racecard_path.relative_to(ROOT)),
         "verdict_path": str(verdict_path.relative_to(ROOT)),
         "url_list": str(url_path.relative_to(ROOT)),

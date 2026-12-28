@@ -1,0 +1,47 @@
+rows 1047579 span 2019-01-01 2025-07-05
+
+stage 1 (form only), fit 2021-2022
+  fit converged=True races=25662 params=54
+  fit 2021-22: form model top pick wins 29.3%; favourite wins 34.4%
+  unseen 2023+: form model top pick wins 28.4%; favourite wins 34.2%
+  largest form weights: {'rpr_n_last': 0.32, 'rpr_n_best3': 0.29, 'lbs': 0.17, 'btn_n_last_miss': 0.15, 'npos_mean3': 0.14, 'trainer_rate': 0.13, 'jockey_rate': 0.13, 'rpr_minus_or': 0.13, 'rpr_n_mean3_miss': 0.13, 'rpr_n_best3_miss': 0.13}
+
+BSP match: 99.59% of 2023+ GB/IRE runners; winner flag agrees 99.99%
+
+PRIMARY: market = Betfair SP
+  fit converged=True races=12517 params=1
+  market weights on ['lm']: [1.002]
+  fit converged=True races=12517 params=2
+  form+market weights on ['lm', 'lf']: [ 1.002e+00 -1.000e-03]
+
+=== Betfair SP: test races 18720 (2024-01-01 to 2025-07-04) ===
+  log-likelihood per race, market: -1.75169
+  log-likelihood per race, form+market: -1.75170
+  form+market minus market: -0.00000  95% CI -0.00001 to 0.00000
+  bets market edge>0.00 com=5%: n=1351 avg odds=18.5 ROI=-5.58% CI -17.17% to +7.99%
+  bets market edge>0.05 com=5%: n=56 avg odds=37.1 ROI=-10.20% CI -33.70% to +18.70%
+  bets market edge>0.10 com=5%: only 12 bets
+  bets market edge>0.20 com=5%: only 9 bets
+  bets form+market edge>0.00 com=5%: n=1352 avg odds=18.4 ROI=-5.32% CI -16.87% to +8.03%
+  bets form+market edge>0.05 com=5%: n=56 avg odds=37.1 ROI=-10.20% CI -33.01% to +18.51%  <-- PRIMARY
+  bets form+market edge>0.10 com=5%: only 12 bets
+  bets form+market edge>0.20 com=5%: only 9 bets
+  bets market edge>0.00 com=2%: n=17298 avg odds=35.0 ROI=+0.14% CI -4.72% to +6.08%
+  bets market edge>0.05 com=2%: n=196 avg odds=34.1 ROI=+10.76% CI -35.81% to +79.03%
+  bets market edge>0.10 com=2%: n=39 avg odds=44.7 ROI=-11.95% CI -46.64% to +29.25%
+  bets market edge>0.20 com=2%: only 11 bets
+  bets form+market edge>0.00 com=2%: n=17255 avg odds=35.3 ROI=-0.36% CI -5.36% to +5.09%
+  bets form+market edge>0.05 com=2%: n=191 avg odds=34.3 ROI=+11.09% CI -37.03% to +82.36%
+  bets form+market edge>0.10 com=2%: n=39 avg odds=44.7 ROI=-11.95% CI -46.81% to +27.01%
+  bets form+market edge>0.20 com=2%: only 11 bets
+
+SECONDARY: market = industry SP
+  fit converged=True races=12525 params=1
+  market weights on ['lm']: [1.14]
+  fit converged=True races=12525 params=2
+  form+market weights on ['lm', 'lf']: [ 1.146 -0.009]
+
+=== Industry SP: test races 18855 (2024-01-01 to 2025-07-05) ===
+  log-likelihood per race, market: -1.75604
+  log-likelihood per race, form+market: -1.75607
+  form+market minus market: -0.00004  95% CI -0.00009 to 0.00002

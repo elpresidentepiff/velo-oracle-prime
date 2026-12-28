@@ -87,16 +87,28 @@ def _p75(values: list[float]) -> float | None:
     return cleaned[idx]
 
 
-def _fetch_latest_verdicts() -> list[dict[str, Any]]:
+def _chunks(ids: list[str], size: int = 120) -> list[list[str]]:
+    """PostgREST puts an `in.(...)` filter in the URL; thousands of ids make the request fail and rest_fetch
+    then stops silently, so look ids up in small batches."""
+    return [ids[i:i + size] for i in range(0, len(ids), size)]
+
+
+def _fetch_latest_verdicts(since: str | None = None) -> list[dict[str, Any]]:
     rows = rest_fetch(
         "velo_verdicts",
         "race_id,generated_at,full_analysis,velo_prime_prob,top_rank_horse_id",
+        {"generated_at": f"gte.{since}"} if since else None,
     )
     latest: dict[str, dict[str, Any]] = {}
     for row in rows:
         race_id = row.get("race_id")
         generated_at = str(row.get("generated_at") or "")
         analysis = row.get("full_analysis")
+        # Verdict format changed in May 2026: a list of runners became {governance, plot_intel, predictions}.
+        # Accept both; without this the audit saw nothing after 2026-05 (its last output is dated 05-20).
+        if isinstance(analysis, dict):
+            analysis = analysis.get("predictions")
+            row = {**row, "full_analysis": analysis}
         if not race_id or not isinstance(analysis, list) or not analysis:
             continue
         current = latest.get(str(race_id))
@@ -108,22 +120,26 @@ def _fetch_latest_verdicts() -> list[dict[str, Any]]:
 def _fetch_races(race_ids: list[str]) -> dict[str, dict[str, Any]]:
     if not race_ids:
         return {}
-    rows = rest_fetch(
-        "races",
-        "race_id,date,time,course,race_type,distance_f",
-        {"race_id": f"in.({','.join(race_ids)})"},
-    )
+    rows: list[dict[str, Any]] = []
+    for batch in _chunks(race_ids):
+        rows.extend(rest_fetch(
+            "races",
+            "race_id,date,time,course,race_type,distance_f",
+            {"race_id": f"in.({','.join(batch)})"},
+        ))
     return {str(r["race_id"]): r for r in rows if r.get("race_id")}
 
 
 def _fetch_runner_results(race_ids: list[str]) -> dict[tuple[str, str], dict[str, Any]]:
     if not race_ids:
         return {}
-    rows = rest_fetch(
-        "runner_results",
-        "race_id,horse_id,position,sp_dec,is_winner",
-        {"race_id": f"in.({','.join(race_ids)})"},
-    )
+    rows: list[dict[str, Any]] = []
+    for batch in _chunks(race_ids):
+        rows.extend(rest_fetch(
+            "runner_results",
+            "race_id,horse_id,position,sp_dec,is_winner",
+            {"race_id": f"in.({','.join(batch)})"},
+        ))
     lookup: dict[tuple[str, str], dict[str, Any]] = {}
     for row in rows:
         race_id = row.get("race_id")
@@ -267,8 +283,8 @@ def _action_for_classification(label: str) -> str:
     }[label]
 
 
-def run_audit() -> dict[str, Any]:
-    verdicts = _fetch_latest_verdicts()
+def run_audit(since: str | None = None) -> dict[str, Any]:
+    verdicts = _fetch_latest_verdicts(since)
     races = _build_race_inputs(verdicts)
     ensemble = VeloPrimeEnsemble()
 
@@ -512,8 +528,21 @@ def write_outputs(payload: dict[str, Any]) -> None:
     OUTPUT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def main() -> int:
-    payload = run_audit()
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Does each live sidecar earn its weight? (audit only)")
+    parser.add_argument("--since", default=None, help="only verdicts generated on/after this date (YYYY-MM-DD)")
+    args = parser.parse_args(argv)
+    payload = run_audit(args.since)
+    if not payload["sample"].get("matched_races"):
+        # 2026-12-23: this audit exited 0 and overwrote its saved results with zeros, because its result lookup
+        # (races / runner_results) uses legacy rac_ ids that no longer match the numeric ids on verdicts. Refuse
+        # to write an empty result over a real one; re-base the results join on canonical_model_scorecards or
+        # racing_horse_runs first (see reports/recovery_audit/p4_signal_ledger_queries_2026-12-23.sql).
+        print(json.dumps(payload["sample"], indent=2))
+        print("REFUSING TO WRITE: no verdict matched a result. Outputs left untouched.", file=sys.stderr)
+        return 2
     write_outputs(payload)
     print(json.dumps(payload["sample"], indent=2))
     return 0

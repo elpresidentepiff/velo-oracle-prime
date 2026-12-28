@@ -1,0 +1,9 @@
+# Dedicated Railway cron worker: T-30 and closing price capture. Needs the pick_price_captures table.
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile.scoring"
+
+[deploy]
+startCommand = "python scripts/ops/capture_t30_prices.py --write"
+cronSchedule = "*/5 9-22 * * *"
+restartPolicyType = "NEVER"
