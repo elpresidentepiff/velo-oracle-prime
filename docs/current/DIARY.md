@@ -13,6 +13,25 @@ select * from world_status_register order by race_date desc; -- day x country co
 
 ## Entries
 
+### 2026-12-28 07:30 UTC — Claude (chat session) — RP Spotlight facts not persisted from cloud; RP horse form refused with 403
+
+Branch / commit:  fix/spotlight-persist-and-rp-refusal (PR open; NOT merged, NOT deployed)
+Changed:
+  - `scripts/ops/build_arrival_snapshot_packets.py` — uses the shared Supabase key resolver; exits 1 when packets are not persisted
+  - `scripts/ops/capture_rp_horse_form_api.py` — stops after 10 consecutive 401/403/429 (`FAIL_SOURCE_REFUSED`) and logs what the refusal looked like
+  - `tests/test_arrival_snapshot_packets.py`, `tests/test_capture_rp_horse_form_api.py`
+Evidence:
+  - `velo-rp-capture` sets only `SUPABASE_SERVICE_ROLE_KEY`; the builder read `SUPABASE_SERVICE_KEY` / `SUPABASE_KEY`. Railway log 2026-12-22 07:07:50: 165 runners built, local ledger written, no `[DB]` line, step PASS
+  - `rp_arrival_snapshot_facts`: newest race_date 2026-12-22, written 00:57 UTC, before that day's 07:07 cloud step
+  - Horse form: `FORM_HTTP_403` on every horse on 12-19, 12-20, 12-21, 12-22 and 12-27, and 331 of 335 on 12-26, with `login status=PASS` each day; 0 of 400 again on 12-28. 12-18 was 406 on 28 of 28; last good run 12-16 (104 of 134)
+  - 12 tests pass in the two files above
+Open / broken:
+  - Horse form is still refused by Racing Post. The change stops the hammering and records evidence; it does not restore the data. Needs an access decision from the operator, not a workaround
+  - Spotlight facts for race dates 12-26 and 12-27 are lost: no archived copy with the pre-off source timestamp. Not backfilled. 12-28 ran the old code too
+  - `test_a_stalled_non_critical_step_is_recorded_and_the_day_continues` fails: its expected dict has no `lane_status` (file not touched here)
+  - GitNexus 1.6.12 `analyze` crashed in the sandbox, so impact and detect_changes were NOT run. Callers traced by grep: both scripts are run only as subprocesses by `run_full_raceday.py` / `run_full_raceday_eod.py`
+Next safe action: merge after the morning run finishes, then check `rp_arrival_snapshot_facts` for the next race date and read `refusal_evidence` in the capture log
+
 ### 2026-12-13 03:45 UTC — Claude (operator session) — 5-8 SP band deep-dive + FormFav odds wire-in
 
 Branch / commit:  main @ 3c8e1d9b (pushed? local only — not pushed to origin this session)
