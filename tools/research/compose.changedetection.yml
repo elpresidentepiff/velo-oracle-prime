@@ -1,0 +1,10 @@
+services:
+  changedetection:
+    image: ${CHANGEDETECTION_IMAGE:?Set a reviewed version or digest}
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - changedetection_data:/datastore
+    restart: "no"
+volumes:
+  changedetection_data:
