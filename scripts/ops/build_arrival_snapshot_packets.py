@@ -22,7 +22,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
@@ -30,6 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
+from app.core.runtime_env import resolve_supabase_service_key, resolve_supabase_url  # noqa: E402
 from src.velo.rich_context_comment_intelligence import (
     build_runner_comment_shadow,
     resolve_race_off_time_utc,
@@ -43,9 +43,12 @@ SNAPSHOT_DIR.mkdir(exist_ok=True)
 
 def _load_supabase_client():
     """Return a Supabase client or None when env vars are absent."""
-    url = os.getenv("SUPABASE_URL")
-    key = os.getenv("SUPABASE_SERVICE_KEY") or os.getenv("SUPABASE_KEY")
+    # Shared resolver: Railway's velo-rp-capture sets only SUPABASE_SERVICE_ROLE_KEY. This
+    # function used to look for two other names, found neither, and skipped every cloud write.
+    url = resolve_supabase_url()
+    key = resolve_supabase_service_key()
     if not url or not key:
+        print("  [FAIL] SUPABASE_URL or a service key is not set", file=sys.stderr)
         return None
     try:
         from supabase import create_client
@@ -89,9 +92,10 @@ def build_packets_for_date(date_str: str, *, dry_run: bool = False) -> dict:
             "runners_with_spotlight": 0,
             "training_eligible": 0,
             "files": 0,
+            "persist_status": "NOTHING_TO_PERSIST",
         }
 
-    sb = _load_supabase_client()
+    sb = None if dry_run else _load_supabase_client()
     all_packets: list[dict] = []
 
     total = eligible = skipped_no_text = captured_ok = 0
@@ -215,7 +219,14 @@ def build_packets_for_date(date_str: str, *, dry_run: bool = False) -> dict:
                 captured_ok += 1
 
     # ── Persist to Supabase ──────────────────────────────────────────────────
-    if not dry_run and sb and all_packets:
+    persist_status = "NOTHING_TO_PERSIST"
+    if dry_run:
+        persist_status = "DRY_RUN"
+        print(f"  [DRY-RUN] Would upsert {len(all_packets)} rows → rp_arrival_snapshot_facts")
+    elif all_packets and sb is None:
+        persist_status = "FAILED_NO_CLIENT"
+        print(f"  [FAIL] {len(all_packets)} packets NOT persisted: no Supabase client", file=sys.stderr)
+    elif all_packets:
         inserted = 0
         BATCH = 200
         for i in range(0, len(all_packets), BATCH):
@@ -227,9 +238,8 @@ def build_packets_for_date(date_str: str, *, dry_run: bool = False) -> dict:
                 inserted += len(batch)
             except Exception as exc:
                 print(f"  [WARN] Supabase upsert batch {i//BATCH}: {exc}", file=sys.stderr)
-        print(f"  [DB] {inserted} rows upserted → rp_arrival_snapshot_facts")
-    elif dry_run:
-        print(f"  [DRY-RUN] Would upsert {len(all_packets)} rows → rp_arrival_snapshot_facts")
+        persist_status = "PASS" if inserted == len(all_packets) else "FAILED_BATCHES"
+        print(f"  [DB] {inserted}/{len(all_packets)} rows upserted → rp_arrival_snapshot_facts")
 
     # ── Persist local ledger ─────────────────────────────────────────────────
     if not dry_run:
@@ -242,6 +252,7 @@ def build_packets_for_date(date_str: str, *, dry_run: bool = False) -> dict:
             "training_eligible": eligible,
             "skipped_no_spotlight_text": skipped_no_text,
             "files": len(rp_files),
+            "persist_status": persist_status,
             "packets": all_packets,
         }
         ledger_path.write_text(json.dumps(ledger, indent=2, default=str))
@@ -253,6 +264,7 @@ def build_packets_for_date(date_str: str, *, dry_run: bool = False) -> dict:
         "runners_with_spotlight": captured_ok - skipped_no_text,
         "training_eligible": eligible,
         "files": len(rp_files),
+        "persist_status": persist_status,
     }
 
 
@@ -291,9 +303,13 @@ def main() -> int:
     result = build_packets_for_date(args.date, dry_run=args.dry_run)
     print_coverage_summary(result)
 
-    # Exit non-zero only when we found runners but zero have spotlight text
     if result["total_runners"] > 0 and result.get("runners_with_spotlight", 0) == 0:
         print("  [WARN] No Spotlight text found for any runner on this date.")
+    # The local ledger dies with the cloud container, so packets that did not reach Supabase
+    # are lost. Exit non-zero: the race-day runner then reports this non-critical step as FAIL.
+    if str(result.get("persist_status", "")).startswith("FAILED"):
+        print(f"  [FAIL] ARRIVAL SNAPSHOT persistence {result['persist_status']}", file=sys.stderr)
+        return 1
     return 0
 
 

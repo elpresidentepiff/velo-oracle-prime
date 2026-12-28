@@ -93,6 +93,12 @@ HORSE_URL_RE = re.compile(r"/profile/horse/(\d+)/([^/?#]+)")
 # one outcome a scraper must never be allowed.
 MIN_SUCCESS_RATE = 0.50
 
+# These statuses are Racing Post refusing the request, not a flaky page (406 and 404 are not in
+# the set: the API returns both in normal use). From 2026-12-19 every horse got 403 and the run
+# still asked for all of them, up to 400 a morning. After this many refusals in a row, stop.
+REFUSAL_STATUSES = frozenset({401, 403, 429})
+MAX_CONSECUTIVE_REFUSALS = 10
+
 
 def _utc_now() -> str:
     return datetime.now(UTC).isoformat()
@@ -101,6 +107,20 @@ def _utc_now() -> str:
 def _parse_horse_url(url: str) -> tuple[str, str] | None:
     m = HORSE_URL_RE.search(url)
     return (m.group(1), m.group(2)) if m else None
+
+
+def _refusal_evidence(response) -> dict:
+    """What the refusal looked like, so its cause can be read from the log. No cookies."""
+    evidence: dict = {"http_status": response.status}
+    try:
+        headers = response.headers
+        for name in ("server", "content-type", "retry-after"):
+            if headers.get(name):
+                evidence[name] = headers[name]
+        evidence["body_head"] = " ".join(response.text()[:300].split())
+    except Exception as exc:
+        evidence["evidence_error"] = type(exc).__name__
+    return evidence
 
 
 def _import_playwright():
@@ -151,6 +171,8 @@ def capture(url_list: Path, capture_date: str, raw_dir: Path, profile_dir: Path,
     out_dir.mkdir(parents=True, exist_ok=True)
     sync_playwright = _import_playwright()
     ok = 0
+    refusals_in_a_row = 0
+    stopped_by_refusal = False
 
     with sync_playwright() as p:
         ctx = p.firefox.launch_persistent_context(str(profile_dir), headless=True)
@@ -170,10 +192,19 @@ def capture(url_list: Path, capture_date: str, raw_dir: Path, profile_dir: Path,
                         rec["status"] = f"FORM_HTTP_{form_res.status}"
                         rec["finished_at"] = _utc_now()
                         payload["captures"].append(rec)
+                        if form_res.status in REFUSAL_STATUSES:
+                            refusals_in_a_row += 1
+                            payload.setdefault("refusal_evidence", _refusal_evidence(form_res))
+                            if refusals_in_a_row >= MAX_CONSECUTIVE_REFUSALS:
+                                stopped_by_refusal = True
+                                break
+                        else:
+                            refusals_in_a_row = 0
                         if delay_seconds:
                             time.sleep(delay_seconds)
                         continue
 
+                    refusals_in_a_row = 0
                     form_json = form_res.json()
                     record_json = None
                     profile_json = None
@@ -225,6 +256,7 @@ def capture(url_list: Path, capture_date: str, raw_dir: Path, profile_dir: Path,
             ctx.close()
 
     payload["horses_captured"] = ok
+    payload["horses_not_attempted"] = len(horses) - len(payload["captures"])
     payload["total_runs"] = sum(c.get("runs", 0) for c in payload["captures"])
     rate = ok / len(horses) if horses else 0.0
     payload["success_rate"] = round(rate, 4)
@@ -234,6 +266,13 @@ def capture(url_list: Path, capture_date: str, raw_dir: Path, profile_dir: Path,
         payload["failure_reason"] = (
             f"url list {url_list} produced no parseable horse profile URLs "
             f"({len(unparsed)} unparsed line(s))"
+        )
+    elif stopped_by_refusal:
+        payload["status"] = "FAIL_SOURCE_REFUSED"
+        payload["failure_reason"] = (
+            f"Racing Post refused {refusals_in_a_row} requests in a row "
+            f"(last status {payload['captures'][-1]['form_http_status']}); stopped with "
+            f"{ok}/{len(horses)} captured and {payload['horses_not_attempted']} not attempted"
         )
     elif rate < MIN_SUCCESS_RATE:
         from collections import Counter
