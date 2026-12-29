@@ -100,6 +100,28 @@ def _sb_get(path: str) -> list[dict]:
         return []
 
 
+def _load_intl_race_ids(date: str) -> set[str]:
+    """Return race_ids from the international racecard URL list for this date.
+
+    These races have no UK/IRE results data; they must be excluded from the
+    result_source_complete completeness universe so they cannot poison the
+    whole day's official_evaluation_eligible flag.
+    """
+    path = ROOT / "data" / "racing_post_url_lists" / f"rp_racecards_{date}_intl.txt"
+    if not path.exists():
+        return set()
+    ids: set[str] = set()
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        # URL format: .../racecards/{course_id}/{slug}/{date}/{race_id}
+        m = re.search(r"/racecards/\d+/[^/]+/\d{4}-\d{2}-\d{2}/(\d+)", line)
+        if m:
+            ids.add(m.group(1))
+    return ids
+
+
 def _load_results(date: str) -> dict[str, dict]:
     path = ROOT / "data" / "results" / f"rp_results_{_date_tag(date)}.json"
     payload = _load_json(path, {})
@@ -199,6 +221,7 @@ def build_scorecard(date: str) -> tuple[list[dict], dict]:
         for row in _sb_get(f"/races?date=eq.{date}&select=race_id,raw")
         if row.get("race_id")
     }
+    international_race_ids = _load_intl_race_ids(date)
 
     rows: list[dict] = []
     expected_race_ids: set[str] = set()
@@ -337,13 +360,14 @@ def build_scorecard(date: str) -> tuple[list[dict], dict]:
                 fa = {}
         preds = (fa or {}).get("predictions") or []
         if race_id:
-            expected_race_ids.add(race_id)
-            field_ids = {
-                str(pred.get("horse_id") or "").strip() for pred in preds if str(pred.get("horse_id") or "").strip()
-            }
-            expected_runners_by_race[race_id] = field_ids
-            if not preds or len(field_ids) != len(preds):
-                full_field_identity_complete = False
+            if race_id not in international_race_ids:
+                expected_race_ids.add(race_id)
+                field_ids = {
+                    str(pred.get("horse_id") or "").strip() for pred in preds if str(pred.get("horse_id") or "").strip()
+                }
+                expected_runners_by_race[race_id] = field_ids
+                if not preds or len(field_ids) != len(preds):
+                    full_field_identity_complete = False
         result_race = results.get(race_id)
         course = (result_race or {}).get("course")
         off_time = (result_race or {}).get("off")
@@ -954,7 +978,27 @@ def build_scorecard(date: str) -> tuple[list[dict], dict]:
                 ),
             )
 
-    emitted_race_ids = {str(row["race_id"]) for row in rows if row.get("race_id")}
+    # Stamp international rows: ineligible for evaluation and learning.
+    # settlement_status stays UNSETTLED and subject_outcome_status stays UNKNOWN
+    # (both constraint-compliant); evaluation_ineligible_reason carries the actual
+    # reason. These races are already excluded from expected_race_ids so their
+    # settlement status does not affect result_source_complete.
+    for row in rows:
+        if str(row.get("race_id")) in international_race_ids:
+            row["settlement_status"] = "UNSETTLED"
+            row["subject_outcome_status"] = "UNKNOWN"
+            row["official_evaluation_eligible"] = False
+            row["dashboard_metrics_eligible"] = False
+            row["evaluation_ineligible_reason"] = "INTERNATIONAL_RACE_NO_UK_IRE_RESULTS"
+
+    uk_ire_rows = [row for row in rows if str(row.get("race_id")) not in international_race_ids]
+    # Learning Integrity: the day-level completeness gate keeps BOTH of its original conditions.
+    # They are scoped to UK/IRE rows only, because international rows have no UK/IRE results by
+    # design and are stamped ineligible above. Do not relax them: a scorecard that emits a race
+    # outside the verdict universe, or any UK/IRE row whose outcome is unknown, is not a complete
+    # result source (tests/test_canonical_settlement_price_truth.py::
+    # test_result_source_complete_rejects_partial_scorecard_universe pins this).
+    emitted_race_ids = {str(row["race_id"]) for row in uk_ire_rows if row.get("race_id")}
     if not emitted_race_ids.issubset(expected_race_ids):
         full_field_identity_complete = False
     source_selection = select_result_source(
@@ -967,11 +1011,15 @@ def build_scorecard(date: str) -> tuple[list[dict], dict]:
         full_field_identity_complete
         and expected_race_ids
         and source_selection.completeness.get("full_universe_complete")
-        and rows
-        and all(row.get("subject_outcome_status") != OUTCOME_UNKNOWN for row in rows)
+        and uk_ire_rows
+        and all(row.get("subject_outcome_status") != OUTCOME_UNKNOWN for row in uk_ire_rows)
     )
     for row in rows:
         row["result_source_hash"] = source_selection.source_hash or result_source_hash
+        # International rows were already stamped; don't overwrite their flags.
+        if str(row.get("race_id")) in international_race_ids:
+            row["result_source_complete"] = False
+            continue
         row["result_source_complete"] = result_source_complete
         tie_clean = row.get("tie_status") in {None, "N/A", "CLEAN"}
         has_captured_price = row.get("captured_odds_dec") is not None

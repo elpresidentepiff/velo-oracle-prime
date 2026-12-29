@@ -31,6 +31,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from scripts.ops.build_racing_post_racecard_url_list import _is_uk_ire_slug, _venue_slug_from_url  # noqa: E402
 from scripts.ops.bounded_subprocess import StepTimeout, run_bounded, timeout_from_env  # noqa: E402
 from scripts.ops.eod_replay_hold import HELD_EOD_DATES  # noqa: E402
 from scripts.ops.persist_daily_artifacts import TEXT_PAYLOAD_KEY  # noqa: E402
@@ -188,6 +189,28 @@ def _hydrate_report_artifacts(date_str: str) -> int:
     return written
 
 
+def _write_international_list(date_str: str, races: list[dict], scored_race_ids: set[str]) -> int:
+    """Rebuild the morning's international URL list, which stays on the morning container's disk.
+
+    The canonical scorecard reads it to leave overseas races out of the day's result completeness check. Without it
+    one overseas race marks every UK/IRE row RESULT_SOURCE_INCOMPLETE (2026-12-26, 2026-12-27). A scored race is
+    never listed, and a race with no usable URL is not listed, so neither can loosen the check.
+    """
+    urls = []
+    for race in races:
+        if str(race.get("race_id") or "") in scored_race_ids:
+            continue
+        raw = race.get("raw") or {}
+        url = str(raw.get("source_url") or raw.get("final_url") or "").strip()
+        slug = _venue_slug_from_url(url)
+        if slug and not _is_uk_ire_slug(slug):
+            urls.append(url)
+    path = URL_LIST_ROOT / f"rp_racecards_{date_str}_intl.txt"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("".join(f"{url}\n" for url in sorted(urls)), encoding="utf-8")
+    return len(urls)
+
+
 def prepare_cloud_eod_inputs(date_str: str) -> dict[str, Any]:
     """Materialize the exact scored race universe from durable morning truth."""
     races = _get(
@@ -279,6 +302,7 @@ def prepare_cloud_eod_inputs(date_str: str) -> dict[str, Any]:
     verdict_path.write_text(json.dumps(backup_verdicts, indent=2), encoding="utf-8")
     url_path.write_text("\n".join(result_urls) + "\n", encoding="utf-8")
     hydrated = _hydrate_report_artifacts(date_str)
+    international = _write_international_list(date_str, races, set(latest))
 
     return {
         "date": date_str,
@@ -286,6 +310,7 @@ def prepare_cloud_eod_inputs(date_str: str) -> dict[str, Any]:
         "scored_races": len(latest),
         "results_urls": len(result_urls),
         "report_artifacts_hydrated": hydrated,
+        "international_races_listed": international,
         "racecard_path": str(racecard_path.relative_to(ROOT)),
         "verdict_path": str(verdict_path.relative_to(ROOT)),
         "url_list": str(url_path.relative_to(ROOT)),
@@ -389,19 +414,7 @@ def _missing_settlement_days(today: str, lookback_days: int) -> list[str]:
     return select_catch_up_days(rows, today, lookback_days)
 
 
-def _settle_day(date_str: str, args: argparse.Namespace) -> dict[str, Any]:
-    if date_str in HELD_EOD_DATES:
-        raise RuntimeError(f"EOD_REPLAY_HELD:{date_str}: isolated learning review required")
-    print(f"VELO CLOUD RP EOD — {date_str}", flush=True)
-    print("executor=Railway source=RacingPost-HTML durable_truth=Supabase", flush=True)
-    preparation = prepare_cloud_eod_inputs(date_str)
-    preparation["runner_snapshots"] = _hydrate_runner_snapshots(date_str)
-    preparation["daily_run_truth"] = _rebuild_daily_run_truth(date_str)
-    print(json.dumps({"preparation": preparation}, indent=2), flush=True)
-    if not args.execute:
-        print("[CLOUD-EOD] PLAN_ONLY — capture and EOD were not executed", flush=True)
-        return {"date": date_str, "status": "PLAN_ONLY"}
-
+def _capture_and_parse_results(date_str: str, preparation: dict[str, Any]) -> None:
     _run(
         "capture RP results pages",
         [
@@ -435,6 +448,97 @@ def _settle_day(date_str: str, args: argparse.Namespace) -> dict[str, Any]:
         ],
         timeout=timeout_from_env("EOD_PARSE_TIMEOUT_SECONDS", _PARSE_TIMEOUT_SECONDS),
     )
+
+
+def _canonical_events_exist(date_str: str) -> bool:
+    return bool(_get("canonical_learning_events", {"select": "id", "run_date": f"eq.{date_str}", "limit": "1"}))
+
+
+def _verify_canonical_learning(date_str: str) -> None:
+    """Fail the night if the official learning table has nothing for the day, and record it in pipeline_runs.
+
+    Steps 20C-20E exit 0 even when they write no events, so their exit codes cannot show this.
+    """
+    found = _canonical_events_exist(date_str)
+    error = None if found else f"CANONICAL_LEARNING_EMPTY:{date_str}"
+    url, key = _supabase()
+    now = datetime.now(LONDON).isoformat()
+    requests.post(
+        f"{url}/rest/v1/pipeline_runs",
+        json={
+            "service_name": "velo-canonical-learning",
+            "run_type": "canonical_learning_check",
+            "source_date": date_str,
+            "started_at": now,
+            "finished_at": now,
+            "run_state": "completed",
+            "status": "PASS" if found else "FAIL",
+            "error_message": error,
+            "commit_sha": os.getenv("RAILWAY_GIT_COMMIT_SHA", "")[:8] or None,
+            "trigger_source": "railway_cron",
+        },
+        headers={"apikey": key, "Authorization": f"Bearer {key}", "Prefer": "return=minimal"},
+        timeout=60,
+    ).raise_for_status()
+    if error:
+        raise RuntimeError(error)
+
+
+def _canonical_repair_days(today: str, lookback_days: int) -> list[str]:
+    """Past days that were settled but left the official learning table empty, oldest first."""
+    from datetime import date, timedelta
+
+    first = (date.fromisoformat(today) - timedelta(days=lookback_days)).isoformat()
+    rows = _get(
+        "world_day_status",
+        {"select": "day,uk_verdict_races,uk_sigma_rows", "order": "day.asc", "limit": "400"},
+    )
+    return [
+        str(r["day"])
+        for r in rows
+        if first <= str(r.get("day")) < today
+        and str(r.get("day")) not in HELD_EOD_DATES
+        and int(r.get("uk_verdict_races") or 0) > 0
+        and int(r.get("uk_sigma_rows") or 0) > 0
+        and not _canonical_events_exist(str(r["day"]))
+    ]
+
+
+def _repair_canonical_day(date_str: str, args: argparse.Namespace) -> dict[str, Any]:
+    """Re-run only the canonical learning steps (20C-20E). Sigma, Telegram and model state are not touched."""
+    print(f"VELO CLOUD CANONICAL REPAIR — {date_str}", flush=True)
+    preparation = prepare_cloud_eod_inputs(date_str)
+    preparation["runner_snapshots"] = _hydrate_runner_snapshots(date_str)
+    print(json.dumps({"preparation": preparation}, indent=2), flush=True)
+    if not args.execute:
+        return {"date": date_str, "status": "PLAN_ONLY"}
+
+    _capture_and_parse_results(date_str, preparation)
+    csv = ROOT / "data" / "reports" / f"canonical_model_scorecard_{date_str.replace('-', '_')}.csv"
+    for label, script, extra in (
+        ("canonical scorecard rebuild", "build_canonical_model_scorecard.py", []),
+        ("canonical scorecard persist", "persist_canonical_model_scorecard.py", ["--csv", str(csv), "--execute"]),
+        ("canonical learning events", "build_canonical_learning_events.py", ["--execute"]),
+    ):
+        _run(label, [sys.executable, f"scripts/ops/{script}", "--date", date_str, *extra], timeout=900)
+    _verify_canonical_learning(date_str)
+    return {"date": date_str, "status": "PASS", "mode": "CANONICAL_REPAIR"}
+
+
+def _settle_day(date_str: str, args: argparse.Namespace) -> dict[str, Any]:
+    if date_str in HELD_EOD_DATES:
+        raise RuntimeError(f"EOD_REPLAY_HELD:{date_str}: isolated learning review required")
+    print(f"VELO CLOUD RP EOD — {date_str}", flush=True)
+    print("executor=Railway source=RacingPost-HTML durable_truth=Supabase", flush=True)
+    preparation = prepare_cloud_eod_inputs(date_str)
+    preparation["runner_snapshots"] = _hydrate_runner_snapshots(date_str)
+    preparation["daily_run_truth"] = _rebuild_daily_run_truth(date_str)
+    print(json.dumps({"preparation": preparation}, indent=2), flush=True)
+    if not args.execute:
+        print("[CLOUD-EOD] PLAN_ONLY — capture and EOD were not executed", flush=True)
+        return {"date": date_str, "status": "PLAN_ONLY"}
+
+    _capture_and_parse_results(date_str, preparation)
     eod_command = [
         sys.executable,
         "scripts/ops/run_full_raceday_eod.py",
@@ -455,6 +559,7 @@ def _settle_day(date_str: str, args: argparse.Namespace) -> dict[str, Any]:
     )
     report = _verify_eod_report(date_str)
     pipeline = _verify_pipeline_run(date_str)
+    _verify_canonical_learning(date_str)
     print(json.dumps({"status": "PASS", "eod": report, "pipeline_run": pipeline}, indent=2), flush=True)
     print(f"[CLOUD-EOD] PASS — governed EOD completed for {date_str}", flush=True)
     return {"date": date_str, "status": "PASS"}
@@ -475,6 +580,7 @@ def main() -> int:
     parser.add_argument(
         "--backfill-only",
         action="store_true",
+        default=os.getenv("EOD_BACKFILL_ONLY") == "1",
         help="Settle only the missed past days; leave today for the 21:00 run",
     )
     args = parser.parse_args()
@@ -490,8 +596,14 @@ def main() -> int:
         print(f"[CLOUD-EOD] EOD_REPLAY_HELD:{args.date}", flush=True)
         return 1
     catch_up = [day for day in catch_up if day not in HELD_EOD_DATES]
-    days = catch_up + ([] if args.backfill_only or today in HELD_EOD_DATES else [today])
-    print(json.dumps({"settle": days, "catch_up": catch_up, "today": today}), flush=True)
+    repair: list[str] = []
+    if args.catch_up_days > 0 and not args.date:
+        try:
+            repair = [d for d in _canonical_repair_days(today, args.catch_up_days) if d not in catch_up]
+        except Exception as exc:  # noqa: BLE001 - finding the backlog must never stop tonight's settlement
+            print(f"[CLOUD-EOD] canonical repair lookup failed: {type(exc).__name__}: {exc}", flush=True)
+    days = repair + catch_up + ([] if args.backfill_only or today in HELD_EOD_DATES else [today])
+    print(json.dumps({"settle": days, "catch_up": catch_up, "canonical_repair": repair, "today": today}), flush=True)
     if not days:
         print("[CLOUD-EOD] nothing to settle", flush=True)
         return 0
@@ -501,7 +613,7 @@ def main() -> int:
     outcomes: list[dict[str, Any]] = []
     for day in days:
         try:
-            outcomes.append(_settle_day(day, args))
+            outcomes.append((_repair_canonical_day if day in repair else _settle_day)(day, args))
         except Exception as exc:  # noqa: BLE001 - one bad day must not stop the others
             print(f"[CLOUD-EOD] FAIL {day}: {type(exc).__name__}: {exc}", flush=True)
             outcomes.append({"date": day, "status": "FAIL", "error": f"{type(exc).__name__}: {exc}"[:300]})

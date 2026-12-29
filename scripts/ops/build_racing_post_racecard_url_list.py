@@ -39,6 +39,11 @@ UK_IRE_VENUES = {
     "lingfield", "lingfield-aw", "lingfield-aw-gb", "ludlow", "market-rasen", "musselburgh", "newbury",
     "newcastle", "newcastle-aw", "newmarket", "newmarket-july", "newton-abbot", "nottingham", "perth", "plumpton", "pontefract",
     "redcar", "ripon", "salisbury", "sandown", "southwell", "southwell-aw", "stratford",
+    # "sedgefield" added 2026-12-22: absent, so all 7 races that day (6 on 2026-12-01) went to
+    # the international list and build_canonical_model_scorecard stamped them
+    # INTERNATIONAL_RACE_NO_UK_IRE_RESULTS / UNSETTLED, hiding 3 MAIN_VELO_PRIME wins.
+    # "kelso" added pre-emptively: same class, UK jumps track, also missing.
+    "sedgefield", "kelso",
     "taunton", "thirsk", "towcester", "uttoxeter", "warwick", "wetherby",
     "wincanton", "windsor", "wolverhampton", "wolverhampton-aw", "worcester", "yarmouth", "york",
     # Ireland
