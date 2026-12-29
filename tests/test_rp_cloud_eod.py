@@ -298,3 +298,29 @@ def test_settle_day_rebuilds_run_truth_before_the_eod_sequence(monkeypatch):
     out = eod._settle_day("2026-11-12", Args())
     assert out["status"] == "PLAN_ONLY"
     assert order == ["prepare", "snapshots", "run_truth"]
+
+
+def test_international_list_skips_scored_uk_ire_and_urlless_races(tmp_path, monkeypatch):
+    monkeypatch.setattr(eod, "URL_LIST_ROOT", tmp_path)
+    base = "https://www.racingpost.com/racecards/1"
+    races = [
+        _race("100001", f"{base}/kempton-aw/2026-12-26/100001"),
+        _race("100002", f"{base}/gulfstream-park/2026-12-26/100002"),
+        _race("100003", f"{base}/gulfstream-park/2026-12-26/100003"),
+        _race("100004", ""),
+    ]
+    assert eod._write_international_list("2026-12-26", races, {"100003"}) == 1
+    text = (tmp_path / "rp_racecards_2026-12-26_intl.txt").read_text(encoding="utf-8")
+    assert text == f"{base}/gulfstream-park/2026-12-26/100002\n"
+
+
+def test_canonical_repair_picks_only_settled_days_with_no_events(monkeypatch):
+    rows = [
+        {"day": "2026-12-25", "uk_verdict_races": 0, "uk_sigma_rows": 0},
+        {"day": "2026-12-27", "uk_verdict_races": 41, "uk_sigma_rows": 37},
+        {"day": "2026-12-28", "uk_verdict_races": 44, "uk_sigma_rows": 40},
+        {"day": "2026-12-29", "uk_verdict_races": 44, "uk_sigma_rows": 0},
+    ]
+    monkeypatch.setattr(eod, "_get", lambda table, params: rows)
+    monkeypatch.setattr(eod, "_canonical_events_exist", lambda day: day == "2026-12-27")
+    assert eod._canonical_repair_days("2026-12-29", 14) == ["2026-12-28"]

@@ -688,3 +688,11 @@ Next safe action: push `ops/recovery`, merge to `main` (Railway builds from `mai
   - Dashboard not wired yet — intentional, the data must land first.
   - No scoring change: the question is whether a flagged pattern predicts anything. Measure after about 500 flagged picks against Sigma outcomes.
 
+
+## 2026-12-29 — Official learning table empty for 12-28; fix and backfill moved to Railway
+
+- **Defect:** `canonical_learning_events` had 0 rows for 12-28 although sigma (40) and nightly learning (44) ran. Same cause as 12-26/27: the evening container never gets the morning's international race list. The earlier fix sat unmerged on PR #263, and the empty night was reported but not acted on.
+- **Fix (cut from PR #263 so it can land alone):** international exclusion in the scorecard builder, list rebuilt in `rp_cloud_eod.py`, `sedgefield`/`kelso` venues, extra non-finisher codes. The completeness gate is unchanged for UK/IRE rows.
+- **No laptop:** the 21:00 Railway run now repairs any settled day in the last 14 with no learning events (canonical steps 20C-20E only; no sigma, Telegram or model-state re-run). `EOD_BACKFILL_ONLY=1` lets a run outside 21:00 do the backlog only.
+- **Check independent of the dashboard:** each settled day writes a `velo-canonical-learning` PASS/FAIL row to `pipeline_runs`, and an empty day makes the cron exit non-zero.
+- **Not done:** no push alert (needs operator approval for Telegram).
